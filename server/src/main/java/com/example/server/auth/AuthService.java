@@ -1,0 +1,116 @@
+package com.example.server.auth;
+
+import com.example.server.common.ApiException;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.Base64;
+import java.util.HexFormat;
+import java.util.Map;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
+import org.springframework.security.oauth2.jwt.JwsHeader;
+import org.springframework.security.oauth2.jwt.JwtClaimsSet;
+import org.springframework.security.oauth2.jwt.JwtEncoder;
+import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class AuthService {
+
+    static final Duration REMEMBERED_LOGIN = Duration.ofDays(7);
+    private static final Duration SHORT_LOGIN = Duration.ofHours(8);
+    private static final Duration ACCESS_TOKEN_LIFETIME = Duration.ofMinutes(15);
+    /** BCrypt가 받는 비밀번호의 최대 바이트 수 */
+    private static final int PASSWORD_MAX_BYTES = 72;
+
+    public record User(String id, String name, RoleName role, Map<String, Map<String, Integer>> permissions) {
+    }
+
+    public record RoleName(String id, String name) {
+    }
+
+    public record Login(String accessToken, String refreshToken, User user) {
+    }
+
+    private final AccountRepository accounts;
+    private final RefreshTokenRepository refreshTokens;
+    private final PasswordEncoder passwords;
+    private final JwtEncoder jwtEncoder;
+    private final Roles roles;
+    private final SecureRandom random = new SecureRandom();
+    /** 없는 아이디도 해시를 비교해 응답 시간으로 아이디 존재를 알 수 없게 한다 */
+    private final String dummyHash;
+
+    public AuthService(AccountRepository accounts, RefreshTokenRepository refreshTokens, PasswordEncoder passwords,
+            JwtEncoder jwtEncoder, Roles roles) {
+        this.accounts = accounts;
+        this.refreshTokens = refreshTokens;
+        this.passwords = passwords;
+        this.jwtEncoder = jwtEncoder;
+        this.roles = roles;
+        this.dummyHash = passwords.encode("unknown");
+    }
+
+    @Transactional
+    public Login login(String loginId, String password, boolean rememberMe) {
+        Account account = accounts.findByLoginId(loginId).orElse(null);
+        boolean isTooLong = password.getBytes(StandardCharsets.UTF_8).length > PASSWORD_MAX_BYTES;
+        boolean isMatch = passwords.matches(isTooLong ? "" : password, account == null ? dummyHash : account.getPasswordHash());
+        if (account == null || account.isLocked() || isTooLong || !isMatch) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "아이디 또는 비밀번호가 올바르지 않습니다.");
+        }
+        byte[] bytes = new byte[32];
+        random.nextBytes(bytes);
+        String refreshToken = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+        Instant expiresAt = Instant.now().plus(rememberMe ? REMEMBERED_LOGIN : SHORT_LOGIN);
+        refreshTokens.save(new RefreshToken(hash(refreshToken), account.getId(), expiresAt));
+        return new Login(accessToken(account), refreshToken, toUser(account));
+    }
+
+    /** 리프레시 토큰은 교체하지 않는다. 여러 탭이 동시에 갱신해도 로그아웃되지 않고, 로그아웃하면 폐기한다 */
+    @Transactional(readOnly = true)
+    public String refresh(String refreshToken) {
+        return refreshTokens.findById(hash(refreshToken))
+                .filter(token -> token.getExpiresAt().isAfter(Instant.now()))
+                .flatMap(token -> accounts.findById(token.getAccountId()))
+                .filter(account -> !account.isLocked())
+                .map(this::accessToken)
+                .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "로그인이 필요합니다."));
+    }
+
+    @Transactional
+    public void logout(String refreshToken) {
+        refreshTokens.deleteById(hash(refreshToken));
+    }
+
+    public User toUser(Account account) {
+        Roles.Role role = roles.find(account.getRoleId()).orElse(null);
+        return new User(String.valueOf(account.getId()), account.getName(),
+                role == null ? null : new RoleName(role.id(), role.name()),
+                role == null ? Map.of() : role.permissions());
+    }
+
+    private String accessToken(Account account) {
+        Instant now = Instant.now();
+        JwtClaimsSet claims = JwtClaimsSet.builder()
+                .subject(String.valueOf(account.getId()))
+                .issuedAt(now)
+                .expiresAt(now.plus(ACCESS_TOKEN_LIFETIME))
+                .build();
+        return jwtEncoder.encode(JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(), claims)).getTokenValue();
+    }
+
+    private static String hash(String token) {
+        try {
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(token.getBytes(StandardCharsets.UTF_8)));
+        } catch (NoSuchAlgorithmException error) {
+            throw new IllegalStateException(error);
+        }
+    }
+}

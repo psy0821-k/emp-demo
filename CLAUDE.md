@@ -20,7 +20,7 @@ bun run preview              # 빌드 결과 확인 (목 서버가 없어 백엔
 
 - 별도 저장소의 생성기(`emp-creator`)가 만든 React(Vite) + TypeScript 관리자 프로그램이며, 지원용 포트폴리오의 데모다.
 - `emp-creator.lock.json`은 생성 파일별 해시를 기록한다. 지우지 않는다. 다시 생성할 때 직접 고친 파일은 해시가 달라지므로 손으로 합쳐야 한다. `emp-creator-selection.json`은 선택한 모듈과 옵션이다.
-- `docs/portfolio-plan.md`는 기획 문서다. 거기 적힌 i18next, Zustand, Spring 백엔드는 현재 코드에 없다.
+- `docs/portfolio-plan.md`는 기획 문서다. 거기 적힌 i18next, Zustand는 현재 코드에 없다.
 - `docs/intern-experience.md`의 인턴 프로젝트 코드는 AGPL-3.0이므로 복사하지 않고 새로 작성한다.
 
 ## 아키텍처
@@ -53,3 +53,15 @@ bun run preview              # 빌드 결과 확인 (목 서버가 없어 백엔
 - 감사 로그는 `mocks/audit-observer.ts`가 목 응답을 지켜보며 남기므로 핸들러마다 코드를 넣지 않는다.
 - 배포 빌드에는 목 서버가 들어가지 않는다(`main.tsx`의 DEV 분기, `vite.config.ts`의 `removeMockWorker`).
 - 실제 서버를 연결할 때는 `.env.local`에 `VITE_ENABLE_MOCK=false`, `VITE_API_BASE_URL`을 둔다. 서버가 제공해야 할 API 계약은 `INTEGRATION.md`에 있다.
+
+## 백엔드 (`server/`)
+
+Spring Boot(Java 25, Gradle, PostgreSQL, Flyway)이며 인증, 부서, 직원만 구현했다. 실행 방법과 환경 변수는 `server/README.md`에 있다. 화면은 아직 이 서버에 연결하지 않았다.
+
+```bash
+cd server && ./gradlew test   # 임시 PostgreSQL로 실행
+```
+
+- API 계약의 기준은 `src/mocks/`의 핸들러와 화면의 zod 스키마다. 검증 규칙과 오류 문구를 목 서버와 맞춘다.
+- 오류 응답은 `{ message, fieldErrors? }`다(`common/ApiException`).
+- 권한은 컨트롤러에서 `Access.require`로 검사한다. 역할 정의 `roles.json`은 `src/auth/default-roles.ts`에서 뽑은 것이다.

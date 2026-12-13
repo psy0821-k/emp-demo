@@ -1,0 +1,21 @@
+# 비밀 값은 파일에 적지 않고 환경 변수로 받는다
+server:
+  port: 4000
+  servlet:
+    context-path: /api
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/emp_demo}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+app:
+  # HS256 서명 키. 32바이트 이상
+  jwt-secret: ${APP_JWT_SECRET}
+  # 계정이 하나도 없을 때 만드는 ADMIN 계정의 비밀번호
+  seed-admin-password: ${APP_SEED_ADMIN_PASSWORD:}
+  # HTTPS로 배포하면 true
+  cookie-secure: ${APP_COOKIE_SECURE:false}
