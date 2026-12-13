@@ -1,0 +1,22 @@
+export type DocumentTextKey =
+  | 'pageTitle'
+  | 'search'
+  | 'title'
+  | 'category'
+  | 'file'
+  | 'version'
+  | 'updatedAt'
+  | 'download'
+  | 'saveInfo'
+  | 'note'
+  | 'uploadVersion'
+  | 'addTitle'
+  | 'upload'
+  | 'errTooLarge'
+  | 'errRead'
+  | 'loading'
+  | 'loadFailed'
+  | 'actionFailed'
+  | 'empty'
+
+export type DocumentText = (key: DocumentTextKey) => string

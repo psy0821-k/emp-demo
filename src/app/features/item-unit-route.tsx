@@ -1,0 +1,9 @@
+import { UnitPage } from '../../item/unit-page'
+import { useCanEdit } from './use-can-edit'
+
+/** 단위 관리 화면 경로. 권한 모듈과 함께면 이 경로를 권한 페이지로 등록한다 */
+export const UNITS_ROUTE = '/units'
+
+export function UnitRoute() {
+  return <UnitPage canEdit={useCanEdit(UNITS_ROUTE)} />
+}

@@ -1,0 +1,7 @@
+import type { QueryParams } from '../api/types'
+
+/** CSV 내려받기 옵션을 고르지 않았을 때의 빈 자리 */
+export function ItemExport(props: { query: QueryParams }) {
+  void props
+  return null
+}

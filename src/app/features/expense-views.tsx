@@ -1,0 +1,22 @@
+import type { ReactNode } from 'react'
+import { httpClient } from '../../api/http-client-instance'
+import { BudgetPage } from '../../expense/budget-page'
+import { EXPENSE_ROUTES } from '../../expense/expense-config'
+import { ExpenseClientContext } from '../../expense/expense-context'
+import { PaymentPage } from '../../expense/payment-page'
+import { useCanEdit } from './use-can-edit'
+
+const connection = { client: httpClient }
+
+export function ExpenseProvider({ children }: { children: ReactNode }) {
+  return <ExpenseClientContext.Provider value={connection}>{children}</ExpenseClientContext.Provider>
+}
+
+// 수정 버튼은 해당 권한 페이지의 수정 권한이 있을 때만 보인다(서버가 최종으로 검증한다)
+export function PaymentRoute() {
+  return <PaymentPage canEdit={useCanEdit(EXPENSE_ROUTES.payments)} />
+}
+
+export function BudgetRoute() {
+  return <BudgetPage canEdit={useCanEdit(EXPENSE_ROUTES.budgets)} />
+}

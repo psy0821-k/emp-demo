@@ -1,0 +1,60 @@
+import type { AssetText, AssetTextKey } from './asset-text-keys'
+
+const MESSAGES: Record<AssetTextKey, string> = {
+  pageTitle: "장비·자산",
+  register: "새 자산 등록",
+  edit: "정보 수정",
+  search: "이름, 번호 검색",
+  all: "전체",
+  choose: "선택",
+  none: "없음",
+  number: "관리 번호",
+  name: "이름",
+  category: "종류",
+  medical: "의료장비",
+  it: "전산장비",
+  furniture: "가구",
+  supply: "비품",
+  other: "기타",
+  department: "부서",
+  location: "상세 위치",
+  manager: "담당자",
+  purchasedAt: "구입일",
+  memo: "메모",
+  status: "상태",
+  active: "사용 중",
+  broken: "고장",
+  lost: "분실",
+  disposed: "폐기",
+  save: "저장",
+  dispose: "폐기 처리",
+  confirmDispose: "폐기하면 되돌릴 수 없습니다.",
+  cancel: "취소",
+  moves: "이동 기록",
+  noMoves: "옮긴 기록이 없습니다.",
+  backToList: "목록으로",
+  printLabel: "라벨 인쇄",
+  auditTitle: "자산 실사",
+  auditName: "실사 이름",
+  startAudit: "새 실사 시작",
+  closeAudit: "실사 마감",
+  inProgress: "진행 중",
+  closed: "마감",
+  result: "확인 결과",
+  unchecked: "미확인",
+  ok: "정상",
+  noAudits: "실사 기록이 없습니다.",
+  errRequired: "이름과 부서를 입력해 주세요.",
+  saved: "저장했습니다.",
+  loading: "불러오는 중입니다.",
+  loadFailed: "불러오지 못했습니다.",
+  actionFailed: "처리하지 못했습니다. 입력한 내용을 확인해 주세요.",
+  empty: "자산이 없습니다.",
+}
+
+export const assetText: AssetText = (key) => MESSAGES[key]
+
+/** 자산 화면 문구 */
+export function useAssetText(): AssetText {
+  return assetText
+}

@@ -1,0 +1,67 @@
+import { useQueryClient } from '@tanstack/react-query'
+import type { QueryParams } from '../api/types'
+import { collectPages } from '../csv-export/export-pages'
+import { ExcelDownload } from '../excel/excel-download'
+import { useExcelText } from '../excel/excel-text'
+import { ExcelUpload } from '../excel/excel-upload'
+import type { RowResult } from '../excel/parse-sheet'
+import { toDateText } from '../excel/xlsx'
+import { EMPLOYEE_FIELDS } from './employee-fields'
+import { statusTextKey } from './employee-status'
+import { useEmployeeText } from './employee-text'
+import { displayText } from './employee-types'
+import type { EmployeeValues } from './employee-types'
+import { useDepartmentList } from './use-department-list'
+import { EMPLOYEES_KEY, useEmployeeApi } from './use-employees'
+
+/** 직원 목록의 엑셀 내려받기와 일괄 등록. 내려받기는 지금 조건의 결과를 담는다 */
+export function EmployeeExcel({ query, canEdit }: { query: QueryParams; canEdit: boolean }) {
+  const text = useEmployeeText()
+  const excelText = useExcelText()
+  const api = useEmployeeApi()
+  const departments = useDepartmentList(canEdit)
+  const queryClient = useQueryClient()
+
+  const load = async () => {
+    const result = await collectPages((pageQuery) => api.list(pageQuery), query)
+    return {
+      headers: [text('employeeNo'), ...EMPLOYEE_FIELDS.map((field) => field.label), text('status')],
+      rows: result.items.map((employee) => [
+        employee.employeeNo,
+        ...EMPLOYEE_FIELDS.map((field) => displayText(employee, field)),
+        text(statusTextKey(employee.status)),
+      ]),
+      isTruncated: result.isTruncated,
+    }
+  }
+
+  // 부서는 이름으로 받아 id로 바꾼다. 사번은 서버가 정한다
+  const toValue = (cells: Record<string, string>): RowResult<EmployeeValues> => {
+    const values: EmployeeValues = {}
+    for (const field of EMPLOYEE_FIELDS) {
+      const cell = (cells[field.label] ?? '').trim()
+      if (field.required && cell === '') return { ok: false, message: `${field.label}: ${excelText('required')}` }
+      if (field.source === 'departments') {
+        const found = (departments.data ?? []).filter((department) => department.active && department.name === cell)
+        if (cell !== '' && found.length !== 1) return { ok: false, message: `${field.label}: ${excelText('unknownName')} (${cell})` }
+        values[field.key] = found[0]?.id ?? ''
+      } else values[field.key] = field.kind === 'date' ? toDateText(cell) : cell
+    }
+    return { ok: true, value: values }
+  }
+
+  return (
+    <>
+      <ExcelDownload name="employees" load={load} />
+      {canEdit && departments.data !== undefined && (
+        <ExcelUpload
+          name="employees"
+          columns={EMPLOYEE_FIELDS.map((field) => field.label)}
+          toValue={toValue}
+          create={(values) => api.create(values)}
+          onDone={() => void queryClient.invalidateQueries({ queryKey: EMPLOYEES_KEY })}
+        />
+      )}
+    </>
+  )
+}

@@ -1,0 +1,10 @@
+/* 색 변수(라이트). 값을 바꿔 화면 색을 조정한다. 다크모드가 필요하면 theme 모듈을 함께 생성한다 */
+:root {
+  --emp-color-bg: #f5f7f8;
+  --emp-color-surface: #ffffff;
+  --emp-color-text: #1c2b2d;
+  --emp-color-border: #d5dee0;
+  --emp-color-primary: #0f6f6f;
+  --emp-color-primary-text: #ffffff;
+  --emp-color-danger: #b42318;
+}

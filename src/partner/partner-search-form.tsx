@@ -1,0 +1,57 @@
+import { useState } from 'react'
+import type { FormEvent } from 'react'
+import { SEARCH_KEY } from '../list-query/conditions'
+import { useUrlConditions } from '../list-query/use-url-conditions'
+import { usePartnerConditions } from './partner-conditions'
+import { TYPE_FILTERS, TYPE_TEXT } from './partner-status'
+import { usePartnerText } from './partner-text'
+
+interface SearchInputProps {
+  initial: string
+  onSearch: (keyword: string) => void
+}
+
+function SearchInput({ initial, onSearch }: SearchInputProps) {
+  const text = usePartnerText()
+  const [draft, setDraft] = useState(initial)
+
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    onSearch(draft.trim())
+  }
+
+  return (
+    <form onSubmit={submit} role="search">
+      <label>
+        {text('searchLabel')}{' '}
+        <input type="search" name="keyword" value={draft} placeholder={text('searchHint')} onChange={(event) => setDraft(event.target.value)} />
+      </label>{' '}
+      <button type="submit">{text('searchButton')}</button>
+    </form>
+  )
+}
+
+/** 거래처 검색창과 유형 선택. 검색어는 주소의 `q`에 담고, 뒤로 가기로 주소가 바뀌면 입력칸도 따라간다 */
+export function PartnerSearchForm() {
+  const text = usePartnerText()
+  const { params, apply } = useUrlConditions()
+  const { type, setType } = usePartnerConditions()
+  const current = params.get(SEARCH_KEY)?.trim() ?? ''
+  return (
+    <>
+      <SearchInput key={current} initial={current} onSearch={(keyword) => apply({ [SEARCH_KEY]: keyword })} />
+      <p>
+        <label>
+          {text('typeLabel')}{' '}
+          <select value={type} onChange={(event) => setType(TYPE_FILTERS.find((filter) => filter === event.target.value) ?? 'all')}>
+            {TYPE_FILTERS.map((filter) => (
+              <option key={filter} value={filter}>
+                {text(TYPE_TEXT[filter])}
+              </option>
+            ))}
+          </select>
+        </label>
+      </p>
+    </>
+  )
+}

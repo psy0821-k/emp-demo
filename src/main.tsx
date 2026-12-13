@@ -1,0 +1,22 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { App } from './app/app'
+import './app/styles.css'
+
+const container = document.getElementById('root')
+if (container === null) throw new Error('#root 요소가 없습니다.')
+
+async function bootstrap(root: HTMLElement) {
+  // 개발 모드에서만 목 서버를 켠다. 배포 빌드에는 이 코드와 msw가 들어가지 않는다
+  if (import.meta.env.DEV) {
+    const { startMocks } = await import('./mocks/start-mocks')
+    await startMocks()
+  }
+  createRoot(root).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+}
+
+void bootstrap(container)

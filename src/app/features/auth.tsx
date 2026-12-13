@@ -1,0 +1,13 @@
+import { ProtectedRoute } from '../../auth/protected-route'
+import type { AppFeature } from '../app-feature'
+import { AuthFeatureProvider } from './auth-provider'
+import { LoginPage } from './login-page'
+import { UserMenu } from './user-menu'
+
+export const authFeature: AppFeature = {
+  name: '로그인',
+  Provider: AuthFeatureProvider,
+  Guard: ProtectedRoute,
+  HeaderActions: UserMenu,
+  publicRoutes: [{ path: '/login', element: <LoginPage /> }],
+}
