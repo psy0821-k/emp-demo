@@ -1,6 +1,6 @@
 # 백엔드 (Spring Boot)
 
-인증, 부서, 직원, 거래처, 품목, 재고, 발주, 관리자 계정, 감사 로그, 결재, 근태, 경비, 급여, 증명서, 교육, 인사 발령, 자산, 설비보전, 계약, 문서함, 게시판, 비품, 통합검색, 대시보드 API를 제공한다. 나머지 기능은 화면의 목 서버가 담당한다. Java 25가 필요하다.
+인증, 부서, 직원, 거래처, 품목, 재고, 발주, 관리자 계정, 감사 로그, 결재, 근태, 경비, 급여, 증명서, 교육, 인사 발령, 자산, 설비보전, 계약, 문서함, 게시판, 비품, 통합검색, 대시보드 API를 제공한다. 화면이 호출하는 API를 모두 구현했다. Java 25가 필요하다.
 
 ## 테스트
 
@@ -23,7 +23,7 @@ $env:APP_SEED_ADMIN_PASSWORD = '<첫 ADMIN 계정 비밀번호>'
 .\gradlew.bat bootRun
 ```
 
-주소는 `http://localhost:4000/api`다. `DB_URL`, `DB_USERNAME`(기본 `postgres`), `APP_COOKIE_SECURE`(HTTPS 배포 시 `true`)도 바꿀 수 있다.
+주소는 `http://localhost:4000/api`다. `DB_URL`, `DB_USERNAME`(기본 `postgres`), `APP_COOKIE_SECURE`(HTTPS 배포 시 `true`), `APP_FORWARD_HEADERS`(프록시 뒤에서는 `native`)도 바꿀 수 있다.
 
 ## 화면과 함께 실행
 
@@ -36,7 +36,8 @@ $env:APP_SEED_ADMIN_PASSWORD = '<첫 ADMIN 계정 비밀번호>'
 화면은 저장소 루트에서 `.env.local`에 `VITE_ENABLE_SERVER=true`를 넣고 `bun run dev`로 실행한다. 서버가 구현한 API는 서버가, 나머지는 목이 처리한다.
 
 - 구현한 API 목록은 `src/mocks/server-routes.ts`에 있다. 서버에 API를 추가하면 여기에도 적는다.
-- 남은 목 기능(증명서, 대시보드 등)은 부서, 직원, 거래처, 품목, 재고를 서버가 아니라 목 데이터에서 읽는다.
+- 목 없이 서버만 쓰려면 `.env.local`에 `VITE_ENABLE_MOCK=false`를 넣는다. `/api` 요청은 개발 서버가 `localhost:4000`으로 넘긴다.
+- 직원 예시 데이터가 필요하면 서버를 실행할 때 `APP_SEED_SAMPLE_DATA=true`를 설정한다.
 
 ## 범위
 
