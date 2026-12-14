@@ -1,4 +1,6 @@
 import { PageSizeSelect } from '../list/page-size-select'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { Pagination } from '../list/pagination'
 import { TotalCount } from '../list/total-count'
 import { usePagination } from '../list/use-pagination'
@@ -14,7 +16,7 @@ export function MovementListPage() {
   const movements = usePagination<Movement>({ queryKey: [...INVENTORY_KEY, 'movements'], fetchPage: (request, signal) => api.movements(request, signal) })
   return (
     <section aria-labelledby="movement-title">
-      <h2 id="movement-title">{text('movementTitle')}</h2>
+      <PageHeader titleId="movement-title" title={text('movementTitle')} />
       <TotalCount totalCount={movements.totalCount} />
       {movements.isPending && <p role="status">{text('loading')}</p>}
       {movements.isError && (
@@ -25,8 +27,9 @@ export function MovementListPage() {
           </button>
         </div>
       )}
-      {!movements.isError && movements.totalCount === 0 && <p>{text('empty')}</p>}
+      {!movements.isError && movements.totalCount === 0 && <p className="emp-empty">{text('empty')}</p>}
       {!movements.isError && movements.items.length > 0 && (
+        <div className="emp-table-wrap">
         <table aria-busy={movements.isPrevious} style={{ opacity: movements.isPrevious ? 0.5 : 1 }}>
           <thead>
             <tr>
@@ -44,12 +47,14 @@ export function MovementListPage() {
             {movements.items.map((movement) => (
               <tr key={movement.id}>
                 <td>{movement.occurredAt}</td>
-                <td>{text(MOVEMENT_TEXT[movement.type])}</td>
+                <td>
+                  <StatusBadge tone="info">{text(MOVEMENT_TEXT[movement.type])}</StatusBadge>
+                </td>
                 <td>
                   {movement.itemName} ({movement.itemCode})
                 </td>
                 <td>{movement.lotNumber}</td>
-                <td>{movement.quantity}</td>
+                <td className="emp-num">{movement.quantity}</td>
                 <td>{movement.partnerName ?? '-'}</td>
                 <td>{movement.actor}</td>
                 <td>{movement.reason}</td>
@@ -57,9 +62,12 @@ export function MovementListPage() {
             ))}
           </tbody>
         </table>
+        </div>
       )}
-      <PageSizeSelect size={movements.size} options={movements.sizeOptions} onSizeChange={movements.setSize} />
-      <Pagination page={movements.page} totalPages={movements.totalPages} onPageChange={movements.setPage} />
+      <div className="emp-list-footer">
+        <PageSizeSelect size={movements.size} options={movements.sizeOptions} onSizeChange={movements.setSize} />
+        <Pagination page={movements.page} totalPages={movements.totalPages} onPageChange={movements.setPage} />
+      </div>
     </section>
   )
 }
