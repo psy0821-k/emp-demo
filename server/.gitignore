@@ -1,4 +1,6 @@
 HELP.md
+# 임시 비밀번호가 담긴다
+outbox/
 .gradle
 build/
 !gradle/wrapper/gradle-wrapper.jar

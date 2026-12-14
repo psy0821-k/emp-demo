@@ -1,6 +1,6 @@
 # 백엔드 (Spring Boot)
 
-인증, 부서, 직원, 거래처, 품목, 재고, 발주 API를 제공한다. 나머지 기능은 화면의 목 서버가 담당한다. Java 25가 필요하다.
+인증, 부서, 직원, 거래처, 품목, 재고, 발주, 관리자 계정, 감사 로그 API를 제공한다. 나머지 기능은 화면의 목 서버가 담당한다. Java 25가 필요하다.
 
 ## 테스트
 
@@ -50,5 +50,6 @@ $env:APP_SEED_ADMIN_PASSWORD = '<첫 ADMIN 계정 비밀번호>'
 
 - 거래처, 품목, 분류, 단위는 조회·등록·수정·사용 여부 변경을 제공한다(`/partners`, `/items`, `/item-categories`, `/units`).
 - 창고, 현재고, 입출고, 안전재고, 발주 제안, 발주를 제공한다(`/warehouses`, `/stocks`, `/stock-movements`, `/safety-stocks`, `/reorder-suggestions`, `/purchase-orders`).
+- 관리자 계정과 감사 로그를 제공한다(`/admin-accounts`, `/audit-logs`). 임시 비밀번호는 `outbox/<아이디>.txt`에 남으며(`APP_OUTBOX_DIR`로 변경), 전달한 뒤 지운다.
+- 로그인에 5회 연속 실패하면 15분 동안 막는다.
 - 역할 권한은 `src/main/resources/roles.json`에 있다. 화면의 `src/auth/default-roles.ts`에서 뽑은 값이므로 함께 바꾼다.
-- 로그인 시도 횟수 제한은 아직 없다.

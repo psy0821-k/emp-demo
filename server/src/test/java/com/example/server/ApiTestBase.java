@@ -33,6 +33,7 @@ abstract class ApiTestBase {
         registry.add("spring.datasource.password", () -> "unused");
         registry.add("app.jwt-secret", () -> JWT_SECRET);
         registry.add("app.seed-admin-password", () -> PASSWORD);
+        registry.add("app.outbox-dir", () -> "build/outbox");
     }
 
     @Autowired

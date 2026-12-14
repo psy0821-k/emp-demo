@@ -19,3 +19,5 @@ app:
   seed-admin-password: ${APP_SEED_ADMIN_PASSWORD:}
   # HTTPS로 배포하면 true
   cookie-secure: ${APP_COOKIE_SECURE:false}
+  # 임시 비밀번호를 남기는 폴더
+  outbox-dir: ${APP_OUTBOX_DIR:outbox}

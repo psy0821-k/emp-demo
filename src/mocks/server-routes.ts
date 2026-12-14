@@ -47,4 +47,14 @@ export const SERVER_ROUTES: readonly string[] = [
   'GET /purchase-orders',
   'POST /purchase-orders',
   'POST /purchase-orders/:id/cancel',
+  // 관리자 계정, 감사 로그
+  'GET /admin-accounts/roles',
+  'GET /admin-accounts',
+  'POST /admin-accounts',
+  'PATCH /admin-accounts/:id',
+  'POST /admin-accounts/:id/lock',
+  'POST /admin-accounts/:id/unlock',
+  'POST /admin-accounts/:id/reset-password',
+  'GET /admin-accounts/:id/login-history',
+  'GET /audit-logs',
 ]

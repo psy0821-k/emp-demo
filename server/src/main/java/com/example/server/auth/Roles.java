@@ -3,6 +3,8 @@ package com.example.server.auth;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
@@ -29,6 +31,10 @@ public class Roles {
         try (InputStream input = new ClassPathResource("roles.json").getInputStream()) {
             roles = Arrays.stream(mapper.readValue(input, Role[].class)).collect(Collectors.toMap(Role::id, Function.identity()));
         }
+    }
+
+    public List<Role> all() {
+        return roles.values().stream().sorted(Comparator.comparing(Role::id)).toList();
     }
 
     public Optional<Role> find(String id) {
