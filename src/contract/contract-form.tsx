@@ -21,6 +21,7 @@ export function ContractForm({ title, initial, disabled, onSubmit }: ContractFor
 
   return (
     <form
+      className="emp-op-form emp-flow emp-panel"
       onSubmit={(event) => {
         event.preventDefault()
         onSubmit(values, () => setValues(initial))

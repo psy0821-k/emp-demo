@@ -1,4 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { CONTRACT_STATUSES, EMPTY_CONTRACT } from './contract-api'
@@ -9,6 +11,9 @@ import { CONTRACT_KEY, useContractAction, useContractApi } from './use-contract'
 import { formatAmount } from '../region/format-region'
 
 const COLUMNS = ['title', 'partner', 'period', 'amount', 'status'] as const
+
+/** 계약 상태의 색 */
+const STATUS_TONES = { upcoming: 'info', active: 'ok', expiring: 'warn', expired: 'danger', terminated: 'neutral' } as const
 
 /** 계약 목록(종료일이 가까운 순)과 등록. 등록은 canEdit(서버가 권한을 검증한다) */
 export function ContractPage({ canEdit }: { canEdit: boolean }) {
@@ -21,7 +26,7 @@ export function ContractPage({ canEdit }: { canEdit: boolean }) {
 
   return (
     <section aria-labelledby="contract-title">
-      <h2 id="contract-title">{text('pageTitle')}</h2>
+      <PageHeader titleId="contract-title" title={text('pageTitle')} />
       {canEdit && (
         <ContractForm
           title={text('newContract')}
@@ -31,6 +36,7 @@ export function ContractPage({ canEdit }: { canEdit: boolean }) {
         />
       )}
       <p role={action.message?.kind === 'error' ? 'alert' : 'status'}>{action.message?.text ?? ''}</p>
+      <div className="emp-toolbar">
       <label>
         {text('status')}{' '}
         <select value={status} onChange={(event) => setStatus(event.target.value)}>
@@ -42,10 +48,12 @@ export function ContractPage({ canEdit }: { canEdit: boolean }) {
           ))}
         </select>
       </label>
+      </div>
       {list.isPending && <p role="status">{text('loading')}</p>}
       {list.isError && <p role="alert">{text('loadFailed')}</p>}
-      {list.data !== undefined && rows.length === 0 && <p>{text('empty')}</p>}
+      {list.data !== undefined && rows.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {rows.length > 0 && (
+        <div className="emp-table-wrap">
         <table>
           <thead>
             <tr>
@@ -66,12 +74,15 @@ export function ContractPage({ canEdit }: { canEdit: boolean }) {
                 <td>
                   {contract.startDate} ~ {contract.endDate}
                 </td>
-                <td>{formatAmount(contract.amount)}</td>
-                <td>{contract.status === 'expiring' ? <strong>{text(contract.status)}</strong> : text(contract.status)}</td>
+                <td className="emp-num">{formatAmount(contract.amount)}</td>
+                <td>
+                  <StatusBadge tone={STATUS_TONES[contract.status]}>{text(contract.status)}</StatusBadge>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </section>
   )
