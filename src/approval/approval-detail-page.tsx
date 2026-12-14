@@ -1,4 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { APPROVAL_ROUTES, isSafeId } from './approval-config'
@@ -9,6 +11,8 @@ import { formatAmount } from '../region/format-region'
 
 const FORM_KEYS = { general: 'formGeneral', leave: 'formLeave', expense: 'formExpense' } as const
 const STATUS_KEYS = { pending: 'statusPending', approved: 'statusApproved', rejected: 'statusRejected', withdrawn: 'statusWithdrawn' } as const
+const STATUS_TONES = { pending: 'warn', approved: 'ok', rejected: 'danger', withdrawn: 'neutral' } as const
+const STEP_TONES = { waiting: 'warn', approved: 'ok', rejected: 'danger' } as const
 const STEP_KEYS = { waiting: 'stepWaiting', approved: 'stepApproved', rejected: 'statusRejected' } as const
 const LEAVE_KEYS = { annual: 'leaveAnnual', half: 'leaveHalf', sick: 'leaveSick' } as const
 
@@ -26,10 +30,11 @@ export function ApprovalDetailPage() {
 
   return (
     <section aria-labelledby="approval-detail-title">
-      <h2 id="approval-detail-title">{text('detailTitle')}</h2>
-      <p>
-        <Link to={APPROVAL_ROUTES.inbox}>{text('backToList')}</Link>
-      </p>
+      <PageHeader titleId="approval-detail-title" title={text('detailTitle')}>
+        <Link to={APPROVAL_ROUTES.inbox} className="emp-button">
+          {text('backToList')}
+        </Link>
+      </PageHeader>
       {failed && <p role="alert">{text('loadFailed')}</p>}
       {!failed && detail.isPending && <p role="status">{text('loading')}</p>}
       {detail.data !== undefined && (
@@ -46,11 +51,11 @@ function ApprovalBody({ approval }: { approval: Approval }) {
   const text = useApprovalText()
   const { leave, expense } = approval
   return (
-    <>
+    <div className="emp-panel">
       <h3>{approval.title}</h3>
-      <p>
+      <p className="emp-summary">
         {approval.number} · {text(FORM_KEYS[approval.form])} · {approval.requesterName} · {approval.createdAt} ·{' '}
-        <strong>{text(STATUS_KEYS[approval.status])}</strong>
+        <StatusBadge tone={STATUS_TONES[approval.status]}>{text(STATUS_KEYS[approval.status])}</StatusBadge>
       </p>
       {leave !== null && (
         <p>
@@ -70,18 +75,19 @@ function ApprovalBody({ approval }: { approval: Approval }) {
           )}
         </p>
       )}
-      <p style={{ whiteSpace: 'pre-wrap' }}>{approval.content}</p>
+      <p className="emp-prose">{approval.content}</p>
       <h4>{text('stepsTitle')}</h4>
-      <ol>
+      <ol className="emp-steps">
         {approval.steps.map((step) => (
           <li key={step.approverId}>
-            {step.approverName} · {text(STEP_KEYS[step.status])}
+            <strong>{step.approverName}</strong>
+            <StatusBadge tone={STEP_TONES[step.status]}>{text(STEP_KEYS[step.status])}</StatusBadge>
             {step.decidedAt !== null && ` · ${step.decidedAt}`}
             {step.reason !== '' && ` · ${step.reason}`}
           </li>
         ))}
       </ol>
-    </>
+    </div>
   )
 }
 
@@ -107,24 +113,28 @@ function ApprovalActions({ approval }: { approval: Approval }) {
   return (
     <>
       {approval.canDecide && (
-        <p>
-          <button type="button" disabled={action.isPending} onClick={() => action.mutate(() => api.decide(approval.id, 'approve', reason))}>
+        <div className="emp-toolbar">
+          <button type="button" className="emp-button--primary" disabled={action.isPending} onClick={() => action.mutate(() => api.decide(approval.id, 'approve', reason))}>
             {text('approve')}
-          </button>{' '}
+          </button>
           <label>
             {text('rejectReason')} <input maxLength={200} value={reason} onChange={(event) => setReason(event.target.value)} />
-          </label>{' '}
-          <button type="button" disabled={action.isPending} onClick={reject}>
+          </label>
+          <button type="button" className="emp-button--danger" disabled={action.isPending} onClick={reject}>
             {text('reject')}
           </button>
-        </p>
+        </div>
       )}
       {approval.canWithdraw && (
         <button type="button" disabled={action.isPending} onClick={() => action.mutate(() => api.withdraw(approval.id))}>
           {text('withdraw')}
         </button>
       )}
-      {approval.canCopy && <Link to={`${APPROVAL_ROUTES.write}?from=${encodeURIComponent(approval.id)}`}>{text('copy')}</Link>}
+      {approval.canCopy && (
+        <Link to={`${APPROVAL_ROUTES.write}?from=${encodeURIComponent(approval.id)}`} className="emp-button">
+          {text('copy')}
+        </Link>
+      )}
       <p role="alert">{error}</p>
     </>
   )
