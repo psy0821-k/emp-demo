@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { EMPLOYEE_ID_PARAM, employeeRoute } from './employee-config'
 import { EmployeeCard } from './employee-card'
 import { EmployeePhoto } from './employee-photo'
@@ -30,7 +32,16 @@ export function EmployeeDetailPage({ canEdit = false }: EmployeeDetailPageProps)
 
   return (
     <section aria-labelledby="employee-detail-title">
-      <h2 id="employee-detail-title">{text('detailTitle')}</h2>
+      <PageHeader titleId="employee-detail-title" title={text('detailTitle')}>
+        <Link to={employeeRoute('list')} className="emp-button">
+          {text('backToList')}
+        </Link>
+        {canEdit && employee.isSuccess && employee.data.status === 'active' && (
+          <Link to={employeeRoute('edit', employee.data.id)} className="emp-button emp-button--primary">
+            {text('edit')}
+          </Link>
+        )}
+      </PageHeader>
       {employee.isPending && <p role="status">{text('loading')}</p>}
       {employee.isError && (
         <div>
@@ -42,6 +53,7 @@ export function EmployeeDetailPage({ canEdit = false }: EmployeeDetailPageProps)
       )}
       {employee.isSuccess && (
         <>
+          <div className="emp-panel">
           <EmployeePhoto employee={employee.data} canEdit={canEdit} />
           <dl>
             <dt>{text('employeeNo')}</dt>
@@ -53,7 +65,9 @@ export function EmployeeDetailPage({ canEdit = false }: EmployeeDetailPageProps)
               </div>
             ))}
             <dt>{text('status')}</dt>
-            <dd>{text(statusTextKey(employee.data.status))}</dd>
+            <dd>
+              <StatusBadge tone={employee.data.status === 'active' ? 'ok' : 'neutral'}>{text(statusTextKey(employee.data.status))}</StatusBadge>
+            </dd>
             {employee.data.status === 'left' && (
               <>
                 <dt>{text('leftAt')}</dt>
@@ -63,11 +77,11 @@ export function EmployeeDetailPage({ canEdit = false }: EmployeeDetailPageProps)
               </>
             )}
           </dl>
+          </div>
           {canEdit && employee.data.status === 'active' && (
-            <p>
-              <Link to={employeeRoute('edit', employee.data.id)}>{text('edit')}</Link>{' '}
+            <div className="emp-actions">
               <LeaveAction employee={employee.data} onDone={setNotice} />
-            </p>
+            </div>
           )}
           {canEdit && employee.data.status === 'left' && (
             <p>
@@ -80,9 +94,6 @@ export function EmployeeDetailPage({ canEdit = false }: EmployeeDetailPageProps)
           <EmployeeChangeHistory employeeId={employee.data.id} />
         </>
       )}
-      <p>
-        <Link to={employeeRoute('list')}>{text('backToList')}</Link>
-      </p>
     </section>
   )
 }

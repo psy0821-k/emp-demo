@@ -176,6 +176,12 @@ body {
   gap: 0.4rem calc(var(--emp-space) * 2);
 }
 
+.emp-main :where(dl > div) {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
 .emp-main :where(dt) {
   color: var(--emp-color-text-muted);
 }
