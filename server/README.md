@@ -1,6 +1,6 @@
 # 백엔드 (Spring Boot)
 
-인증, 부서, 직원, 거래처, 품목 API를 제공한다. 나머지 기능은 화면의 목 서버가 담당한다. Java 25가 필요하다.
+인증, 부서, 직원, 거래처, 품목, 재고, 발주 API를 제공한다. 나머지 기능은 화면의 목 서버가 담당한다. Java 25가 필요하다.
 
 ## 테스트
 
@@ -36,7 +36,7 @@ $env:APP_SEED_ADMIN_PASSWORD = '<첫 ADMIN 계정 비밀번호>'
 화면은 저장소 루트에서 `.env.local`에 `VITE_ENABLE_SERVER=true`를 넣고 `bun run dev`로 실행한다. 서버가 구현한 API는 서버가, 나머지는 목이 처리한다.
 
 - 구현한 API 목록은 `src/mocks/server-routes.ts`에 있다. 서버에 API를 추가하면 여기에도 적는다.
-- 남은 목 기능(증명서, 대시보드 등)은 부서, 직원, 거래처, 품목을 서버가 아니라 목 데이터에서 읽는다.
+- 남은 목 기능(증명서, 대시보드 등)은 부서, 직원, 거래처, 품목, 재고를 서버가 아니라 목 데이터에서 읽는다.
 
 ## 범위
 
@@ -49,5 +49,6 @@ $env:APP_SEED_ADMIN_PASSWORD = '<첫 ADMIN 계정 비밀번호>'
 | GET | `/employees/{id}` |
 
 - 거래처, 품목, 분류, 단위는 조회·등록·수정·사용 여부 변경을 제공한다(`/partners`, `/items`, `/item-categories`, `/units`).
+- 창고, 현재고, 입출고, 안전재고, 발주 제안, 발주를 제공한다(`/warehouses`, `/stocks`, `/stock-movements`, `/safety-stocks`, `/reorder-suggestions`, `/purchase-orders`).
 - 역할 권한은 `src/main/resources/roles.json`에 있다. 화면의 `src/auth/default-roles.ts`에서 뽑은 값이므로 함께 바꾼다.
 - 로그인 시도 횟수 제한은 아직 없다.

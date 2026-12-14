@@ -34,4 +34,17 @@ export const SERVER_ROUTES: readonly string[] = [
   'GET /units',
   'POST /units',
   'PUT /units/:id/active',
+  // 재고, 발주
+  'GET /warehouses',
+  'POST /warehouses',
+  'PUT /warehouses/:id/active',
+  'POST /warehouses/:id/locations',
+  'GET /stocks',
+  'GET /stock-movements',
+  'POST /stock-movements',
+  'PUT /safety-stocks/:itemId',
+  'GET /reorder-suggestions',
+  'GET /purchase-orders',
+  'POST /purchase-orders',
+  'POST /purchase-orders/:id/cancel',
 ]

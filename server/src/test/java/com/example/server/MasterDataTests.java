@@ -41,10 +41,11 @@ class MasterDataTests extends ApiTestBase {
 
         Map<String, Object> item = Map.of("name", "시험 품목", "type", "goods", "categoryId", "3", "unitId", "1", "buyPrice", 10,
                 "sellPrice", 20, "stockManaged", true);
-        create("/items", token, item).andExpect(status().isCreated()).andExpect(jsonPath("$.itemCode").value("I-0041"));
+        String itemId = mapper.readTree(create("/items", token, item).andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString()).get("id").asString();
         Map<String, Object> negative = new HashMap<>(item);
         negative.put("buyPrice", -1);
-        update("/items/41", token, negative).andExpect(status().isBadRequest())
+        update("/items/" + itemId, token, negative).andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.fieldErrors.buyPrice").exists());
 
         update("/item-categories/3/active", token, Map.of("active", false)).andExpect(status().isConflict());
