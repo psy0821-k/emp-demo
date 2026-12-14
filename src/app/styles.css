@@ -688,6 +688,11 @@ dialog::backdrop {
   min-height: 3rem;
 }
 
+/* 급여 명세서는 종이 폭에 맞춘다 */
+.emp-main table.emp-slip {
+  max-width: 34rem;
+}
+
 /* 급여: 요율·공제처럼 항목이 많은 입력은 여러 열로 */
 .emp-main .emp-grid-fields {
   display: grid;
