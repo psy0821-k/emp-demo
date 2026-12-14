@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { Link, Outlet, useLocation } from 'react-router'
 import { AdminHeader } from '../admin/admin-header'
 import { AdminLayout } from '../admin/admin-layout'
 import { SidebarMenu } from '../admin/sidebar-menu'
@@ -36,9 +36,10 @@ export function AppShell() {
           items={items}
           currentPath={pathname}
           renderLink={(item, children, isActive) => (
-            <NavLink to={item.href ?? '/'} end={item.href === '/'} aria-current={isActive ? 'page' : undefined}>
+            // 현재 위치는 가장 길게 맞는 항목 하나만 표시한다(NavLink는 상위 경로도 함께 표시한다)
+            <Link to={item.href ?? '/'} aria-current={isActive ? 'page' : undefined}>
               {children}
-            </NavLink>
+            </Link>
           )}
         />
       }
