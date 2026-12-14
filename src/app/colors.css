@@ -1,10 +1,36 @@
-/* 색 변수(라이트). 값을 바꿔 화면 색을 조정한다. 다크모드가 필요하면 theme 모듈을 함께 생성한다 */
+/*
+ * demo 병원 운영 색 변수. 값을 바꿔 화면 색을 조정한다.
+ * 영역 색(--emp-section-*)은 의무기록의 색 분류 탭처럼 지금 있는 업무 영역을 알려 준다.
+ */
 :root {
-  --emp-color-bg: #f5f7f8;
+  --emp-color-bg: #eef3f6;
   --emp-color-surface: #ffffff;
-  --emp-color-text: #1c2b2d;
-  --emp-color-border: #d5dee0;
-  --emp-color-primary: #0f6f6f;
+  --emp-color-surface-sunken: #f6f9fb;
+  --emp-color-text: #14283c;
+  --emp-color-text-muted: #556b7f;
+  --emp-color-border: #cbd8e1;
+  --emp-color-primary: #175a96;
+  --emp-color-primary-strong: #0f4473;
+  --emp-color-primary-soft: #e3eef8;
   --emp-color-primary-text: #ffffff;
-  --emp-color-danger: #b42318;
+  --emp-color-danger: #b3261e;
+  --emp-color-danger-soft: #fbeceb;
+  --emp-color-ok: #1c6b45;
+  --emp-color-ok-soft: #e4f3ea;
+  --emp-color-warn: #855200;
+  --emp-color-warn-soft: #fcf0d8;
+
+  --emp-section-home: #14283c;
+  --emp-section-people: #1a6db0;
+  --emp-section-work: #6b4fa0;
+  --emp-section-supply: #0e7c72;
+  --emp-section-facility: #8a5710;
+  --emp-section-office: #a53d61;
+  --emp-section-admin: #52636f;
+
+  /* 3교대 근무 색 */
+  --emp-shift-day: #f7c948;
+  --emp-shift-evening: #ef8a6b;
+  --emp-shift-night: #4b4fa6;
+  --emp-shift-off: #dbe4ea;
 }

@@ -2,11 +2,18 @@
 
 :root {
   --emp-space: 0.75rem;
-  --emp-radius: 6px;
-  --emp-menu-width: 14rem;
-  font-family: system-ui, sans-serif;
+  --emp-radius: 8px;
+  --emp-radius-small: 5px;
+  --emp-menu-width: 15rem;
+  --emp-shadow: 0 1px 2px rgb(20 40 60 / 6%);
+  --emp-section: var(--emp-section-home);
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
   color: var(--emp-color-text);
   background: var(--emp-color-bg);
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
 }
 
 *,
@@ -19,120 +26,327 @@ body {
   margin: 0;
 }
 
-.emp-shell {
-  display: grid;
-  grid-template-columns: var(--emp-menu-width) 1fr;
-  grid-template-rows: auto 1fr;
-  grid-template-areas: 'header header' 'menu main';
-  min-height: 100vh;
-}
-
-.emp-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  grid-area: header;
-  padding: var(--emp-space) calc(var(--emp-space) * 2);
-  font-weight: 700;
-  background: var(--emp-color-surface);
-  border-bottom: 1px solid var(--emp-color-border);
-}
-
-.emp-menu {
-  grid-area: menu;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: var(--emp-space);
-  background: var(--emp-color-surface);
-  border-right: 1px solid var(--emp-color-border);
-}
-
-.emp-menu a {
-  padding: 0.5rem var(--emp-space);
-  color: inherit;
-  text-decoration: none;
-  border-radius: var(--emp-radius);
-}
-
-.emp-menu a.active {
-  color: var(--emp-color-primary-text);
-  background: var(--emp-color-primary);
-}
-
-.emp-main {
-  grid-area: main;
-  min-width: 0;
-  padding: calc(var(--emp-space) * 2);
-}
-
-/* 관리자 화면 틀(admin-shell)이 이미 본문 여백을 가지므로 안쪽에서는 더하지 않는다 */
-.emp-main--nested {
-  padding: 0;
-}
-
-/* 기능 화면은 클래스를 쓰지 않으므로 틀 안의 요소에 기본 모양을 준다 */
-.emp-main :where(button, input, select, textarea) {
+/* 기능 화면의 기본 모양. 클래스가 없는 요소도 같은 모양이 되게 틀 안의 요소에 준다 */
+:where(.emp-main, .emp-login, dialog) :where(button, input, select, textarea) {
   font: inherit;
-  padding: 0.4rem var(--emp-space);
+  min-height: 2.35rem;
+  padding: 0.35rem var(--emp-space);
   border: 1px solid var(--emp-color-border);
-  border-radius: var(--emp-radius);
+  border-radius: var(--emp-radius-small);
   background: var(--emp-color-surface);
   color: inherit;
 }
 
-.emp-main :where(button) {
-  cursor: pointer;
+:where(.emp-main, .emp-login, dialog) :where(input[type='checkbox'], input[type='radio']) {
+  min-height: 0;
+  width: 1.05rem;
+  height: 1.05rem;
+  padding: 0;
+  vertical-align: -0.15rem;
+  accent-color: var(--emp-color-primary);
 }
 
-.emp-main :where(button[type='submit']) {
+:where(.emp-main, .emp-login, dialog) :where(textarea) {
+  min-height: 6rem;
+  width: 100%;
+}
+
+:where(.emp-main, .emp-login, dialog) :where(button) {
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+:where(.emp-main, .emp-login, dialog) :where(button:hover:not(:disabled, [aria-disabled='true'])) {
+  border-color: var(--emp-color-primary);
+  background-color: var(--emp-color-primary-soft);
+}
+
+:where(.emp-main, .emp-login, dialog) :where(button[type='submit']) {
   color: var(--emp-color-primary-text);
   background: var(--emp-color-primary);
   border-color: var(--emp-color-primary);
 }
 
-.emp-main :where(button:disabled) {
+:where(.emp-main, .emp-login, dialog) :where(button[type='submit']:hover:not(:disabled)) {
+  background: var(--emp-color-primary-strong);
+}
+
+:where(.emp-main, .emp-login, dialog) :where(button:disabled, button[aria-disabled='true']) {
   cursor: default;
-  opacity: 0.5;
+  opacity: 0.45;
+}
+
+:where(.emp-main, .emp-login, dialog) :where(a) {
+  color: var(--emp-color-primary);
+  text-underline-offset: 3px;
+}
+
+.emp-main :where(h1, h2, h3) {
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+/* 화면 제목: 왼쪽의 색 탭이 업무 영역을 알려 준다 */
+.emp-main :where(h1, h2):first-child,
+.emp-main .emp-page-title {
+  margin: 0 0 calc(var(--emp-space) * 1.5);
+  padding-left: 0.8rem;
+  font-size: 1.55rem;
+  border-left: 6px solid var(--emp-section);
+}
+
+.emp-main :where(h2) {
+  margin: 1.75rem 0 var(--emp-space);
+  font-size: 1.15rem;
+}
+
+.emp-main :where(h3) {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1rem;
 }
 
 .emp-main :where(table) {
   width: 100%;
   border-collapse: collapse;
   background: var(--emp-color-surface);
+  box-shadow: var(--emp-shadow);
+}
+
+.emp-main :where(caption) {
+  padding: 0.35rem 0;
+  text-align: left;
+  color: var(--emp-color-text-muted);
 }
 
 .emp-main :where(th, td) {
-  padding: 0.5rem var(--emp-space);
+  padding: 0.6rem var(--emp-space);
   text-align: left;
-  border-bottom: 1px solid var(--emp-color-border);
+  border: 1px solid var(--emp-color-border);
+  border-width: 1px 0;
 }
 
-.emp-main :where([role='alert']) {
+.emp-main :where(thead th) {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--emp-color-text-muted);
+  background: var(--emp-color-surface-sunken);
+  border-bottom: 2px solid var(--emp-color-text-muted);
+  white-space: nowrap;
+}
+
+.emp-main :where(tbody tr:hover) {
+  background: var(--emp-color-primary-soft);
+}
+
+.emp-main :where(td button, td select, td input) {
+  min-height: 2rem;
+  padding-block: 0.15rem;
+}
+
+:where(.emp-main, .emp-login, dialog) :where([role='alert']) {
   color: var(--emp-color-danger);
 }
 
-.emp-main :where(:focus-visible),
+.emp-main :where(p[role='alert']) {
+  padding: 0.6rem var(--emp-space);
+  background: var(--emp-color-danger-soft);
+  border-radius: var(--emp-radius-small);
+}
+
+.emp-main :where([role='status']) {
+  color: var(--emp-color-text-muted);
+}
+
+.emp-main :where(p[role='status']:empty) {
+  margin: 0;
+}
+
+.emp-main :where(fieldset) {
+  padding: var(--emp-space);
+  border: 1px solid var(--emp-color-border);
+  border-radius: var(--emp-radius);
+}
+
+.emp-main :where(dl) {
+  display: grid;
+  grid-template-columns: minmax(7rem, max-content) 1fr;
+  gap: 0.4rem calc(var(--emp-space) * 2);
+}
+
+.emp-main :where(dt) {
+  color: var(--emp-color-text-muted);
+}
+
+.emp-main :where(dd) {
+  margin: 0;
+}
+
+:where(.emp-main, .emp-login, dialog) :where(:focus-visible),
 .emp-menu a:focus-visible {
-  outline: 2px solid var(--emp-color-primary);
+  outline: 3px solid var(--emp-color-primary);
   outline-offset: 2px;
 }
 
-@media (max-width: 760px) {
-  .emp-shell {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto 1fr;
-    grid-template-areas: 'header' 'menu' 'main';
-  }
-
-  .emp-menu {
-    flex-direction: row;
-    flex-wrap: wrap;
-    border-right: 0;
-    border-bottom: 1px solid var(--emp-color-border);
-  }
+dialog {
+  color: var(--emp-color-text);
+  border: 1px solid var(--emp-color-border);
+  box-shadow: 0 18px 50px rgb(20 40 60 / 25%);
 }
 
+dialog::backdrop {
+  background: rgb(20 40 60 / 45%);
+}
+
+/* 제목과 주 동작을 한 줄에 둔다 */
+.emp-main .emp-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--emp-space);
+  margin-bottom: calc(var(--emp-space) * 1.5);
+}
+
+.emp-main .emp-page-header .emp-page-title {
+  margin: 0;
+}
+
+.emp-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* 검색, 필터, 기간 이동 */
+.emp-main .emp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem calc(var(--emp-space) * 1.5);
+  margin: 0 0 var(--emp-space);
+  padding: var(--emp-space);
+  background: var(--emp-color-surface);
+  border: 1px solid var(--emp-color-border);
+  border-radius: var(--emp-radius);
+}
+
+.emp-main .emp-toolbar > * {
+  margin: 0;
+}
+
+/* 넓은 표는 화면이 아니라 표만 가로로 넘긴다 */
+.emp-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--emp-color-border);
+  border-radius: var(--emp-radius);
+  background: var(--emp-color-surface);
+}
+
+.emp-main .emp-table-wrap > table {
+  box-shadow: none;
+}
+
+.emp-table-wrap tr:first-child > * {
+  border-top: 0;
+}
+
+.emp-table-wrap tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.emp-main .emp-num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.emp-main .emp-panel {
+  margin-bottom: var(--emp-space);
+  padding: calc(var(--emp-space) * 1.5);
+  background: var(--emp-color-surface);
+  border: 1px solid var(--emp-color-border);
+  border-radius: var(--emp-radius);
+  box-shadow: var(--emp-shadow);
+}
+
+.emp-panel > :first-child {
+  margin-top: 0;
+}
+
+.emp-panel > :last-child {
+  margin-bottom: 0;
+}
+
+.emp-main .emp-empty {
+  padding: calc(var(--emp-space) * 3) var(--emp-space);
+  text-align: center;
+  color: var(--emp-color-text-muted);
+  border: 1px dashed var(--emp-color-border);
+  border-radius: var(--emp-radius);
+}
+
+/* 상태 표시. 색과 함께 글자로도 상태를 알 수 있다 */
+.emp-badge {
+  display: inline-block;
+  padding: 0.05rem 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--emp-color-text-muted);
+  background: var(--emp-color-bg);
+  border-radius: 999px;
+}
+
+.emp-badge--ok {
+  color: var(--emp-color-ok);
+  background: var(--emp-color-ok-soft);
+}
+
+.emp-badge--warn {
+  color: var(--emp-color-warn);
+  background: var(--emp-color-warn-soft);
+}
+
+.emp-badge--danger {
+  color: var(--emp-color-danger);
+  background: var(--emp-color-danger-soft);
+}
+
+.emp-badge--info {
+  color: var(--emp-color-primary-strong);
+  background: var(--emp-color-primary-soft);
+}
+
+/* 링크를 버튼 모양으로, 버튼을 강조·위험 모양으로 */
+.emp-main a.emp-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.35rem;
+  padding: 0.35rem var(--emp-space);
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--emp-color-border);
+  border-radius: var(--emp-radius-small);
+  background: var(--emp-color-surface);
+}
+
+.emp-main a.emp-button--primary {
+  color: var(--emp-color-primary-text);
+  background: var(--emp-color-primary);
+  border-color: var(--emp-color-primary);
+}
+
+.emp-main button.emp-button--danger {
+  color: var(--emp-color-danger);
+  border-color: var(--emp-color-danger);
+}
+
+.emp-main button.emp-button--danger:hover:not(:disabled) {
+  background: var(--emp-color-danger-soft);
+}
+
+/* 헤더와 로그인 */
 .emp-header-actions,
 .emp-user-menu {
   display: flex;
@@ -156,4 +370,13 @@ body {
   font-size: 0.875rem;
   background: var(--emp-color-bg);
   border-radius: var(--emp-radius);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
