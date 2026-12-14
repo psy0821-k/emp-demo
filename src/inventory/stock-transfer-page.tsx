@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
 import { useState } from 'react'
 import { findTransferError } from './inventory-logic'
 import { useInventoryText } from './inventory-text'
@@ -27,9 +28,10 @@ export function StockTransferPage() {
 
   return (
     <section aria-labelledby="transfer-title">
-      <h2 id="transfer-title">{text('transferTitle')}</h2>
+      <PageHeader titleId="transfer-title" title={text('transferTitle')} />
       {warehouses.isError && <p role="alert">{text('loadFailed')}</p>}
       <form
+        className="emp-op-form emp-panel"
         noValidate
         onSubmit={(event) => {
           event.preventDefault()
