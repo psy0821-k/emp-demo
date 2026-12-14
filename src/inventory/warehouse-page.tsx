@@ -1,4 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { useState } from 'react'
 import { CONDITION_TEXT } from './condition-text'
 import { useInventoryText } from './inventory-text'
@@ -26,6 +28,7 @@ function LocationForm({ warehouse, onFailed }: { warehouse: Warehouse; onFailed:
   })
   return (
     <form
+      className="emp-field-row"
       onSubmit={(event) => {
         event.preventDefault()
         if (name.trim() !== '' && !add.isPending) add.mutate()
@@ -33,7 +36,7 @@ function LocationForm({ warehouse, onFailed }: { warehouse: Warehouse; onFailed:
     >
       <label>
         {text('locationName')} <input value={name} maxLength={30} onChange={(event) => setName(event.target.value)} />
-      </label>{' '}
+      </label>
       <label>
         {text('locationCondition')}{' '}
         <select value={condition} onChange={(event) => setCondition(STORAGE_CONDITIONS.find((value) => value === event.target.value) ?? 'ambient')}>
@@ -43,7 +46,7 @@ function LocationForm({ warehouse, onFailed }: { warehouse: Warehouse; onFailed:
             </option>
           ))}
         </select>
-      </label>{' '}
+      </label>
       <button type="submit" disabled={add.isPending}>
         {text(add.isPending ? 'busy' : 'locationAdd')}
       </button>
@@ -86,10 +89,11 @@ export function WarehousePage({ canEdit = false }: { canEdit?: boolean | undefin
 
   return (
     <section aria-labelledby="warehouse-title">
-      <h2 id="warehouse-title">{text('warehouseTitle')}</h2>
+      <PageHeader titleId="warehouse-title" title={text('warehouseTitle')} />
       {failed && <p role="alert">{text('actionFailed')}</p>}
       {canEdit && (
         <form
+          className="emp-toolbar"
           onSubmit={(event) => {
             event.preventDefault()
             if (canCreate) create.mutate()
@@ -97,10 +101,10 @@ export function WarehousePage({ canEdit = false }: { canEdit?: boolean | undefin
         >
           <label>
             {text('warehouseCode')} <input value={code} maxLength={20} onChange={(event) => setCode(event.target.value)} />
-          </label>{' '}
+          </label>
           <label>
             {text('warehouseName')} <input value={name} maxLength={50} onChange={(event) => setName(event.target.value)} />
-          </label>{' '}
+          </label>
           <button type="submit" disabled={!canCreate}>
             {text(create.isPending ? 'busy' : 'warehouseAdd')}
           </button>
@@ -115,12 +119,12 @@ export function WarehousePage({ canEdit = false }: { canEdit?: boolean | undefin
           </button>
         </div>
       )}
-      {warehouses.isSuccess && warehouses.data.length === 0 && <p>{text('empty')}</p>}
+      {warehouses.isSuccess && warehouses.data.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {warehouses.isSuccess &&
         warehouses.data.map((warehouse) => (
-          <article key={warehouse.id} aria-label={warehouse.name}>
+          <article key={warehouse.id} aria-label={warehouse.name} className="emp-panel">
             <h3>
-              {warehouse.name} ({warehouse.code}) · {text(warehouse.active ? 'inUse' : 'closed')}
+              {warehouse.name} ({warehouse.code}) <StatusBadge tone={warehouse.active ? 'ok' : 'neutral'}>{text(warehouse.active ? 'inUse' : 'closed')}</StatusBadge>
             </h3>
             {canEdit && (
               <button type="button" disabled={setActive.isPending} onClick={() => setActive.mutate({ id: warehouse.id, active: !warehouse.active })}>
@@ -130,10 +134,13 @@ export function WarehousePage({ canEdit = false }: { canEdit?: boolean | undefin
             {warehouse.locations.length === 0 ? (
               <p>{text('noLocations')}</p>
             ) : (
-              <ul>
+              <ul className="emp-row-list">
                 {warehouse.locations.map((location) => (
                   <li key={location.id}>
-                    {location.name} · {text(CONDITION_TEXT[location.condition])} · {text(location.active ? 'inUse' : 'closed')}
+                    <span>
+                      {location.name} · {text(CONDITION_TEXT[location.condition])}
+                    </span>
+                    <StatusBadge tone={location.active ? 'ok' : 'neutral'}>{text(location.active ? 'inUse' : 'closed')}</StatusBadge>
                   </li>
                 ))}
               </ul>
