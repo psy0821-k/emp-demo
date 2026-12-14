@@ -4,7 +4,8 @@ import { PageHeader } from '../page-layout/page-header'
 import { addDays, currentWeekStart } from './attendance-format'
 import { useAttendanceText } from './attendance-text'
 import { SHIFT_CODES } from './attendance-types'
-import { SHIFT_KEYS, ShiftBadge } from './shift-badge'
+import { ShiftBadge } from './shift-badge'
+import { SHIFT_KEYS } from './shift-keys'
 import { ATTENDANCE_KEY, useAttendanceAction, useAttendanceApi } from './use-attendance'
 
 /** 주간 근무표. 직원별, 날짜별 근무 유형. 바꾸면 바로 저장한다. canEdit는 표시용이며 서버가 권한을 검증한다 */
