@@ -29,7 +29,7 @@ public class AuthService {
     /** BCrypt가 받는 비밀번호의 최대 바이트 수 */
     private static final int PASSWORD_MAX_BYTES = 72;
 
-    public record User(String id, String name, RoleName role, Map<String, Map<String, Integer>> permissions) {
+    public record User(String id, String loginId, String name, RoleName role, Map<String, Map<String, Integer>> permissions) {
     }
 
     public record RoleName(String id, String name) {
@@ -91,7 +91,7 @@ public class AuthService {
 
     public User toUser(Account account) {
         Roles.Role role = roles.find(account.getRoleId()).orElse(null);
-        return new User(String.valueOf(account.getId()), account.getName(),
+        return new User(String.valueOf(account.getId()), account.getLoginId(), account.getName(),
                 role == null ? null : new RoleName(role.id(), role.name()),
                 role == null ? Map.of() : role.permissions());
     }

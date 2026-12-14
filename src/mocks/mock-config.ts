@@ -5,3 +5,8 @@ export const API_BASE_URL: string = import.meta.env['VITE_API_BASE_URL'] ?? '/ap
 export function isMockEnabled(): boolean {
   return import.meta.env['VITE_ENABLE_MOCK'] !== 'false'
 }
+
+/** .env.local에 VITE_ENABLE_SERVER=true를 두면 서버가 구현한 API는 실제 서버로, 나머지는 목으로 처리한다 */
+export function isServerEnabled(): boolean {
+  return import.meta.env['VITE_ENABLE_SERVER'] === 'true'
+}

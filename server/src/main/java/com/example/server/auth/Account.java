@@ -31,6 +31,10 @@ public class Account {
         return id;
     }
 
+    public String getLoginId() {
+        return loginId;
+    }
+
     public String getName() {
         return name;
     }
