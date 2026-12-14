@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { APPROVAL_ROUTES, isSafeId } from './approval-config'
@@ -53,9 +54,10 @@ function ApprovalWriteForm({ initial }: { initial: ApprovalValues }) {
 
   return (
     <section aria-labelledby="approval-write-title">
-      <h2 id="approval-write-title">{text('writeTitle')}</h2>
+      <PageHeader titleId="approval-write-title" title={text('writeTitle')} />
       {approvers.isError && <p role="alert">{text('loadFailed')}</p>}
       <form
+        className="emp-op-form emp-panel"
         noValidate
         onSubmit={(event) => {
           event.preventDefault()
@@ -100,7 +102,7 @@ function ApprovalWriteForm({ initial }: { initial: ApprovalValues }) {
                     {person.name}
                   </option>
                 ))}
-              </select>{' '}
+              </select>
             </label>
           ))}
         </p>
