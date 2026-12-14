@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { PageHeader } from '../page-layout/page-header'
 import { countDifference, findCountError } from './inventory-logic'
 import { useInventoryText } from './inventory-text'
 import type { CountValues } from './inventory-types'
@@ -24,8 +25,9 @@ export function StockCountPage() {
 
   return (
     <section aria-labelledby="count-title">
-      <h2 id="count-title">{text('countTitle')}</h2>
+      <PageHeader titleId="count-title" title={text('countTitle')} />
       <form
+        className="emp-op-form emp-panel"
         noValidate
         onSubmit={(event) => {
           event.preventDefault()
