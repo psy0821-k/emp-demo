@@ -12,7 +12,11 @@ export function PartnerCreatePage() {
   return (
     <section aria-labelledby="partner-form-title">
       <PageHeader titleId="partner-form-title" title={text('newTitle')} />
-      <PartnerForm partner={null} onSaved={(saved) => void navigate(partnerRoute('detail', saved.id))} onCancel={() => void navigate(partnerRoute('list'))} />
+      <PartnerForm
+        partner={null}
+        onSaved={(saved) => void navigate(partnerRoute('detail', saved.id))}
+        onCancel={() => void navigate(partnerRoute('list'))}
+      />
     </section>
   )
 }

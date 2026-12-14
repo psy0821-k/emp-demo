@@ -43,12 +43,14 @@ export function StockReleasePage() {
         <StockPicker choice={choice} />
         <p>
           <label>
-            {text('quantity')} <input inputMode="numeric" value={values.quantity} maxLength={7} onChange={(event) => set('quantity', event.target.value)} />
+            {text('quantity')}{' '}
+            <input inputMode="numeric" value={values.quantity} maxLength={7} onChange={(event) => set('quantity', event.target.value)} />
           </label>
         </p>
         <p>
           <label>
-            {text('partnerOptional')} <input value={values.partnerId} maxLength={64} onChange={(event) => set('partnerId', event.target.value)} />
+            {text('partnerOptional')}{' '}
+            <input value={values.partnerId} maxLength={64} onChange={(event) => set('partnerId', event.target.value)} />
           </label>{' '}
           <label>
             {text('reason')} <input value={values.reason} maxLength={200} onChange={(event) => set('reason', event.target.value)} />

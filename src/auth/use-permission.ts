@@ -26,10 +26,7 @@ export function usePermission() {
   }
 
   /** 로그인 상태와 권한을 다시 확인한다 */
-  const verify = useCallback(
-    () => verifyAccess({ getState, revalidate }, store),
-    [getState, revalidate, store],
-  )
+  const verify = useCallback(() => verifyAccess({ getState, revalidate }, store), [getState, revalidate, store])
 
   const retry = async () => {
     if (auth.status === 'unavailable') return auth.restore()

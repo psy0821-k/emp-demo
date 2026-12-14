@@ -5,13 +5,7 @@ import { serializeBody } from './request-body'
 import { createRequestSignal, resolveTimeoutMs } from './request-signal'
 import { buildUrl } from './request-url'
 import { getStatusMessage } from './status-message'
-import type {
-  HttpClient,
-  HttpClientConfig,
-  HttpMethod,
-  ParsedApiError,
-  RequestOptions,
-} from './types'
+import type { HttpClient, HttpClientConfig, HttpMethod, ParsedApiError, RequestOptions } from './types'
 
 /** 전송 계층에 넘기는, 조립이 끝난 요청 */
 export interface TransportRequest {
@@ -110,12 +104,7 @@ export function createClient(config: HttpClientConfig, transport: Transport): Ht
     }
   }
 
-  async function request<TResponse>(
-    method: HttpMethod,
-    path: string,
-    body: unknown,
-    options: RequestOptions = {},
-  ): Promise<TResponse> {
+  async function request<TResponse>(method: HttpMethod, path: string, body: unknown, options: RequestOptions = {}): Promise<TResponse> {
     const version = config.getSessionVersion?.()
     // 이전 로그인 세션의 요청은 지금 세션의 토큰으로 다시 보내거나 지금 세션을 만료시키지 않는다
     const isSameSession = () => config.getSessionVersion?.() === version
@@ -137,15 +126,10 @@ export function createClient(config: HttpClientConfig, transport: Transport): Ht
   }
 
   return {
-    get: <TResponse>(path: string, options?: RequestOptions) =>
-      request<TResponse>('GET', path, undefined, options),
-    post: <TResponse>(path: string, body?: unknown, options?: RequestOptions) =>
-      request<TResponse>('POST', path, body, options),
-    put: <TResponse>(path: string, body?: unknown, options?: RequestOptions) =>
-      request<TResponse>('PUT', path, body, options),
-    patch: <TResponse>(path: string, body?: unknown, options?: RequestOptions) =>
-      request<TResponse>('PATCH', path, body, options),
-    delete: <TResponse>(path: string, options?: RequestOptions) =>
-      request<TResponse>('DELETE', path, undefined, options),
+    get: <TResponse>(path: string, options?: RequestOptions) => request<TResponse>('GET', path, undefined, options),
+    post: <TResponse>(path: string, body?: unknown, options?: RequestOptions) => request<TResponse>('POST', path, body, options),
+    put: <TResponse>(path: string, body?: unknown, options?: RequestOptions) => request<TResponse>('PUT', path, body, options),
+    patch: <TResponse>(path: string, body?: unknown, options?: RequestOptions) => request<TResponse>('PATCH', path, body, options),
+    delete: <TResponse>(path: string, options?: RequestOptions) => request<TResponse>('DELETE', path, undefined, options),
   }
 }

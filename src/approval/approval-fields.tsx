@@ -47,7 +47,8 @@ export function ExpenseFields({ values, onChange }: FieldsProps) {
         {text('usedAt')} <input type="date" value={values.usedAt} onChange={(event) => onChange({ usedAt: event.target.value })} />
       </label>{' '}
       <label>
-        {text('amount')} <input inputMode="numeric" maxLength={12} value={values.amount} onChange={(event) => onChange({ amount: event.target.value })} />
+        {text('amount')}{' '}
+        <input inputMode="numeric" maxLength={12} value={values.amount} onChange={(event) => onChange({ amount: event.target.value })} />
       </label>{' '}
       <label>
         {text('category')}{' '}

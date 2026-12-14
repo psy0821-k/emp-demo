@@ -19,12 +19,7 @@ export interface PaginationOptions {
 }
 
 /** 페이지 번호 방식의 목록 요청. 현재 페이지와 개수는 URL에 둔다 */
-export function usePagination<TItem>({
-  queryKey,
-  query,
-  fetchPage,
-  pageSizes = PAGE_SIZE,
-}: PaginationOptions) {
+export function usePagination<TItem>({ queryKey, query, fetchPage, pageSizes = PAGE_SIZE }: PaginationOptions) {
   const { page, size, setPage, setSize, correctPage } = usePageParams(pageSizes)
   const request: QueryParams = { ...query, page, size }
 

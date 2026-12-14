@@ -155,7 +155,10 @@ export function addPlan(data: MaintenanceData, body: unknown): MaintenanceResult
     nextDate,
     logs: [],
   }
-  return { ok: true, data: { ...data, maintenance: { ...maintenance, nextId: maintenance.nextId + 1, plans: [...maintenance.plans, plan] } } }
+  return {
+    ok: true,
+    data: { ...data, maintenance: { ...maintenance, nextId: maintenance.nextId + 1, plans: [...maintenance.plans, plan] } },
+  }
 }
 
 export function completePlan(data: MaintenanceData, id: string, body: unknown, today: string): MaintenanceResult {

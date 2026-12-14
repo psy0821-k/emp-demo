@@ -64,35 +64,35 @@ export function RepairPage({ canEdit }: { canEdit: boolean }) {
       {list.data?.items.length === 0 && <p className="emp-empty">{text('noRequests')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
         <div className="emp-table-wrap">
-        <table>
-          <TableHead columns={COLUMNS} text={text} />
-          <tbody>
-            {list.data.items.map((item) => (
-              <tr key={item.id}>
-                <td>{item.reportedAt}</td>
-                <td>
-                  {item.assetNumber} {item.assetName}
-                </td>
-                <td>{item.symptom}</td>
-                <td>{item.reporterName}</td>
-                <td>{item.workerName}</td>
-                <td>{item.dueDate}</td>
-                <td>{item.result}</td>
-                <td>
-                  <StatusBadge tone={STATUS_TONES[item.status]}>{text(item.status)}</StatusBadge>
-                  {canEdit && item.status !== 'done' && (
-                    <>
-                      {' '}
-                      <button type="button" aria-pressed={item.id === selectedId} onClick={() => setSelectedId(item.id)}>
-                        {text('handle')}
-                      </button>
-                    </>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+          <table>
+            <TableHead columns={COLUMNS} text={text} />
+            <tbody>
+              {list.data.items.map((item) => (
+                <tr key={item.id}>
+                  <td>{item.reportedAt}</td>
+                  <td>
+                    {item.assetNumber} {item.assetName}
+                  </td>
+                  <td>{item.symptom}</td>
+                  <td>{item.reporterName}</td>
+                  <td>{item.workerName}</td>
+                  <td>{item.dueDate}</td>
+                  <td>{item.result}</td>
+                  <td>
+                    <StatusBadge tone={STATUS_TONES[item.status]}>{text(item.status)}</StatusBadge>
+                    {canEdit && item.status !== 'done' && (
+                      <>
+                        {' '}
+                        <button type="button" aria-pressed={item.id === selectedId} onClick={() => setSelectedId(item.id)}>
+                          {text('handle')}
+                        </button>
+                      </>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
       {canEdit && selected !== undefined && (

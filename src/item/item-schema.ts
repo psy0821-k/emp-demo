@@ -27,9 +27,13 @@ export function checkItemField(field: ItemField, rawValue: string, text: ItemTex
   }
   if (field.kind === 'money') return PRICE_PATTERN.test(value) ? undefined : text('priceInvalid', { label })
   if (field.kind === 'select') {
-    return field.options !== undefined && !field.options.some((option) => option.value === value) ? text('fieldInvalid', { label }) : undefined
+    return field.options !== undefined && !field.options.some((option) => option.value === value)
+      ? text('fieldInvalid', { label })
+      : undefined
   }
-  return lengthOf(value) > (field.maxLength ?? DEFAULT_MAX_LENGTH) ? text('fieldTooLong', { label, limit: field.maxLength ?? DEFAULT_MAX_LENGTH }) : undefined
+  return lengthOf(value) > (field.maxLength ?? DEFAULT_MAX_LENGTH)
+    ? text('fieldTooLong', { label, limit: field.maxLength ?? DEFAULT_MAX_LENGTH })
+    : undefined
 }
 
 /** 항목 정의에서 폼 검증 스키마를 만든다 */
@@ -58,7 +62,10 @@ export function trimValues(fields: readonly ItemField[], values: Record<string, 
 }
 
 /** 서버 요청 본문. 체크 항목은 불리언, 단가는 숫자로 바꾼다 */
-export function toRequestBody(fields: readonly ItemField[], values: Record<string, string | undefined>): Record<string, string | boolean | number> {
+export function toRequestBody(
+  fields: readonly ItemField[],
+  values: Record<string, string | undefined>,
+): Record<string, string | boolean | number> {
   const trimmed = trimValues(fields, values)
   return Object.fromEntries(
     fields.map((field) => {

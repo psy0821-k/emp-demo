@@ -18,7 +18,9 @@ export function searchKeywordOf(name: string): string {
 
 /** 같은 거래처인지 비교하는 이름: 회사 형태 표기, 공백, 대소문자, 구두점을 무시한다 */
 export function normalizePartnerName(name: string): string {
-  return stripCompanyForm(name).toLowerCase().replace(/[\s.,·\-_()[\]]/g, '')
+  return stripCompanyForm(name)
+    .toLowerCase()
+    .replace(/[\s.,·\-_()[\]]/g, '')
 }
 
 interface NamedPartner {
@@ -30,5 +32,7 @@ interface NamedPartner {
 export function findSimilarPartners<T extends NamedPartner>(candidates: readonly T[], name: string, selfId?: string): T[] {
   const target = normalizePartnerName(name)
   if (target === '') return []
-  return candidates.filter((candidate) => candidate.id !== selfId && typeof candidate.name === 'string' && normalizePartnerName(candidate.name) === target)
+  return candidates.filter(
+    (candidate) => candidate.id !== selfId && typeof candidate.name === 'string' && normalizePartnerName(candidate.name) === target,
+  )
 }

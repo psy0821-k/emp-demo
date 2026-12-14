@@ -9,7 +9,15 @@
   --emp-menu-width: 15rem;
   --emp-shadow: 0 1px 2px rgb(20 40 60 / 6%);
   --emp-section: var(--emp-section-home);
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  font-family:
+    'Pretendard Variable',
+    Pretendard,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Apple SD Gothic Neo',
+    'Noto Sans KR',
+    'Malgun Gothic',
+    sans-serif;
   font-size: 15px;
   line-height: 1.55;
   color: var(--emp-color-text);

@@ -34,28 +34,28 @@ export function LoginHistory({ accountId, pageSize = DEFAULT_PAGE_SIZE }: LoginH
         <p className="emp-empty">{text('noHistory')}</p>
       ) : (
         <div className="emp-table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">{text('time')}</th>
-              <th scope="col">{text('ip')}</th>
-              <th scope="col">{text('result')}</th>
-              <th scope="col">{text('reason')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {history.data.items.map((record, index) => (
-              <tr key={`${index}-${record.at}`}>
-                <td>{formatDateTime(record.at)}</td>
-                <td>{record.ip}</td>
-                <td>
-                  <StatusBadge tone={record.success ? 'ok' : 'danger'}>{record.success ? text('success') : text('failure')}</StatusBadge>
-                </td>
-                <td>{record.reason ?? ''}</td>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{text('time')}</th>
+                <th scope="col">{text('ip')}</th>
+                <th scope="col">{text('result')}</th>
+                <th scope="col">{text('reason')}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {history.data.items.map((record, index) => (
+                <tr key={`${index}-${record.at}`}>
+                  <td>{formatDateTime(record.at)}</td>
+                  <td>{record.ip}</td>
+                  <td>
+                    <StatusBadge tone={record.success ? 'ok' : 'danger'}>{record.success ? text('success') : text('failure')}</StatusBadge>
+                  </td>
+                  <td>{record.reason ?? ''}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
       <Pager page={page} pageSize={pageSize} total={history.data.total} onChange={setPage} />

@@ -61,7 +61,10 @@ export function ItemListPage({ canEdit = false }: ItemListPageProps) {
         <ItemSearchForm />
         <label>
           {text('activeLabel')}{' '}
-          <select value={active} onChange={(event) => setActive(ACTIVE_FILTERS.find((filter) => filter === event.target.value) ?? 'active')}>
+          <select
+            value={active}
+            onChange={(event) => setActive(ACTIVE_FILTERS.find((filter) => filter === event.target.value) ?? 'active')}
+          >
             {ACTIVE_FILTERS.map((filter) => (
               <option key={filter} value={filter}>
                 {text(ACTIVE_TEXT[filter])}
@@ -85,32 +88,36 @@ export function ItemListPage({ canEdit = false }: ItemListPageProps) {
       {!items.isError && items.totalCount === 0 && <p className="emp-empty">{text('empty')}</p>}
       {!items.isError && items.items.length > 0 && (
         <div className="emp-table-wrap">
-        <table aria-busy={items.isPrevious} style={{ opacity: items.isPrevious ? 0.5 : 1 }}>
-          <thead>
-            <tr>
-              <SortableHeader label={text('itemCode')} sortKey={ITEM_CODE_SORT_KEY} sort={sort} onSortChange={setSort} />
-              {LIST_FIELDS.map((field) => (
-                <SortableHeader key={field.key} label={field.label} sortKey={field.sortKey} sort={sort} onSortChange={setSort} />
-              ))}
-              <th scope="col">{text('status')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {items.items.map((item) => (
-              <tr key={item.id}>
-                <td>{item.itemCode}</td>
-                {LIST_FIELDS.map((field, index) => (
-                  <td key={field.key}>
-                    {index === 0 ? <Link to={itemRoute('detail', item.id)}>{fieldText(item, field, text)}</Link> : fieldText(item, field, text)}
-                  </td>
+          <table aria-busy={items.isPrevious} style={{ opacity: items.isPrevious ? 0.5 : 1 }}>
+            <thead>
+              <tr>
+                <SortableHeader label={text('itemCode')} sortKey={ITEM_CODE_SORT_KEY} sort={sort} onSortChange={setSort} />
+                {LIST_FIELDS.map((field) => (
+                  <SortableHeader key={field.key} label={field.label} sortKey={field.sortKey} sort={sort} onSortChange={setSort} />
                 ))}
-                <td>
-                  <StatusBadge tone={item.active ? 'ok' : 'neutral'}>{text(item.active ? 'activeInUse' : 'activeClosed')}</StatusBadge>
-                </td>
+                <th scope="col">{text('status')}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {items.items.map((item) => (
+                <tr key={item.id}>
+                  <td>{item.itemCode}</td>
+                  {LIST_FIELDS.map((field, index) => (
+                    <td key={field.key}>
+                      {index === 0 ? (
+                        <Link to={itemRoute('detail', item.id)}>{fieldText(item, field, text)}</Link>
+                      ) : (
+                        fieldText(item, field, text)
+                      )}
+                    </td>
+                  ))}
+                  <td>
+                    <StatusBadge tone={item.active ? 'ok' : 'neutral'}>{text(item.active ? 'activeInUse' : 'activeClosed')}</StatusBadge>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
       <div className="emp-list-footer">

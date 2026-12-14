@@ -44,17 +44,27 @@ export function TrainingPage({ canEdit }: { canEdit: boolean }) {
           </label>
           <label>
             {text('capacity')}{' '}
-            <input type="number" min={1} max={1000} value={values.capacity} onChange={(event) => change({ capacity: Number(event.target.value) })} />
+            <input
+              type="number"
+              min={1}
+              max={1000}
+              value={values.capacity}
+              onChange={(event) => change({ capacity: Number(event.target.value) })}
+            />
           </label>
           <label>
             {text('approval')}{' '}
-            <select value={values.approval} onChange={(event) => change({ approval: event.target.value === 'manager' ? 'manager' : 'auto' })}>
+            <select
+              value={values.approval}
+              onChange={(event) => change({ approval: event.target.value === 'manager' ? 'manager' : 'auto' })}
+            >
               <option value="auto">{text('auto')}</option>
               <option value="manager">{text('manager')}</option>
             </select>
           </label>
           <label>
-            <input type="checkbox" checked={values.required} onChange={(event) => change({ required: event.target.checked })} /> {text('required')}
+            <input type="checkbox" checked={values.required} onChange={(event) => change({ required: event.target.checked })} />{' '}
+            {text('required')}
           </label>
           <button type="submit" disabled={action.isPending || values.title.trim() === '' || values.date === ''}>
             {text('addCourse')}
@@ -67,31 +77,31 @@ export function TrainingPage({ canEdit }: { canEdit: boolean }) {
       {list.data?.items.length === 0 && <p className="emp-empty">{text('noCourses')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
         <div className="emp-table-wrap">
-        <table>
-          <TableHead columns={COLUMNS} text={text}>
-            <th scope="col">{text('open')}</th>
-          </TableHead>
-          <tbody>
-            {list.data.items.map((course) => (
-              <tr key={course.id}>
-                <td>{course.title}</td>
-                <td>{course.date}</td>
-                <td>
-                  <StatusBadge tone={course.takenSeats >= course.capacity ? 'warn' : 'ok'}>
-                    {course.takenSeats}/{course.capacity}
-                  </StatusBadge>
-                </td>
-                <td>{text(course.approval)}</td>
-                <td>{course.required && <StatusBadge tone="info">{text('required')}</StatusBadge>}</td>
-                <td>
-                  <button type="button" aria-pressed={course.id === selectedId} onClick={() => setSelectedId(course.id)}>
-                    {text('open')}
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+          <table>
+            <TableHead columns={COLUMNS} text={text}>
+              <th scope="col">{text('open')}</th>
+            </TableHead>
+            <tbody>
+              {list.data.items.map((course) => (
+                <tr key={course.id}>
+                  <td>{course.title}</td>
+                  <td>{course.date}</td>
+                  <td>
+                    <StatusBadge tone={course.takenSeats >= course.capacity ? 'warn' : 'ok'}>
+                      {course.takenSeats}/{course.capacity}
+                    </StatusBadge>
+                  </td>
+                  <td>{text(course.approval)}</td>
+                  <td>{course.required && <StatusBadge tone="info">{text('required')}</StatusBadge>}</td>
+                  <td>
+                    <button type="button" aria-pressed={course.id === selectedId} onClick={() => setSelectedId(course.id)}>
+                      {text('open')}
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
       {selected !== undefined && (

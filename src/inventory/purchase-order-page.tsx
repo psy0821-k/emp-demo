@@ -43,7 +43,8 @@ export function PurchaseOrderPage() {
       >
         <p>
           <label>
-            {text('supplierName')} <input value={values.supplierName} maxLength={50} onChange={(event) => set('supplierName', event.target.value)} />
+            {text('supplierName')}{' '}
+            <input value={values.supplierName} maxLength={50} onChange={(event) => set('supplierName', event.target.value)} />
           </label>
           <label>
             {text('item')}{' '}
@@ -57,7 +58,8 @@ export function PurchaseOrderPage() {
             </select>
           </label>
           <label>
-            {text('quantity')} <input inputMode="numeric" value={values.quantity} maxLength={7} onChange={(event) => set('quantity', event.target.value)} />
+            {text('quantity')}{' '}
+            <input inputMode="numeric" value={values.quantity} maxLength={7} onChange={(event) => set('quantity', event.target.value)} />
           </label>
           <button type="submit" disabled={create.isPending}>
             {text(create.isPending ? 'busy' : 'orderSubmit')}
@@ -71,48 +73,66 @@ export function PurchaseOrderPage() {
       {orders.data?.items.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {orders.data !== undefined && orders.data.items.length > 0 && (
         <div className="emp-table-wrap">
-        <table>
-          <thead>
-            <tr>
-              {(['orderNumber', 'orderedAt', 'supplierName', 'itemName', 'quantity', 'receivedQuantity', 'remainingQuantity', 'orderStatus'] as const).map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
-              ))}
-              <th scope="col">{text('orderActions')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {orders.data.items.map((order) => (
-              <tr key={order.id}>
-                <td>{order.orderNumber}</td>
-                <td>{order.orderedAt}</td>
-                <td>{order.supplierName}</td>
-                <td>
-                  {order.itemName} ({order.itemCode})
-                </td>
-                <td className="emp-num">{order.quantity}</td>
-                <td className="emp-num">{order.receivedQuantity}</td>
-                <td className="emp-num">{order.status === 'open' ? remainingQuantity(order) : '-'}</td>
-                <td>
-                  <StatusBadge tone={order.status === 'open' ? 'info' : order.status === 'done' ? 'ok' : 'neutral'}>{text(STATUS_KEYS[order.status])}</StatusBadge>
-                </td>
-                <td>
-                  {order.status === 'open' && (
-                    <Link to={receiveLink(order)} className="emp-button">
-                      {text('receiveSubmit')}
-                    </Link>
-                  )}{' '}
-                  {order.status === 'open' && order.receivedQuantity === 0 && (
-                    <button type="button" className="emp-button--danger" disabled={cancel.isPending} onClick={() => cancel.submit(undefined, () => api.cancelOrder(order.id))}>
-                      {text('orderCancel')}
-                    </button>
-                  )}
-                </td>
+          <table>
+            <thead>
+              <tr>
+                {(
+                  [
+                    'orderNumber',
+                    'orderedAt',
+                    'supplierName',
+                    'itemName',
+                    'quantity',
+                    'receivedQuantity',
+                    'remainingQuantity',
+                    'orderStatus',
+                  ] as const
+                ).map((key) => (
+                  <th key={key} scope="col">
+                    {text(key)}
+                  </th>
+                ))}
+                <th scope="col">{text('orderActions')}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {orders.data.items.map((order) => (
+                <tr key={order.id}>
+                  <td>{order.orderNumber}</td>
+                  <td>{order.orderedAt}</td>
+                  <td>{order.supplierName}</td>
+                  <td>
+                    {order.itemName} ({order.itemCode})
+                  </td>
+                  <td className="emp-num">{order.quantity}</td>
+                  <td className="emp-num">{order.receivedQuantity}</td>
+                  <td className="emp-num">{order.status === 'open' ? remainingQuantity(order) : '-'}</td>
+                  <td>
+                    <StatusBadge tone={order.status === 'open' ? 'info' : order.status === 'done' ? 'ok' : 'neutral'}>
+                      {text(STATUS_KEYS[order.status])}
+                    </StatusBadge>
+                  </td>
+                  <td>
+                    {order.status === 'open' && (
+                      <Link to={receiveLink(order)} className="emp-button">
+                        {text('receiveSubmit')}
+                      </Link>
+                    )}{' '}
+                    {order.status === 'open' && order.receivedQuantity === 0 && (
+                      <button
+                        type="button"
+                        className="emp-button--danger"
+                        disabled={cancel.isPending}
+                        onClick={() => cancel.submit(undefined, () => api.cancelOrder(order.id))}
+                      >
+                        {text('orderCancel')}
+                      </button>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </section>

@@ -106,7 +106,9 @@ function readSteps(raw: unknown, people: readonly ApprovalPerson[], requesterId:
   if (!Array.isArray(raw) || raw.length < 1 || raw.length > MAX_APPROVERS || new Set(raw).size !== raw.length) return undefined
   const found = raw.map((id) => people.find((person) => person.id === id && person.id !== requesterId))
   const steps = found.flatMap((person) =>
-    person === undefined ? [] : [{ approverId: person.id, approverName: person.name, status: 'waiting' as const, decidedAt: null, reason: '' }],
+    person === undefined
+      ? []
+      : [{ approverId: person.id, approverName: person.name, status: 'waiting' as const, decidedAt: null, reason: '' }],
   )
   return steps.length === raw.length ? steps : undefined
 }

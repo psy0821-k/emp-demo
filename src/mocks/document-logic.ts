@@ -99,7 +99,13 @@ export function listDocuments(state: DocumentState, keyword: string) {
         latestVersion: latest?.version ?? 0,
         fileName: latest?.fileName ?? '',
         updatedAt: latest?.uploadedAt ?? '',
-        versions: versions.map(({ version, fileName, note, uploaderName, uploadedAt }) => ({ version, fileName, note, uploaderName, uploadedAt })),
+        versions: versions.map(({ version, fileName, note, uploaderName, uploadedAt }) => ({
+          version,
+          fileName,
+          note,
+          uploaderName,
+          uploadedAt,
+        })),
       }
     })
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))

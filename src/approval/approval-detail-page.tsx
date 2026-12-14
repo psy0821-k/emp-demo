@@ -112,7 +112,12 @@ function ApprovalActions({ approval }: { approval: Approval }) {
     <>
       {approval.canDecide && (
         <div className="emp-toolbar">
-          <button type="button" className="emp-button--primary" disabled={action.isPending} onClick={() => action.mutate(() => api.decide(approval.id, 'approve', reason))}>
+          <button
+            type="button"
+            className="emp-button--primary"
+            disabled={action.isPending}
+            onClick={() => action.mutate(() => api.decide(approval.id, 'approve', reason))}
+          >
             {text('approve')}
           </button>
           <label>

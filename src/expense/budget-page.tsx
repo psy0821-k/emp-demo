@@ -34,34 +34,34 @@ export function BudgetPage({ canEdit }: { canEdit: boolean }) {
       {budgets.isError && <p role="alert">{text('loadFailed')}</p>}
       {budgets.data !== undefined && (
         <div className="emp-table-wrap">
-        <table>
-          <TableHead columns={COLUMNS} text={text}>
-            {canEdit && <th scope="col">{text('editBudget')}</th>}
-          </TableHead>
-          <tbody>
-            {budgets.data.map((row) => (
-              <tr key={row.category}>
-                <th scope="row">{row.category}</th>
-                <td className="emp-num">{formatAmount(row.budget)}</td>
-                <td className="emp-num">{formatAmount(row.used)}</td>
-                <td className="emp-num">
-                  {formatAmount(row.remaining)} {row.remaining < 0 && <StatusBadge tone="danger">{text('over')}</StatusBadge>}
-                </td>
-                {canEdit && (
-                  <td>
-                    <BudgetInput
-                      key={`${year}-${row.category}-${row.budget}`}
-                      label={`${row.category} ${text('budget')}`}
-                      initial={row.budget}
-                      disabled={action.isPending}
-                      onSave={(amount) => action.run(() => api.setBudget(year, row.category, amount))}
-                    />
+          <table>
+            <TableHead columns={COLUMNS} text={text}>
+              {canEdit && <th scope="col">{text('editBudget')}</th>}
+            </TableHead>
+            <tbody>
+              {budgets.data.map((row) => (
+                <tr key={row.category}>
+                  <th scope="row">{row.category}</th>
+                  <td className="emp-num">{formatAmount(row.budget)}</td>
+                  <td className="emp-num">{formatAmount(row.used)}</td>
+                  <td className="emp-num">
+                    {formatAmount(row.remaining)} {row.remaining < 0 && <StatusBadge tone="danger">{text('over')}</StatusBadge>}
                   </td>
-                )}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                  {canEdit && (
+                    <td>
+                      <BudgetInput
+                        key={`${year}-${row.category}-${row.budget}`}
+                        label={`${row.category} ${text('budget')}`}
+                        initial={row.budget}
+                        disabled={action.isPending}
+                        onSave={(amount) => action.run(() => api.setBudget(year, row.category, amount))}
+                      />
+                    </td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </section>

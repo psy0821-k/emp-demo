@@ -8,7 +8,12 @@ const STORAGE_KEY = 'emp-mock-payroll'
 function isState(raw: unknown): raw is PayrollState {
   if (typeof raw !== 'object' || raw === null) return false
   const state = raw as Partial<PayrollState>
-  return state.version === PAYROLL_STATE_VERSION && typeof state.rates === 'object' && typeof state.wages === 'object' && typeof state.closed === 'object'
+  return (
+    state.version === PAYROLL_STATE_VERSION &&
+    typeof state.rates === 'object' &&
+    typeof state.wages === 'object' &&
+    typeof state.closed === 'object'
+  )
 }
 
 /** 저장된 급여 데이터. 없거나 깨졌으면 빈 상태로 시작한다 */

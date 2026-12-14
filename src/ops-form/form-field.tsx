@@ -16,24 +16,12 @@ interface FormFieldProps {
 }
 
 /** 라벨, 입력, 오류를 묶은 입력칸. 오류는 `aria-describedby`로 입력칸과 연결한다 */
-export function FormField({
-  label,
-  name,
-  value,
-  onChange,
-  type = 'text',
-  autoComplete,
-  error,
-  disabled,
-  suffix,
-}: FormFieldProps) {
+export function FormField({ label, name, value, onChange, type = 'text', autoComplete, error, disabled, suffix }: FormFieldProps) {
   const id = useId()
   const errorId = `${id}-error`
   return (
     <div className="emp-field">
-      <label htmlFor={id}>
-        {label}
-      </label>
+      <label htmlFor={id}>{label}</label>
       <div className="emp-field-control">
         <input
           id={id}

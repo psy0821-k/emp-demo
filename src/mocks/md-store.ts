@@ -26,7 +26,8 @@ export function parseMdState(raw: unknown): MdState | undefined {
   const identified = [...rows.slice(0, 5), rows[6] ?? []].flat()
   if (!identified.every((row) => isRecord(row) && typeof row['id'] === 'string' && isValidId(row['id']))) return undefined
   // 단가는 적용 시작일이 맞는 날짜여야 한다(이전 형식이면 예시로 다시 시작한다)
-  if (!(rows[5] ?? []).every((row) => isRecord(row) && typeof row['startDate'] === 'string' && isValidDateText(row['startDate']))) return undefined
+  if (!(rows[5] ?? []).every((row) => isRecord(row) && typeof row['startDate'] === 'string' && isValidDateText(row['startDate'])))
+    return undefined
   return raw as unknown as MdState
 }
 

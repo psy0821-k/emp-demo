@@ -87,7 +87,16 @@ export function createPayrollState(): PayrollState {
   return {
     version: PAYROLL_STATE_VERSION,
     // 예시 값이다. 실제로 쓰기 전에 확인해야 한다
-    rates: { pension: 4.75, health: 3.595, care: 13.14, employment: 0.9, incomeTax: 3, localTax: 10, companyEmployment: 1.15, accident: 1.47 },
+    rates: {
+      pension: 4.75,
+      health: 3.595,
+      care: 13.14,
+      employment: 0.9,
+      incomeTax: 3,
+      localTax: 10,
+      companyEmployment: 1.15,
+      accident: 1.47,
+    },
     wages: {},
     edits: {},
     closed: {},
@@ -240,13 +249,41 @@ export function voucherOf(state: PayrollState, month: string) {
   const entries = [
     { account: '급여', detail: `${month} 급여`, debit: total((line) => line.gross), credit: 0 },
     { account: '복리후생비', detail: '4대 보험 회사 부담분', debit: total((line) => line.companyTotal), credit: 0 },
-    credit('예수금', '국민연금', total((line) => line.deductions.pension)),
-    credit('예수금', '건강보험(장기요양 포함)', total((line) => line.deductions.health + line.deductions.care)),
-    credit('예수금', '고용보험', total((line) => line.deductions.employment)),
-    credit('예수금', '소득세', total((line) => line.deductions.incomeTax)),
-    credit('예수금', '지방소득세', total((line) => line.deductions.localTax)),
-    credit('미지급비용', '4대 보험 회사 부담분', total((line) => line.companyTotal)),
-    credit('미지급급여', '직원이 받는 금액', total((line) => line.net)),
+    credit(
+      '예수금',
+      '국민연금',
+      total((line) => line.deductions.pension),
+    ),
+    credit(
+      '예수금',
+      '건강보험(장기요양 포함)',
+      total((line) => line.deductions.health + line.deductions.care),
+    ),
+    credit(
+      '예수금',
+      '고용보험',
+      total((line) => line.deductions.employment),
+    ),
+    credit(
+      '예수금',
+      '소득세',
+      total((line) => line.deductions.incomeTax),
+    ),
+    credit(
+      '예수금',
+      '지방소득세',
+      total((line) => line.deductions.localTax),
+    ),
+    credit(
+      '미지급비용',
+      '4대 보험 회사 부담분',
+      total((line) => line.companyTotal),
+    ),
+    credit(
+      '미지급급여',
+      '직원이 받는 금액',
+      total((line) => line.net),
+    ),
   ].filter((entry) => entry.debit !== 0 || entry.credit !== 0)
   const [year, monthNumber] = month.split('-').map(Number)
   // 다음 달의 0일은 이번 달의 말일이다
@@ -254,7 +291,14 @@ export function voucherOf(state: PayrollState, month: string) {
   return {
     date: lastDay,
     headcount: lines.length,
-    employees: lines.map(({ userId, name, gross, totalDeduction, net, companyTotal }) => ({ userId, name, gross, totalDeduction, net, companyTotal })),
+    employees: lines.map(({ userId, name, gross, totalDeduction, net, companyTotal }) => ({
+      userId,
+      name,
+      gross,
+      totalDeduction,
+      net,
+      companyTotal,
+    })),
     entries,
     totalDebit: entries.reduce((sum, entry) => sum + entry.debit, 0),
     totalCredit: entries.reduce((sum, entry) => sum + entry.credit, 0),

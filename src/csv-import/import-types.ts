@@ -25,7 +25,9 @@ export interface ImportParse<Row> {
 /** 오류 문구가 너무 많아 화면이 길어지지 않게 하는 한계 */
 export const MAX_SHOWN_ERRORS = 50
 
-const rowErrorsSchema = z.object({ rowErrors: z.array(z.object({ row: z.number().int().positive(), message: z.string() })).max(IMPORT_MAX_ROWS) })
+const rowErrorsSchema = z.object({
+  rowErrors: z.array(z.object({ row: z.number().int().positive(), message: z.string() })).max(IMPORT_MAX_ROWS),
+})
 
 /** 서버가 일괄 등록을 거절하며 준 행별 오류(`{ rowErrors: [{ row, message }] }`). 없거나 모양이 다르면 빈 목록이다 */
 export function readRowErrors(error: unknown): RowError[] {

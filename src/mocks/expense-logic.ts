@@ -69,6 +69,7 @@ export function setBudget(state: ExpenseState, body: unknown): ExpenseResult {
   const { year, category, amount } = body
   if (typeof year !== 'number' || !Number.isInteger(year) || year < 2000 || year > 9999) return fail(400, '연도를 확인해 주세요.')
   if (typeof category !== 'string' || !EXPENSE_CATEGORIES.includes(category)) return fail(400, '항목을 확인해 주세요.')
-  if (typeof amount !== 'number' || !Number.isInteger(amount) || amount < 0 || amount > MAX_AMOUNT) return fail(400, '예산 금액을 확인해 주세요.')
+  if (typeof amount !== 'number' || !Number.isInteger(amount) || amount < 0 || amount > MAX_AMOUNT)
+    return fail(400, '예산 금액을 확인해 주세요.')
   return { ok: true, state: { ...state, budgets: { ...state.budgets, [`${year}|${category}`]: amount } } }
 }

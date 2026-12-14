@@ -66,9 +66,14 @@ export function trimValues(fields: readonly PartnerField[], values: Record<strin
 }
 
 /** 서버 요청 본문. 체크 항목은 불리언으로 바꾼다 */
-export function toRequestBody(fields: readonly PartnerField[], values: Record<string, string | undefined>): Record<string, string | boolean> {
+export function toRequestBody(
+  fields: readonly PartnerField[],
+  values: Record<string, string | undefined>,
+): Record<string, string | boolean> {
   const trimmed = trimValues(fields, values)
-  return Object.fromEntries(fields.map((field) => [field.key, field.kind === 'checkbox' ? trimmed[field.key] === 'true' : (trimmed[field.key] ?? '')]))
+  return Object.fromEntries(
+    fields.map((field) => [field.key, field.kind === 'checkbox' ? trimmed[field.key] === 'true' : (trimmed[field.key] ?? '')]),
+  )
 }
 
 /** 폼의 처음 값. 고칠 거래처가 없으면 비어 있고 체크 항목은 체크하지 않은 상태다 */

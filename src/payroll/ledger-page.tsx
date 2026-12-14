@@ -9,7 +9,19 @@ import { formatAmount } from '../region/format-region'
 import { currentMonthKey as currentMonth } from '../date/date-key'
 import { TableHead } from '../page-layout/table-head'
 
-const COLUMNS = ['employee', 'wageType', 'base', 'fixedOvertimePay', 'overtimeHours', 'overtimePay', 'allowance', 'gross', 'totalDeduction', 'net', 'companyInsurance'] as const
+const COLUMNS = [
+  'employee',
+  'wageType',
+  'base',
+  'fixedOvertimePay',
+  'overtimeHours',
+  'overtimePay',
+  'allowance',
+  'gross',
+  'totalDeduction',
+  'net',
+  'companyInsurance',
+] as const
 const WAGE_KEYS = { standard: 'wageStandard', inclusive: 'wageInclusive' } as const
 
 /** 급여 대장: 한 달의 전 직원 급여, 직원별 수정, 마감과 마감 취소. canEdit는 표시용이며 서버가 권한을 검증한다 */
@@ -18,7 +30,11 @@ export function LedgerPage({ canEdit }: { canEdit: boolean }) {
   const api = usePayrollApi()
   const [month, setMonth] = useState(() => currentMonth())
   const [editingId, setEditingId] = useState('')
-  const ledger = useQuery({ queryKey: [...PAYROLL_KEY, 'ledger', month], queryFn: ({ signal }) => api.ledger(month, signal), enabled: month !== '' })
+  const ledger = useQuery({
+    queryKey: [...PAYROLL_KEY, 'ledger', month],
+    queryFn: ({ signal }) => api.ledger(month, signal),
+    enabled: month !== '',
+  })
   const action = usePayrollAction()
   const data = ledger.data
   const canChange = canEdit && data !== undefined && !data.isClosed
@@ -56,37 +72,37 @@ export function LedgerPage({ canEdit }: { canEdit: boolean }) {
             <p className="emp-empty">{text('emptyLedger')}</p>
           ) : (
             <div className="emp-table-wrap">
-            <table>
-              <TableHead columns={COLUMNS} text={text}>
-                {canChange && <th scope="col">{text('edit')}</th>}
-              </TableHead>
-              <tbody>
-                {data.lines.map((line) => (
-                  <tr key={line.userId}>
-                    <th scope="row">{line.name}</th>
-                    <td>{text(WAGE_KEYS[line.wageType])}</td>
-                    <td className="emp-num">{formatAmount(line.base)}</td>
-                    <td className="emp-num">{formatAmount(line.fixedOvertimePay)}</td>
-                    <td className="emp-num">{line.overtimeHours}</td>
-                    <td className="emp-num">{formatAmount(line.overtimePay)}</td>
-                    <td className="emp-num">{formatAmount(line.allowance)}</td>
-                    <td className="emp-num">{formatAmount(line.gross)}</td>
-                    <td className="emp-num">{formatAmount(line.totalDeduction)}</td>
-                    <td className="emp-num">
-                      <strong>{formatAmount(line.net)}</strong>
-                    </td>
-                    <td className="emp-num">{formatAmount(line.companyTotal)}</td>
-                    {canChange && (
-                      <td>
-                        <button type="button" onClick={() => setEditingId(line.userId)}>
-                          {text('edit')}
-                        </button>
+              <table>
+                <TableHead columns={COLUMNS} text={text}>
+                  {canChange && <th scope="col">{text('edit')}</th>}
+                </TableHead>
+                <tbody>
+                  {data.lines.map((line) => (
+                    <tr key={line.userId}>
+                      <th scope="row">{line.name}</th>
+                      <td>{text(WAGE_KEYS[line.wageType])}</td>
+                      <td className="emp-num">{formatAmount(line.base)}</td>
+                      <td className="emp-num">{formatAmount(line.fixedOvertimePay)}</td>
+                      <td className="emp-num">{line.overtimeHours}</td>
+                      <td className="emp-num">{formatAmount(line.overtimePay)}</td>
+                      <td className="emp-num">{formatAmount(line.allowance)}</td>
+                      <td className="emp-num">{formatAmount(line.gross)}</td>
+                      <td className="emp-num">{formatAmount(line.totalDeduction)}</td>
+                      <td className="emp-num">
+                        <strong>{formatAmount(line.net)}</strong>
                       </td>
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                      <td className="emp-num">{formatAmount(line.companyTotal)}</td>
+                      {canChange && (
+                        <td>
+                          <button type="button" onClick={() => setEditingId(line.userId)}>
+                            {text('edit')}
+                          </button>
+                        </td>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           )}
           {canEdit && (
@@ -96,7 +112,12 @@ export function LedgerPage({ canEdit }: { canEdit: boolean }) {
                   {text('reopen')}
                 </button>
               ) : (
-                <button type="button" className="emp-button--primary" disabled={action.isPending || data.lines.length === 0} onClick={() => action.run(() => api.close(month))}>
+                <button
+                  type="button"
+                  className="emp-button--primary"
+                  disabled={action.isPending || data.lines.length === 0}
+                  onClick={() => action.run(() => api.close(month))}
+                >
                   {text('close')}
                 </button>
               )}

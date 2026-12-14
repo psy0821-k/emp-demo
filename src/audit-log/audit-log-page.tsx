@@ -52,7 +52,8 @@ export function AuditLogPage() {
       <PageHeader titleId="audit-log-title" title={text('pageTitle')} />
       <div className="emp-toolbar">
         <label>
-          {text('actor')} <input type="search" maxLength={50} value={filter.actor} onChange={(event) => change({ actor: event.target.value })} />
+          {text('actor')}{' '}
+          <input type="search" maxLength={50} value={filter.actor} onChange={(event) => change({ actor: event.target.value })} />
         </label>
         <label>
           {text('from')} <input type="date" value={filter.from} onChange={(event) => change({ from: event.target.value })} />
@@ -66,19 +67,19 @@ export function AuditLogPage() {
       {logs.data?.totalCount === 0 && <p className="emp-empty">{text('empty')}</p>}
       {logs.data !== undefined && logs.data.items.length > 0 && (
         <div className="emp-table-wrap">
-        <table aria-busy={logs.isPlaceholderData}>
-          <TableHead columns={COLUMNS} text={text} />
-          <tbody>
-            {logs.data.items.map((entry) => (
-              <tr key={entry.id}>
-                <td>{formatHistoryTime(entry.at)}</td>
-                <td>{entry.actor}</td>
-                <td>{text(entry.action)}</td>
-                <td>{entry.target}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+          <table aria-busy={logs.isPlaceholderData}>
+            <TableHead columns={COLUMNS} text={text} />
+            <tbody>
+              {logs.data.items.map((entry) => (
+                <tr key={entry.id}>
+                  <td>{formatHistoryTime(entry.at)}</td>
+                  <td>{entry.actor}</td>
+                  <td>{text(entry.action)}</td>
+                  <td>{entry.target}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
       {totalPages > 1 && <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />}

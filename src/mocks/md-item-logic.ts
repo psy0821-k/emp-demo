@@ -1,4 +1,16 @@
-import { badQuery, includesText, keywordOf, lengthOf, newestFirst, paginate, readActiveQuery, readPaging, readSortQuery, sortRows, validationFailure } from './md-logic'
+import {
+  badQuery,
+  includesText,
+  keywordOf,
+  lengthOf,
+  newestFirst,
+  paginate,
+  readActiveQuery,
+  readPaging,
+  readSortQuery,
+  sortRows,
+  validationFailure,
+} from './md-logic'
 import { fail, ITEM_TYPES } from './md-types'
 import type { MdFailure, MdItem, MdItemType, MdResult, MdState } from './md-types'
 import { isRecord, text as trimmed } from './mock-values'
@@ -49,14 +61,19 @@ export function listItems(state: MdState, params: URLSearchParams): ItemListResp
   const active = readActiveQuery(params)
   const type = params.get('type')
   const sort = readSortQuery(params, ITEM_SORT_KEYS)
-  if (paging === undefined || active === undefined || sort === undefined || (type !== null && !ITEM_TYPES.some((value) => value === type))) return badQuery()
+  if (paging === undefined || active === undefined || sort === undefined || (type !== null && !ITEM_TYPES.some((value) => value === type)))
+    return badQuery()
   const keyword = keywordOf(params)
   const rows = newestFirst(state.items).filter((item) => {
     if (active !== null && item.active !== active) return false
     if (type !== null && item.type !== type) return false
     return keyword === '' || [item.name, item.itemCode, item.spec].some((text) => includesText(text, keyword))
   })
-  const sorted = sortRows(rows.map((item) => toItemResponse(state, item)), sort, itemSortValue)
+  const sorted = sortRows(
+    rows.map((item) => toItemResponse(state, item)),
+    sort,
+    itemSortValue,
+  )
   const page = paginate(sorted, paging.page, paging.size)
   return { items: page.items, totalCount: page.totalCount }
 }
@@ -83,7 +100,8 @@ function readItemBody(state: MdState, body: unknown, current: MdItem | undefined
   if (!isType(type)) errors['type'] = '유형을 선택해 주세요.'
   const categoryId = trimmed(body['categoryId'])
   const category = state.categories.find((row) => row.id === categoryId)
-  if (category === undefined || (!category.active && current?.categoryId !== categoryId)) errors['categoryId'] = '사용할 수 있는 분류를 선택해 주세요.'
+  if (category === undefined || (!category.active && current?.categoryId !== categoryId))
+    errors['categoryId'] = '사용할 수 있는 분류를 선택해 주세요.'
   const unitId = trimmed(body['unitId'])
   const unit = state.units.find((row) => row.id === unitId)
   if (unit === undefined || (!unit.active && current?.unitId !== unitId)) errors['unitId'] = '사용할 수 있는 단위를 선택해 주세요.'
@@ -107,7 +125,13 @@ function readItemBody(state: MdState, body: unknown, current: MdItem | undefined
 export function addItem(state: MdState, body: unknown): MdResult<ReturnType<typeof toItemResponse>> {
   const values = readItemBody(state, body, undefined)
   if ('ok' in values) return values
-  const item: MdItem = { ...values, id: `i-${state.nextItem}`, itemCode: `I-${String(state.nextItem).padStart(4, '0')}`, active: true, imageUrl: null }
+  const item: MdItem = {
+    ...values,
+    id: `i-${state.nextItem}`,
+    itemCode: `I-${String(state.nextItem).padStart(4, '0')}`,
+    active: true,
+    imageUrl: null,
+  }
   const next = { ...state, nextItem: state.nextItem + 1, items: [...state.items, item] }
   return { ok: true, state: next, value: toItemResponse(next, item) }
 }

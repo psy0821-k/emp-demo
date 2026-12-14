@@ -63,7 +63,14 @@ export function CartesianFrame({ label, prepared, height, includeZero, valueForm
         ))}
         {prepared.categories.map((category, index) =>
           index % labelEvery === 0 ? (
-            <text key={`${index}-${category}`} x={bandStart(index) + bandWidth / 2} y={height - MARGIN.bottom + 18} textAnchor="middle" fontSize={11} fill="currentColor">
+            <text
+              key={`${index}-${category}`}
+              x={bandStart(index) + bandWidth / 2}
+              y={height - MARGIN.bottom + 18}
+              textAnchor="middle"
+              fontSize={11}
+              fill="currentColor"
+            >
               {category}
             </text>
           ) : null,
@@ -88,7 +95,11 @@ export function CartesianFrame({ label, prepared, height, includeZero, valueForm
           title={activeCategory}
           rows={prepared.series.map((series) => {
             const value = series.values[activeIndex]
-            return { name: series.name, color: series.color, value: value === null || value === undefined ? '-' : formatChartValue(value, valueFormat) }
+            return {
+              name: series.name,
+              color: series.color,
+              value: value === null || value === undefined ? '-' : formatChartValue(value, valueFormat),
+            }
           })}
         />
       )}

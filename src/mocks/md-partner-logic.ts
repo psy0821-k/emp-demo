@@ -1,4 +1,17 @@
-import { badQuery, includesText, isValidBusinessNumber, keywordOf, lengthOf, newestFirst, paginate, readActiveQuery, readPaging, readSortQuery, sortRows, validationFailure } from './md-logic'
+import {
+  badQuery,
+  includesText,
+  isValidBusinessNumber,
+  keywordOf,
+  lengthOf,
+  newestFirst,
+  paginate,
+  readActiveQuery,
+  readPaging,
+  readSortQuery,
+  sortRows,
+  validationFailure,
+} from './md-logic'
 import { fail } from './md-types'
 import type { MdFailure, MdPartner, MdResult, MdState } from './md-types'
 import { text as trimmed } from './mock-values'
@@ -19,7 +32,8 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 /** 목록에서 정렬할 수 있는 열(화면의 정렬 가능한 열과 같다) */
 const PARTNER_SORT_KEYS = ['partnerCode', 'name', 'businessNumber'] as const
 
-const partnerSortValue = (partner: MdPartner, key: string): string => (key === 'partnerCode' ? partner.partnerCode : key === 'businessNumber' ? partner.businessNumber : partner.name)
+const partnerSortValue = (partner: MdPartner, key: string): string =>
+  key === 'partnerCode' ? partner.partnerCode : key === 'businessNumber' ? partner.businessNumber : partner.name
 
 export type PartnerList = { items: MdPartner[]; totalCount: number }
 
@@ -29,7 +43,8 @@ export function listPartners(state: MdState, params: URLSearchParams): PartnerLi
   const active = readActiveQuery(params)
   const type = params.get('type')
   const sort = readSortQuery(params, PARTNER_SORT_KEYS)
-  if (paging === undefined || active === undefined || sort === undefined || (type !== null && type !== 'supplier' && type !== 'customer')) return badQuery()
+  if (paging === undefined || active === undefined || sort === undefined || (type !== null && type !== 'supplier' && type !== 'customer'))
+    return badQuery()
   const keyword = keywordOf(params)
   const rows = newestFirst(state.partners).filter((partner) => {
     if (active !== null && partner.active !== active) return false
@@ -41,7 +56,11 @@ export function listPartners(state: MdState, params: URLSearchParams): PartnerLi
 }
 
 /** 등록, 수정 본문을 검사해 거래처 값으로 바꾼다. 문제가 있으면 입력칸별 문구와 함께 400이다 */
-function readPartnerBody(state: MdState, body: unknown, selfId: string | undefined): Omit<MdPartner, 'id' | 'partnerCode' | 'active'> | MdFailure {
+function readPartnerBody(
+  state: MdState,
+  body: unknown,
+  selfId: string | undefined,
+): Omit<MdPartner, 'id' | 'partnerCode' | 'active'> | MdFailure {
   const source = typeof body === 'object' && body !== null ? (body as Record<string, unknown>) : undefined
   if (source === undefined) return fail(400, '요청 본문을 읽을 수 없습니다.')
   const errors: Record<string, string> = {}
@@ -66,10 +85,13 @@ function readPartnerBody(state: MdState, body: unknown, selfId: string | undefin
   if (values.name === '') errors['name'] = '상호를 입력해 주세요.'
   if (!values.isSupplier && !values.isCustomer) errors['isSupplier'] = '매입처 또는 매출처 중 하나는 선택해 주세요.'
   if (values.email !== '' && !EMAIL_PATTERN.test(values.email)) errors['email'] = '이메일 형식이 올바르지 않습니다.'
-  if (values.businessNumber !== '' && !isValidBusinessNumber(values.businessNumber)) errors['businessNumber'] = '사업자등록번호가 올바르지 않습니다.'
+  if (values.businessNumber !== '' && !isValidBusinessNumber(values.businessNumber))
+    errors['businessNumber'] = '사업자등록번호가 올바르지 않습니다.'
   const failure = validationFailure(errors)
   if (failure !== undefined) return failure
-  const duplicate = values.businessNumber !== '' && state.partners.some((partner) => partner.id !== selfId && partner.businessNumber === values.businessNumber)
+  const duplicate =
+    values.businessNumber !== '' &&
+    state.partners.some((partner) => partner.id !== selfId && partner.businessNumber === values.businessNumber)
   return duplicate ? fail(409, '이미 등록된 사업자등록번호입니다.', { businessNumber: '이미 등록된 사업자등록번호입니다.' }) : values
 }
 
@@ -77,7 +99,12 @@ function readPartnerBody(state: MdState, body: unknown, selfId: string | undefin
 export function addPartner(state: MdState, body: unknown): MdResult<MdPartner> {
   const values = readPartnerBody(state, body, undefined)
   if ('ok' in values) return values
-  const partner: MdPartner = { ...values, id: `p-${state.nextPartner}`, partnerCode: `P-${String(state.nextPartner).padStart(4, '0')}`, active: true }
+  const partner: MdPartner = {
+    ...values,
+    id: `p-${state.nextPartner}`,
+    partnerCode: `P-${String(state.nextPartner).padStart(4, '0')}`,
+    active: true,
+  }
   return { ok: true, state: { ...state, nextPartner: state.nextPartner + 1, partners: [...state.partners, partner] }, value: partner }
 }
 

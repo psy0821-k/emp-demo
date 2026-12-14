@@ -36,7 +36,12 @@ export function PayrollSettingsPage({ canEdit }: { canEdit: boolean }) {
           ))}
           <h3>{text('ratesTitle')}</h3>
           <p className="emp-notice">{text('sampleRateNotice')}</p>
-          <RatesForm initial={settings.data.rates} canEdit={canEdit} disabled={action.isPending} onSave={(rates) => action.run(() => api.setRates(rates))} />
+          <RatesForm
+            initial={settings.data.rates}
+            canEdit={canEdit}
+            disabled={action.isPending}
+            onSave={(rates) => action.run(() => api.setRates(rates))}
+          />
         </>
       )}
     </section>

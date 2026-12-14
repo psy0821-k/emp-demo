@@ -91,7 +91,17 @@ export function ItemForm({ item, onSaved, onCancel }: ItemFormProps) {
           )
         }
         if (field.kind === 'money') {
-          return <TextField key={field.key} label={field.label} type="text" inputMode="numeric" autoComplete="off" error={error} {...form.register(field.key)} />
+          return (
+            <TextField
+              key={field.key}
+              label={field.label}
+              type="text"
+              inputMode="numeric"
+              autoComplete="off"
+              error={error}
+              {...form.register(field.key)}
+            />
+          )
         }
         return <TextField key={field.key} label={field.label} type="text" error={error} {...form.register(field.key)} />
       })}

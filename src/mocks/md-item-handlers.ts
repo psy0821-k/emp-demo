@@ -29,7 +29,9 @@ export const itemHandlers = [
   }),
   http.put(mdUrl('/items/:id/active'), async ({ params, request }) => {
     const id = readId(params)
-    return id === undefined ? notFoundReply('품목') : replyWith(itemHistory.active(setItemActive(mdStore.load(), id, await readBody(request))))
+    return id === undefined
+      ? notFoundReply('품목')
+      : replyWith(itemHistory.active(setItemActive(mdStore.load(), id, await readBody(request))))
   }),
   http.get(mdUrl('/item-categories'), () => HttpResponse.json(listCategories(mdStore.load()))),
   http.get(mdUrl('/units'), () => HttpResponse.json(listUnits(mdStore.load()))),

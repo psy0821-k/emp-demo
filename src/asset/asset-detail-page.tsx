@@ -55,7 +55,12 @@ export function AssetDetailPage({ canEdit }: { canEdit: boolean }) {
                 {isConfirming ? (
                   <span role="alertdialog" aria-label={text('dispose')}>
                     {text('confirmDispose')}
-                    <button type="button" className="emp-button--danger" disabled={action.isPending} onClick={() => action.run(() => api.dispose(asset.id))}>
+                    <button
+                      type="button"
+                      className="emp-button--danger"
+                      disabled={action.isPending}
+                      onClick={() => action.run(() => api.dispose(asset.id))}
+                    >
                       {text('dispose')}
                     </button>
                     <button type="button" onClick={() => setIsConfirming(false)}>

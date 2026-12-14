@@ -45,7 +45,12 @@ export function LineEditForm({ line, disabled, onSave, onCancel }: LineEditFormP
       <div className="emp-grid-fields">
         <label>
           {text('overtimeHours')}{' '}
-          <input inputMode="decimal" value={hours} placeholder={String(line.overtimeHours)} onChange={(event) => setHours(event.target.value)} />
+          <input
+            inputMode="decimal"
+            value={hours}
+            placeholder={String(line.overtimeHours)}
+            onChange={(event) => setHours(event.target.value)}
+          />
         </label>
         {DEDUCTION_KEYS.map((key, index) => (
           <label key={key}>

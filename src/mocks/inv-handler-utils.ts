@@ -53,10 +53,7 @@ export function replyInv<T>(result: InvResult<T>, status = 200) {
  * 입고, 출고, 이동, 조정은 같은 주소(POST /stock-movements)를 쓴다.
  * 자기 유형이 아니면 아무것도 답하지 않아 다음 핸들러가 받는다.
  */
-export function movementHandler(
-  type: string,
-  apply: (state: InvState, refs: InvRefs, body: unknown) => InvResult<null>,
-) {
+export function movementHandler(type: string, apply: (state: InvState, refs: InvRefs, body: unknown) => InvResult<null>) {
   return http.post(mdUrl('/stock-movements'), async ({ request }) => {
     const body = await readBody(request.clone())
     if (!isRecord(body) || body['type'] !== type) return undefined

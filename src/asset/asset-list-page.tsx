@@ -72,26 +72,26 @@ export function AssetListPage({ canEdit }: { canEdit: boolean }) {
       {list.data?.items.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
         <div className="emp-table-wrap">
-        <table>
-          <TableHead columns={COLUMNS} text={text} />
-          <tbody>
-            {list.data.items.map((asset) => (
-              <tr key={asset.id}>
-                <td>
-                  <Link to={assetDetailRoute(asset.id)}>{asset.number}</Link>
-                </td>
-                <td>{asset.name}</td>
-                <td>{text(asset.category)}</td>
-                <td>{asset.departmentName}</td>
-                <td>{asset.location}</td>
-                <td>{asset.managerName}</td>
-                <td>
-                  <StatusBadge tone={STATUS_TONES[asset.status]}>{text(asset.status)}</StatusBadge>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+          <table>
+            <TableHead columns={COLUMNS} text={text} />
+            <tbody>
+              {list.data.items.map((asset) => (
+                <tr key={asset.id}>
+                  <td>
+                    <Link to={assetDetailRoute(asset.id)}>{asset.number}</Link>
+                  </td>
+                  <td>{asset.name}</td>
+                  <td>{text(asset.category)}</td>
+                  <td>{asset.departmentName}</td>
+                  <td>{asset.location}</td>
+                  <td>{asset.managerName}</td>
+                  <td>
+                    <StatusBadge tone={STATUS_TONES[asset.status]}>{text(asset.status)}</StatusBadge>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
       <p role={action.message?.kind === 'error' ? 'alert' : 'status'}>{action.message?.text ?? ''}</p>

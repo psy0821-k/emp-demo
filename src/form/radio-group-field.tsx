@@ -13,11 +13,7 @@ interface RadioGroupFieldProps extends Omit<ComponentProps<'input'>, 'id' | 'typ
 export function RadioGroupField({ label, options, error, defaultValue, ...inputProps }: RadioGroupFieldProps) {
   const { errorId, controlProps } = useFieldIds(error)
   return (
-    <fieldset
-      role="radiogroup"
-      aria-invalid={controlProps['aria-invalid']}
-      aria-describedby={controlProps['aria-describedby']}
-    >
+    <fieldset role="radiogroup" aria-invalid={controlProps['aria-invalid']} aria-describedby={controlProps['aria-describedby']}>
       <legend>{label}</legend>
       {options.map((option) => (
         <label key={option.value}>

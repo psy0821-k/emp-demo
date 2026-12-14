@@ -14,11 +14,7 @@ interface PermissionProviderProps {
 }
 
 /** 로그인 사용자의 권한을 앱에 제공한다. AuthProvider 안에 둔다 */
-export function PermissionProvider({
-  loadPermissions,
-  timeoutMs,
-  children,
-}: PermissionProviderProps) {
+export function PermissionProvider({ loadPermissions, timeoutMs, children }: PermissionProviderProps) {
   const [store] = useState(() => createPermissionStore(loadPermissions, { timeoutMs }))
   const { user, getState } = useAuth()
   useEffect(() => {

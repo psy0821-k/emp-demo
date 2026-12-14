@@ -13,7 +13,10 @@ import { INVENTORY_KEY, useInventoryApi } from './use-inventory'
 export function MovementListPage() {
   const text = useInventoryText()
   const api = useInventoryApi()
-  const movements = usePagination<Movement>({ queryKey: [...INVENTORY_KEY, 'movements'], fetchPage: (request, signal) => api.movements(request, signal) })
+  const movements = usePagination<Movement>({
+    queryKey: [...INVENTORY_KEY, 'movements'],
+    fetchPage: (request, signal) => api.movements(request, signal),
+  })
   return (
     <section aria-labelledby="movement-title">
       <PageHeader titleId="movement-title" title={text('movementTitle')} />
@@ -30,38 +33,38 @@ export function MovementListPage() {
       {!movements.isError && movements.totalCount === 0 && <p className="emp-empty">{text('empty')}</p>}
       {!movements.isError && movements.items.length > 0 && (
         <div className="emp-table-wrap">
-        <table aria-busy={movements.isPrevious} style={{ opacity: movements.isPrevious ? 0.5 : 1 }}>
-          <thead>
-            <tr>
-              <th scope="col">{text('occurredAt')}</th>
-              <th scope="col">{text('movementType')}</th>
-              <th scope="col">{text('itemName')}</th>
-              <th scope="col">{text('lotNumber')}</th>
-              <th scope="col">{text('quantity')}</th>
-              <th scope="col">{text('partner')}</th>
-              <th scope="col">{text('actor')}</th>
-              <th scope="col">{text('reason')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {movements.items.map((movement) => (
-              <tr key={movement.id}>
-                <td>{movement.occurredAt}</td>
-                <td>
-                  <StatusBadge tone="info">{text(MOVEMENT_TEXT[movement.type])}</StatusBadge>
-                </td>
-                <td>
-                  {movement.itemName} ({movement.itemCode})
-                </td>
-                <td>{movement.lotNumber}</td>
-                <td className="emp-num">{movement.quantity}</td>
-                <td>{movement.partnerName ?? '-'}</td>
-                <td>{movement.actor}</td>
-                <td>{movement.reason}</td>
+          <table aria-busy={movements.isPrevious} style={{ opacity: movements.isPrevious ? 0.5 : 1 }}>
+            <thead>
+              <tr>
+                <th scope="col">{text('occurredAt')}</th>
+                <th scope="col">{text('movementType')}</th>
+                <th scope="col">{text('itemName')}</th>
+                <th scope="col">{text('lotNumber')}</th>
+                <th scope="col">{text('quantity')}</th>
+                <th scope="col">{text('partner')}</th>
+                <th scope="col">{text('actor')}</th>
+                <th scope="col">{text('reason')}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {movements.items.map((movement) => (
+                <tr key={movement.id}>
+                  <td>{movement.occurredAt}</td>
+                  <td>
+                    <StatusBadge tone="info">{text(MOVEMENT_TEXT[movement.type])}</StatusBadge>
+                  </td>
+                  <td>
+                    {movement.itemName} ({movement.itemCode})
+                  </td>
+                  <td>{movement.lotNumber}</td>
+                  <td className="emp-num">{movement.quantity}</td>
+                  <td>{movement.partnerName ?? '-'}</td>
+                  <td>{movement.actor}</td>
+                  <td>{movement.reason}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
       <div className="emp-list-footer">

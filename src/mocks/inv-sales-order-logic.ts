@@ -51,7 +51,9 @@ export function cancelSalesOrder(state: InvState, id: string): InvResult<null> {
   const order = state.salesOrders.find((candidate) => candidate.id === id)
   if (order === undefined) return fail(404, '수주를 찾을 수 없습니다.')
   if (order.status !== 'open' || order.shippedQuantity > 0) return fail(409, '출고가 시작됐거나 끝난 수주는 취소할 수 없습니다.')
-  const salesOrders = state.salesOrders.map((candidate) => (candidate.id === id ? { ...candidate, status: 'cancelled' as const } : candidate))
+  const salesOrders = state.salesOrders.map((candidate) =>
+    candidate.id === id ? { ...candidate, status: 'cancelled' as const } : candidate,
+  )
   return { ok: true, value: null, state: { ...state, salesOrders } }
 }
 

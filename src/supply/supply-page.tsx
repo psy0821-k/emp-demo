@@ -87,40 +87,40 @@ export function SupplyPage({ canEdit }: { canEdit: boolean }) {
       {list.data?.items.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
         <div className="emp-table-wrap">
-        <table>
-          <TableHead columns={COLUMNS} text={text} />
-          <tbody>
-            {list.data.items.map((item) => (
-              <tr key={item.id}>
-                <td>{item.requestedAt}</td>
-                <td>{item.departmentName}</td>
-                <td>{item.itemName}</td>
-                <td className="emp-num">{item.quantity}</td>
-                <td>{item.requesterName}</td>
-                <td>{item.note}</td>
-                <td>
-                  <StatusBadge tone={item.status === 'requested' ? 'warn' : 'neutral'}>{text(item.status)}</StatusBadge>
-                  {item.reason !== '' && ` (${item.reason})`}
-                  {canEdit && item.status === 'requested' && (
-                    <span className="emp-row-actions">
-                      <button type="button" disabled={action.isPending} onClick={() => action.mutate(() => api.issue(item.id))}>
-                        {text('issue')}
-                      </button>
-                      <button
-                        type="button"
-                        className="emp-button--danger"
-                        disabled={action.isPending || reason.trim() === ''}
-                        onClick={() => action.mutate(() => api.reject(item.id, reason), { onSuccess: () => setReason('') })}
-                      >
-                        {text('reject')}
-                      </button>
-                    </span>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+          <table>
+            <TableHead columns={COLUMNS} text={text} />
+            <tbody>
+              {list.data.items.map((item) => (
+                <tr key={item.id}>
+                  <td>{item.requestedAt}</td>
+                  <td>{item.departmentName}</td>
+                  <td>{item.itemName}</td>
+                  <td className="emp-num">{item.quantity}</td>
+                  <td>{item.requesterName}</td>
+                  <td>{item.note}</td>
+                  <td>
+                    <StatusBadge tone={item.status === 'requested' ? 'warn' : 'neutral'}>{text(item.status)}</StatusBadge>
+                    {item.reason !== '' && ` (${item.reason})`}
+                    {canEdit && item.status === 'requested' && (
+                      <span className="emp-row-actions">
+                        <button type="button" disabled={action.isPending} onClick={() => action.mutate(() => api.issue(item.id))}>
+                          {text('issue')}
+                        </button>
+                        <button
+                          type="button"
+                          className="emp-button--danger"
+                          disabled={action.isPending || reason.trim() === ''}
+                          onClick={() => action.mutate(() => api.reject(item.id, reason), { onSuccess: () => setReason('') })}
+                        >
+                          {text('reject')}
+                        </button>
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
       <SupplyUsage api={api} />

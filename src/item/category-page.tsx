@@ -81,70 +81,72 @@ export function CategoryPage({ canEdit = false }: CategoryPageProps) {
         )}
       </PageHeader>
       <div className="emp-split">
-      <div className="emp-split-side emp-panel">
-      {list.length === 0 ? (
-        <p>{text('categoryEmpty')}</p>
-      ) : (
-        <TreeView
-          items={items}
-          label={text('categoryTreeLabel')}
-          defaultExpanded="all"
-          onActivate={(item) => setSelectedId(item.id)}
-          rowProps={drag.rowProps}
-          onRowKeyDown={drag.onRowKeyDown}
-          description={drag.description}
-        />
-      )}
-      </div>
-      <div className="emp-split-body">
-      {message !== null && <p role={message.kind}>{message.body}</p>}
-
-      {selected !== undefined ? (
-        <div aria-label={selected.name} role="group" className="emp-panel">
-          <h3>{selected.name}</h3>
-          {selected.itemCount !== null && (
-            <p>
-              {text('itemCountLabel')}: {selected.itemCount}
-            </p>
+        <div className="emp-split-side emp-panel">
+          {list.length === 0 ? (
+            <p>{text('categoryEmpty')}</p>
+          ) : (
+            <TreeView
+              items={items}
+              label={text('categoryTreeLabel')}
+              defaultExpanded="all"
+              onActivate={(item) => setSelectedId(item.id)}
+              rowProps={drag.rowProps}
+              onRowKeyDown={drag.onRowKeyDown}
+              description={drag.description}
+            />
           )}
-          <div className="emp-actions">
-          {canEdit && selected.active && (
-            <>
-              <button type="button" onClick={() => openEditor({ mode: 'edit', id: selected.id })}>
-                {text('edit')}
-              </button>{' '}
-              <button type="button" onClick={() => openEditor({ mode: 'new', parentId: selected.id })}>
-                {text('categoryAddChild')}
-              </button>{' '}
-            </>
-          )}
-          <ActiveToggle
-            active={selected.active}
-            send={(active) => client.put<unknown>(itemPath(categoriesPath, selected.id, 'active'), { active })}
-            question="categoryCloseQuestion"
-            canEdit={canEdit}
-            onFailed={failed}
-            subject={selected.name}
-          />
-          </div>
         </div>
-      ) : (
-        list.length > 0 && <p className="emp-empty">{text('categorySelectHint')}</p>
-      )}
+        <div className="emp-split-body">
+          {message !== null && <p role={message.kind}>{message.body}</p>}
 
-      {canEdit && editor !== null && (editor.mode === 'new' || editing !== undefined) && (
-        <CategoryForm
-          key={editor.mode === 'edit' ? editor.id : `new-${editor.parentId ?? 'top'}`}
-          category={editing ?? null}
-          parentId={editor.mode === 'new' ? editor.parentId : null}
-          parentChoices={list.filter((category) => category.active)}
-          isSaving={save.isPending}
-          error={save.isError ? (toFormErrors(save.error, [] as const, text('requestFailed')).form ?? text('requestFailed')) : undefined}
-          onSubmit={(values) => save.mutate(values)}
-          onCancel={() => openEditor(null)}
-        />
-      )}
-      </div>
+          {selected !== undefined ? (
+            <div aria-label={selected.name} role="group" className="emp-panel">
+              <h3>{selected.name}</h3>
+              {selected.itemCount !== null && (
+                <p>
+                  {text('itemCountLabel')}: {selected.itemCount}
+                </p>
+              )}
+              <div className="emp-actions">
+                {canEdit && selected.active && (
+                  <>
+                    <button type="button" onClick={() => openEditor({ mode: 'edit', id: selected.id })}>
+                      {text('edit')}
+                    </button>{' '}
+                    <button type="button" onClick={() => openEditor({ mode: 'new', parentId: selected.id })}>
+                      {text('categoryAddChild')}
+                    </button>{' '}
+                  </>
+                )}
+                <ActiveToggle
+                  active={selected.active}
+                  send={(active) => client.put<unknown>(itemPath(categoriesPath, selected.id, 'active'), { active })}
+                  question="categoryCloseQuestion"
+                  canEdit={canEdit}
+                  onFailed={failed}
+                  subject={selected.name}
+                />
+              </div>
+            </div>
+          ) : (
+            list.length > 0 && <p className="emp-empty">{text('categorySelectHint')}</p>
+          )}
+
+          {canEdit && editor !== null && (editor.mode === 'new' || editing !== undefined) && (
+            <CategoryForm
+              key={editor.mode === 'edit' ? editor.id : `new-${editor.parentId ?? 'top'}`}
+              category={editing ?? null}
+              parentId={editor.mode === 'new' ? editor.parentId : null}
+              parentChoices={list.filter((category) => category.active)}
+              isSaving={save.isPending}
+              error={
+                save.isError ? (toFormErrors(save.error, [] as const, text('requestFailed')).form ?? text('requestFailed')) : undefined
+              }
+              onSubmit={(values) => save.mutate(values)}
+              onCancel={() => openEditor(null)}
+            />
+          )}
+        </div>
       </div>
     </section>
   )

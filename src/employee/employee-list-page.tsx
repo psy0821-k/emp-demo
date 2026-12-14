@@ -61,7 +61,10 @@ export function EmployeeListPage({ canEdit = false }: EmployeeListPageProps) {
             <EmployeeSearchForm />
             <label>
               {text('statusLabel')}{' '}
-              <select value={status} onChange={(event) => setStatus(STATUS_FILTERS.find((filter) => filter === event.target.value) ?? 'active')}>
+              <select
+                value={status}
+                onChange={(event) => setStatus(STATUS_FILTERS.find((filter) => filter === event.target.value) ?? 'active')}
+              >
                 {STATUS_FILTERS.map((filter) => (
                   <option key={filter} value={filter}>
                     {text(STATUS_TEXT[filter])}
@@ -85,34 +88,40 @@ export function EmployeeListPage({ canEdit = false }: EmployeeListPageProps) {
           {!employees.isError && employees.totalCount === 0 && <p className="emp-empty">{text('empty')}</p>}
           {!employees.isError && employees.items.length > 0 && (
             <div className="emp-table-wrap">
-            <table aria-busy={employees.isPrevious} style={{ opacity: employees.isPrevious ? 0.5 : 1 }}>
-              <thead>
-                <tr>
-                  <th scope="col">{text('employeeNo')}</th>
-                  {LIST_FIELDS.map((field) => (
-                    <th key={field.key} scope="col">
-                      {field.label}
-                    </th>
-                  ))}
-                  <th scope="col">{text('status')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {employees.items.map((employee) => (
-                  <tr key={employee.id}>
-                    <td>{employee.employeeNo}</td>
-                    {LIST_FIELDS.map((field, index) => (
-                      <td key={field.key}>
-                        {index === 0 ? <Link to={employeeRoute('detail', employee.id)}>{displayText(employee, field)}</Link> : displayText(employee, field)}
-                      </td>
+              <table aria-busy={employees.isPrevious} style={{ opacity: employees.isPrevious ? 0.5 : 1 }}>
+                <thead>
+                  <tr>
+                    <th scope="col">{text('employeeNo')}</th>
+                    {LIST_FIELDS.map((field) => (
+                      <th key={field.key} scope="col">
+                        {field.label}
+                      </th>
                     ))}
-                    <td>
-                      <StatusBadge tone={employee.status === 'active' ? 'ok' : 'neutral'}>{text(statusTextKey(employee.status))}</StatusBadge>
-                    </td>
+                    <th scope="col">{text('status')}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {employees.items.map((employee) => (
+                    <tr key={employee.id}>
+                      <td>{employee.employeeNo}</td>
+                      {LIST_FIELDS.map((field, index) => (
+                        <td key={field.key}>
+                          {index === 0 ? (
+                            <Link to={employeeRoute('detail', employee.id)}>{displayText(employee, field)}</Link>
+                          ) : (
+                            displayText(employee, field)
+                          )}
+                        </td>
+                      ))}
+                      <td>
+                        <StatusBadge tone={employee.status === 'active' ? 'ok' : 'neutral'}>
+                          {text(statusTextKey(employee.status))}
+                        </StatusBadge>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           )}
           <div className="emp-list-footer">

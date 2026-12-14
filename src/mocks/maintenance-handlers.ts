@@ -24,7 +24,8 @@ const STORAGE_KEY = 'emp-mock-maintenance'
 export function loadMaintenance(): MaintenanceState {
   try {
     const raw = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? 'null') as Partial<MaintenanceState> | null
-    if (raw?.version === MAINTENANCE_STATE_VERSION && Array.isArray(raw.requests) && Array.isArray(raw.plans)) return raw as MaintenanceState
+    if (raw?.version === MAINTENANCE_STATE_VERSION && Array.isArray(raw.requests) && Array.isArray(raw.plans))
+      return raw as MaintenanceState
   } catch {
     // 읽지 못하면 빈 상태를 쓴다
   }

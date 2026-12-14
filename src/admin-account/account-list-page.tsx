@@ -57,7 +57,13 @@ export function AccountListPage({ canEdit = false, currentAccountId, pageSize = 
       <form onSubmit={search} role="search" className="emp-toolbar">
         <label>
           {text('searchLabel')}{' '}
-          <input type="search" name="query" value={draft} placeholder={text('searchHint')} onChange={(event) => setDraft(event.target.value)} />
+          <input
+            type="search"
+            name="query"
+            value={draft}
+            placeholder={text('searchHint')}
+            onChange={(event) => setDraft(event.target.value)}
+          />
         </label>
         <button type="submit">{text('searchButton')}</button>
         {canEdit && (
@@ -88,57 +94,59 @@ export function AccountListPage({ canEdit = false, currentAccountId, pageSize = 
       {accounts.data !== undefined && accounts.data.items.length === 0 && <p className="emp-empty">{text('noAccounts')}</p>}
       {accounts.data !== undefined && accounts.data.items.length > 0 && (
         <div className="emp-table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">{text('loginId')}</th>
-              <th scope="col">{text('name')}</th>
-              <th scope="col">{text('email')}</th>
-              <th scope="col">{text('role')}</th>
-              <th scope="col">{text('status')}</th>
-              <th scope="col">{text('lastLogin')}</th>
-              <th scope="col">{text('actions')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {accounts.data.items.map((account) => {
-              const isSelf = account.id === currentAccountId
-              return (
-                <tr key={account.id}>
-                  <td>{account.loginId}</td>
-                  <td>{account.name}</td>
-                  <td>{account.email}</td>
-                  <td>{account.role.name}</td>
-                  <td>
-                    <StatusBadge tone={account.locked ? 'danger' : 'ok'}>{account.locked ? text('lockedMark') : text('active')}</StatusBadge>
-                  </td>
-                  <td>{account.lastLoginAt === null ? text('never') : formatDateTime(account.lastLoginAt)}</td>
-                  <td>
-                    <span className="emp-row-actions">
-                    {canEdit && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setNotice('')
-                          setEditor({ account })
-                        }}
-                      >
-                        {text('edit')}
-                      </button>
-                    )}
-                    {canEdit && !isSelf && <LockAction account={account} onChanged={changed} />}
-                    {canEdit && !isSelf && <ResetAction account={account} onChanged={changed} />}
-                    <HistoryButton
-                      isOpen={historyFor?.id === account.id}
-                      onToggle={() => setHistoryFor((current) => (current?.id === account.id ? null : account))}
-                    />
-                    </span>
-                  </td>
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{text('loginId')}</th>
+                <th scope="col">{text('name')}</th>
+                <th scope="col">{text('email')}</th>
+                <th scope="col">{text('role')}</th>
+                <th scope="col">{text('status')}</th>
+                <th scope="col">{text('lastLogin')}</th>
+                <th scope="col">{text('actions')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {accounts.data.items.map((account) => {
+                const isSelf = account.id === currentAccountId
+                return (
+                  <tr key={account.id}>
+                    <td>{account.loginId}</td>
+                    <td>{account.name}</td>
+                    <td>{account.email}</td>
+                    <td>{account.role.name}</td>
+                    <td>
+                      <StatusBadge tone={account.locked ? 'danger' : 'ok'}>
+                        {account.locked ? text('lockedMark') : text('active')}
+                      </StatusBadge>
+                    </td>
+                    <td>{account.lastLoginAt === null ? text('never') : formatDateTime(account.lastLoginAt)}</td>
+                    <td>
+                      <span className="emp-row-actions">
+                        {canEdit && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setNotice('')
+                              setEditor({ account })
+                            }}
+                          >
+                            {text('edit')}
+                          </button>
+                        )}
+                        {canEdit && !isSelf && <LockAction account={account} onChanged={changed} />}
+                        {canEdit && !isSelf && <ResetAction account={account} onChanged={changed} />}
+                        <HistoryButton
+                          isOpen={historyFor?.id === account.id}
+                          onToggle={() => setHistoryFor((current) => (current?.id === account.id ? null : account))}
+                        />
+                      </span>
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
         </div>
       )}
       {accounts.data !== undefined && <Pager page={page} pageSize={pageSize} total={accounts.data.total} onChange={setPage} />}

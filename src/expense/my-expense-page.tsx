@@ -12,7 +12,11 @@ export function MyExpensePage() {
   const text = useExpenseText()
   const api = useExpenseApi()
   const [month, setMonth] = useState(() => currentMonth())
-  const mine = useQuery({ queryKey: [...EXPENSE_KEY, 'me', month], queryFn: ({ signal }) => api.mine(month, signal), enabled: month !== '' })
+  const mine = useQuery({
+    queryKey: [...EXPENSE_KEY, 'me', month],
+    queryFn: ({ signal }) => api.mine(month, signal),
+    enabled: month !== '',
+  })
 
   return (
     <section aria-labelledby="my-expense-title">

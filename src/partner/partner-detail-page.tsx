@@ -62,20 +62,22 @@ export function PartnerDetailPage({ canEdit = false }: PartnerDetailPageProps) {
       {partner.isSuccess && (
         <>
           <div className="emp-panel">
-          <dl>
-            <dt>{text('partnerCode')}</dt>
-            <dd>{partner.data.partnerCode}</dd>
-            {PARTNER_FIELDS.map((field) => (
-              <div key={field.key}>
-                <dt>{field.label}</dt>
-                <dd>{valueText(partner.data, field, text)}</dd>
-              </div>
-            ))}
-            <dt>{text('status')}</dt>
-            <dd>
-              <StatusBadge tone={partner.data.active ? 'ok' : 'neutral'}>{text(partner.data.active ? 'activeInUse' : 'activeClosed')}</StatusBadge>
-            </dd>
-          </dl>
+            <dl>
+              <dt>{text('partnerCode')}</dt>
+              <dd>{partner.data.partnerCode}</dd>
+              {PARTNER_FIELDS.map((field) => (
+                <div key={field.key}>
+                  <dt>{field.label}</dt>
+                  <dd>{valueText(partner.data, field, text)}</dd>
+                </div>
+              ))}
+              <dt>{text('status')}</dt>
+              <dd>
+                <StatusBadge tone={partner.data.active ? 'ok' : 'neutral'}>
+                  {text(partner.data.active ? 'activeInUse' : 'activeClosed')}
+                </StatusBadge>
+              </dd>
+            </dl>
           </div>
           {canEdit && (
             <div className="emp-actions">

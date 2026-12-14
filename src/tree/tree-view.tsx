@@ -31,7 +31,16 @@ const INDENT_PX = 20
  * 펼치고 접는 트리. 평평한 목록을 트리로 바꿔 보이고 방향키로 조작한다.
  * 순환, 고아 노드, 중복 id가 있어도 멈추지 않는다(순환에 속한 노드는 그리지 않는다).
  */
-export function TreeView({ items, label, defaultExpanded = 'none', onActivate, renderPrefix, rowProps, onRowKeyDown, description }: TreeViewProps) {
+export function TreeView({
+  items,
+  label,
+  defaultExpanded = 'none',
+  onActivate,
+  renderPrefix,
+  rowProps,
+  onRowKeyDown,
+  description,
+}: TreeViewProps) {
   const model = useMemo(() => buildTree(items), [items])
   const [expandedIds, setExpandedIds] = useState(() => initialExpanded(model, defaultExpanded))
   const [focusedId, setFocusedId] = useState<string | undefined>(undefined)

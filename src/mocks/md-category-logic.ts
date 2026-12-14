@@ -37,7 +37,8 @@ export function addCategory(state: MdState, body: unknown): MdResult<ReturnType<
     if (parent === undefined) return fail(404, '상위 분류를 찾을 수 없습니다.')
     if (!parent.active) return fail(409, '폐지한 분류 아래에는 만들 수 없습니다.')
   }
-  if (sameParentNames(state, parentId).includes(name)) return fail(409, '같은 위치에 같은 이름의 분류가 있습니다.', { name: '이미 있는 이름입니다.' })
+  if (sameParentNames(state, parentId).includes(name))
+    return fail(409, '같은 위치에 같은 이름의 분류가 있습니다.', { name: '이미 있는 이름입니다.' })
   const category: MdCategory = { id: `c-${state.nextCategory}`, parentId, name, active: true }
   const next = { ...state, nextCategory: state.nextCategory + 1, categories: [...state.categories, category] }
   return { ok: true, state: next, value: toCategoryResponse(next, category) }
@@ -49,7 +50,8 @@ export function renameCategory(state: MdState, id: string, body: unknown): MdRes
   if (!current.active) return fail(409, '폐지한 분류는 수정할 수 없습니다.')
   const name = readName(body, CATEGORY_NAME_MAX)
   if (typeof name !== 'string') return nameFailure(name.error)
-  if (sameParentNames(state, current.parentId, id).includes(name)) return fail(409, '같은 위치에 같은 이름의 분류가 있습니다.', { name: '이미 있는 이름입니다.' })
+  if (sameParentNames(state, current.parentId, id).includes(name))
+    return fail(409, '같은 위치에 같은 이름의 분류가 있습니다.', { name: '이미 있는 이름입니다.' })
   const category = { ...current, name }
   const next = { ...state, categories: state.categories.map((row) => (row.id === id ? category : row)) }
   return { ok: true, state: next, value: toCategoryResponse(next, category) }
@@ -58,7 +60,7 @@ export function renameCategory(state: MdState, id: string, body: unknown): MdRes
 /** `rootId` 아래(자기 자신 포함) 모든 분류 id */
 function subtreeIds(categories: readonly MdCategory[], rootId: string): Set<string> {
   const ids = new Set([rootId])
-  for (let grew = true; grew; ) {
+  for (let grew = true; grew;) {
     grew = false
     for (const category of categories) {
       if (category.parentId !== null && ids.has(category.parentId) && !ids.has(category.id)) {
@@ -80,7 +82,8 @@ export function moveCategory(state: MdState, id: string, body: unknown): MdResul
   if (!isRecord(body)) return fail(400, '요청 본문을 읽을 수 없습니다.')
   const rawParent = body['parentId']
   const index = body['index']
-  if ((rawParent !== null && typeof rawParent !== 'string') || typeof index !== 'number' || !Number.isInteger(index) || index < 0) return fail(400, '이동할 위치를 확인해 주세요.')
+  if ((rawParent !== null && typeof rawParent !== 'string') || typeof index !== 'number' || !Number.isInteger(index) || index < 0)
+    return fail(400, '이동할 위치를 확인해 주세요.')
   if (!current.active) return fail(409, '폐지한 분류는 옮길 수 없습니다.')
   if (rawParent !== null) {
     const parent = state.categories.find((row) => row.id === rawParent)
@@ -103,7 +106,8 @@ export function setCategoryActive(state: MdState, id: string, body: unknown): Md
   if (current === undefined) return fail(404, '분류를 찾을 수 없습니다.')
   const active = isRecord(body) ? body['active'] : undefined
   if (typeof active !== 'boolean') return fail(400, 'active 값을 확인해 주세요.')
-  if (!active && state.items.some((item) => item.categoryId === id && item.active)) return fail(409, '사용 중인 품목이 있어 폐지할 수 없습니다.')
+  if (!active && state.items.some((item) => item.categoryId === id && item.active))
+    return fail(409, '사용 중인 품목이 있어 폐지할 수 없습니다.')
   const category = { ...current, active }
   const next = { ...state, categories: state.categories.map((row) => (row.id === id ? category : row)) }
   return { ok: true, state: next, value: toCategoryResponse(next, category) }
@@ -125,7 +129,8 @@ export function setUnitActive(state: MdState, id: string, body: unknown): MdResu
   if (current === undefined) return fail(404, '단위를 찾을 수 없습니다.')
   const active = isRecord(body) ? body['active'] : undefined
   if (typeof active !== 'boolean') return fail(400, 'active 값을 확인해 주세요.')
-  if (!active && state.items.some((item) => item.unitId === id && item.active)) return fail(409, '사용 중인 품목이 있어 폐지할 수 없습니다.')
+  if (!active && state.items.some((item) => item.unitId === id && item.active))
+    return fail(409, '사용 중인 품목이 있어 폐지할 수 없습니다.')
   const unit = { ...current, active }
   return { ok: true, state: { ...state, units: state.units.map((row) => (row.id === id ? unit : row)) }, value: unit }
 }

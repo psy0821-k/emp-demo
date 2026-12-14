@@ -44,7 +44,8 @@ export function DocumentDetail({ document, canEdit, disabled, onDownload, onEdit
             }}
           >
             <label>
-              {text('title')} <input maxLength={100} value={info.title} onChange={(event) => setInfo({ ...info, title: event.target.value })} />
+              {text('title')}{' '}
+              <input maxLength={100} value={info.title} onChange={(event) => setInfo({ ...info, title: event.target.value })} />
             </label>
             <label>
               {text('category')}{' '}

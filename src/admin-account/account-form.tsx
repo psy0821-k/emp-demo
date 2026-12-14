@@ -68,16 +68,36 @@ export function AccountForm({ account, onSaved, onCancel }: AccountFormProps) {
 
   const roleError = errors.roleId
   return (
-    <form className="emp-form emp-panel" onSubmit={(event) => void submit(event)} noValidate aria-busy={isSaving} aria-label={text(isNew ? 'newTitle' : 'editTitle')}>
+    <form
+      className="emp-form emp-panel"
+      onSubmit={(event) => void submit(event)}
+      noValidate
+      aria-busy={isSaving}
+      aria-label={text(isNew ? 'newTitle' : 'editTitle')}
+    >
       <h3>{text(isNew ? 'newTitle' : 'editTitle')}</h3>
       {formError !== undefined && <p role="alert">{formError}</p>}
-      <FormField label={text('loginId')} name="loginId" value={values.loginId} onChange={change('loginId')} disabled={!isNew} autoComplete="off" error={errors.loginId} />
+      <FormField
+        label={text('loginId')}
+        name="loginId"
+        value={values.loginId}
+        onChange={change('loginId')}
+        disabled={!isNew}
+        autoComplete="off"
+        error={errors.loginId}
+      />
       <FormField label={text('name')} name="name" value={values.name} onChange={change('name')} autoComplete="off" error={errors.name} />
-      <FormField label={text('email')} name="email" type="email" value={values.email} onChange={change('email')} autoComplete="off" error={errors.email} />
+      <FormField
+        label={text('email')}
+        name="email"
+        type="email"
+        value={values.email}
+        onChange={change('email')}
+        autoComplete="off"
+        error={errors.email}
+      />
       <div className="emp-field">
-        <label htmlFor={roleId}>
-          {text('role')}
-        </label>
+        <label htmlFor={roleId}>{text('role')}</label>
         <select
           id={roleId}
           name="roleId"

@@ -174,7 +174,8 @@ export function usedLeaveDays(state: AttendanceState, requests: readonly LeaveRe
     .filter((request) => request.userId === userId && request.type !== 'sick')
     .reduce((total, request) => {
       const dates: string[] = []
-      for (let date = request.startDate; date <= request.endDate && dates.length < MAX_LEAVE_SPAN_DAYS; date = addDays(date, 1)) dates.push(date)
+      for (let date = request.startDate; date <= request.endDate && dates.length < MAX_LEAVE_SPAN_DAYS; date = addDays(date, 1))
+        dates.push(date)
       const workDays = dates.filter((date) => date.startsWith(`${year}-`) && shiftOf(state, userId, date) !== 'off').length
       return total + (request.type === 'half' ? workDays * 0.5 : workDays)
     }, 0)

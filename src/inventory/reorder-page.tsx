@@ -35,40 +35,40 @@ export function ReorderPage({ canApprove }: { canApprove: boolean }) {
       {suggestions.data?.items.length === 0 && <p className="emp-empty">{text('reorderEmpty')}</p>}
       {suggestions.data !== undefined && suggestions.data.items.length > 0 && (
         <div className="emp-table-wrap">
-        <table>
-          <TableHead columns={COLUMNS} text={text}>
-            {canApprove && <th scope="col">{text('orderActions')}</th>}
-          </TableHead>
-          <tbody>
-            {suggestions.data.items.map((row) => (
-              <tr key={row.itemId}>
-                <td>
-                  {row.itemName} ({row.itemCode})
-                </td>
-                <td className="emp-num">{row.safetyStock}</td>
-                <td className="emp-num">{row.availableQuantity}</td>
-                <td className="emp-num">{row.pendingQuantity}</td>
-                <td className="emp-num">
-                  <strong>{row.suggestedQuantity}</strong>
-                </td>
-                {canApprove && (
+          <table>
+            <TableHead columns={COLUMNS} text={text}>
+              {canApprove && <th scope="col">{text('orderActions')}</th>}
+            </TableHead>
+            <tbody>
+              {suggestions.data.items.map((row) => (
+                <tr key={row.itemId}>
                   <td>
-                    <input
-                      aria-label={`${row.itemName} ${text('supplierName')}`}
-                      placeholder={text('supplierName')}
-                      value={suppliers[row.itemId] ?? ''}
-                      maxLength={50}
-                      onChange={(event) => setSuppliers((current) => ({ ...current, [row.itemId]: event.target.value }))}
-                    />{' '}
-                    <button type="button" disabled={approve.isPending} onClick={() => submit(row)}>
-                      {text('reorderApprove')}
-                    </button>
+                    {row.itemName} ({row.itemCode})
                   </td>
-                )}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                  <td className="emp-num">{row.safetyStock}</td>
+                  <td className="emp-num">{row.availableQuantity}</td>
+                  <td className="emp-num">{row.pendingQuantity}</td>
+                  <td className="emp-num">
+                    <strong>{row.suggestedQuantity}</strong>
+                  </td>
+                  {canApprove && (
+                    <td>
+                      <input
+                        aria-label={`${row.itemName} ${text('supplierName')}`}
+                        placeholder={text('supplierName')}
+                        value={suppliers[row.itemId] ?? ''}
+                        maxLength={50}
+                        onChange={(event) => setSuppliers((current) => ({ ...current, [row.itemId]: event.target.value }))}
+                      />{' '}
+                      <button type="button" disabled={approve.isPending} onClick={() => submit(row)}>
+                        {text('reorderApprove')}
+                      </button>
+                    </td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </section>

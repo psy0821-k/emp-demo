@@ -49,33 +49,36 @@ export function CertificatePage() {
           if (isComplete) issue.mutate(request)
         }}
       >
-          <label>
-            {text('type')}{' '}
-            <select value={request.type} onChange={(event) => change({ type: CERTIFICATE_TYPES.find((type) => type === event.target.value) ?? 'employment' })}>
-              {CERTIFICATE_TYPES.map((type) => (
-                <option key={type} value={type}>
-                  {text(type)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            {text('name')}{' '}
-            <select value={request.employeeId} onChange={(event) => change({ employeeId: event.target.value })}>
-              <option value="">{text('chooseEmployee')}</option>
-              {choices.map((employee) => (
-                <option key={employee.id} value={employee.id}>
-                  {employee.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            {text('purpose')} <input maxLength={100} value={request.purpose} onChange={(event) => change({ purpose: event.target.value })} />
-          </label>
-          <button type="submit" disabled={issue.isPending}>
-            {text('issue')}
-          </button>
+        <label>
+          {text('type')}{' '}
+          <select
+            value={request.type}
+            onChange={(event) => change({ type: CERTIFICATE_TYPES.find((type) => type === event.target.value) ?? 'employment' })}
+          >
+            {CERTIFICATE_TYPES.map((type) => (
+              <option key={type} value={type}>
+                {text(type)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {text('name')}{' '}
+          <select value={request.employeeId} onChange={(event) => change({ employeeId: event.target.value })}>
+            <option value="">{text('chooseEmployee')}</option>
+            {choices.map((employee) => (
+              <option key={employee.id} value={employee.id}>
+                {employee.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {text('purpose')} <input maxLength={100} value={request.purpose} onChange={(event) => change({ purpose: event.target.value })} />
+        </label>
+        <button type="submit" disabled={issue.isPending}>
+          {text('issue')}
+        </button>
         <p role="alert">{error}</p>
       </form>
       {list.isPending && <p role="status">{text('loading')}</p>}
@@ -83,24 +86,24 @@ export function CertificatePage() {
       {list.data?.items.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
         <div className="emp-table-wrap">
-        <table>
-          <TableHead columns={COLUMNS} text={text} />
-          <tbody>
-            {list.data.items.map((item) => (
-              <tr key={item.id}>
-                <td>
-                  <button type="button" aria-pressed={item.id === selectedId} onClick={() => setSelectedId(item.id)}>
-                    {item.number}
-                  </button>
-                </td>
-                <td>{text(item.type)}</td>
-                <td>{item.employeeName}</td>
-                <td>{item.purpose}</td>
-                <td>{item.issuedAt}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+          <table>
+            <TableHead columns={COLUMNS} text={text} />
+            <tbody>
+              {list.data.items.map((item) => (
+                <tr key={item.id}>
+                  <td>
+                    <button type="button" aria-pressed={item.id === selectedId} onClick={() => setSelectedId(item.id)}>
+                      {item.number}
+                    </button>
+                  </td>
+                  <td>{text(item.type)}</td>
+                  <td>{item.employeeName}</td>
+                  <td>{item.purpose}</td>
+                  <td>{item.issuedAt}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
       {selected !== undefined && <CertificateSheet certificate={selected} />}

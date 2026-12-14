@@ -51,21 +51,23 @@ export function ItemDetailPage({ canEdit = false }: ItemDetailPageProps) {
       {item.isSuccess && (
         <>
           <div className="emp-panel">
-          <ItemImage item={item.data} canEdit={canEdit} />
-          <dl>
-            <dt>{text('itemCode')}</dt>
-            <dd>{item.data.itemCode}</dd>
-            {ITEM_FIELDS.map((field) => (
-              <div key={field.key}>
-                <dt>{field.label}</dt>
-                <dd>{fieldText(item.data, field, text)}</dd>
-              </div>
-            ))}
-            <dt>{text('status')}</dt>
-            <dd>
-              <StatusBadge tone={item.data.active ? 'ok' : 'neutral'}>{text(item.data.active ? 'activeInUse' : 'activeClosed')}</StatusBadge>
-            </dd>
-          </dl>
+            <ItemImage item={item.data} canEdit={canEdit} />
+            <dl>
+              <dt>{text('itemCode')}</dt>
+              <dd>{item.data.itemCode}</dd>
+              {ITEM_FIELDS.map((field) => (
+                <div key={field.key}>
+                  <dt>{field.label}</dt>
+                  <dd>{fieldText(item.data, field, text)}</dd>
+                </div>
+              ))}
+              <dt>{text('status')}</dt>
+              <dd>
+                <StatusBadge tone={item.data.active ? 'ok' : 'neutral'}>
+                  {text(item.data.active ? 'activeInUse' : 'activeClosed')}
+                </StatusBadge>
+              </dd>
+            </dl>
           </div>
           {canEdit && (
             <div className="emp-actions">

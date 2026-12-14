@@ -5,7 +5,8 @@ import { currentUser } from './auth-logic'
 import { API_BASE_URL } from './mock-config'
 import { mockStore } from './mock-handler-utils'
 
-const apiPath = (url: string): string => new URL(url).pathname.slice(new URL(API_BASE_URL, window.location.origin).pathname.replace(/\/$/, '').length)
+const apiPath = (url: string): string =>
+  new URL(url).pathname.slice(new URL(API_BASE_URL, window.location.origin).pathname.replace(/\/$/, '').length)
 
 const actorName = async (): Promise<string> => currentUser(await mockStore.load(), Date.now())?.name ?? '알 수 없음'
 

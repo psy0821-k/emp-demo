@@ -41,6 +41,8 @@ export const expenseHandlers = [
   http.post(`${BASE}/:id/pay`, async ({ params, request }) => {
     const body = await readJson(request)
     const { me } = await loadPeople()
-    return me === undefined ? unauthorizedReply() : replyExpense(payExpense(loadExpenseState(), approvedExpenses(), String(params['id']), body))
+    return me === undefined
+      ? unauthorizedReply()
+      : replyExpense(payExpense(loadExpenseState(), approvedExpenses(), String(params['id']), body))
   }),
 ]

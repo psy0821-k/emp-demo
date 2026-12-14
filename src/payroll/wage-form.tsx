@@ -53,7 +53,8 @@ export function WageForm({ name, initial, canEdit, disabled, onSave }: WageFormP
           </select>
         </label>{' '}
         <label>
-          {text(isInclusive ? 'monthlyTotal' : 'base')} <input inputMode="numeric" value={amount} onChange={(event) => setAmount(event.target.value)} />
+          {text(isInclusive ? 'monthlyTotal' : 'base')}{' '}
+          <input inputMode="numeric" value={amount} onChange={(event) => setAmount(event.target.value)} />
         </label>{' '}
         {isInclusive && (
           <label>

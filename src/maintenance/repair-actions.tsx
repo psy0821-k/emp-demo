@@ -44,7 +44,8 @@ export function RepairActions({ request, employees, disabled, onAssign, onComple
           {text('dueDate')} <input type="date" value={order.dueDate} onChange={(event) => change({ dueDate: event.target.value })} />
         </label>{' '}
         <label>
-          {text('instruction')} <input maxLength={200} value={order.instruction} onChange={(event) => change({ instruction: event.target.value })} />
+          {text('instruction')}{' '}
+          <input maxLength={200} value={order.instruction} onChange={(event) => change({ instruction: event.target.value })} />
         </label>{' '}
         <button type="submit" disabled={disabled || order.workerId === '' || order.dueDate === ''}>
           {text('assign')}

@@ -21,7 +21,8 @@ export function useCategoryMove(items: readonly TreeItem[], canEdit: boolean, on
   const { client, categoriesPath = DEFAULT_CATEGORIES_PATH } = useItemConnection()
   const queryClient = useQueryClient()
   const mutation = useMutation({
-    mutationFn: (move: TreeMove) => client.put<unknown>(itemPath(categoriesPath, move.id, 'move'), { parentId: move.parentId, index: move.index }),
+    mutationFn: (move: TreeMove) =>
+      client.put<unknown>(itemPath(categoriesPath, move.id, 'move'), { parentId: move.parentId, index: move.index }),
     onError: onFailed,
     onSettled: () => queryClient.invalidateQueries({ queryKey: ITEMS_KEY }),
   })

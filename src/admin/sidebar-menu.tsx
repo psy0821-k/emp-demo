@@ -42,7 +42,11 @@ export function SidebarMenu({ items, currentPath, isVisible, renderLink, label }
   const renderItem = (item: MenuItem): ReactNode => {
     const isActive = item.id === activeId
     const linkable = item.href !== undefined && isSafeHref(item.href)
-    const name = <span className={isActive || containsMenuId(item, activeId) ? 'emp-menu-name emp-menu-name--active' : 'emp-menu-name'}>{item.label}</span>
+    const name = (
+      <span className={isActive || containsMenuId(item, activeId) ? 'emp-menu-name emp-menu-name--active' : 'emp-menu-name'}>
+        {item.label}
+      </span>
+    )
     const isDropdown = item.children !== undefined && !linkable
     const isOpen = toggled[item.id] ?? containsMenuId(item, activeId)
     let content: ReactNode = name

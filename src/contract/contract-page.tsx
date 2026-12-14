@@ -38,43 +38,43 @@ export function ContractPage({ canEdit }: { canEdit: boolean }) {
       )}
       <p role={action.message?.kind === 'error' ? 'alert' : 'status'}>{action.message?.text ?? ''}</p>
       <div className="emp-toolbar">
-      <label>
-        {text('status')}{' '}
-        <select value={status} onChange={(event) => setStatus(event.target.value)}>
-          <option value="">{text('all')}</option>
-          {CONTRACT_STATUSES.map((value) => (
-            <option key={value} value={value}>
-              {text(value)}
-            </option>
-          ))}
-        </select>
-      </label>
+        <label>
+          {text('status')}{' '}
+          <select value={status} onChange={(event) => setStatus(event.target.value)}>
+            <option value="">{text('all')}</option>
+            {CONTRACT_STATUSES.map((value) => (
+              <option key={value} value={value}>
+                {text(value)}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
       {list.isPending && <p role="status">{text('loading')}</p>}
       {list.isError && <p role="alert">{text('loadFailed')}</p>}
       {list.data !== undefined && rows.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {rows.length > 0 && (
         <div className="emp-table-wrap">
-        <table>
-          <TableHead columns={COLUMNS} text={text} />
-          <tbody>
-            {rows.map((contract) => (
-              <tr key={contract.id}>
-                <td>
-                  <Link to={CONTRACT_ROUTES.detail.replace(':id', encodeURIComponent(contract.id))}>{contract.title}</Link>
-                </td>
-                <td>{contract.partnerName}</td>
-                <td>
-                  {contract.startDate} ~ {contract.endDate}
-                </td>
-                <td className="emp-num">{formatAmount(contract.amount)}</td>
-                <td>
-                  <StatusBadge tone={STATUS_TONES[contract.status]}>{text(contract.status)}</StatusBadge>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+          <table>
+            <TableHead columns={COLUMNS} text={text} />
+            <tbody>
+              {rows.map((contract) => (
+                <tr key={contract.id}>
+                  <td>
+                    <Link to={CONTRACT_ROUTES.detail.replace(':id', encodeURIComponent(contract.id))}>{contract.title}</Link>
+                  </td>
+                  <td>{contract.partnerName}</td>
+                  <td>
+                    {contract.startDate} ~ {contract.endDate}
+                  </td>
+                  <td className="emp-num">{formatAmount(contract.amount)}</td>
+                  <td>
+                    <StatusBadge tone={STATUS_TONES[contract.status]}>{text(contract.status)}</StatusBadge>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </section>

@@ -69,7 +69,8 @@ export function applyDue(data: AppointmentData, today: string): AppointmentData 
     .sort((a, b) => a.date.localeCompare(b.date))
   return due.reduce<AppointmentData>(({ appointments, hr }, item) => {
     const employee = hr.employees.find((row) => row.id === item.employeeId && row.status === 'active')
-    if (employee === undefined) return { hr, appointments: { ...appointments, items: appointments.items.filter((row) => row.id !== item.id) } }
+    if (employee === undefined)
+      return { hr, appointments: { ...appointments, items: appointments.items.filter((row) => row.id !== item.id) } }
     const next = moved(hr, employee, item)
     const applied: Appointment = { ...item, status: 'applied', before: placementOf(hr, employee), after: placementOf(hr, next) }
     return {
@@ -91,7 +92,8 @@ export function createAppointments(data: AppointmentData, body: unknown, today: 
   const departmentId = text(body['departmentId'])
   const positionId = text(body['positionId'])
   if (departmentId === '' && positionId === '') return fail(400, '새 부서나 새 직급을 골라 주세요.')
-  if (departmentId !== '' && !hr.departments.some((row) => row.id === departmentId && row.active)) return fail(400, '사용 중인 부서를 골라 주세요.')
+  if (departmentId !== '' && !hr.departments.some((row) => row.id === departmentId && row.active))
+    return fail(400, '사용 중인 부서를 골라 주세요.')
   if (positionId !== '' && !hr.positions.some((row) => row.id === positionId && row.kind === 'rank' && row.active)) {
     return fail(400, '사용 중인 직급을 골라 주세요.')
   }

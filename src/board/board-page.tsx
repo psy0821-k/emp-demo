@@ -48,22 +48,22 @@ export function BoardPage() {
       {list.data?.items.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
         <div className="emp-table-wrap">
-        <table>
-          <TableHead columns={COLUMNS} text={text} />
-          <tbody>
-            {list.data.items.map((post) => (
-              <tr key={post.id}>
-                <td>
-                  {post.pinned && <StatusBadge tone="info">{text('pinned')}</StatusBadge>}{' '}
-                  <Link to={BOARD_ROUTES.detail.replace(':id', encodeURIComponent(post.id))}>{post.title}</Link>
-                </td>
-                <td>{post.authorName}</td>
-                <td>{post.createdAt}</td>
-                <td className="emp-num">{post.commentCount}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+          <table>
+            <TableHead columns={COLUMNS} text={text} />
+            <tbody>
+              {list.data.items.map((post) => (
+                <tr key={post.id}>
+                  <td>
+                    {post.pinned && <StatusBadge tone="info">{text('pinned')}</StatusBadge>}{' '}
+                    <Link to={BOARD_ROUTES.detail.replace(':id', encodeURIComponent(post.id))}>{post.title}</Link>
+                  </td>
+                  <td>{post.authorName}</td>
+                  <td>{post.createdAt}</td>
+                  <td className="emp-num">{post.commentCount}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </section>

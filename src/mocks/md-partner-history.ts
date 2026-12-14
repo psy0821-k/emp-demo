@@ -7,5 +7,10 @@ export const partnerHistory = {
   active: (result: MdResult<MdPartner>) => result,
   contactAdd: (result: MdResult<MdContact>) => result,
   contactUpdate: (before: MdState, result: MdResult<MdContact>) => (void before, result),
-  contactDelete: (before: MdState, partnerId: string, contactId: string, result: MdResult<undefined>) => (void before, void partnerId, void contactId, result),
+  contactDelete: (before: MdState, partnerId: string, contactId: string, result: MdResult<undefined>) => (
+    void before,
+    void partnerId,
+    void contactId,
+    result
+  ),
 }

@@ -13,7 +13,9 @@ type PositionSummary = z.infer<typeof positionListSchema>[number]
 
 /** 사용 중인 부서만 고를 수 있다 */
 export function toDepartmentOptions(departments: readonly DepartmentSummary[] | undefined): EmployeeFieldOption[] {
-  return (departments ?? []).filter((department) => department.active).map((department) => ({ value: department.id, label: department.name }))
+  return (departments ?? [])
+    .filter((department) => department.active)
+    .map((department) => ({ value: department.id, label: department.name }))
 }
 
 /** 사용 중인 직급만 고를 수 있다. 값은 id, 보이는 글은 이름이다 */

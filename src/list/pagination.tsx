@@ -41,12 +41,7 @@ export function Pagination({ page, totalPages, onPageChange, label }: Pagination
 
   return (
     <nav className="emp-pagination" aria-label={label ?? text('navigation')}>
-      <PageButton
-        text={text('previous')}
-        target={current - 1}
-        isDisabled={current <= 1}
-        onPageChange={onPageChange}
-      />
+      <PageButton text={text('previous')} target={current - 1} isDisabled={current <= 1} onPageChange={onPageChange} />
       {getPageItems(current, last).map((item) =>
         typeof item === 'number' ? (
           <PageButton
@@ -63,12 +58,7 @@ export function Pagination({ page, totalPages, onPageChange, label }: Pagination
           </span>
         ),
       )}
-      <PageButton
-        text={text('next')}
-        target={current + 1}
-        isDisabled={current >= last}
-        onPageChange={onPageChange}
-      />
+      <PageButton text={text('next')} target={current + 1} isDisabled={current >= last} onPageChange={onPageChange} />
     </nav>
   )
 }

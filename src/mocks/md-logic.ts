@@ -104,4 +104,5 @@ function checkDigitOf(base: string): number {
 export const makeBusinessNumber = (base: string): string => `${base}${checkDigitOf(base)}`
 
 /** 10자리 숫자와 검증 숫자가 맞는지. 실제 등록 여부는 확인하지 않는다 */
-export const isValidBusinessNumber = (digits: string): boolean => /^\d{10}$/.test(digits) && makeBusinessNumber(digits.slice(0, 9)) === digits
+export const isValidBusinessNumber = (digits: string): boolean =>
+  /^\d{10}$/.test(digits) && makeBusinessNumber(digits.slice(0, 9)) === digits

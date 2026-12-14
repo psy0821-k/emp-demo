@@ -39,7 +39,10 @@ function LocationForm({ warehouse, onFailed }: { warehouse: Warehouse; onFailed:
       </label>
       <label>
         {text('locationCondition')}{' '}
-        <select value={condition} onChange={(event) => setCondition(STORAGE_CONDITIONS.find((value) => value === event.target.value) ?? 'ambient')}>
+        <select
+          value={condition}
+          onChange={(event) => setCondition(STORAGE_CONDITIONS.find((value) => value === event.target.value) ?? 'ambient')}
+        >
           {STORAGE_CONDITIONS.map((value) => (
             <option key={value} value={value}>
               {text(CONDITION_TEXT[value])}
@@ -124,10 +127,15 @@ export function WarehousePage({ canEdit = false }: { canEdit?: boolean | undefin
         warehouses.data.map((warehouse) => (
           <article key={warehouse.id} aria-label={warehouse.name} className="emp-panel">
             <h3>
-              {warehouse.name} ({warehouse.code}) <StatusBadge tone={warehouse.active ? 'ok' : 'neutral'}>{text(warehouse.active ? 'inUse' : 'closed')}</StatusBadge>
+              {warehouse.name} ({warehouse.code}){' '}
+              <StatusBadge tone={warehouse.active ? 'ok' : 'neutral'}>{text(warehouse.active ? 'inUse' : 'closed')}</StatusBadge>
             </h3>
             {canEdit && (
-              <button type="button" disabled={setActive.isPending} onClick={() => setActive.mutate({ id: warehouse.id, active: !warehouse.active })}>
+              <button
+                type="button"
+                disabled={setActive.isPending}
+                onClick={() => setActive.mutate({ id: warehouse.id, active: !warehouse.active })}
+              >
                 {text(warehouse.active ? 'close' : 'reopen')}
               </button>
             )}

@@ -47,7 +47,8 @@ export function SafetyStockPage() {
         </p>
         <p>
           <label>
-            {text('safetyValue')} <input inputMode="numeric" value={value} maxLength={7} onChange={(event) => setValue(event.target.value)} />
+            {text('safetyValue')}{' '}
+            <input inputMode="numeric" value={value} maxLength={7} onChange={(event) => setValue(event.target.value)} />
           </label>
         </p>
         <p role={action.message?.kind === 'error' ? 'alert' : 'status'}>{action.message?.text ?? ''}</p>

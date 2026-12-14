@@ -71,7 +71,10 @@ function ApprovalWriteForm({ initial }: { initial: ApprovalValues }) {
         <p>
           <label>
             {text('formType')}{' '}
-            <select value={values.form} onChange={(event) => change({ form: APPROVAL_FORMS.find((form) => form === event.target.value) ?? 'general' })}>
+            <select
+              value={values.form}
+              onChange={(event) => change({ form: APPROVAL_FORMS.find((form) => form === event.target.value) ?? 'general' })}
+            >
               {APPROVAL_FORMS.map((form) => (
                 <option key={form} value={form}>
                   {text(FORM_KEYS[form])}
@@ -89,7 +92,8 @@ function ApprovalWriteForm({ initial }: { initial: ApprovalValues }) {
         {values.form === 'expense' && <ExpenseFields values={values} onChange={change} />}
         <p>
           <label>
-            {text('content')} <textarea rows={5} maxLength={2000} value={values.content} onChange={(event) => change({ content: event.target.value })} />
+            {text('content')}{' '}
+            <textarea rows={5} maxLength={2000} value={values.content} onChange={(event) => change({ content: event.target.value })} />
           </label>
         </p>
         <p>

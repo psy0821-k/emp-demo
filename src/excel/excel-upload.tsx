@@ -71,11 +71,13 @@ export function ExcelUpload<TValue>({ name, columns, toValue, create, onDone }: 
         {text('template')}
       </button>{' '}
       <label>
-        {text('file')} <input key={inputKey} type="file" accept=".xlsx" disabled={isBusy} onChange={(event) => void pick(event.target.files?.[0])} />
+        {text('file')}{' '}
+        <input key={inputKey} type="file" accept=".xlsx" disabled={isBusy} onChange={(event) => void pick(event.target.files?.[0])} />
       </label>
       {parsed?.ok === false && (
         <p role="alert">
-          {text(parsed.reason === 'columns' ? 'missingColumns' : parsed.reason === 'empty' ? 'noRows' : 'tooMany')} {parsed.missing.join(', ')}
+          {text(parsed.reason === 'columns' ? 'missingColumns' : parsed.reason === 'empty' ? 'noRows' : 'tooMany')}{' '}
+          {parsed.missing.join(', ')}
         </p>
       )}
       {parsed?.ok === true && parsed.errors.length > 0 && (

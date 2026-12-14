@@ -23,7 +23,8 @@ export function StockTransferPage() {
   })
   const warehouses = useQuery({ queryKey: [...INVENTORY_KEY, 'warehouses'], queryFn: ({ signal }) => api.warehouses(signal) })
   const activeWarehouses = (warehouses.data ?? []).filter((warehouse) => warehouse.active)
-  const locations = activeWarehouses.find((warehouse) => warehouse.id === values.warehouseId)?.locations.filter((location) => location.active) ?? []
+  const locations =
+    activeWarehouses.find((warehouse) => warehouse.id === values.warehouseId)?.locations.filter((location) => location.active) ?? []
   const set = (key: keyof typeof EMPTY, value: string) => setValues((current) => ({ ...current, [key]: value }))
 
   return (
@@ -43,7 +44,8 @@ export function StockTransferPage() {
         <StockPicker choice={choice} />
         <p>
           <label>
-            {text('quantity')} <input inputMode="numeric" value={values.quantity} maxLength={7} onChange={(event) => set('quantity', event.target.value)} />
+            {text('quantity')}{' '}
+            <input inputMode="numeric" value={values.quantity} maxLength={7} onChange={(event) => set('quantity', event.target.value)} />
           </label>
         </p>
         <p>

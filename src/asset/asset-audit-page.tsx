@@ -76,39 +76,39 @@ export function AssetAuditPage({ canEdit }: { canEdit: boolean }) {
             {text('unchecked')}: {audit.entries.filter((entry) => entry.result === 'unchecked').length} / {audit.entries.length}
           </p>
           <div className="emp-table-wrap">
-          <table>
-            <TableHead columns={COLUMNS} text={text} />
-            <tbody>
-              {audit.entries.map((entry) => (
-                <tr key={entry.assetId}>
-                  <td>{entry.number}</td>
-                  <td>{entry.name}</td>
-                  <td>{entry.place}</td>
-                  <td>
-                    {isEditable ? (
-                      <select
-                        aria-label={`${entry.number} ${text('result')}`}
-                        value={entry.result}
-                        disabled={action.isPending}
-                        onChange={(event) => {
-                          const result = AUDIT_RESULTS.find((value) => value === event.target.value)
-                          if (result !== undefined) action.run(() => api.markAudit(audit.id, entry.assetId, result))
-                        }}
-                      >
-                        {AUDIT_RESULTS.map((result) => (
-                          <option key={result} value={result}>
-                            {text(result)}
-                          </option>
-                        ))}
-                      </select>
-                    ) : (
-                      text(entry.result)
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+            <table>
+              <TableHead columns={COLUMNS} text={text} />
+              <tbody>
+                {audit.entries.map((entry) => (
+                  <tr key={entry.assetId}>
+                    <td>{entry.number}</td>
+                    <td>{entry.name}</td>
+                    <td>{entry.place}</td>
+                    <td>
+                      {isEditable ? (
+                        <select
+                          aria-label={`${entry.number} ${text('result')}`}
+                          value={entry.result}
+                          disabled={action.isPending}
+                          onChange={(event) => {
+                            const result = AUDIT_RESULTS.find((value) => value === event.target.value)
+                            if (result !== undefined) action.run(() => api.markAudit(audit.id, entry.assetId, result))
+                          }}
+                        >
+                          {AUDIT_RESULTS.map((result) => (
+                            <option key={result} value={result}>
+                              {text(result)}
+                            </option>
+                          ))}
+                        </select>
+                      ) : (
+                        text(entry.result)
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </>
       )}

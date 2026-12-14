@@ -48,8 +48,7 @@ const mockHandlers = [
   ...dashboardCardHandlers,
 ]
 
-const routeOf = ({ info }: (typeof mockHandlers)[number]): string =>
-  `${String(info.method)} ${String(info.path).replace(API_BASE_URL, '')}`
+const routeOf = ({ info }: (typeof mockHandlers)[number]): string => `${String(info.method)} ${String(info.path).replace(API_BASE_URL, '')}`
 
 export const handlers = isServerEnabled()
   ? [...serverBridgeHandlers, ...mockHandlers.filter((handler) => !SERVER_ROUTES.includes(routeOf(handler)))]

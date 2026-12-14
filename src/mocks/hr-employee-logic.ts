@@ -21,13 +21,17 @@ interface EmployeeInput {
   phone: string
 }
 
-const asRecord = (body: unknown): Record<string, unknown> => (typeof body === 'object' && body !== null ? (body as Record<string, unknown>) : {})
+const asRecord = (body: unknown): Record<string, unknown> =>
+  typeof body === 'object' && body !== null ? (body as Record<string, unknown>) : {}
 
 /**
  * 등록, 수정 본문을 검증한다. 서버가 같은 규칙을 다시 확인한다는 것을 보여 주는 예시다.
  * 사번, 재직 상태, 퇴사 정보는 서버가 정하므로 본문에 있어도 무시한다.
  */
-export function parseEmployeeInput(state: HrState, body: unknown): { ok: true; value: EmployeeInput } | { ok: false; fieldErrors: Record<string, string> } {
+export function parseEmployeeInput(
+  state: HrState,
+  body: unknown,
+): { ok: true; value: EmployeeInput } | { ok: false; fieldErrors: Record<string, string> } {
   const input = asRecord(body)
   const fieldErrors: Record<string, string> = {}
   const name = trimmed(input['name'])
@@ -88,7 +92,10 @@ export function addEmployee(state: HrState, body: unknown): HrResult<EmployeeRes
     nextEmployee: state.nextEmployee + 1,
     nextHistory: state.nextHistory + 1,
     employees: [...state.employees, employee],
-    history: [...state.history, { id: `h${state.nextHistory}`, employeeId: employee.id, type: 'join', date: employee.joinedAt, reason: null }],
+    history: [
+      ...state.history,
+      { id: `h${state.nextHistory}`, employeeId: employee.id, type: 'join', date: employee.joinedAt, reason: null },
+    ],
   }
   return { ok: true, state: next, value: toEmployeeResponse(next, employee) }
 }
@@ -104,7 +111,9 @@ export function updateEmployee(state: HrState, id: string, body: unknown): HrRes
   const next: HrState = {
     ...state,
     employees: state.employees.map((item) => (item.id === id ? changed : item)),
-    history: state.history.map((event) => (event.employeeId === id && event.type === 'join' ? { ...event, date: changed.joinedAt } : event)),
+    history: state.history.map((event) =>
+      event.employeeId === id && event.type === 'join' ? { ...event, date: changed.joinedAt } : event,
+    ),
   }
   return { ok: true, state: next, value: toEmployeeResponse(next, changed) }
 }

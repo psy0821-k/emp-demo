@@ -25,7 +25,13 @@ function SearchInput({ initial, onSearch }: SearchInputProps) {
     <form onSubmit={submit} role="search">
       <label>
         {text('searchLabel')}{' '}
-        <input type="search" name="keyword" value={draft} placeholder={text('searchHint')} onChange={(event) => setDraft(event.target.value)} />
+        <input
+          type="search"
+          name="keyword"
+          value={draft}
+          placeholder={text('searchHint')}
+          onChange={(event) => setDraft(event.target.value)}
+        />
       </label>{' '}
       <button type="submit">{text('searchButton')}</button>
     </form>
@@ -42,14 +48,14 @@ export function ItemSearchForm() {
     <>
       <SearchInput key={current} initial={current} onSearch={(keyword) => apply({ [SEARCH_KEY]: keyword })} />
       <label>
-          {text('typeLabel')}{' '}
-          <select value={type} onChange={(event) => setType(TYPE_FILTERS.find((filter) => filter === event.target.value) ?? 'all')}>
-            {TYPE_FILTERS.map((filter) => (
-              <option key={filter} value={filter}>
-                {filter === 'all' ? text('typeAll') : (ITEM_TYPE_OPTIONS.find((option) => option.value === filter)?.label ?? filter)}
-              </option>
-            ))}
-          </select>
+        {text('typeLabel')}{' '}
+        <select value={type} onChange={(event) => setType(TYPE_FILTERS.find((filter) => filter === event.target.value) ?? 'all')}>
+          {TYPE_FILTERS.map((filter) => (
+            <option key={filter} value={filter}>
+              {filter === 'all' ? text('typeAll') : (ITEM_TYPE_OPTIONS.find((option) => option.value === filter)?.label ?? filter)}
+            </option>
+          ))}
+        </select>
       </label>
     </>
   )

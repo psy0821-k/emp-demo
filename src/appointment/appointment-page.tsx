@@ -40,38 +40,47 @@ export function AppointmentPage({ canEdit }: { canEdit: boolean }) {
       {list.data?.items.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
         <div className="emp-table-wrap">
-        <table>
-          <TableHead columns={COLUMNS} text={text} />
-          <tbody>
-            {list.data.items.map((item) => (
-              <tr key={item.id}>
-                <td>{item.date}</td>
-                <td>{item.employeeName}</td>
-                <td>
-                  {item.before.departmentName} {item.before.position}
-                </td>
-                <td>
-                  {item.after.departmentName} {item.after.position}
-                </td>
-                <td>{item.reason}</td>
-                <td>
-                  <StatusBadge tone={item.status === 'scheduled' ? 'info' : 'ok'}>{text(item.status)}</StatusBadge>
-                  {canEdit && item.status === 'scheduled' && (
-                    <span className="emp-row-actions">
-                      <button type="button" className="emp-button--danger" disabled={action.isPending} onClick={() => action.run(() => api.cancel(item.id))}>
-                        {text('cancel')}
-                      </button>
-                    </span>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+          <table>
+            <TableHead columns={COLUMNS} text={text} />
+            <tbody>
+              {list.data.items.map((item) => (
+                <tr key={item.id}>
+                  <td>{item.date}</td>
+                  <td>{item.employeeName}</td>
+                  <td>
+                    {item.before.departmentName} {item.before.position}
+                  </td>
+                  <td>
+                    {item.after.departmentName} {item.after.position}
+                  </td>
+                  <td>{item.reason}</td>
+                  <td>
+                    <StatusBadge tone={item.status === 'scheduled' ? 'info' : 'ok'}>{text(item.status)}</StatusBadge>
+                    {canEdit && item.status === 'scheduled' && (
+                      <span className="emp-row-actions">
+                        <button
+                          type="button"
+                          className="emp-button--danger"
+                          disabled={action.isPending}
+                          onClick={() => action.run(() => api.cancel(item.id))}
+                        >
+                          {text('cancel')}
+                        </button>
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
       {canEdit && options.data !== undefined && (
-        <AppointmentForm options={options.data} disabled={action.isPending} onSubmit={(values, reset) => action.run(() => api.create(values), reset)} />
+        <AppointmentForm
+          options={options.data}
+          disabled={action.isPending}
+          onSubmit={(values, reset) => action.run(() => api.create(values), reset)}
+        />
       )}
     </section>
   )

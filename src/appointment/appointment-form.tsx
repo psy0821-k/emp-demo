@@ -37,7 +37,11 @@ export function AppointmentForm({ options, disabled, onSubmit }: AppointmentForm
         <legend>{text('employees')}</legend>
         {options.employees.map((employee) => (
           <label key={employee.id}>
-            <input type="checkbox" checked={values.employeeIds.includes(employee.id)} onChange={(event) => toggle(employee.id, event.target.checked)} />{' '}
+            <input
+              type="checkbox"
+              checked={values.employeeIds.includes(employee.id)}
+              onChange={(event) => toggle(employee.id, event.target.checked)}
+            />{' '}
             {employee.name} ({employee.departmentName} {employee.position})
           </label>
         ))}

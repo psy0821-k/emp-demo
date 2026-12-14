@@ -3,7 +3,11 @@ import { toIndustrySeed } from './md-seed-industry'
 import { MD_STATE_VERSION } from './md-types'
 import type { MdCategory, MdContact, MdHistory, MdItem, MdItemType, MdPartner, MdPrice, MdState, MdUnit } from './md-types'
 
-const UNITS: MdUnit[] = ['개', '박스', 'kg', 'm', '롤', '세트', 'L', '팩'].map((name, index) => ({ id: `u-${index + 1}`, name, active: true }))
+const UNITS: MdUnit[] = ['개', '박스', 'kg', 'm', '롤', '세트', 'L', '팩'].map((name, index) => ({
+  id: `u-${index + 1}`,
+  name,
+  active: true,
+}))
 const UNIT = (name: string): string => UNITS.find((unit) => unit.name === name)?.id ?? 'u-1'
 
 /** 분류 트리. [id, 부모, 이름] 순서가 화면 순서다 */
@@ -44,21 +48,102 @@ const partner = (index: number, name: string, kind: 'S' | 'C' | 'B', base: strin
 
 /** 가상의 거래처 예시. 실제 회사와 무관하다 */
 const PARTNERS: MdPartner[] = [
-  partner(1, '한빛전자', 'S', '123456789', { representative: '김하늘', businessType: '제조업', businessItem: '반도체 부품', phone: '02-555-0101', email: 'sales@hanbit.example', address: '서울특별시 금천구 가산로 1' }),
-  partner(2, '대성유통', 'C', '214876543', { representative: '이대성', businessType: '도소매', businessItem: '전자제품', phone: '031-555-0102', address: '경기도 성남시 분당구 판교로 2' }),
-  partner(3, '미래소재', 'S', '305112233', { representative: '박미래', businessType: '제조업', businessItem: '플라스틱 원료', phone: '032-555-0103' }),
-  partner(4, '푸른물류', 'B', '412345678', { representative: '최푸른', businessType: '운수업', businessItem: '화물 운송', phone: '051-555-0104' }),
-  partner(5, '새봄식품', 'C', '508765432', { representative: '정새봄', businessType: '도소매', businessItem: '식품', phone: '02-555-0105' }),
-  partner(6, '다온산업', 'B', '613579246', { representative: '강다온', businessType: '제조업', businessItem: '금속 가공', phone: '053-555-0106', email: 'info@daon.example' }),
-  partner(7, '세종정밀', 'S', '702468135', { representative: '윤세종', businessType: '제조업', businessItem: '정밀 기계', phone: '042-555-0107' }),
-  partner(8, '로고스상사', 'C', '819283746', { representative: '임로고', businessType: '도소매', businessItem: '사무용품', phone: '02-555-0108' }),
-  partner(9, '하늘부품', 'S', '926374851', { representative: '한하늘', businessType: '제조업', businessItem: '전자 부품', phone: '031-555-0109' }),
-  partner(10, '청솔패키지', 'S', '137485962', { representative: '오청솔', businessType: '제조업', businessItem: '포장재', phone: '041-555-0110' }),
-  partner(11, '바른화학', 'S', '248596173', { representative: '서바른', businessType: '제조업', businessItem: '화학 제품', phone: '052-555-0111' }),
-  partner(12, '든든철강', 'S', '359607284', { representative: '권든든', businessType: '제조업', businessItem: '철강', phone: '054-555-0112' }),
-  partner(13, '누리전자부품', 'B', '460718395', { representative: '문누리', businessType: '도소매', businessItem: '전자 부품', phone: '02-555-0113' }),
-  partner(14, '오름상사', 'C', '', { representative: 'Alex Kim', businessType: '무역업', businessItem: '해외 판매', memo: '해외 거래처(사업자등록번호 없음)' }),
-  partner(15, '해솔포장', 'S', '571829406', { representative: '고해솔', businessType: '제조업', businessItem: '포장재', phone: '061-555-0115', active: false, memo: '거래 종료' }),
+  partner(1, '한빛전자', 'S', '123456789', {
+    representative: '김하늘',
+    businessType: '제조업',
+    businessItem: '반도체 부품',
+    phone: '02-555-0101',
+    email: 'sales@hanbit.example',
+    address: '서울특별시 금천구 가산로 1',
+  }),
+  partner(2, '대성유통', 'C', '214876543', {
+    representative: '이대성',
+    businessType: '도소매',
+    businessItem: '전자제품',
+    phone: '031-555-0102',
+    address: '경기도 성남시 분당구 판교로 2',
+  }),
+  partner(3, '미래소재', 'S', '305112233', {
+    representative: '박미래',
+    businessType: '제조업',
+    businessItem: '플라스틱 원료',
+    phone: '032-555-0103',
+  }),
+  partner(4, '푸른물류', 'B', '412345678', {
+    representative: '최푸른',
+    businessType: '운수업',
+    businessItem: '화물 운송',
+    phone: '051-555-0104',
+  }),
+  partner(5, '새봄식품', 'C', '508765432', {
+    representative: '정새봄',
+    businessType: '도소매',
+    businessItem: '식품',
+    phone: '02-555-0105',
+  }),
+  partner(6, '다온산업', 'B', '613579246', {
+    representative: '강다온',
+    businessType: '제조업',
+    businessItem: '금속 가공',
+    phone: '053-555-0106',
+    email: 'info@daon.example',
+  }),
+  partner(7, '세종정밀', 'S', '702468135', {
+    representative: '윤세종',
+    businessType: '제조업',
+    businessItem: '정밀 기계',
+    phone: '042-555-0107',
+  }),
+  partner(8, '로고스상사', 'C', '819283746', {
+    representative: '임로고',
+    businessType: '도소매',
+    businessItem: '사무용품',
+    phone: '02-555-0108',
+  }),
+  partner(9, '하늘부품', 'S', '926374851', {
+    representative: '한하늘',
+    businessType: '제조업',
+    businessItem: '전자 부품',
+    phone: '031-555-0109',
+  }),
+  partner(10, '청솔패키지', 'S', '137485962', {
+    representative: '오청솔',
+    businessType: '제조업',
+    businessItem: '포장재',
+    phone: '041-555-0110',
+  }),
+  partner(11, '바른화학', 'S', '248596173', {
+    representative: '서바른',
+    businessType: '제조업',
+    businessItem: '화학 제품',
+    phone: '052-555-0111',
+  }),
+  partner(12, '든든철강', 'S', '359607284', {
+    representative: '권든든',
+    businessType: '제조업',
+    businessItem: '철강',
+    phone: '054-555-0112',
+  }),
+  partner(13, '누리전자부품', 'B', '460718395', {
+    representative: '문누리',
+    businessType: '도소매',
+    businessItem: '전자 부품',
+    phone: '02-555-0113',
+  }),
+  partner(14, '오름상사', 'C', '', {
+    representative: 'Alex Kim',
+    businessType: '무역업',
+    businessItem: '해외 판매',
+    memo: '해외 거래처(사업자등록번호 없음)',
+  }),
+  partner(15, '해솔포장', 'S', '571829406', {
+    representative: '고해솔',
+    businessType: '제조업',
+    businessItem: '포장재',
+    phone: '061-555-0115',
+    active: false,
+    memo: '거래 종료',
+  }),
 ]
 
 const contact = (id: number, partnerId: string, name: string, department: string, position: string, isPrimary: boolean): MdContact => ({
@@ -176,7 +261,15 @@ function seedPrices(today: string): MdPrice[] {
 /** 시연용 변경 이력: 거래처 한빛전자(p-1)와 품목 메모리 모듈(i-1)의 등록, 수정 기록 */
 const HISTORY: MdHistory[] = [
   { id: 'h-1', targetType: 'partner', targetId: 'p-1', at: '2026-01-05T09:12:00+09:00', actor: 'ADMIN', action: 'create', changes: [] },
-  { id: 'h-2', targetType: 'partner', targetId: 'p-1', at: '2026-03-18T14:40:00+09:00', actor: 'ADMIN', action: 'update', changes: [{ field: 'phone', before: '02-555-0100', after: '02-555-0199' }] },
+  {
+    id: 'h-2',
+    targetType: 'partner',
+    targetId: 'p-1',
+    at: '2026-03-18T14:40:00+09:00',
+    actor: 'ADMIN',
+    action: 'update',
+    changes: [{ field: 'phone', before: '02-555-0100', after: '02-555-0199' }],
+  },
   { id: 'h-3', targetType: 'item', targetId: 'i-1', at: '2026-01-05T09:30:00+09:00', actor: 'ADMIN', action: 'create', changes: [] },
   {
     id: 'h-4',

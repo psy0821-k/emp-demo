@@ -51,7 +51,17 @@ export function PostDetailPage() {
               </button>
             )}
             {post.canDelete && (
-              <button type="button" className="emp-button--danger" disabled={action.isPending} onClick={() => action.run(() => api.remove(id), () => void navigate(BOARD_ROUTES.list))}>
+              <button
+                type="button"
+                className="emp-button--danger"
+                disabled={action.isPending}
+                onClick={() =>
+                  action.run(
+                    () => api.remove(id),
+                    () => void navigate(BOARD_ROUTES.list),
+                  )
+                }
+              >
                 {text('remove')}
               </button>
             )}
@@ -61,7 +71,12 @@ export function PostDetailPage() {
               heading={text('edit')}
               initial={{ title: post.title, body: post.body }}
               disabled={action.isPending}
-              onSubmit={(values) => action.run(() => api.edit(id, values), () => setEditing(false))}
+              onSubmit={(values) =>
+                action.run(
+                  () => api.edit(id, values),
+                  () => setEditing(false),
+                )
+              }
             />
           )}
           <h3>{text('comments')}</h3>
@@ -73,7 +88,12 @@ export function PostDetailPage() {
                   <strong>{row.authorName}</strong> {row.body} <small>{row.createdAt}</small>
                 </span>
                 {row.canDelete && (
-                  <button type="button" className="emp-button--danger" disabled={action.isPending} onClick={() => action.run(() => api.removeComment(id, row.id))}>
+                  <button
+                    type="button"
+                    className="emp-button--danger"
+                    disabled={action.isPending}
+                    onClick={() => action.run(() => api.removeComment(id, row.id))}
+                  >
                     {text('remove')}
                   </button>
                 )}

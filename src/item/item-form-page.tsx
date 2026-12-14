@@ -12,7 +12,11 @@ export function ItemCreatePage() {
   return (
     <section aria-labelledby="item-form-title">
       <PageHeader titleId="item-form-title" title={text('newTitle')} />
-      <ItemForm item={null} onSaved={(saved, { imageFailed }) => void navigate(itemRoute('detail', saved.id), { state: { imageFailed } })} onCancel={() => void navigate(itemRoute('list'))} />
+      <ItemForm
+        item={null}
+        onSaved={(saved, { imageFailed }) => void navigate(itemRoute('detail', saved.id), { state: { imageFailed } })}
+        onCancel={() => void navigate(itemRoute('list'))}
+      />
     </section>
   )
 }

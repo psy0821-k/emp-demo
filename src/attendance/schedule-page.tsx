@@ -40,55 +40,55 @@ export function SchedulePage({ canEdit }: { canEdit: boolean }) {
       {week.isError && <p role="alert">{text('loadFailed')}</p>}
       {week.data !== undefined && (
         <div className="emp-table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">{text('employee')}</th>
-              {week.data.dates.map((date, index) => (
-                <th key={date} scope="col">
-                  {date.slice(5)} {week.data.holidayNames[index]}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {week.data.rows.map((row) => (
-              <tr key={row.userId}>
-                <th scope="row">{row.name}</th>
-                {row.shifts.map((shift, index) => {
-                  const date = week.data.dates[index] ?? ''
-                  if (!canEdit) {
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{text('employee')}</th>
+                {week.data.dates.map((date, index) => (
+                  <th key={date} scope="col">
+                    {date.slice(5)} {week.data.holidayNames[index]}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {week.data.rows.map((row) => (
+                <tr key={row.userId}>
+                  <th scope="row">{row.name}</th>
+                  {row.shifts.map((shift, index) => {
+                    const date = week.data.dates[index] ?? ''
+                    if (!canEdit) {
+                      return (
+                        <td key={date}>
+                          <ShiftBadge shift={shift} />
+                        </td>
+                      )
+                    }
                     return (
                       <td key={date}>
-                        <ShiftBadge shift={shift} />
+                        <select
+                          className={`emp-shift emp-shift--${shift}`}
+                          aria-label={`${row.name} ${date}`}
+                          value={shift}
+                          disabled={action.isPending}
+                          onChange={(event) => {
+                            const next = SHIFT_CODES.find((code) => code === event.target.value)
+                            if (next !== undefined) action.run(() => api.setShift(row.userId, date, next))
+                          }}
+                        >
+                          {SHIFT_CODES.map((code) => (
+                            <option key={code} value={code}>
+                              {text(SHIFT_KEYS[code])}
+                            </option>
+                          ))}
+                        </select>
                       </td>
                     )
-                  }
-                  return (
-                    <td key={date}>
-                      <select
-                        className={`emp-shift emp-shift--${shift}`}
-                        aria-label={`${row.name} ${date}`}
-                        value={shift}
-                        disabled={action.isPending}
-                        onChange={(event) => {
-                          const next = SHIFT_CODES.find((code) => code === event.target.value)
-                          if (next !== undefined) action.run(() => api.setShift(row.userId, date, next))
-                        }}
-                      >
-                        {SHIFT_CODES.map((code) => (
-                          <option key={code} value={code}>
-                            {text(SHIFT_KEYS[code])}
-                          </option>
-                        ))}
-                      </select>
-                    </td>
-                  )
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </section>

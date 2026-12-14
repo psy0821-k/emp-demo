@@ -12,7 +12,11 @@ export function MyAttendancePage() {
   const text = useAttendanceText()
   const api = useAttendanceApi()
   const [month, setMonth] = useState(currentMonth)
-  const mine = useQuery({ queryKey: [...ATTENDANCE_KEY, 'me', month], queryFn: ({ signal }) => api.mine(month, signal), enabled: month !== '' })
+  const mine = useQuery({
+    queryKey: [...ATTENDANCE_KEY, 'me', month],
+    queryFn: ({ signal }) => api.mine(month, signal),
+    enabled: month !== '',
+  })
   const action = useAttendanceAction()
   const data = mine.data
 
@@ -30,10 +34,20 @@ export function MyAttendancePage() {
               {text('remainingLeave')} <strong>{data.remainingDays}</strong> / {data.annualDays} ({text('usedLeave')} {data.usedDays})
             </p>
             <div className="emp-actions">
-              <button type="button" className="emp-button--primary" disabled={!data.canClockIn || action.isPending} onClick={() => action.run(() => api.clockIn())}>
+              <button
+                type="button"
+                className="emp-button--primary"
+                disabled={!data.canClockIn || action.isPending}
+                onClick={() => action.run(() => api.clockIn())}
+              >
                 {text('clockIn')}
               </button>
-              <button type="button" className="emp-button--primary" disabled={!data.canClockOut || action.isPending} onClick={() => action.run(() => api.clockOut())}>
+              <button
+                type="button"
+                className="emp-button--primary"
+                disabled={!data.canClockOut || action.isPending}
+                onClick={() => action.run(() => api.clockOut())}
+              >
                 {text('clockOut')}
               </button>
             </div>

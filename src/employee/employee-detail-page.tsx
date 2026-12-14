@@ -54,29 +54,31 @@ export function EmployeeDetailPage({ canEdit = false }: EmployeeDetailPageProps)
       {employee.isSuccess && (
         <>
           <div className="emp-panel">
-          <EmployeePhoto employee={employee.data} canEdit={canEdit} />
-          <dl>
-            <dt>{text('employeeNo')}</dt>
-            <dd>{employee.data.employeeNo}</dd>
-            {EMPLOYEE_FIELDS.map((field) => (
-              <div key={field.key}>
-                <dt>{field.label}</dt>
-                <dd>{displayText(employee.data, field)}</dd>
-              </div>
-            ))}
-            <dt>{text('status')}</dt>
-            <dd>
-              <StatusBadge tone={employee.data.status === 'active' ? 'ok' : 'neutral'}>{text(statusTextKey(employee.data.status))}</StatusBadge>
-            </dd>
-            {employee.data.status === 'left' && (
-              <>
-                <dt>{text('leftAt')}</dt>
-                <dd>{employee.data.leftAt}</dd>
-                <dt>{text('leaveReason')}</dt>
-                <dd>{employee.data.leaveReason}</dd>
-              </>
-            )}
-          </dl>
+            <EmployeePhoto employee={employee.data} canEdit={canEdit} />
+            <dl>
+              <dt>{text('employeeNo')}</dt>
+              <dd>{employee.data.employeeNo}</dd>
+              {EMPLOYEE_FIELDS.map((field) => (
+                <div key={field.key}>
+                  <dt>{field.label}</dt>
+                  <dd>{displayText(employee.data, field)}</dd>
+                </div>
+              ))}
+              <dt>{text('status')}</dt>
+              <dd>
+                <StatusBadge tone={employee.data.status === 'active' ? 'ok' : 'neutral'}>
+                  {text(statusTextKey(employee.data.status))}
+                </StatusBadge>
+              </dd>
+              {employee.data.status === 'left' && (
+                <>
+                  <dt>{text('leftAt')}</dt>
+                  <dd>{employee.data.leftAt}</dd>
+                  <dt>{text('leaveReason')}</dt>
+                  <dd>{employee.data.leaveReason}</dd>
+                </>
+              )}
+            </dl>
           </div>
           {canEdit && employee.data.status === 'active' && (
             <div className="emp-actions">

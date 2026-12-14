@@ -23,14 +23,20 @@ export const partnerHandlers = [
     const partner = id === undefined ? undefined : mdStore.load().partners.find((row) => row.id === id)
     return partner === undefined ? notFoundReply('거래처') : HttpResponse.json(partner)
   }),
-  http.post(mdUrl('/partners'), async ({ request }) => replyWith(partnerHistory.create(addPartner(mdStore.load(), await readBody(request))), 201)),
+  http.post(mdUrl('/partners'), async ({ request }) =>
+    replyWith(partnerHistory.create(addPartner(mdStore.load(), await readBody(request))), 201),
+  ),
   http.put(mdUrl('/partners/:id'), async ({ params, request }) => {
     const id = readId(params)
     const state = mdStore.load()
-    return id === undefined ? notFoundReply('거래처') : replyWith(partnerHistory.update(state, updatePartner(state, id, await readBody(request))))
+    return id === undefined
+      ? notFoundReply('거래처')
+      : replyWith(partnerHistory.update(state, updatePartner(state, id, await readBody(request))))
   }),
   http.put(mdUrl('/partners/:id/active'), async ({ params, request }) => {
     const id = readId(params)
-    return id === undefined ? notFoundReply('거래처') : replyWith(partnerHistory.active(setPartnerActive(mdStore.load(), id, await readBody(request))))
+    return id === undefined
+      ? notFoundReply('거래처')
+      : replyWith(partnerHistory.active(setPartnerActive(mdStore.load(), id, await readBody(request))))
   }),
 ]

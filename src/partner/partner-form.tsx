@@ -70,7 +70,12 @@ export function PartnerForm({ partner, onSaved, onCancel }: PartnerFormProps) {
               label={field.label}
               error={field.key === SUPPLIER_KEY ? error : undefined}
               checked={checked}
-              onChange={(event) => form.setValue(field.key, event.target.checked ? 'true' : 'false', { shouldDirty: true, shouldValidate: form.formState.isSubmitted })}
+              onChange={(event) =>
+                form.setValue(field.key, event.target.checked ? 'true' : 'false', {
+                  shouldDirty: true,
+                  shouldValidate: form.formState.isSubmitted,
+                })
+              }
             />
           )
         }

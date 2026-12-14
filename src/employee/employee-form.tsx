@@ -71,7 +71,15 @@ export function EmployeeForm({ employee, onSaved, onCancel }: EmployeeFormProps)
       {EMPLOYEE_FIELDS.map((field) => {
         const error = errors[field.key]?.message
         if (field.source === 'departments') {
-          return <EmployeeDepartmentField key={field.key} field={field} form={form} error={error} options={withCurrentOption(field, employee, optionsOf(field))} />
+          return (
+            <EmployeeDepartmentField
+              key={field.key}
+              field={field}
+              form={form}
+              error={error}
+              options={withCurrentOption(field, employee, optionsOf(field))}
+            />
+          )
         }
         if (field.kind === 'select') {
           return (

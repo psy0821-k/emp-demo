@@ -53,7 +53,9 @@ export function ConfirmHost() {
           disabled={isPending}
           aria-busy={isPending}
           onClick={() => void confirmStore.accept()}
-          style={isDanger ? { background: DANGER_COLOR, color: 'var(--emp-color-danger-text, #fff)', borderColor: DANGER_COLOR } : undefined}
+          style={
+            isDanger ? { background: DANGER_COLOR, color: 'var(--emp-color-danger-text, #fff)', borderColor: DANGER_COLOR } : undefined
+          }
         >
           {isPending ? text('processing') : (options.confirmLabel ?? text('confirm'))}
         </button>

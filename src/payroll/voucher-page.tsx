@@ -17,7 +17,11 @@ export function VoucherPage() {
   const text = usePayrollText()
   const api = usePayrollApi()
   const [month, setMonth] = useState(() => currentMonth())
-  const query = useQuery({ queryKey: [...PAYROLL_KEY, 'voucher', month], queryFn: ({ signal }) => api.voucher(month, signal), enabled: month !== '' })
+  const query = useQuery({
+    queryKey: [...PAYROLL_KEY, 'voucher', month],
+    queryFn: ({ signal }) => api.voucher(month, signal),
+    enabled: month !== '',
+  })
   const voucher = query.data
 
   return (

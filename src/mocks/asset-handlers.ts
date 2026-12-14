@@ -37,7 +37,8 @@ export const assetHandlers = [
   http.get(ASSETS, ({ request }) => {
     const params = new URL(request.url).searchParams
     const keyword = (params.get('q') ?? '').trim().toLowerCase()
-    const matches = (name: 'category' | 'departmentId' | 'status', value: string) => (params.get(name) ?? '') === '' || params.get(name) === value
+    const matches = (name: 'category' | 'departmentId' | 'status', value: string) =>
+      (params.get(name) ?? '') === '' || params.get(name) === value
     const items = loadAssets()
       .assets.filter(
         (asset) =>

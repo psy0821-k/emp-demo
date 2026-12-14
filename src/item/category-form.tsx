@@ -63,9 +63,7 @@ export function CategoryForm({ category, parentId, parentChoices, isSaving, erro
       />
       {isNew && (
         <div className="emp-field">
-          <label htmlFor={parentFieldId}>
-            {text('categoryParent')}
-          </label>
+          <label htmlFor={parentFieldId}>{text('categoryParent')}</label>
           <select id={parentFieldId} value={parent} onChange={(event) => setParent(event.target.value)}>
             <option value="">{text('topLevel')}</option>
             {parentChoices.map((choice) => (

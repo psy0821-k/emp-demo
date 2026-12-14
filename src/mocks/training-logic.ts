@@ -77,7 +77,8 @@ export function enroll(state: TrainingState, hr: HrState, courseId: string, body
   if (course === undefined) return fail(404, '과정을 찾을 수 없습니다.')
   const employee = hr.employees.find((row) => row.id === field(body, 'employeeId', 64) && row.status === 'active')
   if (employee === undefined) return fail(400, '직원을 골라 주세요.')
-  if (course.enrollments.some((row) => row.employeeId === employee.id && row.status !== 'rejected')) return fail(409, '이미 신청한 직원입니다.')
+  if (course.enrollments.some((row) => row.employeeId === employee.id && row.status !== 'rejected'))
+    return fail(409, '이미 신청한 직원입니다.')
   if (takenSeats(course) >= course.capacity) return fail(409, '정원이 찼습니다.')
   const added: Enrollment = {
     id: `enroll-${state.nextId}`,
@@ -90,7 +91,13 @@ export function enroll(state: TrainingState, hr: HrState, courseId: string, body
 }
 
 /** 승인과 반려는 대기 중인 신청에, 수료는 교육일부터 확정한 신청에만 한다 */
-export function decideEnrollment(state: TrainingState, courseId: string, enrollmentId: string, action: EnrollmentAction, today: string): TrainingResult {
+export function decideEnrollment(
+  state: TrainingState,
+  courseId: string,
+  enrollmentId: string,
+  action: EnrollmentAction,
+  today: string,
+): TrainingResult {
   const course = state.courses.find((row) => row.id === courseId)
   const enrollment = course?.enrollments.find((row) => row.id === enrollmentId)
   if (course === undefined || enrollment === undefined) return fail(404, '신청을 찾을 수 없습니다.')

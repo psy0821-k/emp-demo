@@ -65,7 +65,9 @@ export function toApprovalValues(approval: Approval): ApprovalValues {
     title: approval.title,
     content: approval.content,
     approverIds: [ids[0] ?? '', ids[1] ?? '', ids[2] ?? ''],
-    ...(approval.leave === null ? {} : { leaveType: approval.leave.type, startDate: approval.leave.startDate, endDate: approval.leave.endDate }),
+    ...(approval.leave === null
+      ? {}
+      : { leaveType: approval.leave.type, startDate: approval.leave.startDate, endDate: approval.leave.endDate }),
     ...(approval.expense === null
       ? {}
       : {

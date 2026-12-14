@@ -12,11 +12,7 @@ interface ProtectedRouteProps {
 }
 
 /** 로그인하지 않은 사용자를 로그인 화면으로 보낸다. 페이지 권한 검사는 하지 않는다 */
-export function ProtectedRoute({
-  loginPath = '/login',
-  fallback = null,
-  errorFallback,
-}: ProtectedRouteProps) {
+export function ProtectedRoute({ loginPath = '/login', fallback = null, errorFallback }: ProtectedRouteProps) {
   const { status, restore } = useAuth()
   const location = useLocation()
   if (status === 'loading') return fallback

@@ -63,9 +63,7 @@ export function DepartmentForm({ department, parentId, parentChoices, isSaving, 
       />
       {isNew && (
         <div className="emp-field">
-          <label htmlFor={parentFieldId}>
-            {text('parentField')}
-          </label>
+          <label htmlFor={parentFieldId}>{text('parentField')}</label>
           <select id={parentFieldId} value={parent} onChange={(event) => setParent(event.target.value)}>
             <option value="">{text('topLevel')}</option>
             {parentChoices.map((choice) => (

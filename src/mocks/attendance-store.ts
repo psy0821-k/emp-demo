@@ -10,7 +10,12 @@ const STORAGE_KEY = 'emp-mock-attendance'
 function isState(raw: unknown): raw is AttendanceState {
   if (typeof raw !== 'object' || raw === null) return false
   const state = raw as Partial<AttendanceState>
-  return state.version === ATTENDANCE_STATE_VERSION && Array.isArray(state.records) && typeof state.settings === 'object' && typeof state.schedule === 'object'
+  return (
+    state.version === ATTENDANCE_STATE_VERSION &&
+    Array.isArray(state.records) &&
+    typeof state.settings === 'object' &&
+    typeof state.schedule === 'object'
+  )
 }
 
 /** 저장된 근태 데이터와 받아 둔 공휴일 */

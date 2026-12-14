@@ -40,7 +40,12 @@ export function StockCountPage() {
         <p>
           <label>
             {text('actualQuantity')}{' '}
-            <input inputMode="numeric" value={values.actualQuantity} maxLength={7} onChange={(event) => set('actualQuantity', event.target.value)} />
+            <input
+              inputMode="numeric"
+              value={values.actualQuantity}
+              maxLength={7}
+              onChange={(event) => set('actualQuantity', event.target.value)}
+            />
           </label>{' '}
           <output>{difference === undefined ? '' : `${text('difference')}: ${difference > 0 ? '+' : ''}${difference}`}</output>
         </p>

@@ -51,24 +51,24 @@ export function DocumentPage({ canEdit }: { canEdit: boolean }) {
       {list.data?.items.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
         <div className="emp-table-wrap">
-        <table>
-          <TableHead columns={COLUMNS} text={text} />
-          <tbody>
-            {list.data.items.map((item) => (
-              <tr key={item.id}>
-                <td>
-                  <button type="button" aria-pressed={item.id === selectedId} onClick={() => setSelectedId(item.id)}>
-                    {item.title}
-                  </button>
-                </td>
-                <td>{item.category}</td>
-                <td>{item.fileName}</td>
-                <td>v{item.latestVersion}</td>
-                <td>{item.updatedAt}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+          <table>
+            <TableHead columns={COLUMNS} text={text} />
+            <tbody>
+              {list.data.items.map((item) => (
+                <tr key={item.id}>
+                  <td>
+                    <button type="button" aria-pressed={item.id === selectedId} onClick={() => setSelectedId(item.id)}>
+                      {item.title}
+                    </button>
+                  </td>
+                  <td>{item.category}</td>
+                  <td>{item.fileName}</td>
+                  <td>v{item.latestVersion}</td>
+                  <td>{item.updatedAt}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
       {selected !== undefined && (
@@ -100,7 +100,8 @@ export function DocumentPage({ canEdit }: { canEdit: boolean }) {
         >
           <h3>{text('addTitle')}</h3>
           <label>
-            {text('title')} <input maxLength={100} value={info.title} onChange={(event) => setInfo({ ...info, title: event.target.value })} />
+            {text('title')}{' '}
+            <input maxLength={100} value={info.title} onChange={(event) => setInfo({ ...info, title: event.target.value })} />
           </label>
           <label>
             {text('category')}{' '}

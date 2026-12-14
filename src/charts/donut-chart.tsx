@@ -32,7 +32,12 @@ export function DonutChart({ label, slices, valueFormat, size = 240 }: DonutChar
 
   return (
     <div>
-      <svg role="img" aria-label={label} viewBox={`0 0 ${size} ${size}`} style={{ width: '100%', maxWidth: size, height: 'auto', display: 'block' }}>
+      <svg
+        role="img"
+        aria-label={label}
+        viewBox={`0 0 ${size} ${size}`}
+        style={{ width: '100%', maxWidth: size, height: 'auto', display: 'block' }}
+      >
         <g transform={`rotate(-90 ${size / 2} ${size / 2})`}>
           {prepared.slices.map((slice, index) => {
             const length = slice.ratio * circumference

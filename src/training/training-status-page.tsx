@@ -18,30 +18,30 @@ export function TrainingStatusPage() {
       {missing.data?.items.length === 0 && <p className="emp-empty">{text('noMissing')}</p>}
       {missing.data !== undefined && missing.data.items.length > 0 && (
         <div className="emp-table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">{text('employee')}</th>
-              <th scope="col">{text('missingCourses')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {missing.data.items.map((row) => (
-              <tr key={row.employeeId}>
-                <td>{row.employeeName}</td>
-                <td>
-                  <span className="emp-row-actions">
-                    {row.courseTitles.map((title) => (
-                      <StatusBadge key={title} tone="warn">
-                        {title}
-                      </StatusBadge>
-                    ))}
-                  </span>
-                </td>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{text('employee')}</th>
+                <th scope="col">{text('missingCourses')}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {missing.data.items.map((row) => (
+                <tr key={row.employeeId}>
+                  <td>{row.employeeName}</td>
+                  <td>
+                    <span className="emp-row-actions">
+                      {row.courseTitles.map((title) => (
+                        <StatusBadge key={title} tone="warn">
+                          {title}
+                        </StatusBadge>
+                      ))}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </section>

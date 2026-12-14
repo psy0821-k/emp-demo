@@ -14,8 +14,7 @@ export function onUserChange(session: AuthSession, handler: () => void): () => v
 
 /** 다른 탭의 로그인, 로그아웃을 반영하고, 화면으로 돌아올 때 로그인 상태를 다시 확인한다 */
 export function syncAuthSession(session: AuthSession): () => void {
-  const channel =
-    typeof BroadcastChannel === 'undefined' ? undefined : new BroadcastChannel(CHANNEL_NAME)
+  const channel = typeof BroadcastChannel === 'undefined' ? undefined : new BroadcastChannel(CHANNEL_NAME)
 
   // 사용자의 동작만 알린다. 받은 알림을 반영한 결과까지 알리면 탭끼리 끝없이 주고받을 수 있다
   const unsubscribe = session.onAction((action) => channel?.postMessage(action))

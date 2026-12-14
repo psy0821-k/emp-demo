@@ -63,7 +63,13 @@ export function ContractDetailPage({ canEdit }: { canEdit: boolean }) {
                 </label>{' '}
                 <label>
                   {text('newAmount')}{' '}
-                  <input type="number" min={0} placeholder={String(contract.amount)} value={amount} onChange={(event) => setAmount(event.target.value)} />
+                  <input
+                    type="number"
+                    min={0}
+                    placeholder={String(contract.amount)}
+                    value={amount}
+                    onChange={(event) => setAmount(event.target.value)}
+                  />
                 </label>{' '}
                 <button type="submit" disabled={action.isPending || endDate <= contract.endDate}>
                   {text('renew')}
@@ -84,7 +90,12 @@ export function ContractDetailPage({ canEdit }: { canEdit: boolean }) {
                 onSubmit={(values) => action.run(() => api.edit(id, values))}
               />
               <div className="emp-actions">
-                <button type="button" className="emp-button--danger" disabled={action.isPending} onClick={() => action.run(() => api.terminate(id))}>
+                <button
+                  type="button"
+                  className="emp-button--danger"
+                  disabled={action.isPending}
+                  onClick={() => action.run(() => api.terminate(id))}
+                >
                   {text('terminate')}
                 </button>
               </div>

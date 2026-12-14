@@ -42,25 +42,25 @@ export function ApprovalInboxPage() {
       {list.data?.items.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
         <div className="emp-table-wrap">
-        <table>
-          <TableHead columns={COLUMNS} text={text} />
-          <tbody>
-            {list.data.items.map((approval) => (
-              <tr key={approval.id}>
-                <td>{approval.number}</td>
-                <td>{text(FORM_KEYS[approval.form])}</td>
-                <td>
-                  <Link to={approvalDetailRoute(approval.id)}>{approval.title}</Link>
-                </td>
-                <td>{approval.requesterName}</td>
-                <td>{approval.createdAt}</td>
-                <td>
-                  <StatusBadge tone={STATUS_TONES[approval.status]}>{text(STATUS_KEYS[approval.status])}</StatusBadge>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+          <table>
+            <TableHead columns={COLUMNS} text={text} />
+            <tbody>
+              {list.data.items.map((approval) => (
+                <tr key={approval.id}>
+                  <td>{approval.number}</td>
+                  <td>{text(FORM_KEYS[approval.form])}</td>
+                  <td>
+                    <Link to={approvalDetailRoute(approval.id)}>{approval.title}</Link>
+                  </td>
+                  <td>{approval.requesterName}</td>
+                  <td>{approval.createdAt}</td>
+                  <td>
+                    <StatusBadge tone={STATUS_TONES[approval.status]}>{text(STATUS_KEYS[approval.status])}</StatusBadge>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </section>

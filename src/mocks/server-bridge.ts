@@ -45,9 +45,7 @@ async function forwardAndSync(request: Request, readUser: (body: unknown) => unk
 }
 
 export const serverBridgeHandlers = [
-  http.post(`${API_BASE_URL}/auth/login`, ({ request }) =>
-    forwardAndSync(request, (body) => (body as { user?: unknown }).user),
-  ),
+  http.post(`${API_BASE_URL}/auth/login`, ({ request }) => forwardAndSync(request, (body) => (body as { user?: unknown }).user)),
   http.get(`${API_BASE_URL}/auth/me`, ({ request }) => forwardAndSync(request, (body) => body)),
   http.post(`${API_BASE_URL}/auth/logout`, async ({ request }) => {
     await update(signOut)

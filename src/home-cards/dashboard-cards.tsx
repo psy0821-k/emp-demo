@@ -10,7 +10,18 @@ export const DASHBOARD_CARDS_PATH = '/dashboard/cards'
 const cardsSchema = z.object({
   items: z.array(
     z.object({
-      id: z.enum(['approvalTodo', 'todayAppointment', 'lowStock', 'brokenAsset', 'openRepair', 'overdueCheck', 'followUp', 'supplyWaiting', 'expiringContract', 'overdueFacility']),
+      id: z.enum([
+        'approvalTodo',
+        'todayAppointment',
+        'lowStock',
+        'brokenAsset',
+        'openRepair',
+        'overdueCheck',
+        'followUp',
+        'supplyWaiting',
+        'expiringContract',
+        'overdueFacility',
+      ]),
       count: z.number().int().nonnegative(),
       route: z.string(),
       // 앱 안의 주소만 연다

@@ -17,7 +17,11 @@ export function TeamAttendancePage({ canEdit }: { canEdit: boolean }) {
   const [month, setMonth] = useState(currentMonth)
   const [userId, setUserId] = useState('')
   const [editing, setEditing] = useState<AttendanceRecord | null>(null)
-  const team = useQuery({ queryKey: [...ATTENDANCE_KEY, 'team', month], queryFn: ({ signal }) => api.team(month, signal), enabled: month !== '' })
+  const team = useQuery({
+    queryKey: [...ATTENDANCE_KEY, 'team', month],
+    queryFn: ({ signal }) => api.team(month, signal),
+    enabled: month !== '',
+  })
   const selected = team.data?.items.find((item) => item.userId === userId)
 
   return (
@@ -32,25 +36,25 @@ export function TeamAttendancePage({ canEdit }: { canEdit: boolean }) {
       {team.isError && <p role="alert">{text('loadFailed')}</p>}
       {team.data !== undefined && (
         <div className="emp-table-wrap">
-        <table>
-          <TableHead columns={COLUMNS} text={text} />
-          <tbody>
-            {team.data.items.map((item) => (
-              <tr key={item.userId}>
-                <th scope="row">
-                  <button type="button" aria-pressed={item.userId === userId} onClick={() => setUserId(item.userId)}>
-                    {item.name}
-                  </button>
-                </th>
-                <td>{item.workDays}</td>
-                <td>{item.lateCount}</td>
-                <td>{item.earlyCount}</td>
-                <td>{formatMinutes(item.overtimeMinutes)}</td>
-                <td>{item.usedDays}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+          <table>
+            <TableHead columns={COLUMNS} text={text} />
+            <tbody>
+              {team.data.items.map((item) => (
+                <tr key={item.userId}>
+                  <th scope="row">
+                    <button type="button" aria-pressed={item.userId === userId} onClick={() => setUserId(item.userId)}>
+                      {item.name}
+                    </button>
+                  </th>
+                  <td>{item.workDays}</td>
+                  <td>{item.lateCount}</td>
+                  <td>{item.earlyCount}</td>
+                  <td>{formatMinutes(item.overtimeMinutes)}</td>
+                  <td>{item.usedDays}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
       {selected !== undefined && (

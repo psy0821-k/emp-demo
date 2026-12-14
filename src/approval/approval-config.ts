@@ -32,7 +32,12 @@ export function approvalDetailRoute(id: string): string {
 }
 
 /** 서버 경로. id를 주면 형식을 확인해 인코딩하고, 허용 형식이 아니면 요청을 만들지 않고 오류를 던진다 */
-export function approvalPath(connection: Pick<ApprovalConnection, 'paths'>, name: keyof typeof APPROVAL_PATHS, id?: string, tail?: string): string {
+export function approvalPath(
+  connection: Pick<ApprovalConnection, 'paths'>,
+  name: keyof typeof APPROVAL_PATHS,
+  id?: string,
+  tail?: string,
+): string {
   const root = (connection.paths?.[name] ?? APPROVAL_PATHS[name]).replace(/\/+$/, '')
   if (id === undefined) return root
   if (!isSafeId(id)) throw new Error('id 형식이 올바르지 않습니다.')

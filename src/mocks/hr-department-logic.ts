@@ -13,7 +13,8 @@ function nameError(name: string, label: string, max: number): string | undefined
   return undefined
 }
 
-const asRecord = (body: unknown): Record<string, unknown> => (typeof body === 'object' && body !== null ? (body as Record<string, unknown>) : {})
+const asRecord = (body: unknown): Record<string, unknown> =>
+  typeof body === 'object' && body !== null ? (body as Record<string, unknown>) : {}
 
 /** 부서와 그 아래 부서를 한 덩어리로 보고, 부서 목록을 트리 순서로 다시 펼친다 */
 function flatten(departments: readonly HrDepartment[], childrenOf: ReadonlyMap<string | null, string[]>): HrDepartment[] {
@@ -82,7 +83,8 @@ export function moveDepartment(state: HrState, id: string, body: unknown): HrRes
   if (parentId !== null && (typeof parentId !== 'string' || !isValidId(parentId))) return fail(400, '상위 부서를 확인해 주세요.')
   if (typeof index !== 'number' || !Number.isInteger(index) || index < 0) return fail(400, '이동할 위치를 확인해 주세요.')
   if (parentId !== null && !state.departments.some((item) => item.id === parentId)) return fail(400, '상위 부서를 찾을 수 없습니다.')
-  if (parentId !== null && collectDepartmentIds(state.departments, id).has(parentId)) return fail(409, '자기 자신이나 하위 부서 아래로는 옮길 수 없습니다.')
+  if (parentId !== null && collectDepartmentIds(state.departments, id).has(parentId))
+    return fail(409, '자기 자신이나 하위 부서 아래로는 옮길 수 없습니다.')
 
   const moved = state.departments.map((item) => (item.id === id ? { ...item, parentId } : item))
   const children = childrenMap(moved.filter((item) => item.id !== id))
@@ -123,7 +125,11 @@ export function addPosition(state: HrState, body: unknown): HrResult<HrPosition>
 
 /** 직원이 쓰는 직급, 직책인지(재직자 기준) */
 function isInUse(state: HrState, position: HrPosition): boolean {
-  return state.employees.some((employee) => employee.status === 'active' && (employee.positionId === position.id || (position.kind === 'rank' && employee.position === position.name)))
+  return state.employees.some(
+    (employee) =>
+      employee.status === 'active' &&
+      (employee.positionId === position.id || (position.kind === 'rank' && employee.position === position.name)),
+  )
 }
 
 /** 직급, 직책 수정. 이름, 사용 여부, 같은 종류 안의 위치(`order`, 0부터)를 바꾼다. 쓰고 있는 값은 폐지할 수 없다 */

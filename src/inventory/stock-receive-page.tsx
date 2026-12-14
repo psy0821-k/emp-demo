@@ -7,7 +7,17 @@ import { useInventoryText } from './inventory-text'
 import type { ReceiveValues } from './inventory-types'
 import { INVENTORY_KEY, useInventoryApi } from './use-inventory'
 
-const EMPTY: ReceiveValues = { itemId: '', lotNumber: '', manufactureDate: '', expiryDate: '', quantity: '', warehouseId: '', locationId: '', partnerId: '', reason: '' }
+const EMPTY: ReceiveValues = {
+  itemId: '',
+  lotNumber: '',
+  manufactureDate: '',
+  expiryDate: '',
+  quantity: '',
+  warehouseId: '',
+  locationId: '',
+  partnerId: '',
+  reason: '',
+}
 
 /**
  * 입고 등록. 입력은 화면에서 먼저 검사하지만(편의) 수량 계산과 최종 검증은 서버가 한다.
@@ -41,7 +51,8 @@ export function StockReceivePage() {
 
   const set = (key: keyof ReceiveValues, value: string) => setValues((current) => ({ ...current, [key]: value }))
   const activeWarehouses = (warehouses.data ?? []).filter((warehouse) => warehouse.active)
-  const locations = activeWarehouses.find((warehouse) => warehouse.id === values.warehouseId)?.locations.filter((location) => location.active) ?? []
+  const locations =
+    activeWarehouses.find((warehouse) => warehouse.id === values.warehouseId)?.locations.filter((location) => location.active) ?? []
   const loadFailed = items.isError || warehouses.isError
 
   const submit = () => {
@@ -86,7 +97,8 @@ export function StockReceivePage() {
             {text('lotNumber')} <input value={values.lotNumber} maxLength={30} onChange={(event) => set('lotNumber', event.target.value)} />
           </label>{' '}
           <label>
-            {text('manufactureDate')} <input type="date" value={values.manufactureDate} onChange={(event) => set('manufactureDate', event.target.value)} />
+            {text('manufactureDate')}{' '}
+            <input type="date" value={values.manufactureDate} onChange={(event) => set('manufactureDate', event.target.value)} />
           </label>{' '}
           <label>
             {text('expiryDate')} <input type="date" value={values.expiryDate} onChange={(event) => set('expiryDate', event.target.value)} />
@@ -94,7 +106,8 @@ export function StockReceivePage() {
         </p>
         <p>
           <label>
-            {text('quantity')} <input inputMode="numeric" value={values.quantity} maxLength={7} onChange={(event) => set('quantity', event.target.value)} />
+            {text('quantity')}{' '}
+            <input inputMode="numeric" value={values.quantity} maxLength={7} onChange={(event) => set('quantity', event.target.value)} />
           </label>
         </p>
         <p>
@@ -126,7 +139,8 @@ export function StockReceivePage() {
         </p>
         <p>
           <label>
-            {text('partnerOptional')} <input value={values.partnerId} maxLength={64} onChange={(event) => set('partnerId', event.target.value)} />
+            {text('partnerOptional')}{' '}
+            <input value={values.partnerId} maxLength={64} onChange={(event) => set('partnerId', event.target.value)} />
           </label>{' '}
           <label>
             {text('reason')} <input value={values.reason} maxLength={200} onChange={(event) => set('reason', event.target.value)} />

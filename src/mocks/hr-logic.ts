@@ -140,7 +140,14 @@ const isText = (value: unknown): value is string => typeof value === 'string'
 const isNullableText = (value: unknown): value is string | null => value === null || typeof value === 'string'
 
 function isDepartment(value: unknown): value is HrDepartment {
-  return isRecord(value) && isText(value['id']) && isValidId(value['id']) && isNullableText(value['parentId']) && isText(value['name']) && typeof value['active'] === 'boolean'
+  return (
+    isRecord(value) &&
+    isText(value['id']) &&
+    isValidId(value['id']) &&
+    isNullableText(value['parentId']) &&
+    isText(value['name']) &&
+    typeof value['active'] === 'boolean'
+  )
 }
 function isPosition(value: unknown): value is HrPosition {
   return (

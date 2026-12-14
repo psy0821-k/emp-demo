@@ -67,10 +67,12 @@ function SettingsForm({ initial, canEdit }: { initial: AttendanceSettings; canEd
           <div key={code} className="emp-field-row">
             <ShiftBadge shift={code} />
             <label>
-              {text('shiftStart')} <input type="time" value={values.shifts[code].start} onChange={(event) => setTime(code, 'start', event.target.value)} />
+              {text('shiftStart')}{' '}
+              <input type="time" value={values.shifts[code].start} onChange={(event) => setTime(code, 'start', event.target.value)} />
             </label>
             <label>
-              {text('shiftEnd')} <input type="time" value={values.shifts[code].end} onChange={(event) => setTime(code, 'end', event.target.value)} />
+              {text('shiftEnd')}{' '}
+              <input type="time" value={values.shifts[code].end} onChange={(event) => setTime(code, 'end', event.target.value)} />
             </label>
           </div>
         ))}
