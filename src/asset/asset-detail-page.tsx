@@ -1,4 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { AssetChangeHistory } from './asset-change-history'
@@ -7,6 +9,9 @@ import { AssetForm } from './asset-form'
 import { AssetLabel } from './asset-label'
 import { useAssetText } from './asset-text'
 import { ASSET_KEY, useAssetAction, useAssetApi, useAssetOptions } from './use-asset'
+
+/** 자산 상태의 색 */
+const STATUS_TONES = { active: 'ok', broken: 'danger', lost: 'warn', disposed: 'neutral' } as const
 
 /** 자산 상세: 수정(위치 옮기기 포함), 이동 기록, 라벨 인쇄, 폐기 */
 export function AssetDetailPage({ canEdit }: { canEdit: boolean }) {
@@ -21,17 +26,21 @@ export function AssetDetailPage({ canEdit }: { canEdit: boolean }) {
 
   return (
     <section aria-labelledby="asset-detail-title">
-      <p>
-        <Link to={ASSET_ROUTES.list}>{text('backToList')}</Link>
-      </p>
-      <h2 id="asset-detail-title">{asset === undefined ? text('pageTitle') : `${asset.number} ${asset.name}`}</h2>
+      <PageHeader titleId="asset-detail-title" title={asset === undefined ? text('pageTitle') : `${asset.number} ${asset.name}`}>
+        <Link to={ASSET_ROUTES.list} className="emp-button">
+          {text('backToList')}
+        </Link>
+      </PageHeader>
       {detail.isPending && <p role="status">{text('loading')}</p>}
       {(detail.isError || options.isError) && <p role="alert">{text('loadFailed')}</p>}
       <p role={action.message?.kind === 'error' ? 'alert' : 'status'}>{action.message?.text ?? ''}</p>
       {asset !== undefined && (
         <>
-          <p>
-            {text('status')}: {text(asset.status)} / {asset.departmentName} {asset.location}
+          <p className="emp-summary">
+            <StatusBadge tone={STATUS_TONES[asset.status]}>{text(asset.status)}</StatusBadge>
+            <span>
+              {asset.departmentName} {asset.location}
+            </span>
           </p>
           <AssetLabel asset={asset} />
           {canEdit && asset.status !== 'disposed' && options.data !== undefined && (
@@ -44,30 +53,30 @@ export function AssetDetailPage({ canEdit }: { canEdit: boolean }) {
                 disabled={action.isPending}
                 onSubmit={(values) => action.run(() => api.update(asset.id, values))}
               />
-              <p>
+              <div className="emp-actions">
                 {isConfirming ? (
-                  <>
-                    {text('confirmDispose')}{' '}
-                    <button type="button" disabled={action.isPending} onClick={() => action.run(() => api.dispose(asset.id))}>
+                  <span role="alertdialog" aria-label={text('dispose')}>
+                    {text('confirmDispose')}
+                    <button type="button" className="emp-button--danger" disabled={action.isPending} onClick={() => action.run(() => api.dispose(asset.id))}>
                       {text('dispose')}
-                    </button>{' '}
+                    </button>
                     <button type="button" onClick={() => setIsConfirming(false)}>
                       {text('cancel')}
                     </button>
-                  </>
+                  </span>
                 ) : (
-                  <button type="button" onClick={() => setIsConfirming(true)}>
+                  <button type="button" className="emp-button--danger" onClick={() => setIsConfirming(true)}>
                     {text('dispose')}
                   </button>
                 )}
-              </p>
+              </div>
             </>
           )}
           <h3>{text('moves')}</h3>
           {asset.moves.length === 0 ? (
-            <p>{text('noMoves')}</p>
+            <p className="emp-empty">{text('noMoves')}</p>
           ) : (
-            <ul>
+            <ul className="emp-row-list">
               {asset.moves.map((move, index) => (
                 <li key={index}>
                   {move.date}: {move.from} → {move.to}
