@@ -1,4 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { INVENTORY_ROUTES } from './inventory-config'
@@ -30,8 +32,9 @@ export function PurchaseOrderPage() {
 
   return (
     <section aria-labelledby="order-title">
-      <h2 id="order-title">{text('orderTitle')}</h2>
+      <PageHeader titleId="order-title" title={text('orderTitle')} />
       <form
+        className="emp-op-form emp-panel"
         noValidate
         onSubmit={(event) => {
           event.preventDefault()
@@ -41,7 +44,7 @@ export function PurchaseOrderPage() {
         <p>
           <label>
             {text('supplierName')} <input value={values.supplierName} maxLength={50} onChange={(event) => set('supplierName', event.target.value)} />
-          </label>{' '}
+          </label>
           <label>
             {text('item')}{' '}
             <select value={values.itemId} onChange={(event) => set('itemId', event.target.value)}>
@@ -52,10 +55,10 @@ export function PurchaseOrderPage() {
                 </option>
               ))}
             </select>
-          </label>{' '}
+          </label>
           <label>
             {text('quantity')} <input inputMode="numeric" value={values.quantity} maxLength={7} onChange={(event) => set('quantity', event.target.value)} />
-          </label>{' '}
+          </label>
           <button type="submit" disabled={create.isPending}>
             {text(create.isPending ? 'busy' : 'orderSubmit')}
           </button>
@@ -65,8 +68,9 @@ export function PurchaseOrderPage() {
       <p role={cancel.message?.kind === 'error' ? 'alert' : 'status'}>{cancel.message?.text ?? ''}</p>
       {orders.isPending && <p role="status">{text('loading')}</p>}
       {orders.isError && <p role="alert">{text('loadFailed')}</p>}
-      {orders.data?.items.length === 0 && <p>{text('empty')}</p>}
+      {orders.data?.items.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {orders.data !== undefined && orders.data.items.length > 0 && (
+        <div className="emp-table-wrap">
         <table>
           <thead>
             <tr>
@@ -87,14 +91,20 @@ export function PurchaseOrderPage() {
                 <td>
                   {order.itemName} ({order.itemCode})
                 </td>
-                <td>{order.quantity}</td>
-                <td>{order.receivedQuantity}</td>
-                <td>{order.status === 'open' ? remainingQuantity(order) : '-'}</td>
-                <td>{text(STATUS_KEYS[order.status])}</td>
+                <td className="emp-num">{order.quantity}</td>
+                <td className="emp-num">{order.receivedQuantity}</td>
+                <td className="emp-num">{order.status === 'open' ? remainingQuantity(order) : '-'}</td>
                 <td>
-                  {order.status === 'open' && <Link to={receiveLink(order)}>{text('receiveSubmit')}</Link>}{' '}
+                  <StatusBadge tone={order.status === 'open' ? 'info' : order.status === 'done' ? 'ok' : 'neutral'}>{text(STATUS_KEYS[order.status])}</StatusBadge>
+                </td>
+                <td>
+                  {order.status === 'open' && (
+                    <Link to={receiveLink(order)} className="emp-button">
+                      {text('receiveSubmit')}
+                    </Link>
+                  )}{' '}
                   {order.status === 'open' && order.receivedQuantity === 0 && (
-                    <button type="button" disabled={cancel.isPending} onClick={() => cancel.submit(undefined, () => api.cancelOrder(order.id))}>
+                    <button type="button" className="emp-button--danger" disabled={cancel.isPending} onClick={() => cancel.submit(undefined, () => api.cancelOrder(order.id))}>
                       {text('orderCancel')}
                     </button>
                   )}
@@ -103,6 +113,7 @@ export function PurchaseOrderPage() {
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </section>
   )
