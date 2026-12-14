@@ -827,3 +827,66 @@ dialog::backdrop {
   align-items: center;
   gap: 0.4rem var(--emp-space);
 }
+
+/* 눌러서 고른 상태 */
+.emp-main button[aria-pressed='true'],
+.emp-main button[aria-pressed='true']:hover:not(:disabled) {
+  color: var(--emp-color-primary-text);
+  background: var(--emp-color-text);
+  border-color: var(--emp-color-text);
+}
+
+/* 결재함, 지급 상태처럼 나눠 보는 칸 */
+.emp-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 0 var(--emp-space);
+}
+
+/* 결재 단계: 순서가 있는 진행이라 번호와 선으로 잇는다 */
+.emp-main ol.emp-steps {
+  margin: 0 0 var(--emp-space);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.emp-steps > li {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-left: 2.5rem;
+  counter-increment: step;
+}
+
+.emp-steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  font-weight: 800;
+  border: 2px solid var(--emp-section);
+  border-radius: 50%;
+}
+
+.emp-steps > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(50% + 0.9rem);
+  bottom: calc(-50% + 0.9rem);
+  left: 0.83rem;
+  width: 2px;
+  background: var(--emp-color-border);
+}
+
+/* 본문 글 */
+.emp-prose {
+  max-width: 44rem;
+  white-space: pre-wrap;
+}
