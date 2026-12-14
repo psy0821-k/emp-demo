@@ -59,7 +59,7 @@ export function EmployeeForm({ employee, onSaved, onCancel }: EmployeeFormProps)
   const { errors } = form.formState
 
   return (
-    <form onSubmit={submit} noValidate aria-label={text(employee === null ? 'newTitle' : 'editTitle')}>
+    <form className="emp-form emp-panel" onSubmit={submit} noValidate aria-label={text(employee === null ? 'newTitle' : 'editTitle')}>
       <FormAlert message={formMessage} />
       {hasError && <p role="alert">{text('optionsLoadFailed')}</p>}
       {employee !== null && (
@@ -87,10 +87,12 @@ export function EmployeeForm({ employee, onSaved, onCancel }: EmployeeFormProps)
         }
         return <TextField key={field.key} label={field.label} type={INPUT_TYPES[field.kind]} error={error} {...form.register(field.key)} />
       })}
-      <SubmitButton isPending={isSubmitting}>{text('save')}</SubmitButton>{' '}
-      <button type="button" onClick={onCancel}>
-        {text('cancel')}
-      </button>
+      <div className="emp-actions">
+        <SubmitButton isPending={isSubmitting}>{text('save')}</SubmitButton>
+        <button type="button" onClick={onCancel}>
+          {text('cancel')}
+        </button>
+      </div>
     </form>
   )
 }

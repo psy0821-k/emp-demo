@@ -1,6 +1,7 @@
 import { Link, useNavigate, useParams } from 'react-router'
 import { EMPLOYEE_ID_PARAM, employeeRoute } from './employee-config'
 import { EmployeeForm } from './employee-form'
+import { PageHeader } from '../page-layout/page-header'
 import { useEmployeeText } from './employee-text'
 import { useEmployee } from './use-employees'
 
@@ -10,7 +11,7 @@ export function EmployeeCreatePage() {
   const navigate = useNavigate()
   return (
     <section aria-labelledby="employee-form-title">
-      <h2 id="employee-form-title">{text('newTitle')}</h2>
+      <PageHeader titleId="employee-form-title" title={text('newTitle')} />
       <EmployeeForm
         employee={null}
         onSaved={(saved, { photoFailed }) => void navigate(employeeRoute('detail', saved.id), { state: { photoFailed } })}
@@ -32,7 +33,7 @@ export function EmployeeEditPage() {
 
   return (
     <section aria-labelledby="employee-form-title">
-      <h2 id="employee-form-title">{text('editTitle')}</h2>
+      <PageHeader titleId="employee-form-title" title={text('editTitle')} />
       {employee.isPending && <p role="status">{text('loading')}</p>}
       {employee.isError && (
         <div>
