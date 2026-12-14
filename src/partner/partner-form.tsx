@@ -52,7 +52,7 @@ export function PartnerForm({ partner, onSaved, onCancel }: PartnerFormProps) {
   const similarPartners = useSimilarPartners(form.watch('name') ?? '', partner?.id)
 
   return (
-    <form onSubmit={submit} noValidate aria-label={text(partner === null ? 'newTitle' : 'editTitle')}>
+    <form className="emp-form emp-panel" onSubmit={submit} noValidate aria-label={text(partner === null ? 'newTitle' : 'editTitle')}>
       <FormAlert message={formMessage} />
       {partner !== null && (
         <p>
@@ -104,10 +104,12 @@ export function PartnerForm({ partner, onSaved, onCancel }: PartnerFormProps) {
           </Fragment>
         )
       })}
-      <SubmitButton isPending={isSubmitting}>{text('save')}</SubmitButton>{' '}
-      <button type="button" onClick={onCancel}>
-        {text('cancel')}
-      </button>
+      <div className="emp-actions">
+        <SubmitButton isPending={isSubmitting}>{text('save')}</SubmitButton>
+        <button type="button" onClick={onCancel}>
+          {text('cancel')}
+        </button>
+      </div>
     </form>
   )
 }
