@@ -1,4 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { useState } from 'react'
 import type { PlanValues } from './maintenance-api'
 import { useMaintenanceText } from './maintenance-text'
@@ -21,9 +23,10 @@ export function CheckPage({ canEdit }: { canEdit: boolean }) {
 
   return (
     <section aria-labelledby="check-title">
-      <h2 id="check-title">{text('checkTitle')}</h2>
+      <PageHeader titleId="check-title" title={text('checkTitle')} />
       {canEdit && (
         <form
+          className="emp-op-form emp-flow emp-panel"
           onSubmit={(event) => {
             event.preventDefault()
             action.run(
@@ -66,16 +69,17 @@ export function CheckPage({ canEdit }: { canEdit: boolean }) {
       )}
       <p role={action.message?.kind === 'error' ? 'alert' : 'status'}>{action.message?.text ?? ''}</p>
       {canEdit && (
-        <p>
+        <div className="emp-toolbar">
           <label>
             {text('checkNote')} <input maxLength={200} value={note} onChange={(event) => setNote(event.target.value)} />
           </label>
-        </p>
+        </div>
       )}
       {list.isPending && <p role="status">{text('loading')}</p>}
       {(list.isError || options.isError) && <p role="alert">{text('loadFailed')}</p>}
-      {list.data?.items.length === 0 && <p>{text('noChecks')}</p>}
+      {list.data?.items.length === 0 && <p className="emp-empty">{text('noChecks')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
+        <div className="emp-table-wrap">
         <table>
           <thead>
             <tr>
@@ -97,14 +101,13 @@ export function CheckPage({ canEdit }: { canEdit: boolean }) {
                   <td>{plan.title}</td>
                   <td>{plan.intervalMonths}</td>
                   <td>
-                    {plan.nextDate}
-                    {plan.isOverdue && <strong> {text('overdue')}</strong>}
+                    {plan.nextDate}{' '}
+                    {plan.isOverdue && <StatusBadge tone="danger">{text('overdue')}</StatusBadge>}
                   </td>
                   <td>
                     {last === undefined ? '' : `${last.date} ${last.note}`}
                     {canEdit && (
-                      <>
-                        {' '}
+                      <span className="emp-row-actions">
                         <button
                           type="button"
                           disabled={action.isPending}
@@ -116,11 +119,11 @@ export function CheckPage({ canEdit }: { canEdit: boolean }) {
                           }
                         >
                           {text('checkDone')}
-                        </button>{' '}
-                        <button type="button" disabled={action.isPending} onClick={() => action.run(() => api.removePlan(plan.id))}>
+                        </button>
+                        <button type="button" className="emp-button--danger" disabled={action.isPending} onClick={() => action.run(() => api.removePlan(plan.id))}>
                           {text('remove')}
                         </button>
-                      </>
+                      </span>
                     )}
                   </td>
                 </tr>
@@ -128,6 +131,7 @@ export function CheckPage({ canEdit }: { canEdit: boolean }) {
             })}
           </tbody>
         </table>
+        </div>
       )}
     </section>
   )
