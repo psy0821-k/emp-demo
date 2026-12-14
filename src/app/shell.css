@@ -160,27 +160,75 @@
   border-left-color: var(--emp-section);
 }
 
-/* 영역 이름은 색 분류 탭처럼 보인다 */
+/* 영역 이름은 색 분류 탭 모양의 드롭다운 단추다 */
 .emp-menu-group {
-  margin-top: 1rem;
+  margin-top: 0.25rem;
 }
 
-.emp-menu-group > .emp-menu-name {
+.emp-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0 1.1rem;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.emp-menu-button:hover {
+  background: var(--emp-color-surface-sunken);
+}
+
+.emp-menu-button:focus-visible {
+  outline: 3px solid var(--emp-color-primary);
+  outline-offset: -3px;
+}
+
+/* 펼침 표시 */
+.emp-menu-button::after {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+}
+
+.emp-menu-button[aria-expanded='true']::after {
+  transform: rotate(45deg);
+}
+
+.emp-menu-button > .emp-menu-name {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0 1.1rem 0.25rem;
-  font-size: 0.8rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--emp-section);
 }
 
-.emp-menu-group > .emp-menu-name::before {
+.emp-menu-button > .emp-menu-name::before {
   content: '';
   width: 0.9rem;
   height: 0.55rem;
   border-radius: 2px 2px 0 0;
   background: var(--emp-section);
+}
+
+.emp-menu-group a {
+  padding-left: 2.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emp-menu-button::after {
+    transition: none;
+  }
 }
 
 .emp-menu-toggle {
