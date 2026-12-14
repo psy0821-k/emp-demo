@@ -57,7 +57,7 @@ export function ItemForm({ item, onSaved, onCancel }: ItemFormProps) {
   const { errors } = form.formState
 
   return (
-    <form onSubmit={submit} noValidate aria-label={text(item === null ? 'newTitle' : 'editTitle')}>
+    <form className="emp-form emp-panel" onSubmit={submit} noValidate aria-label={text(item === null ? 'newTitle' : 'editTitle')}>
       <FormAlert message={formMessage} />
       {hasError && <p role="alert">{text('optionsLoadFailed')}</p>}
       {item !== null && (
@@ -96,10 +96,12 @@ export function ItemForm({ item, onSaved, onCancel }: ItemFormProps) {
         return <TextField key={field.key} label={field.label} type="text" error={error} {...form.register(field.key)} />
       })}
       <ImageField item={item} draft={image} />
-      <SubmitButton isPending={isSubmitting}>{text('save')}</SubmitButton>{' '}
-      <button type="button" onClick={onCancel}>
-        {text('cancel')}
-      </button>
+      <div className="emp-actions">
+        <SubmitButton isPending={isSubmitting}>{text('save')}</SubmitButton>
+        <button type="button" onClick={onCancel}>
+          {text('cancel')}
+        </button>
+      </div>
     </form>
   )
 }

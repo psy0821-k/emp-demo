@@ -1,4 +1,5 @@
 import { Link, useNavigate, useParams } from 'react-router'
+import { PageHeader } from '../page-layout/page-header'
 import { ITEM_ID_PARAM, itemRoute } from './item-config'
 import { ItemForm } from './item-form'
 import { useItemText } from './item-text'
@@ -10,7 +11,7 @@ export function ItemCreatePage() {
   const navigate = useNavigate()
   return (
     <section aria-labelledby="item-form-title">
-      <h2 id="item-form-title">{text('newTitle')}</h2>
+      <PageHeader titleId="item-form-title" title={text('newTitle')} />
       <ItemForm item={null} onSaved={(saved, { imageFailed }) => void navigate(itemRoute('detail', saved.id), { state: { imageFailed } })} onCancel={() => void navigate(itemRoute('list'))} />
     </section>
   )
@@ -28,7 +29,7 @@ export function ItemEditPage() {
 
   return (
     <section aria-labelledby="item-form-title">
-      <h2 id="item-form-title">{text('editTitle')}</h2>
+      <PageHeader titleId="item-form-title" title={text('editTitle')} />
       {item.isPending && <p role="status">{text('loading')}</p>}
       {item.isError && (
         <div>
