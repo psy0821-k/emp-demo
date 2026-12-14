@@ -1,0 +1,8 @@
+# 비밀 값과 개발 산출물은 이미지에 넣지 않는다
+**/.env*
+.git
+.playwright-mcp
+node_modules
+dist
+server
+deploy/.env*
