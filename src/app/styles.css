@@ -517,3 +517,50 @@ dialog::backdrop {
   max-width: 100%;
   height: auto;
 }
+
+/* 왼쪽 보조 영역(트리 필터 등)과 본문 */
+.emp-split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--emp-space);
+}
+
+.emp-main .emp-split > .emp-split-side {
+  flex: 1 0 14rem;
+  max-width: 18rem;
+  margin: 0;
+}
+
+.emp-main .emp-split > .emp-split-body {
+  flex: 999 1 30rem;
+  min-width: 0;
+  margin: 0;
+}
+
+/* 입력 화면과 버튼 줄 */
+.emp-main .emp-form {
+  max-width: 40rem;
+}
+
+.emp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: var(--emp-space);
+}
+
+/* 목록 아래의 개수 선택과 페이지 이동 */
+.emp-list-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--emp-space);
+  margin-top: var(--emp-space);
+}
+
+.emp-list-footer .emp-pagination {
+  margin: 0;
+}

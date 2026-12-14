@@ -19,7 +19,7 @@ export function DepartmentFilterPanel({ departmentId, onSelect }: DepartmentFilt
   const selectedName = items.find((item) => item.id === departmentId)?.label
 
   return (
-    <aside aria-label={text('departmentFilterTitle')} style={{ flex: '0 0 220px', minWidth: 160 }}>
+    <aside aria-label={text('departmentFilterTitle')} className="emp-split-side emp-panel">
       <h3>{text('departmentFilterTitle')}</h3>
       {departmentId !== undefined && (
         <p>

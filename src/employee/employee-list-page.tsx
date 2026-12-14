@@ -1,4 +1,6 @@
 import { Link } from 'react-router'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { PageSizeSelect } from '../list/page-size-select'
 import { Pagination } from '../list/pagination'
 import { TotalCount } from '../list/total-count'
@@ -45,12 +47,18 @@ export function EmployeeListPage({ canEdit = false }: EmployeeListPageProps) {
 
   return (
     <section aria-labelledby="employee-list-title">
-      <h2 id="employee-list-title">{text('listTitle')}</h2>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'flex-start' }}>
+      <PageHeader titleId="employee-list-title" title={text('listTitle')}>
+        {canEdit && (
+          <Link to={employeeRoute('create')} className="emp-button emp-button--primary">
+            {text('add')}
+          </Link>
+        )}
+      </PageHeader>
+      <div className="emp-split">
         <DepartmentFilterPanel departmentId={departmentFilter.departmentId} onSelect={departmentFilter.select} />
-        <div style={{ flex: '1 1 480px', minWidth: 0 }}>
-          <EmployeeSearchForm />
-          <p>
+        <div className="emp-split-body">
+          <div className="emp-toolbar">
+            <EmployeeSearchForm />
             <label>
               {text('statusLabel')}{' '}
               <select value={status} onChange={(event) => setStatus(STATUS_FILTERS.find((filter) => filter === event.target.value) ?? 'active')}>
@@ -61,13 +69,7 @@ export function EmployeeListPage({ canEdit = false }: EmployeeListPageProps) {
                 ))}
               </select>
             </label>
-            {canEdit && (
-              <>
-                {' '}
-                <Link to={employeeRoute('create')}>{text('add')}</Link>
-              </>
-            )}
-          </p>
+          </div>
 
           <EmployeeExcel query={query} canEdit={canEdit} />
           <TotalCount totalCount={employees.totalCount} />
@@ -80,8 +82,9 @@ export function EmployeeListPage({ canEdit = false }: EmployeeListPageProps) {
               </button>
             </div>
           )}
-          {!employees.isError && employees.totalCount === 0 && <p>{text('empty')}</p>}
+          {!employees.isError && employees.totalCount === 0 && <p className="emp-empty">{text('empty')}</p>}
           {!employees.isError && employees.items.length > 0 && (
+            <div className="emp-table-wrap">
             <table aria-busy={employees.isPrevious} style={{ opacity: employees.isPrevious ? 0.5 : 1 }}>
               <thead>
                 <tr>
@@ -103,14 +106,19 @@ export function EmployeeListPage({ canEdit = false }: EmployeeListPageProps) {
                         {index === 0 ? <Link to={employeeRoute('detail', employee.id)}>{displayText(employee, field)}</Link> : displayText(employee, field)}
                       </td>
                     ))}
-                    <td>{text(statusTextKey(employee.status))}</td>
+                    <td>
+                      <StatusBadge tone={employee.status === 'active' ? 'ok' : 'neutral'}>{text(statusTextKey(employee.status))}</StatusBadge>
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
+            </div>
           )}
-          <PageSizeSelect size={employees.size} options={employees.sizeOptions} onSizeChange={employees.setSize} />
-          <Pagination page={employees.page} totalPages={employees.totalPages} onPageChange={employees.setPage} />
+          <div className="emp-list-footer">
+            <PageSizeSelect size={employees.size} options={employees.sizeOptions} onSizeChange={employees.setSize} />
+            <Pagination page={employees.page} totalPages={employees.totalPages} onPageChange={employees.setPage} />
+          </div>
         </div>
       </div>
     </section>
