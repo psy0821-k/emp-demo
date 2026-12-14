@@ -17,6 +17,7 @@ export function PostForm({ heading, initial, disabled, onSubmit }: PostFormProps
 
   return (
     <form
+      className="emp-op-form emp-panel"
       onSubmit={(event) => {
         event.preventDefault()
         onSubmit(values, () => setValues(initial))
