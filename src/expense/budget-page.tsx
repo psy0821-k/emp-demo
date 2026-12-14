@@ -1,4 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { useState } from 'react'
 import { useExpenseText } from './expense-text'
 import { EXPENSE_KEY, useExpenseAction, useExpenseApi } from './use-expense'
@@ -16,20 +18,21 @@ export function BudgetPage({ canEdit }: { canEdit: boolean }) {
 
   return (
     <section aria-labelledby="budget-title">
-      <h2 id="budget-title">{text('budgetTitle')}</h2>
-      <p>
+      <PageHeader titleId="budget-title" title={text('budgetTitle')} />
+      <div className="emp-toolbar">
         <button type="button" onClick={() => setYear(year - 1)}>
           {text('prevYear')}
-        </button>{' '}
-        {year}{' '}
+        </button>
+        <strong>{year}</strong>
         <button type="button" onClick={() => setYear(year + 1)}>
           {text('nextYear')}
         </button>
-      </p>
+      </div>
       <p role={action.message?.kind === 'error' ? 'alert' : 'status'}>{action.message?.text ?? ''}</p>
       {budgets.isPending && <p role="status">{text('loading')}</p>}
       {budgets.isError && <p role="alert">{text('loadFailed')}</p>}
       {budgets.data !== undefined && (
+        <div className="emp-table-wrap">
         <table>
           <thead>
             <tr>
@@ -45,11 +48,10 @@ export function BudgetPage({ canEdit }: { canEdit: boolean }) {
             {budgets.data.map((row) => (
               <tr key={row.category}>
                 <th scope="row">{row.category}</th>
-                <td>{formatAmount(row.budget)}</td>
-                <td>{formatAmount(row.used)}</td>
-                <td>
-                  {formatAmount(row.remaining)}
-                  {row.remaining < 0 && <strong> {text('over')}</strong>}
+                <td className="emp-num">{formatAmount(row.budget)}</td>
+                <td className="emp-num">{formatAmount(row.used)}</td>
+                <td className="emp-num">
+                  {formatAmount(row.remaining)} {row.remaining < 0 && <StatusBadge tone="danger">{text('over')}</StatusBadge>}
                 </td>
                 {canEdit && (
                   <td>
@@ -66,6 +68,7 @@ export function BudgetPage({ canEdit }: { canEdit: boolean }) {
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </section>
   )
