@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
+import { PageHeader } from '../page-layout/page-header'
 import { CERTIFICATE_TYPES, createCertificateApi } from './certificate-api'
 import type { CertificateRequest } from './certificate-api'
 import { useCertificateConnection } from './certificate-context'
@@ -35,8 +36,9 @@ export function CertificatePage() {
 
   return (
     <section aria-labelledby="certificate-title">
-      <h2 id="certificate-title">{text('pageTitle')}</h2>
+      <PageHeader titleId="certificate-title" title={text('pageTitle')} />
       <form
+        className="emp-toolbar"
         noValidate
         onSubmit={(event) => {
           event.preventDefault()
@@ -46,7 +48,6 @@ export function CertificatePage() {
           if (isComplete) issue.mutate(request)
         }}
       >
-        <p>
           <label>
             {text('type')}{' '}
             <select value={request.type} onChange={(event) => change({ type: CERTIFICATE_TYPES.find((type) => type === event.target.value) ?? 'employment' })}>
@@ -56,7 +57,7 @@ export function CertificatePage() {
                 </option>
               ))}
             </select>
-          </label>{' '}
+          </label>
           <label>
             {text('name')}{' '}
             <select value={request.employeeId} onChange={(event) => change({ employeeId: event.target.value })}>
@@ -67,20 +68,20 @@ export function CertificatePage() {
                 </option>
               ))}
             </select>
-          </label>{' '}
+          </label>
           <label>
             {text('purpose')} <input maxLength={100} value={request.purpose} onChange={(event) => change({ purpose: event.target.value })} />
-          </label>{' '}
+          </label>
           <button type="submit" disabled={issue.isPending}>
             {text('issue')}
           </button>
-        </p>
         <p role="alert">{error}</p>
       </form>
       {list.isPending && <p role="status">{text('loading')}</p>}
       {(list.isError || employees.isError) && <p role="alert">{text('loadFailed')}</p>}
-      {list.data?.items.length === 0 && <p>{text('empty')}</p>}
+      {list.data?.items.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
+        <div className="emp-table-wrap">
         <table>
           <thead>
             <tr>
@@ -107,6 +108,7 @@ export function CertificatePage() {
             ))}
           </tbody>
         </table>
+        </div>
       )}
       {selected !== undefined && <CertificateSheet certificate={selected} />}
     </section>
