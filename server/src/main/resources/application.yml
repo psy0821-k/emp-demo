@@ -25,6 +25,9 @@ app:
   outbox-dir: ${APP_OUTBOX_DIR:outbox}
   # 공휴일 공개 API. 비우면 공휴일 없이 동작한다
   holiday-api-url: ${APP_HOLIDAY_API_URL:https://date.nager.at/api/v3/PublicHolidays}
+  # 공공데이터포털 특일 정보 API 인증키. 있으면 위 API 대신 쓴다
+  holiday-api-key: ${APP_HOLIDAY_API_KEY:}
+  holiday-special-day-url: https://apis.data.go.kr/B090041/openapi/service/SpcdeInfoService/getRestDeInfo
   # 증명서에 찍는 회사 이름
   company-name: ${APP_COMPANY_NAME:(주)예시회사}
   # true면 직원이 없을 때 시연용 직원을 넣는다

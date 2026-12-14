@@ -151,12 +151,13 @@ public class TrainingService {
         }
     }
 
-    /** 정원을 넘기지 않게 과정을 잠그고 읽는다 */
+    /** 정원을 넘기지 않게 과정을 먼저 잠근 뒤 읽는다. 읽고 나서 잠그면 앞 요청의 신청이 빠진다 */
     private Course lockCourse(String id, String notFoundMessage) {
-        return Inputs.id(id)
-                .flatMap(courseId -> read("select * from training_course where id = " + courseId + " for update").stream()
-                        .findFirst())
+        Long courseId = Inputs.id(id)
+                .flatMap(key -> jdbc.sql("select id from training_course where id = ? for update").param(key)
+                        .query(Long.class).optional())
                 .orElseThrow(() -> ApiException.notFound(notFoundMessage));
+        return read("select * from training_course where id = " + courseId).getFirst();
     }
 
     /** 자리를 차지한 인원은 확정과 수료를 센다. sql에는 상수와 숫자 id만 넣는다 */

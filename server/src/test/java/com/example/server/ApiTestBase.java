@@ -36,6 +36,7 @@ abstract class ApiTestBase {
         registry.add("app.outbox-dir", () -> "build/outbox");
         // 테스트는 밖으로 요청하지 않는다
         registry.add("app.holiday-api-url", () -> "");
+        registry.add("app.holiday-api-key", () -> "");
     }
 
     @Autowired
