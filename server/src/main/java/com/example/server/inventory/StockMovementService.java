@@ -7,7 +7,6 @@ import com.example.server.item.ItemRepository;
 import com.example.server.partner.Partner;
 import com.example.server.partner.PartnerRepository;
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.Map;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
@@ -53,10 +52,10 @@ public class StockMovementService {
             throw ApiException.badRequest("제조번호를 확인해 주세요.");
         }
         int quantity = quantity(body, "quantity", 1, "수량을 확인해 주세요.");
-        LocalDate expiryDate = date(Inputs.text(body, "expiryDate"))
+        LocalDate expiryDate = Inputs.date(Inputs.text(body, "expiryDate"))
                 .orElseThrow(() -> ApiException.badRequest("유효기간을 확인해 주세요."));
         String manufactureDate = Inputs.text(body, "manufactureDate");
-        if (!manufactureDate.isEmpty() && date(manufactureDate).filter(expiryDate::isAfter).isEmpty()) {
+        if (!manufactureDate.isEmpty() && Inputs.date(manufactureDate).filter(expiryDate::isAfter).isEmpty()) {
             throw ApiException.badRequest("제조일자를 확인해 주세요. 유효기간은 제조일자보다 늦어야 합니다.");
         }
         StorageLocation location = activeLocation(body);
@@ -184,16 +183,5 @@ public class StockMovementService {
 
     private static String reason(Map<String, Object> body) {
         return Inputs.limit(Inputs.text(body, "reason"), REASON_MAX_LENGTH);
-    }
-
-    private static Optional<LocalDate> date(String value) {
-        if (!value.matches("\\d{4}-\\d{2}-\\d{2}")) {
-            return Optional.empty();
-        }
-        try {
-            return Optional.of(LocalDate.parse(value));
-        } catch (DateTimeParseException error) {
-            return Optional.empty();
-        }
     }
 }
