@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { Link, useParams } from 'react-router'
 import { ActiveAction } from './active-action'
 import { ITEM_ID_PARAM, itemRoute } from './item-config'
@@ -27,7 +29,16 @@ export function ItemDetailPage({ canEdit = false }: ItemDetailPageProps) {
 
   return (
     <section aria-labelledby="item-detail-title">
-      <h2 id="item-detail-title">{text('detailTitle')}</h2>
+      <PageHeader titleId="item-detail-title" title={text('detailTitle')}>
+        <Link to={itemRoute('list')} className="emp-button">
+          {text('backToList')}
+        </Link>
+        {canEdit && item.isSuccess && item.data.active && (
+          <Link to={itemRoute('edit', item.data.id)} className="emp-button emp-button--primary">
+            {text('edit')}
+          </Link>
+        )}
+      </PageHeader>
       {item.isPending && <p role="status">{text('loading')}</p>}
       {item.isError && (
         <div>
@@ -39,6 +50,7 @@ export function ItemDetailPage({ canEdit = false }: ItemDetailPageProps) {
       )}
       {item.isSuccess && (
         <>
+          <div className="emp-panel">
           <ItemImage item={item.data} canEdit={canEdit} />
           <dl>
             <dt>{text('itemCode')}</dt>
@@ -50,26 +62,21 @@ export function ItemDetailPage({ canEdit = false }: ItemDetailPageProps) {
               </div>
             ))}
             <dt>{text('status')}</dt>
-            <dd>{text(item.data.active ? 'activeInUse' : 'activeClosed')}</dd>
+            <dd>
+              <StatusBadge tone={item.data.active ? 'ok' : 'neutral'}>{text(item.data.active ? 'activeInUse' : 'activeClosed')}</StatusBadge>
+            </dd>
           </dl>
+          </div>
           {canEdit && (
-            <p>
-              {item.data.active && (
-                <>
-                  <Link to={itemRoute('edit', item.data.id)}>{text('edit')}</Link>{' '}
-                </>
-              )}
+            <div className="emp-actions">
               <ActiveAction item={item.data} onDone={setNotice} />
-            </p>
+            </div>
           )}
           <p role="status">{notice}</p>
           <ItemPartnerPrices item={item.data} canEdit={canEdit} />
           <ItemHistory itemId={item.data.id} />
         </>
       )}
-      <p>
-        <Link to={itemRoute('list')}>{text('backToList')}</Link>
-      </p>
     </section>
   )
 }
