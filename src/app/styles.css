@@ -1,4 +1,5 @@
 @import './colors.css';
+@import './shell.css';
 
 :root {
   --emp-space: 0.75rem;

@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useLocation } from 'react-router'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { AdminHeader } from '../admin/admin-header'
 import { AdminLayout } from '../admin/admin-layout'
 import { SidebarMenu } from '../admin/sidebar-menu'
@@ -6,6 +6,7 @@ import type { AppMenuItem } from './app-feature'
 import { toMenuItems } from './app-menu-items'
 import { APP_FEATURES } from './features'
 import { HeaderActions } from './header-actions'
+import { findSectionId, toSectionMenu } from './menu-sections'
 import { useMenuFilter } from './use-menu-filter'
 
 const HOME_MENU: AppMenuItem = { path: '/', label: '홈' }
@@ -16,10 +17,20 @@ const MENU = [HOME_MENU, ...APP_FEATURES.flatMap((feature) => feature.menu ?? []
 export function AppShell() {
   const { pathname } = useLocation()
   const canShow = useMenuFilter()
-  const items = toMenuItems(MENU.filter(({ path }) => canShow(path)))
+  const items = toSectionMenu(toMenuItems(MENU.filter(({ path }) => canShow(path))))
   return (
     <AdminLayout
-      header={<AdminHeader title="관리자" actions={<HeaderActions />} />}
+      header={
+        <AdminHeader
+          title={
+            <Link to="/" className="emp-brand">
+              <strong>demo</strong>
+              <span>병원 운영</span>
+            </Link>
+          }
+          actions={<HeaderActions />}
+        />
+      }
       sidebar={
         <SidebarMenu
           items={items}
@@ -33,7 +44,7 @@ export function AppShell() {
       }
     >
       {/* 기능 화면의 기본 모양(버튼, 입력, 표)은 .emp-main 안에서 적용된다 */}
-      <div className="emp-main emp-main--nested">
+      <div className="emp-main" data-section={findSectionId(pathname)}>
         <Outlet />
       </div>
     </AdminLayout>

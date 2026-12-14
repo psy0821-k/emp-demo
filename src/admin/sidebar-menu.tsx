@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { useAdminText } from './admin-text'
 import type { MenuItem } from './admin-types'
 import { isSafeHref } from './menu-href'
@@ -17,9 +17,6 @@ interface SidebarMenuProps {
   label?: string | undefined
 }
 
-const LIST_STYLE: CSSProperties = { margin: 0, padding: 0, listStyle: 'none' }
-const NESTED_STYLE: CSSProperties = { ...LIST_STYLE, paddingLeft: 16 }
-
 /** 사이드바 메뉴. 안전하지 않은 주소와 주소가 없는 항목은 링크 없는 글자로 그리고, 하위 메뉴는 항상 펼쳐 보인다 */
 export function SidebarMenu({ items, currentPath, isVisible, renderLink, label }: SidebarMenuProps) {
   const text = useAdminText()
@@ -29,7 +26,7 @@ export function SidebarMenu({ items, currentPath, isVisible, renderLink, label }
   const renderItem = (item: MenuItem): ReactNode => {
     const isActive = item.id === activeId
     const linkable = item.href !== undefined && isSafeHref(item.href)
-    const name = <span style={{ fontWeight: isActive || containsMenuId(item, activeId) ? 700 : 400 }}>{item.label}</span>
+    const name = <span className={isActive || containsMenuId(item, activeId) ? 'emp-menu-name emp-menu-name--active' : 'emp-menu-name'}>{item.label}</span>
     let content: ReactNode = name
     if (linkable) {
       content = renderLink ? (
@@ -41,16 +38,17 @@ export function SidebarMenu({ items, currentPath, isVisible, renderLink, label }
       )
     }
     return (
-      <li key={item.id}>
+      // 하위가 있는 항목은 영역 이름이며, id로 영역 색을 고른다
+      <li key={item.id} {...(item.children === undefined ? {} : { className: 'emp-menu-group', 'data-section': item.id })}>
         {content}
-        {item.children !== undefined && <ul style={NESTED_STYLE}>{item.children.map(renderItem)}</ul>}
+        {item.children !== undefined && <ul>{item.children.map(renderItem)}</ul>}
       </li>
     )
   }
 
   return (
     <nav aria-label={label ?? text('menuLabel')}>
-      <ul style={LIST_STYLE}>{visible.map(renderItem)}</ul>
+      <ul>{visible.map(renderItem)}</ul>
     </nav>
   )
 }
