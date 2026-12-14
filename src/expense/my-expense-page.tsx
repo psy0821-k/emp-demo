@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
 import { useState } from 'react'
 import { ExpenseTable } from './expense-table'
 import { useExpenseText } from './expense-text'
@@ -18,18 +19,18 @@ export function MyExpensePage() {
 
   return (
     <section aria-labelledby="my-expense-title">
-      <h2 id="my-expense-title">{text('myTitle')}</h2>
+      <PageHeader titleId="my-expense-title" title={text('myTitle')} />
       <p>{text('howToClaim')}</p>
-      <p>
+      <div className="emp-toolbar">
         <label>
           {text('month')} <input type="month" value={month} onChange={(event) => setMonth(event.target.value)} />
         </label>
-      </p>
+      </div>
       {mine.isPending && <p role="status">{text('loading')}</p>}
       {mine.isError && <p role="alert">{text('loadFailed')}</p>}
       {mine.data !== undefined && (
         <>
-          <p>
+          <p className="emp-panel">
             {text('total')} <strong>{formatAmount(mine.data.totalAmount)}</strong>
           </p>
           <ExpenseTable items={mine.data.items} />

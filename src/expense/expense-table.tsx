@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { StatusBadge } from '../page-layout/status-badge'
 import type { Expense } from './expense-api'
 import { useExpenseText } from './expense-text'
 import { formatAmount } from '../region/format-region'
@@ -14,8 +15,9 @@ interface ExpenseTableProps {
 /** 경비 표. 내 경비와 지급 처리가 함께 쓴다 */
 export function ExpenseTable({ items, showRequester = false, action }: ExpenseTableProps) {
   const text = useExpenseText()
-  if (items.length === 0) return <p>{text('empty')}</p>
+  if (items.length === 0) return <p className="emp-empty">{text('empty')}</p>
   return (
+    <div className="emp-table-wrap">
     <table>
       <thead>
         <tr>
@@ -38,7 +40,7 @@ export function ExpenseTable({ items, showRequester = false, action }: ExpenseTa
               {expense.number} {expense.title}
             </td>
             <td>{expense.category}</td>
-            <td>{formatAmount(expense.amount)}</td>
+            <td className="emp-num">{formatAmount(expense.amount)}</td>
             <td>
               {expense.receipt === undefined ? (
                 '-'
@@ -48,11 +50,14 @@ export function ExpenseTable({ items, showRequester = false, action }: ExpenseTa
                 </a>
               )}
             </td>
-            <td>{expense.paidAt === null ? text('waiting') : `${text('paid')} (${expense.paidAt})`}</td>
+            <td>
+              <StatusBadge tone={expense.paidAt === null ? 'warn' : 'ok'}>{expense.paidAt === null ? text('waiting') : `${text('paid')} (${expense.paidAt})`}</StatusBadge>
+            </td>
             {action !== undefined && <td>{action(expense)}</td>}
           </tr>
         ))}
       </tbody>
     </table>
+    </div>
   )
 }
