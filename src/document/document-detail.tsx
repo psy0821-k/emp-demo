@@ -22,9 +22,9 @@ export function DocumentDetail({ document, canEdit, disabled, onDownload, onEdit
   const [formKey, setFormKey] = useState(0)
 
   return (
-    <div>
+    <div className="emp-panel">
       <h3>{document.title}</h3>
-      <ul>
+      <ul className="emp-row-list">
         {[...document.versions].reverse().map((version) => (
           <li key={version.version}>
             v{version.version} {version.fileName} ({version.uploaderName}, {version.uploadedAt}) {version.note}{' '}
@@ -37,6 +37,7 @@ export function DocumentDetail({ document, canEdit, disabled, onDownload, onEdit
       {canEdit && (
         <>
           <form
+            className="emp-op-form emp-flow"
             onSubmit={(event) => {
               event.preventDefault()
               onEdit(info)
@@ -44,16 +45,17 @@ export function DocumentDetail({ document, canEdit, disabled, onDownload, onEdit
           >
             <label>
               {text('title')} <input maxLength={100} value={info.title} onChange={(event) => setInfo({ ...info, title: event.target.value })} />
-            </label>{' '}
+            </label>
             <label>
               {text('category')}{' '}
               <input maxLength={40} value={info.category} onChange={(event) => setInfo({ ...info, category: event.target.value })} />
-            </label>{' '}
+            </label>
             <button type="submit" disabled={disabled || info.title.trim() === ''}>
               {text('saveInfo')}
             </button>
           </form>
           <form
+            className="emp-op-form emp-flow"
             key={formKey}
             onSubmit={(event) => {
               event.preventDefault()
@@ -68,7 +70,7 @@ export function DocumentDetail({ document, canEdit, disabled, onDownload, onEdit
             <FilePicker onPick={setFile} />{' '}
             <label>
               {text('note')} <input maxLength={200} value={note} onChange={(event) => setNote(event.target.value)} />
-            </label>{' '}
+            </label>
             <button type="submit" disabled={disabled || file === null}>
               {text('uploadVersion')}
             </button>

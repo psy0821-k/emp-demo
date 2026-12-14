@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
 import { useMemo, useState } from 'react'
 import { createDocumentApi } from './document-api'
 import type { UploadValues } from './document-api'
@@ -37,15 +38,18 @@ export function DocumentPage({ canEdit }: { canEdit: boolean }) {
 
   return (
     <section aria-labelledby="document-title">
-      <h2 id="document-title">{text('pageTitle')}</h2>
-      <label>
-        {text('search')} <input type="search" value={keyword} onChange={(event) => setKeyword(event.target.value)} />
-      </label>
+      <PageHeader titleId="document-title" title={text('pageTitle')} />
+      <div className="emp-toolbar">
+        <label>
+          {text('search')} <input type="search" value={keyword} onChange={(event) => setKeyword(event.target.value)} />
+        </label>
+      </div>
       {action.isError && <p role="alert">{text('actionFailed')}</p>}
       {list.isError && <p role="alert">{text('loadFailed')}</p>}
       {list.isPending && <p role="status">{text('loading')}</p>}
-      {list.data?.items.length === 0 && <p>{text('empty')}</p>}
+      {list.data?.items.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
+        <div className="emp-table-wrap">
         <table>
           <thead>
             <tr>
@@ -72,6 +76,7 @@ export function DocumentPage({ canEdit }: { canEdit: boolean }) {
             ))}
           </tbody>
         </table>
+        </div>
       )}
       {selected !== undefined && (
         <DocumentDetail
@@ -86,6 +91,7 @@ export function DocumentPage({ canEdit }: { canEdit: boolean }) {
       )}
       {canEdit && (
         <form
+          className="emp-op-form emp-flow emp-panel"
           key={formKey}
           onSubmit={(event) => {
             event.preventDefault()
@@ -102,11 +108,11 @@ export function DocumentPage({ canEdit }: { canEdit: boolean }) {
           <h3>{text('addTitle')}</h3>
           <label>
             {text('title')} <input maxLength={100} value={info.title} onChange={(event) => setInfo({ ...info, title: event.target.value })} />
-          </label>{' '}
+          </label>
           <label>
             {text('category')}{' '}
             <input maxLength={40} value={info.category} onChange={(event) => setInfo({ ...info, category: event.target.value })} />
-          </label>{' '}
+          </label>
           <FilePicker onPick={setFile} />{' '}
           <button type="submit" disabled={action.isPending || file === null || info.title.trim() === ''}>
             {text('upload')}
