@@ -1,4 +1,5 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
 import { useState } from 'react'
 import { z } from 'zod'
 import { formatHistoryTime } from '../history/history-format'
@@ -47,22 +48,23 @@ export function AuditLogPage() {
 
   return (
     <section aria-labelledby="audit-log-title">
-      <h2 id="audit-log-title">{text('pageTitle')}</h2>
-      <p>
+      <PageHeader titleId="audit-log-title" title={text('pageTitle')} />
+      <div className="emp-toolbar">
         <label>
           {text('actor')} <input type="search" maxLength={50} value={filter.actor} onChange={(event) => change({ actor: event.target.value })} />
-        </label>{' '}
+        </label>
         <label>
           {text('from')} <input type="date" value={filter.from} onChange={(event) => change({ from: event.target.value })} />
-        </label>{' '}
+        </label>
         <label>
           {text('to')} <input type="date" value={filter.to} onChange={(event) => change({ to: event.target.value })} />
         </label>
-      </p>
+      </div>
       {logs.isPending && <p role="status">{text('loading')}</p>}
       {logs.isError && <p role="alert">{text('loadFailed')}</p>}
-      {logs.data?.totalCount === 0 && <p>{text('empty')}</p>}
+      {logs.data?.totalCount === 0 && <p className="emp-empty">{text('empty')}</p>}
       {logs.data !== undefined && logs.data.items.length > 0 && (
+        <div className="emp-table-wrap">
         <table aria-busy={logs.isPlaceholderData}>
           <thead>
             <tr>
@@ -84,6 +86,7 @@ export function AuditLogPage() {
             ))}
           </tbody>
         </table>
+        </div>
       )}
       {totalPages > 1 && <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />}
     </section>
