@@ -30,11 +30,11 @@ export function FormField({
   const id = useId()
   const errorId = `${id}-error`
   return (
-    <div style={{ marginBottom: 12 }}>
-      <label htmlFor={id} style={{ display: 'block', fontWeight: 700 }}>
+    <div className="emp-field">
+      <label htmlFor={id}>
         {label}
       </label>
-      <div style={{ display: 'flex', gap: 8 }}>
+      <div className="emp-field-control">
         <input
           id={id}
           name={name}
@@ -45,12 +45,11 @@ export function FormField({
           aria-invalid={error === undefined ? undefined : true}
           aria-describedby={error === undefined ? undefined : errorId}
           onChange={(event: ChangeEvent<HTMLInputElement>) => onChange(event.target.value)}
-          style={{ flex: 1, minWidth: 0 }}
         />
         {suffix}
       </div>
       {error !== undefined && (
-        <p id={errorId} style={{ margin: '4px 0 0', color: 'var(--emp-color-danger, #b00020)' }}>
+        <p id={errorId} className="emp-field-error">
           {error}
         </p>
       )}

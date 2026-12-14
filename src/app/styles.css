@@ -570,3 +570,34 @@ dialog::backdrop {
 .emp-list-footer .emp-pagination {
   margin: 0;
 }
+
+/* 체크박스 목록, 표 안의 버튼 묶음, 입력 묶음 */
+.emp-check-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: 0.35rem var(--emp-space);
+  max-height: 16rem;
+  overflow-y: auto;
+}
+
+.emp-row-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-left: 0.6rem;
+}
+
+.emp-field-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--emp-space) calc(var(--emp-space) * 1.5);
+  margin: var(--emp-space) 0;
+}
+
+.emp-main button.emp-button--primary,
+.emp-main button.emp-button--primary:hover:not(:disabled) {
+  color: var(--emp-color-primary-text);
+  background: var(--emp-color-primary);
+  border-color: var(--emp-color-primary);
+}

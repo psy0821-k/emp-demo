@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 import { toFormErrors } from '../ops-form/form-errors'
+import { PageHeader } from '../page-layout/page-header'
 import { TreeView } from '../tree/tree-view'
 import { DepartmentActiveControl } from './department-active-control'
 import { DepartmentForm } from './department-form'
@@ -68,14 +69,15 @@ export function DepartmentPage({ canEdit = false }: DepartmentPageProps) {
 
   return (
     <section aria-labelledby="department-title">
-      <h2 id="department-title">{text('manageTitle')}</h2>
-      {canEdit && (
-        <p>
-          <button type="button" onClick={() => openEditor({ mode: 'new', parentId: null })}>
+      <PageHeader titleId="department-title" title={text('manageTitle')}>
+        {canEdit && (
+          <button type="button" className="emp-button--primary" onClick={() => openEditor({ mode: 'new', parentId: null })}>
             {text('add')}
           </button>
-        </p>
-      )}
+        )}
+      </PageHeader>
+      <div className="emp-split">
+      <div className="emp-split-side emp-panel">
       {list.length === 0 ? (
         <p>{text('empty')}</p>
       ) : (
@@ -89,10 +91,12 @@ export function DepartmentPage({ canEdit = false }: DepartmentPageProps) {
           description={drag.description}
         />
       )}
+      </div>
+      <div className="emp-split-body">
       {message !== null && <p role={message.kind}>{message.body}</p>}
 
       {selected !== undefined ? (
-        <div aria-label={selected.name} role="group">
+        <div aria-label={selected.name} role="group" className="emp-panel">
           <h3>{selected.name}</h3>
           <p>
             {text('leaderLabel')}: {selected.leader ?? text('noLeader')}
@@ -103,6 +107,7 @@ export function DepartmentPage({ canEdit = false }: DepartmentPageProps) {
               </>
             )}
           </p>
+          <div className="emp-actions">
           {canEdit && selected.active && (
             <>
               <button type="button" onClick={() => openEditor({ mode: 'edit', id: selected.id })}>
@@ -114,10 +119,11 @@ export function DepartmentPage({ canEdit = false }: DepartmentPageProps) {
             </>
           )}
           <DepartmentActiveControl department={selected} canEdit={canEdit} onFailed={() => setMessage({ kind: 'alert', body: text('changeFailed') })} />
+          </div>
           <DepartmentMembers department={selected} />
         </div>
       ) : (
-        list.length > 0 && <p>{text('selectHint')}</p>
+        list.length > 0 && <p className="emp-empty">{text('selectHint')}</p>
       )}
 
       {canEdit && editor !== null && (editor.mode === 'new' || editing !== undefined) && (
@@ -132,6 +138,8 @@ export function DepartmentPage({ canEdit = false }: DepartmentPageProps) {
           onCancel={() => openEditor(null)}
         />
       )}
+      </div>
+      </div>
       <DepartmentOrgChart departments={list} />
     </section>
   )
