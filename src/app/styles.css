@@ -786,3 +786,18 @@ dialog::backdrop {
   font-size: 1.1rem;
   font-weight: 800;
 }
+
+/* 정렬할 수 있는 열 제목은 글자처럼 보인다 */
+.emp-main thead th button,
+.emp-main thead th button:hover:not(:disabled) {
+  min-height: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+}
+
+.emp-main thead th button:hover {
+  text-decoration: underline;
+}
