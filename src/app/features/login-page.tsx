@@ -27,9 +27,9 @@ export function LoginPage({ footer }: LoginPageProps) {
         <p className="emp-login-headline">병원의 하루를 이어 주는 직원·물품 관리</p>
         {/* 3교대 근무 띠: 근무표와 같은 색을 쓴다 */}
         <ul className="emp-shift-band">
-          <li data-shift="day">데이</li>
-          <li data-shift="evening">이브닝</li>
-          <li data-shift="night">나이트</li>
+          <li data-shift="day">주간</li>
+          <li data-shift="evening">오후</li>
+          <li data-shift="night">야간</li>
         </ul>
       </section>
       <main className="emp-login">
