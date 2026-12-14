@@ -730,3 +730,26 @@ dialog::backdrop {
   background: var(--emp-color-danger-soft);
   border-radius: var(--emp-radius-small);
 }
+
+/* 한 줄에 이름과 버튼이 있는 목록(단위, 댓글 등) */
+.emp-main ul.emp-row-list {
+  margin: 0 0 var(--emp-space);
+  padding: 0;
+  list-style: none;
+  background: var(--emp-color-surface);
+  border: 1px solid var(--emp-color-border);
+  border-radius: var(--emp-radius);
+}
+
+.emp-row-list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--emp-space);
+  padding: 0.6rem var(--emp-space);
+}
+
+.emp-row-list > li + li {
+  border-top: 1px solid var(--emp-color-border);
+}

@@ -41,8 +41,7 @@ export function ItemSearchForm() {
   return (
     <>
       <SearchInput key={current} initial={current} onSearch={(keyword) => apply({ [SEARCH_KEY]: keyword })} />
-      <p>
-        <label>
+      <label>
           {text('typeLabel')}{' '}
           <select value={type} onChange={(event) => setType(TYPE_FILTERS.find((filter) => filter === event.target.value) ?? 'all')}>
             {TYPE_FILTERS.map((filter) => (
@@ -51,8 +50,7 @@ export function ItemSearchForm() {
               </option>
             ))}
           </select>
-        </label>
-      </p>
+      </label>
     </>
   )
 }
