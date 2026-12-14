@@ -40,7 +40,7 @@ export function WageForm({ name, initial, canEdit, disabled, onSave }: WageFormP
         submit()
       }}
     >
-      <fieldset disabled={!canEdit}>
+      <fieldset className="emp-panel emp-field-row" disabled={!canEdit}>
         <legend>{name}</legend>
         <label>
           {text('wageType')}{' '}

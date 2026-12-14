@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { usePayrollText } from './payroll-text'
 import { RATE_KEYS } from './payroll-types'
 import type { Rates } from './payroll-types'
@@ -15,7 +17,7 @@ export function PayrollSettingsPage({ canEdit }: { canEdit: boolean }) {
 
   return (
     <section aria-labelledby="payroll-settings-title">
-      <h2 id="payroll-settings-title">{text('settingsTitle')}</h2>
+      <PageHeader titleId="payroll-settings-title" title={text('settingsTitle')} />
       <p role={action.message?.kind === 'error' ? 'alert' : 'status'}>{action.message?.text ?? ''}</p>
       {settings.isPending && <p role="status">{text('loading')}</p>}
       {settings.isError && <p role="alert">{text('loadFailed')}</p>}
@@ -34,7 +36,9 @@ export function PayrollSettingsPage({ canEdit }: { canEdit: boolean }) {
             />
           ))}
           <h3>{text('ratesTitle')}</h3>
-          <p>{text('sampleRateNotice')}</p>
+          <p>
+            <StatusBadge tone="warn">{text('sampleRateNotice')}</StatusBadge>
+          </p>
           <RatesForm initial={settings.data.rates} canEdit={canEdit} disabled={action.isPending} onSave={(rates) => action.run(() => api.setRates(rates))} />
         </>
       )}
@@ -55,6 +59,7 @@ function RatesForm({ initial, canEdit, disabled, onSave }: RatesFormProps) {
 
   return (
     <form
+      className="emp-panel"
       noValidate
       onSubmit={(event) => {
         event.preventDefault()
@@ -62,9 +67,9 @@ function RatesForm({ initial, canEdit, disabled, onSave }: RatesFormProps) {
       }}
     >
       <fieldset disabled={!canEdit}>
-        {RATE_KEYS.map((key) => (
-          <p key={key}>
-            <label>
+        <div className="emp-grid-fields">
+          {RATE_KEYS.map((key) => (
+            <label key={key}>
               {text(key)} (%){' '}
               <input
                 type="number"
@@ -75,8 +80,8 @@ function RatesForm({ initial, canEdit, disabled, onSave }: RatesFormProps) {
                 onChange={(event) => setRates((current) => ({ ...current, [key]: Number(event.target.value) }))}
               />
             </label>
-          </p>
-        ))}
+          ))}
+        </div>
         {canEdit && (
           <button type="submit" disabled={disabled}>
             {text('save')}
