@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { EnrollmentList } from './enrollment-list'
 import type { CourseValues } from './training-api'
 import { useTrainingText } from './training-text'
@@ -21,9 +23,10 @@ export function TrainingPage({ canEdit }: { canEdit: boolean }) {
 
   return (
     <section aria-labelledby="training-title">
-      <h2 id="training-title">{text('pageTitle')}</h2>
+      <PageHeader titleId="training-title" title={text('pageTitle')} />
       {canEdit && (
         <form
+          className="emp-toolbar"
           onSubmit={(event) => {
             event.preventDefault()
             action.run(
@@ -34,24 +37,24 @@ export function TrainingPage({ canEdit }: { canEdit: boolean }) {
         >
           <label>
             {text('title')} <input maxLength={60} value={values.title} onChange={(event) => change({ title: event.target.value })} />
-          </label>{' '}
+          </label>
           <label>
             {text('date')} <input type="date" value={values.date} onChange={(event) => change({ date: event.target.value })} />
-          </label>{' '}
+          </label>
           <label>
             {text('capacity')}{' '}
             <input type="number" min={1} max={1000} value={values.capacity} onChange={(event) => change({ capacity: Number(event.target.value) })} />
-          </label>{' '}
+          </label>
           <label>
             {text('approval')}{' '}
             <select value={values.approval} onChange={(event) => change({ approval: event.target.value === 'manager' ? 'manager' : 'auto' })}>
               <option value="auto">{text('auto')}</option>
               <option value="manager">{text('manager')}</option>
             </select>
-          </label>{' '}
+          </label>
           <label>
             <input type="checkbox" checked={values.required} onChange={(event) => change({ required: event.target.checked })} /> {text('required')}
-          </label>{' '}
+          </label>
           <button type="submit" disabled={action.isPending || values.title.trim() === '' || values.date === ''}>
             {text('addCourse')}
           </button>
@@ -60,8 +63,9 @@ export function TrainingPage({ canEdit }: { canEdit: boolean }) {
       <p role={action.message?.kind === 'error' ? 'alert' : 'status'}>{action.message?.text ?? ''}</p>
       {list.isPending && <p role="status">{text('loading')}</p>}
       {list.isError && <p role="alert">{text('loadFailed')}</p>}
-      {list.data?.items.length === 0 && <p>{text('noCourses')}</p>}
+      {list.data?.items.length === 0 && <p className="emp-empty">{text('noCourses')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
+        <div className="emp-table-wrap">
         <table>
           <thead>
             <tr>
@@ -79,10 +83,12 @@ export function TrainingPage({ canEdit }: { canEdit: boolean }) {
                 <td>{course.title}</td>
                 <td>{course.date}</td>
                 <td>
-                  {course.takenSeats}/{course.capacity}
+                  <StatusBadge tone={course.takenSeats >= course.capacity ? 'warn' : 'ok'}>
+                    {course.takenSeats}/{course.capacity}
+                  </StatusBadge>
                 </td>
                 <td>{text(course.approval)}</td>
-                <td>{course.required ? text('required') : ''}</td>
+                <td>{course.required && <StatusBadge tone="info">{text('required')}</StatusBadge>}</td>
                 <td>
                   <button type="button" aria-pressed={course.id === selectedId} onClick={() => setSelectedId(course.id)}>
                     {text('open')}
@@ -92,6 +98,7 @@ export function TrainingPage({ canEdit }: { canEdit: boolean }) {
             ))}
           </tbody>
         </table>
+        </div>
       )}
       {selected !== undefined && (
         <EnrollmentList
