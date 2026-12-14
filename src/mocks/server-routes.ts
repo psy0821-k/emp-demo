@@ -157,4 +157,8 @@ export const SERVER_ROUTES: readonly string[] = [
   'POST /documents',
   'POST /documents/:id/versions',
   'PUT /documents/:id',
+  // 통합검색, 대시보드
+  'GET /search',
+  'GET /dashboard/cards',
+  'GET /dashboard/hr',
 ]

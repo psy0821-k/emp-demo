@@ -1,6 +1,6 @@
 # 백엔드 (Spring Boot)
 
-인증, 부서, 직원, 거래처, 품목, 재고, 발주, 관리자 계정, 감사 로그, 결재, 근태, 경비, 급여, 증명서, 교육, 인사 발령, 자산, 설비보전, 계약, 문서함, 게시판, 비품 API를 제공한다. 나머지 기능은 화면의 목 서버가 담당한다. Java 25가 필요하다.
+인증, 부서, 직원, 거래처, 품목, 재고, 발주, 관리자 계정, 감사 로그, 결재, 근태, 경비, 급여, 증명서, 교육, 인사 발령, 자산, 설비보전, 계약, 문서함, 게시판, 비품, 통합검색, 대시보드 API를 제공한다. 나머지 기능은 화면의 목 서버가 담당한다. Java 25가 필요하다.
 
 ## 테스트
 
@@ -53,6 +53,7 @@ $env:APP_SEED_ADMIN_PASSWORD = '<첫 ADMIN 계정 비밀번호>'
 - 관리자 계정과 감사 로그를 제공한다(`/admin-accounts`, `/audit-logs`). 임시 비밀번호는 `outbox/<아이디>.txt`에 남으며(`APP_OUTBOX_DIR`로 변경), 전달한 뒤 지운다.
 - 결재, 근태, 경비, 급여, 증명서, 교육을 제공한다(`/approvals`, `/attendance`, `/expenses`, `/payroll`, `/certificates`, `/trainings`).
 - 인사 발령, 자산, 설비보전, 계약, 문서함, 게시판, 비품을 제공한다(`/appointments`, `/assets`, `/asset-audits`, `/maintenance`, `/contracts`, `/documents`, `/board`, `/supplies`). 첨부 파일은 DB에 저장한다.
+- 통합검색(`/search`)과 대시보드(`/dashboard/cards`, `/dashboard/hr`)는 권한에 맞게 거른 결과를 돌려준다.
 - 공휴일은 `APP_HOLIDAY_API_URL`(기본 Nager.Date)에서 받는다. 비우면 요청하지 않는다. 증명서의 회사 이름은 `APP_COMPANY_NAME`이다.
 - 로그인에 5회 연속 실패하면 15분 동안 막는다.
 - 역할 권한은 `src/main/resources/roles.json`에 있다. 화면의 `src/auth/default-roles.ts`에서 뽑은 값이므로 함께 바꾼다.

@@ -29,6 +29,11 @@ public class Access {
         requireAny(action, pageId);
     }
 
+    /** 여러 화면의 자료를 모아 보여줄 때 볼 수 있는 것만 거른다 */
+    public boolean can(String pageId, Action action) {
+        return roles.find(currentAccount().getRoleId()).map(role -> role.can(pageId, action)).orElse(false);
+    }
+
     /** 페이지 중 하나라도 권한이 있으면 통과한다(여러 화면이 함께 쓰는 선택지 목록) */
     public void requireAny(Action action, String... pageIds) {
         String roleId = currentAccount().getRoleId();

@@ -49,8 +49,13 @@ public class ApprovalService {
                 .toList();
     }
 
-    /** todo는 내가 결재할 차례인 문서, mine은 내가 올린 문서(최근 것부터) */
+    /** 내가 결재할 차례인 문서 수 */
     @Transactional(readOnly = true)
+    public long todoCount(Long me) {
+        return list(me, false).totalCount();
+    }
+
+    /** todo는 내가 결재할 차례인 문서, mine은 내가 올린 문서(최근 것부터) */
     ListQuery.Page<ApprovalView> list(Long me, boolean isMine) {
         List<ApprovalView> items = approvals.findAllByOrderByIdDesc().stream()
                 .filter(doc -> isMine ? doc.isRequestedBy(me) : doc.canDecide(me))
