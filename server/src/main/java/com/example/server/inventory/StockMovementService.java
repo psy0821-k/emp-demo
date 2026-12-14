@@ -7,6 +7,7 @@ import com.example.server.item.ItemRepository;
 import com.example.server.partner.Partner;
 import com.example.server.partner.PartnerRepository;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
@@ -87,6 +88,36 @@ public class StockMovementService {
         String partnerName = partnerName(body);
         stock.changeQuantity(stock.getQuantity() - quantity);
         writeHistory("release", stock, quantity, actor, reason(body), partnerName);
+    }
+
+    /** 부서 공급에 쓸 수 있는 수량. 유효기간이 지난 것은 뺀다 */
+    @Transactional(readOnly = true)
+    public int availableQuantity(Long itemId) {
+        return usableStocks(itemId).stream().mapToInt(Stock::getQuantity).sum();
+    }
+
+    /** 유효기간이 먼저 끝나는 재고부터 출고한다. 모자라면 아무것도 바꾸지 않는다 */
+    public void issue(Long itemId, String itemName, int quantity, String actor, String reason) {
+        stocks.lockForUpdate();
+        int shortage = quantity - availableQuantity(itemId);
+        if (shortage > 0) {
+            throw ApiException.conflict(itemName + " 재고가 " + shortage + "개 부족합니다.");
+        }
+        int remaining = quantity;
+        for (Stock stock : usableStocks(itemId)) {
+            if (remaining == 0) {
+                break;
+            }
+            int taken = Math.min(remaining, stock.getQuantity());
+            stock.changeQuantity(stock.getQuantity() - taken);
+            writeHistory("release", stock, taken, actor, reason, null);
+            remaining -= taken;
+        }
+    }
+
+    private List<Stock> usableStocks(Long itemId) {
+        return stocks.findByItemIdAndQuantityGreaterThanAndExpiryDateGreaterThanEqualOrderByExpiryDateAscIdAsc(itemId, 0,
+                LocalDate.now());
     }
 
     /** 같은 제조번호를 다른 위치로 옮긴다. 도착지에 같은 재고가 있으면 더한다 */
