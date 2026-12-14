@@ -18,11 +18,12 @@ export function RepairActions({ request, employees, disabled, onAssign, onComple
   const change = (next: Partial<WorkOrder>) => setOrder((current) => ({ ...current, ...next }))
 
   return (
-    <div>
+    <div className="emp-panel">
       <h3>
         {request.assetNumber} {request.assetName}: {request.symptom}
       </h3>
       <form
+        className="emp-op-form emp-flow"
         onSubmit={(event) => {
           event.preventDefault()
           onAssign(order)
@@ -51,6 +52,7 @@ export function RepairActions({ request, employees, disabled, onAssign, onComple
       </form>
       {request.status === 'assigned' && (
         <form
+          className="emp-op-form emp-flow"
           onSubmit={(event) => {
             event.preventDefault()
             onComplete(result)
