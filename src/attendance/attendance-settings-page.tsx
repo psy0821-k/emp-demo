@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
+import { PageHeader } from '../page-layout/page-header'
 import { useAttendanceText } from './attendance-text'
+import { ShiftBadge } from './shift-badge'
 import { WORK_SHIFTS } from './attendance-types'
 import type { AttendanceSettings } from './attendance-types'
 import { ATTENDANCE_KEY, useAttendanceAction, useAttendanceApi } from './use-attendance'
-
-const SHIFT_KEYS = { day: 'shiftDay', evening: 'shiftEvening', night: 'shiftNight' } as const
 
 /** 근태 설정: 지각·조퇴 판단, 연차 일수, 근무 유형별 시간. canEdit는 표시용이며 서버가 권한을 검증한다 */
 export function AttendanceSettingsPage({ canEdit }: { canEdit: boolean }) {
@@ -15,7 +15,7 @@ export function AttendanceSettingsPage({ canEdit }: { canEdit: boolean }) {
 
   return (
     <section aria-labelledby="attendance-settings-title">
-      <h2 id="attendance-settings-title">{text('settingsTitle')}</h2>
+      <PageHeader titleId="attendance-settings-title" title={text('settingsTitle')} />
       {settings.isPending && <p role="status">{text('loading')}</p>}
       {settings.isError && <p role="alert">{text('loadFailed')}</p>}
       {settings.data !== undefined && <SettingsForm initial={settings.data} canEdit={canEdit} />}
@@ -33,6 +33,7 @@ function SettingsForm({ initial, canEdit }: { initial: AttendanceSettings; canEd
 
   return (
     <form
+      className="emp-form"
       noValidate
       onSubmit={(event) => {
         event.preventDefault()
@@ -63,15 +64,15 @@ function SettingsForm({ initial, canEdit }: { initial: AttendanceSettings; canEd
           </label>
         </p>
         {WORK_SHIFTS.map((code) => (
-          <p key={code}>
-            {text(SHIFT_KEYS[code])}{' '}
+          <div key={code} className="emp-field-row">
+            <ShiftBadge shift={code} />
             <label>
               {text('shiftStart')} <input type="time" value={values.shifts[code].start} onChange={(event) => setTime(code, 'start', event.target.value)} />
-            </label>{' '}
+            </label>
             <label>
               {text('shiftEnd')} <input type="time" value={values.shifts[code].end} onChange={(event) => setTime(code, 'end', event.target.value)} />
             </label>
-          </p>
+          </div>
         ))}
         {canEdit && (
           <button type="submit" disabled={action.isPending}>
