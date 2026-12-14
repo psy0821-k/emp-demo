@@ -1,4 +1,5 @@
 import type { HttpClient } from '../api/types'
+import { isSafeId } from '../api/safe-id'
 
 /** 서버 경로의 기본 앞부분. 서버가 다르면 한 곳에서 바꾼다 */
 export const APPROVAL_PATHS = {
@@ -24,12 +25,6 @@ export const EXPENSE_CATEGORIES = ['식비', '교통비', '비품', '접대비',
 /** 영수증으로 받는 파일 */
 export const RECEIPT_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'application/pdf']
 export const RECEIPT_MAX_BYTES = 1024 * 1024
-
-const ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/
-
-export function isSafeId(id: string): boolean {
-  return ID_PATTERN.test(id)
-}
 
 /** 상세 화면의 주소 */
 export function approvalDetailRoute(id: string): string {

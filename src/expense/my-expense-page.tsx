@@ -5,10 +5,7 @@ import { ExpenseTable } from './expense-table'
 import { useExpenseText } from './expense-text'
 import { EXPENSE_KEY, useExpenseApi } from './use-expense'
 import { formatAmount } from '../region/format-region'
-
-function currentMonth(now: Date = new Date()): string {
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
-}
+import { currentMonthKey as currentMonth } from '../date/date-key'
 
 /** 내 경비: 승인된 내 지출과 지급 상태, 한 달 합계. 청구는 결재의 지출 양식으로 한다 */
 export function MyExpensePage() {

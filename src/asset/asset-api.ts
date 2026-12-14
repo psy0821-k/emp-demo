@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import type { HttpClient } from '../api/types'
-import { ASSET_AUDIT_PATH, ASSET_PATH, isSafeId } from './asset-config'
+import { ASSET_AUDIT_PATH, ASSET_PATH } from './asset-config'
+import { segment } from '../api/safe-id'
 
 export const ASSET_CATEGORIES = ['medical', 'it', 'furniture', 'supply', 'other'] as const
 /** 화면에서 바꿀 수 있는 상태. 폐기는 따로 처리한다 */
@@ -70,11 +71,6 @@ export interface AssetFilter {
   category: string
   departmentId: string
   status: string
-}
-
-function segment(id: string): string {
-  if (!isSafeId(id)) throw new Error('id 형식이 올바르지 않습니다.')
-  return encodeURIComponent(id)
 }
 
 /** 자산과 실사. 응답은 검증해 모양이 다르면 실패한다 */

@@ -1,7 +1,8 @@
-import { isRecord, isValidDateText, isValidId } from './md-logic'
+import { isValidDateText, isValidId } from './md-logic'
 import { createSeedMdState } from './md-seed'
 import { MD_STATE_VERSION } from './md-types'
 import type { MdState } from './md-types'
+import { isRecord } from './mock-values'
 
 export const MD_STORAGE_KEY = 'emp-mock-master-data'
 

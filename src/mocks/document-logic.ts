@@ -1,3 +1,5 @@
+import { isRecord } from './mock-values'
+
 /** 문서함 목 서버의 규칙. 실제 서버가 지켜야 할 규칙과 같다 */
 
 const MAX_BYTES = 1024 * 1024
@@ -33,7 +35,6 @@ export type DocumentFailure = { ok: false; status: 400 | 404; message: string }
 export type DocumentResult = { ok: true; state: DocumentState } | DocumentFailure
 
 const fail = (status: DocumentFailure['status'], message: string): DocumentFailure => ({ ok: false, status, message })
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 const text = (body: unknown, key: string, max: number): string => {
   const value = isRecord(body) ? body[key] : undefined
   return typeof value === 'string' ? value.trim().slice(0, max) : ''

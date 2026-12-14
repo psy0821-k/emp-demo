@@ -1,8 +1,9 @@
 import type { HttpClient } from '../api/types'
-import { ATTENDANCE_PATH, isSafeId } from './attendance-config'
+import { ATTENDANCE_PATH } from './attendance-config'
 import type { AttendanceConnection } from './attendance-config'
 import { myAttendanceSchema, settingsSchema, teamSchema, weekScheduleSchema } from './attendance-types'
 import type { AttendanceSettings, CorrectionValues, ShiftCode } from './attendance-types'
+import { isSafeId } from '../api/safe-id'
 
 /** 근태. 시각은 서버가 정하고, 응답은 검증해 모양이 다르면 실패한다 */
 export function createAttendanceApi(client: HttpClient, connection: Pick<AttendanceConnection, 'basePath'> = {}) {

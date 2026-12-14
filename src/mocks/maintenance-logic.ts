@@ -1,6 +1,7 @@
 /** 유지보수 목 서버의 규칙. 실제 서버가 지켜야 할 규칙과 같다 */
 import type { Asset, AssetState } from './asset-logic'
 import type { HrState } from './hr-types'
+import { isRecord, isDate } from './mock-values'
 
 /** 저장 형식이 바뀌면 올려서 옛 저장 데이터를 버린다 */
 export const MAINTENANCE_STATE_VERSION = 1
@@ -49,12 +50,10 @@ export type MaintenanceFailure = { ok: false; status: 400 | 404 | 409; message: 
 export type MaintenanceResult = { ok: true; data: MaintenanceData } | MaintenanceFailure
 
 const fail = (status: MaintenanceFailure['status'], message: string): MaintenanceFailure => ({ ok: false, status, message })
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 const field = (body: unknown, name: string, max = 200): string => {
   const value = isRecord(body) ? body[name] : undefined
   return typeof value === 'string' ? value.trim().slice(0, max) : ''
 }
-const isDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`))
 
 export function createMaintenanceState(): MaintenanceState {
   return { version: MAINTENANCE_STATE_VERSION, nextId: 1, requests: [], plans: [] }

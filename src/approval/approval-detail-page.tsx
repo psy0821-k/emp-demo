@@ -3,18 +3,16 @@ import { PageHeader } from '../page-layout/page-header'
 import { StatusBadge } from '../page-layout/status-badge'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { APPROVAL_ROUTES, isSafeId } from './approval-config'
+import { APPROVAL_ROUTES } from './approval-config'
 import { useApprovalText } from './approval-text'
 import type { Approval } from './approval-types'
 import { APPROVAL_KEY, useApprovalApi } from './use-approval'
 import { formatAmount } from '../region/format-region'
+import { isSafeId } from '../api/safe-id'
+import { FORM_KEYS, STATUS_KEYS, STATUS_TONES, LEAVE_KEYS } from './approval-labels'
 
-const FORM_KEYS = { general: 'formGeneral', leave: 'formLeave', expense: 'formExpense' } as const
-const STATUS_KEYS = { pending: 'statusPending', approved: 'statusApproved', rejected: 'statusRejected', withdrawn: 'statusWithdrawn' } as const
-const STATUS_TONES = { pending: 'warn', approved: 'ok', rejected: 'danger', withdrawn: 'neutral' } as const
 const STEP_TONES = { waiting: 'warn', approved: 'ok', rejected: 'danger' } as const
 const STEP_KEYS = { waiting: 'stepWaiting', approved: 'stepApproved', rejected: 'statusRejected' } as const
-const LEAVE_KEYS = { annual: 'leaveAnnual', half: 'leaveHalf', sick: 'leaveSick' } as const
 
 /** 결재 문서 한 건. 내용과 단계별 결과를 보고, 할 수 있는 일의 버튼만 보여 준다 */
 export function ApprovalDetailPage() {

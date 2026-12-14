@@ -10,9 +10,6 @@ export const mdStore = createMdStore(window.localStorage)
 
 export const mdUrl = (path: string): string => `${API_BASE_URL}${path}`
 
-/** 요청 본문(JSON). 읽지 못하면 undefined이고 검증이 400으로 거절한다 */
-export const readBody = (request: Request): Promise<unknown> => request.json().catch(() => undefined)
-
 /** 경로의 id. 허용한 형식이 아니면 undefined(찾을 수 없는 것으로 답한다) */
 export function readId(params: Record<string, string | readonly string[] | undefined>, name = 'id'): string | undefined {
   const value = params[name]

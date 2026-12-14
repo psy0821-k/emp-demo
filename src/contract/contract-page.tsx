@@ -9,6 +9,7 @@ import { ContractForm } from './contract-form'
 import { useContractText } from './contract-text'
 import { CONTRACT_KEY, useContractAction, useContractApi } from './use-contract'
 import { formatAmount } from '../region/format-region'
+import { TableHead } from '../page-layout/table-head'
 
 const COLUMNS = ['title', 'partner', 'period', 'amount', 'status'] as const
 
@@ -55,15 +56,7 @@ export function ContractPage({ canEdit }: { canEdit: boolean }) {
       {rows.length > 0 && (
         <div className="emp-table-wrap">
         <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
-              ))}
-            </tr>
-          </thead>
+          <TableHead columns={COLUMNS} text={text} />
           <tbody>
             {rows.map((contract) => (
               <tr key={contract.id}>

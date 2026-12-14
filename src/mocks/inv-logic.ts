@@ -1,18 +1,8 @@
-import {
-  includesText,
-  isRecord,
-  isValidDateText,
-  isValidId,
-  paginate,
-  readPaging,
-  readSortQuery,
-  sortRows,
-  todayText,
-  trimmed,
-} from './md-logic'
+import { includesText, isValidDateText, isValidId, paginate, readPaging, readSortQuery, sortRows, todayText } from './md-logic'
 import { applyOrderReceipt } from './inv-order-logic'
 import { applySalesShipment } from './inv-sales-order-logic'
 import { SEED_PLACES } from './inv-seed-places'
+import { isRecord, text as trimmed } from './mock-values'
 
 /** 재고 목 데이터의 저장 형식 버전. 모양을 바꾸면 올려서 옛 저장 데이터를 버린다 */
 export const INV_STATE_VERSION = 3

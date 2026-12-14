@@ -2,15 +2,16 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { PageHeader } from '../page-layout/page-header'
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
-import { APPROVAL_ROUTES, isSafeId } from './approval-config'
+import { APPROVAL_ROUTES } from './approval-config'
 import { ExpenseFields, LeaveFields } from './approval-fields'
 import { EMPTY_APPROVAL, findApprovalError, toApprovalValues } from './approval-logic'
 import { useApprovalText } from './approval-text'
 import { APPROVAL_FORMS } from './approval-types'
 import type { ApprovalValues } from './approval-types'
 import { APPROVAL_KEY, useApprovalApi } from './use-approval'
+import { isSafeId } from '../api/safe-id'
+import { FORM_KEYS } from './approval-labels'
 
-const FORM_KEYS = { general: 'formGeneral', leave: 'formLeave', expense: 'formExpense' } as const
 const APPROVER_KEYS = ['approver1', 'approver2', 'approver3'] as const
 
 /** 결재 작성. 주소에 from이 있으면 그 문서를 복사해 채운다 */

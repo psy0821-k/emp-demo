@@ -6,6 +6,7 @@ import type { CertificateRequest } from './certificate-api'
 import { useCertificateConnection } from './certificate-context'
 import { CertificateSheet } from './certificate-sheet'
 import { useCertificateText } from './certificate-text'
+import { TableHead } from '../page-layout/table-head'
 
 const KEY = ['certificates'] as const
 const COLUMNS = ['number', 'type', 'name', 'purpose', 'issuedAt'] as const
@@ -83,15 +84,7 @@ export function CertificatePage() {
       {list.data !== undefined && list.data.items.length > 0 && (
         <div className="emp-table-wrap">
         <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
-              ))}
-            </tr>
-          </thead>
+          <TableHead columns={COLUMNS} text={text} />
           <tbody>
             {list.data.items.map((item) => (
               <tr key={item.id}>

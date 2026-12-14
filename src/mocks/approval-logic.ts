@@ -1,3 +1,5 @@
+import { isRecord, text, isDate } from './mock-values'
+
 /** 결재 목 서버의 규칙. 실제 서버가 지켜야 할 규칙과 같다 */
 
 const FORMS = ['general', 'leave', 'expense'] as const
@@ -65,9 +67,6 @@ export type ApprovalFailure = { ok: false; status: 400 | 403 | 404 | 409; messag
 export type ApprovalResult = { ok: true; state: ApprovalState } | ApprovalFailure
 
 const fail = (status: ApprovalFailure['status'], message: string): ApprovalFailure => ({ ok: false, status, message })
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
-const text = (value: unknown): string => (typeof value === 'string' ? value.trim() : '')
-const isDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`))
 
 export function createApprovalState(): ApprovalState {
   return { version: APPROVAL_STATE_VERSION, nextId: 1, docs: [] }

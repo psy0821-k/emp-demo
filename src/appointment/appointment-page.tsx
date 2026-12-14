@@ -5,6 +5,7 @@ import { StatusBadge } from '../page-layout/status-badge'
 import { AppointmentForm } from './appointment-form'
 import { useAppointmentText } from './appointment-text'
 import { APPOINTMENT_KEY, useAppointmentAction, useAppointmentApi } from './use-appointment'
+import { TableHead } from '../page-layout/table-head'
 
 const COLUMNS = ['date', 'employee', 'before', 'after', 'reason', 'status'] as const
 
@@ -40,15 +41,7 @@ export function AppointmentPage({ canEdit }: { canEdit: boolean }) {
       {list.data !== undefined && list.data.items.length > 0 && (
         <div className="emp-table-wrap">
         <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
-              ))}
-            </tr>
-          </thead>
+          <TableHead columns={COLUMNS} text={text} />
           <tbody>
             {list.data.items.map((item) => (
               <tr key={item.id}>

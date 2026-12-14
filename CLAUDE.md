@@ -45,7 +45,7 @@ bun run preview              # 빌드 결과 확인 (목 서버가 없어 백엔
 
 클라이언트가 두 개다. `api/http-client-instance.ts`의 `httpClient`는 기본 주소만 가지며 기능 화면들이 이것을 쓴다. `auth/auth-instance.ts`의 `authSession.client`는 액세스 토큰(`Authorization`)과 갱신을 처리한다. 따라서 현재 기능 요청에는 토큰이 붙지 않는다. 목 서버에서는 동작하지만 JWT로 보호한 실제 서버를 연결하려면 이 연결을 바꿔야 한다.
 
-`@security` 표시가 있는 파일(`auth/secure-url.ts`, `auth/token-store.ts`, `auth/return-path.ts`, `list-sort/sort-params.ts`)이 보안 규칙의 단일 지점이다. 액세스 토큰은 메모리에만 둔다.
+`@security` 표시가 있는 파일(`api/safe-id.ts`, `auth/secure-url.ts`, `auth/token-store.ts`, `auth/return-path.ts`, `list-sort/sort-params.ts`)이 보안 규칙의 단일 지점이다. 액세스 토큰은 메모리에만 둔다.
 
 ### 목 서버
 

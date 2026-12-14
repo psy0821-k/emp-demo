@@ -1,3 +1,5 @@
+import { isRecord } from './mock-values'
+
 /** 급여 목 서버의 규칙. 실제 서버가 지켜야 할 규칙과 같다. 금액은 원 단위 정수다 */
 
 /** 월 소정 근로 시간과 초과 근무 가산율 */
@@ -75,7 +77,6 @@ export type PayrollResult = { ok: true; state: PayrollState } | PayrollFailure
 export type OvertimeOf = (userId: string, month: string) => number
 
 const fail = (status: PayrollFailure['status'], message: string): PayrollFailure => ({ ok: false, status, message })
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 const isAmount = (value: unknown): value is number =>
   typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= MAX_AMOUNT
 const isHours = (value: unknown): value is number => typeof value === 'number' && value >= 0 && value <= MAX_HOURS

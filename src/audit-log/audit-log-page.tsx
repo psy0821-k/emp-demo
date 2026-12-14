@@ -8,6 +8,7 @@ import { Pagination } from '../list/pagination'
 import { AUDIT_LOG_PATH } from './audit-log-config'
 import { useAuditLogConnection } from './audit-log-context'
 import { useAuditLogText } from './audit-log-text'
+import { TableHead } from '../page-layout/table-head'
 
 const PAGE_SIZE = 20
 const COLUMNS = ['time', 'actor', 'action', 'target'] as const
@@ -66,15 +67,7 @@ export function AuditLogPage() {
       {logs.data !== undefined && logs.data.items.length > 0 && (
         <div className="emp-table-wrap">
         <table aria-busy={logs.isPlaceholderData}>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
-              ))}
-            </tr>
-          </thead>
+          <TableHead columns={COLUMNS} text={text} />
           <tbody>
             {logs.data.items.map((entry) => (
               <tr key={entry.id}>

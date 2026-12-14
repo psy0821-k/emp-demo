@@ -6,13 +6,9 @@ import { ExpenseTable } from './expense-table'
 import { useExpenseText } from './expense-text'
 import { EXPENSE_KEY, useExpenseAction, useExpenseApi } from './use-expense'
 import { formatAmount } from '../region/format-region'
+import { todayKey as today } from '../date/date-key'
 
 const STATUSES: PaymentStatus[] = ['waiting', 'paid']
-
-function today(now: Date = new Date()): string {
-  const pad = (value: number) => String(value).padStart(2, '0')
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
-}
 
 /** 지급 처리: 승인된 경비를 지급 완료로 바꾼다. canEdit는 표시용이며 서버가 권한을 검증한다 */
 export function PaymentPage({ canEdit }: { canEdit: boolean }) {

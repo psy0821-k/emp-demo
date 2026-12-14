@@ -1,5 +1,6 @@
 /** 인사 발령 목 서버의 규칙. 실제 서버가 지켜야 할 규칙과 같다 */
 import type { HrEmployee, HrState } from './hr-types'
+import { isRecord, text, isDate } from './mock-values'
 
 const MAX_EMPLOYEES = 100
 
@@ -41,9 +42,6 @@ export type AppointmentFailure = { ok: false; status: 400 | 404 | 409; message: 
 export type AppointmentResult = { ok: true; data: AppointmentData } | AppointmentFailure
 
 const fail = (status: AppointmentFailure['status'], message: string): AppointmentFailure => ({ ok: false, status, message })
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
-const text = (value: unknown): string => (typeof value === 'string' ? value.trim() : '')
-const isDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`))
 
 export function createAppointmentState(): AppointmentState {
   return { version: APPOINTMENT_STATE_VERSION, nextId: 1, items: [] }

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { AUDIT_RESULTS } from './asset-api'
 import { useAssetText } from './asset-text'
 import { ASSET_KEY, useAssetAction, useAssetApi } from './use-asset'
+import { TableHead } from '../page-layout/table-head'
 
 const COLUMNS = ['number', 'name', 'location', 'result'] as const
 
@@ -76,15 +77,7 @@ export function AssetAuditPage({ canEdit }: { canEdit: boolean }) {
           </p>
           <div className="emp-table-wrap">
           <table>
-            <thead>
-              <tr>
-                {COLUMNS.map((key) => (
-                  <th key={key} scope="col">
-                    {text(key)}
-                  </th>
-                ))}
-              </tr>
-            </thead>
+            <TableHead columns={COLUMNS} text={text} />
             <tbody>
               {audit.entries.map((entry) => (
                 <tr key={entry.assetId}>

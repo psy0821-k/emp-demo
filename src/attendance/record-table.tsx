@@ -4,6 +4,7 @@ import { useAttendanceText } from './attendance-text'
 import { StatusBadge } from '../page-layout/status-badge'
 import type { AttendanceRecord } from './attendance-types'
 import { ShiftBadge } from './shift-badge'
+import { TableHead } from '../page-layout/table-head'
 
 const COLUMNS = ['date', 'shift', 'clockInTime', 'clockOutTime', 'worked', 'overtime', 'remark'] as const
 
@@ -20,16 +21,9 @@ export function RecordTable({ records, action }: RecordTableProps) {
   return (
     <div className="emp-table-wrap">
     <table>
-      <thead>
-        <tr>
-          {COLUMNS.map((key) => (
-            <th key={key} scope="col">
-              {text(key)}
-            </th>
-          ))}
-          {action !== undefined && <th scope="col">{text('correct')}</th>}
-        </tr>
-      </thead>
+      <TableHead columns={COLUMNS} text={text}>
+        {action !== undefined && <th scope="col">{text('correct')}</th>}
+      </TableHead>
       <tbody>
         {records.map((record) => (
           <tr key={record.id}>

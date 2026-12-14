@@ -1,8 +1,9 @@
 import { http, HttpResponse } from 'msw'
 import { listCategories, listUnits } from './md-category-logic'
-import { failureReply, mdStore, mdUrl, notFoundReply, readBody, readId, replyWith } from './md-handler-utils'
+import { failureReply, mdStore, mdUrl, notFoundReply, readId, replyWith } from './md-handler-utils'
 import { itemHistory } from './md-item-history'
 import { addItem, listItems, setItemActive, toItemResponse, updateItem } from './md-item-logic'
+import { readJson as readBody } from './mock-values'
 
 /**
  * 품목 목록(`q`, `type`, `active`, `page`, `size`), 상세, 등록, 수정, 폐지와 다시 사용(`PUT /{id}/active`)과

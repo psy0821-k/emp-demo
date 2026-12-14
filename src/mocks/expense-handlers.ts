@@ -4,10 +4,9 @@ import { budgetSummary, listExpenses, payExpense, setBudget } from './expense-lo
 import { approvedExpenses, loadExpenseState, replyExpense } from './expense-store'
 import { API_BASE_URL } from './mock-config'
 import { errorReply, unauthorizedReply } from './mock-handler-utils'
+import { readJson } from './mock-values'
 
 const BASE = `${API_BASE_URL}/expenses`
-
-const readJson = (request: Request): Promise<unknown> => request.json().catch(() => undefined)
 const query = (url: string, name: string) => new URL(url).searchParams.get(name) ?? ''
 
 export const expenseHandlers = [

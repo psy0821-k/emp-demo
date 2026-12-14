@@ -3,6 +3,7 @@ import { createAccount, listAccounts, listLogins, listRoles, resetPassword, setA
 import type { AccountResult } from './admin-account-logic'
 import { API_BASE_URL } from './mock-config'
 import { createUserId, errorReply, mockStore } from './mock-handler-utils'
+import { readJson } from './mock-values'
 
 const BASE = `${API_BASE_URL}/admin-accounts`
 
@@ -12,8 +13,6 @@ function reply(result: AccountResult, status = 200) {
   mockStore.save(result.state)
   return HttpResponse.json(toAccount(result.user), { status })
 }
-
-const readJson = (request: Request): Promise<unknown> => request.json().catch(() => undefined)
 
 function readPaging(url: string) {
   const params = new URL(url).searchParams

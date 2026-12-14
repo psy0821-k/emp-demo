@@ -7,6 +7,7 @@ import type { SupplyValues } from './supply-api'
 import { useSupplyConnection } from './supply-context'
 import { useSupplyText } from './supply-text'
 import { SupplyUsage } from './supply-usage'
+import { TableHead } from '../page-layout/table-head'
 
 const KEY = ['supplies'] as const
 const COLUMNS = ['requestedAt', 'department', 'item', 'quantity', 'requester', 'note', 'status'] as const
@@ -87,15 +88,7 @@ export function SupplyPage({ canEdit }: { canEdit: boolean }) {
       {list.data !== undefined && list.data.items.length > 0 && (
         <div className="emp-table-wrap">
         <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
-              ))}
-            </tr>
-          </thead>
+          <TableHead columns={COLUMNS} text={text} />
           <tbody>
             {list.data.items.map((item) => (
               <tr key={item.id}>

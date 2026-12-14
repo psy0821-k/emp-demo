@@ -1,6 +1,7 @@
 import { collectDepartmentIds, isValidId, toDepartmentResponse } from './hr-logic'
 import { fail } from './hr-types'
 import type { HrDepartment, HrPosition, HrResult, HrState, PositionKind } from './hr-types'
+import { text as trimmed } from './mock-values'
 
 export const DEPARTMENT_NAME_MAX = 50
 export const POSITION_NAME_MAX = 30
@@ -13,7 +14,6 @@ function nameError(name: string, label: string, max: number): string | undefined
 }
 
 const asRecord = (body: unknown): Record<string, unknown> => (typeof body === 'object' && body !== null ? (body as Record<string, unknown>) : {})
-const trimmed = (value: unknown): string => (typeof value === 'string' ? value.trim() : '')
 
 /** 부서와 그 아래 부서를 한 덩어리로 보고, 부서 목록을 트리 순서로 다시 펼친다 */
 function flatten(departments: readonly HrDepartment[], childrenOf: ReadonlyMap<string | null, string[]>): HrDepartment[] {

@@ -1,5 +1,6 @@
-import { EXPIRY_WARNING_DAYS, MAX_QUANTITY, isSafeId } from './inventory-config'
+import { EXPIRY_WARNING_DAYS, MAX_QUANTITY } from './inventory-config'
 import type { CountValues, OrderValues, PurchaseOrder, ReceiveValues, ReleaseValues, SalesOrder, SalesOrderValues, Stock, TransferValues } from './inventory-types'
+import { isSafeId } from '../api/safe-id'
 
 export type ExpiryStatus = 'expired' | 'soon' | 'ok' | 'unknown'
 

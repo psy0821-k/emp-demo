@@ -1,8 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useMemo, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { useMemo } from 'react'
 import { createAssetApi } from './asset-api'
 import { useAssetConnection } from './asset-context'
 import { useAssetText } from './asset-text'
+import { useMessageAction } from '../action-message/use-message-action'
 
 export const ASSET_KEY = ['assets'] as const
 
@@ -21,21 +22,5 @@ export function useAssetOptions() {
 /** 자산을 바꾸는 요청의 공통 처리: 결과 안내와 다시 받기 */
 export function useAssetAction() {
   const text = useAssetText()
-  const queryClient = useQueryClient()
-  const [message, setMessage] = useState<{ kind: 'error' | 'done'; text: string } | null>(null)
-  const action = useMutation({
-    mutationFn: (request: () => Promise<void>) => request(),
-    onSuccess: () => setMessage({ kind: 'done', text: text('saved') }),
-    onError: () => setMessage({ kind: 'error', text: text('actionFailed') }),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: ASSET_KEY }),
-  })
-  return {
-    message,
-    isPending: action.isPending,
-    run(request: () => Promise<void>, onDone?: () => void) {
-      if (action.isPending) return
-      setMessage(null)
-      action.mutate(request, onDone === undefined ? {} : { onSuccess: onDone })
-    },
-  }
+  return useMessageAction({ saved: text('saved'), failed: text('actionFailed'), queryKey: ASSET_KEY })
 }

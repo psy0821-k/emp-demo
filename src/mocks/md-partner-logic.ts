@@ -1,6 +1,7 @@
-import { badQuery, includesText, isValidBusinessNumber, keywordOf, lengthOf, newestFirst, paginate, readActiveQuery, readPaging, readSortQuery, sortRows, trimmed, validationFailure } from './md-logic'
+import { badQuery, includesText, isValidBusinessNumber, keywordOf, lengthOf, newestFirst, paginate, readActiveQuery, readPaging, readSortQuery, sortRows, validationFailure } from './md-logic'
 import { fail } from './md-types'
 import type { MdFailure, MdPartner, MdResult, MdState } from './md-types'
+import { text as trimmed } from './mock-values'
 
 const PARTNER_TEXT_LIMITS = {
   name: 50,

@@ -1,5 +1,6 @@
 import type { InvRefs, InvResult, InvSale, InvSalesOrder, InvState } from './inv-logic'
-import { includesText, isRecord, todayText, trimmed } from './md-logic'
+import { includesText, todayText } from './md-logic'
+import { isRecord, text as trimmed } from './mock-values'
 
 const MAX_QUANTITY = 1_000_000
 const MAX_PRICE = 999_999_999_999

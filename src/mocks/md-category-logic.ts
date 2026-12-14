@@ -1,6 +1,7 @@
-import { isRecord, lengthOf, trimmed } from './md-logic'
+import { lengthOf } from './md-logic'
 import { fail } from './md-types'
 import type { MdCategory, MdResult, MdState, MdUnit } from './md-types'
+import { isRecord, text as trimmed } from './mock-values'
 
 const CATEGORY_NAME_MAX = 30
 const UNIT_NAME_MAX = 10

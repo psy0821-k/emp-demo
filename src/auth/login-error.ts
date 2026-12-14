@@ -1,7 +1,6 @@
 import { ApiError } from '../api/api-error'
 import { authText } from './auth-text'
 
-
 /** 자격 증명이 거절된 응답. 어떤 이유인지는 화면에서 구분하지 않는다 */
 const REJECTED_STATUSES = [400, 401, 403, 404, 422]
 

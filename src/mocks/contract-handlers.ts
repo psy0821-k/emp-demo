@@ -13,11 +13,10 @@ import type { Contract, ContractResult, ContractState } from './contract-logic'
 import { mdStore } from './md-handler-utils'
 import { API_BASE_URL } from './mock-config'
 import { errorReply, mockStore, unauthorizedReply } from './mock-handler-utils'
+import { readJson } from './mock-values'
 
 const BASE = `${API_BASE_URL}/contracts`
 const STORAGE_KEY = 'emp-mock-contract'
-
-const readJson = (request: Request): Promise<unknown> => request.json().catch(() => undefined)
 const today = () => new Date().toLocaleDateString('sv-SE')
 const signedIn = async () => currentUser(await mockStore.load(), Date.now()) !== undefined
 

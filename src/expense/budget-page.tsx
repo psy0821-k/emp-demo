@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { useExpenseText } from './expense-text'
 import { EXPENSE_KEY, useExpenseAction, useExpenseApi } from './use-expense'
 import { formatAmount } from '../region/format-region'
+import { TableHead } from '../page-layout/table-head'
 
 const COLUMNS = ['category', 'budget', 'used', 'remaining'] as const
 
@@ -34,16 +35,9 @@ export function BudgetPage({ canEdit }: { canEdit: boolean }) {
       {budgets.data !== undefined && (
         <div className="emp-table-wrap">
         <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
-              ))}
-              {canEdit && <th scope="col">{text('editBudget')}</th>}
-            </tr>
-          </thead>
+          <TableHead columns={COLUMNS} text={text}>
+            {canEdit && <th scope="col">{text('editBudget')}</th>}
+          </TableHead>
           <tbody>
             {budgets.data.map((row) => (
               <tr key={row.category}>

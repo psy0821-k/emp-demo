@@ -5,11 +5,10 @@ import { errorReply, mockStore, unauthorizedReply } from './mock-handler-utils'
 import { closeMonth, editLine, monthLines, payslipsOf, reopenMonth, setRates, setWage, voucherOf } from './payroll-logic'
 import { overtimeOf } from './payroll-overtime'
 import { loadPayrollState, replyPayroll } from './payroll-store'
+import { readJson } from './mock-values'
 
 const BASE = `${API_BASE_URL}/payroll`
 const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/
-
-const readJson = (request: Request): Promise<unknown> => request.json().catch(() => undefined)
 
 async function loadUsers() {
   const state = await mockStore.load()

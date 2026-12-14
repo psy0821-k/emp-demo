@@ -16,11 +16,10 @@ import type { BoardResult, BoardState, BoardUser } from './board-logic'
 import { MOCK_ADMIN } from './mock-accounts'
 import { API_BASE_URL } from './mock-config'
 import { errorReply, mockStore, unauthorizedReply } from './mock-handler-utils'
+import { readJson } from './mock-values'
 
 const BASE = `${API_BASE_URL}/board`
 const STORAGE_KEY = 'emp-mock-board'
-
-const readJson = (request: Request): Promise<unknown> => request.json().catch(() => undefined)
 const today = () => new Date().toLocaleDateString('sv-SE')
 
 async function me(): Promise<BoardUser | undefined> {

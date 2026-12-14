@@ -1,4 +1,5 @@
 import type { HttpClient } from '../api/types'
+import { isSafeId } from '../api/safe-id'
 
 /** 서버 경로의 기본 앞부분. 서버가 다르면 한 곳에서 바꾼다 */
 export const INVENTORY_PATHS = {
@@ -40,13 +41,6 @@ export const INVENTORY_ROUTES = {
   movements: '/inventory/movements',
 } as const
 
-const ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/
-
-/** 경로에 넣어도 되는 id 형식인지 확인한다 */
-export function isSafeId(id: string): boolean {
-  return ID_PATTERN.test(id)
-}
-
 /** 서버 경로. id를 주면 형식을 확인해 인코딩하고, 허용 형식이 아니면 요청을 만들지 않고 오류를 던진다 */
 export function inventoryPath(
   connection: Pick<InventoryConnection, 'paths'>,
@@ -56,6 +50,6 @@ export function inventoryPath(
 ): string {
   const root = (connection.paths?.[name] ?? INVENTORY_PATHS[name]).replace(/\/+$/, '')
   if (id === undefined) return root
-  if (!ID_PATTERN.test(id)) throw new Error('id 형식이 올바르지 않습니다.')
+  if (!isSafeId(id)) throw new Error('id 형식이 올바르지 않습니다.')
   return [root, encodeURIComponent(id), tail].filter((part) => part !== undefined).join('/')
 }

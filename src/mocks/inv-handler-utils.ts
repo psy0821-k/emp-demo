@@ -1,9 +1,9 @@
 import { http, HttpResponse } from 'msw'
 import { createSeedInvState, INV_STATE_VERSION } from './inv-logic'
 import type { InvRefs, InvResult, InvState } from './inv-logic'
-import { mdStore, mdUrl, readBody } from './md-handler-utils'
-import { isRecord } from './md-logic'
+import { mdStore, mdUrl } from './md-handler-utils'
 import { errorReply } from './mock-reply'
+import { isRecord, readJson as readBody } from './mock-values'
 
 const STORAGE_KEY = 'emp-mock-inventory'
 

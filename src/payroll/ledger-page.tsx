@@ -6,13 +6,11 @@ import { LineEditForm } from './line-edit-form'
 import { usePayrollText } from './payroll-text'
 import { PAYROLL_KEY, usePayrollAction, usePayrollApi } from './use-payroll'
 import { formatAmount } from '../region/format-region'
+import { currentMonthKey as currentMonth } from '../date/date-key'
+import { TableHead } from '../page-layout/table-head'
 
 const COLUMNS = ['employee', 'wageType', 'base', 'fixedOvertimePay', 'overtimeHours', 'overtimePay', 'allowance', 'gross', 'totalDeduction', 'net', 'companyInsurance'] as const
 const WAGE_KEYS = { standard: 'wageStandard', inclusive: 'wageInclusive' } as const
-
-function currentMonth(now: Date = new Date()): string {
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
-}
 
 /** 급여 대장: 한 달의 전 직원 급여, 직원별 수정, 마감과 마감 취소. canEdit는 표시용이며 서버가 권한을 검증한다 */
 export function LedgerPage({ canEdit }: { canEdit: boolean }) {
@@ -59,16 +57,9 @@ export function LedgerPage({ canEdit }: { canEdit: boolean }) {
           ) : (
             <div className="emp-table-wrap">
             <table>
-              <thead>
-                <tr>
-                  {COLUMNS.map((key) => (
-                    <th key={key} scope="col">
-                      {text(key)}
-                    </th>
-                  ))}
-                  {canChange && <th scope="col">{text('edit')}</th>}
-                </tr>
-              </thead>
+              <TableHead columns={COLUMNS} text={text}>
+                {canChange && <th scope="col">{text('edit')}</th>}
+              </TableHead>
               <tbody>
                 {data.lines.map((line) => (
                   <tr key={line.userId}>

@@ -6,6 +6,7 @@ import { useAttendanceText } from './attendance-text'
 import type { AttendanceRecord, CorrectionValues } from './attendance-types'
 import { RecordTable } from './record-table'
 import { ATTENDANCE_KEY, useAttendanceAction, useAttendanceApi } from './use-attendance'
+import { TableHead } from '../page-layout/table-head'
 
 const COLUMNS = ['employee', 'workDays', 'lateCount', 'earlyCount', 'overtime', 'usedLeave'] as const
 
@@ -32,15 +33,7 @@ export function TeamAttendancePage({ canEdit }: { canEdit: boolean }) {
       {team.data !== undefined && (
         <div className="emp-table-wrap">
         <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
-              ))}
-            </tr>
-          </thead>
+          <TableHead columns={COLUMNS} text={text} />
           <tbody>
             {team.data.items.map((item) => (
               <tr key={item.userId}>

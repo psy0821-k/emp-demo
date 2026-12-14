@@ -5,12 +5,11 @@ import { API_BASE_URL } from './mock-config'
 import { errorReply, mockStore, unauthorizedReply } from './mock-handler-utils'
 import { addCourse, createTrainingState, decideEnrollment, enroll, listMissing, takenSeats, TRAINING_STATE_VERSION } from './training-logic'
 import type { EnrollmentAction, TrainingResult, TrainingState } from './training-logic'
+import { readJson } from './mock-values'
 
 const BASE = `${API_BASE_URL}/trainings`
 const STORAGE_KEY = 'emp-mock-training'
 const ACTIONS: EnrollmentAction[] = ['approve', 'reject', 'complete']
-
-const readJson = (request: Request): Promise<unknown> => request.json().catch(() => undefined)
 const today = () => new Date().toLocaleDateString('sv-SE')
 const signedIn = async () => currentUser(await mockStore.load(), Date.now()) !== undefined
 

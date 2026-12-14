@@ -1,4 +1,5 @@
 import type { HttpClient } from '../api/types'
+import { isSafeId } from '../api/safe-id'
 
 /** 서버 경로의 기본 앞부분. 서버가 다르면 `basePath`로 한 곳에서 바꾼다 */
 export const DEFAULT_BASE_PATH = '/departments'
@@ -21,13 +22,10 @@ export interface DepartmentConnection extends DepartmentApiOptions {
   positionsPath?: string | undefined
 }
 
-/** 서버가 정하는 부서 id의 허용 형식. 경로에 넣기 전에 확인한다 */
-const ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/
-
 /** 앞부분과 뒷부분 사이에 `/`가 하나만 오게 잇는다. id가 허용 형식이 아니면 요청을 만들지 않고 오류를 던진다 */
 export function departmentPath(basePath: string | undefined, id?: string, tail?: string): string {
   const root = (basePath ?? DEFAULT_BASE_PATH).replace(/\/+$/, '')
   if (id === undefined) return root
-  if (!ID_PATTERN.test(id)) throw new Error('부서 id 형식이 올바르지 않습니다.')
+  if (!isSafeId(id)) throw new Error('부서 id 형식이 올바르지 않습니다.')
   return [root, encodeURIComponent(id), tail].filter((part) => part !== undefined).join('/')
 }

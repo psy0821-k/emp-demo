@@ -9,9 +9,7 @@ import { AssetForm } from './asset-form'
 import { AssetLabel } from './asset-label'
 import { useAssetText } from './asset-text'
 import { ASSET_KEY, useAssetAction, useAssetApi, useAssetOptions } from './use-asset'
-
-/** 자산 상태의 색 */
-const STATUS_TONES = { active: 'ok', broken: 'danger', lost: 'warn', disposed: 'neutral' } as const
+import { STATUS_TONES } from './asset-status-tones'
 
 /** 자산 상세: 수정(위치 옮기기 포함), 이동 기록, 라벨 인쇄, 폐기 */
 export function AssetDetailPage({ canEdit }: { canEdit: boolean }) {

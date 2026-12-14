@@ -6,13 +6,11 @@ import type { Voucher } from './payroll-types'
 import { PRINT_CLASS, PRINT_STYLE } from './print-style'
 import { PAYROLL_KEY, usePayrollApi } from './use-payroll'
 import { formatAmount } from '../region/format-region'
+import { currentMonthKey as currentMonth } from '../date/date-key'
+import { TableHead } from '../page-layout/table-head'
 
 const COLUMNS = ['account', 'detail', 'debit', 'credit'] as const
 const EMPLOYEE_COLUMNS = ['employee', 'gross', 'totalDeduction', 'net', 'companyInsurance'] as const
-
-function currentMonth(now: Date = new Date()): string {
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
-}
 
 /** 급여 전표: 마감한 달의 직원별 받는 금액과 차변, 대변을 보여 준다. 회계 장부에 옮겨 적을 때 쓴다 */
 export function VoucherPage() {
@@ -47,15 +45,7 @@ export function VoucherPage() {
               <caption>
                 {text('voucherTitle')} · {voucher.date} · {text('headcount')} {voucher.headcount}
               </caption>
-              <thead>
-                <tr>
-                  {COLUMNS.map((key) => (
-                    <th key={key} scope="col">
-                      {text(key)}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
+              <TableHead columns={COLUMNS} text={text} />
               <tbody>
                 {voucher.entries.map((entry) => (
                   <tr key={`${entry.account}-${entry.detail}`}>
@@ -89,15 +79,7 @@ function EmployeeAmounts({ employees }: { employees: Voucher['employees'] }) {
   return (
     <table>
       <caption>{text('employeeAmounts')}</caption>
-      <thead>
-        <tr>
-          {EMPLOYEE_COLUMNS.map((key) => (
-            <th key={key} scope="col">
-              {text(key)}
-            </th>
-          ))}
-        </tr>
-      </thead>
+      <TableHead columns={EMPLOYEE_COLUMNS} text={text} />
       <tbody>
         {employees.map((employee) => (
           <tr key={employee.userId}>

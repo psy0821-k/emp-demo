@@ -1,3 +1,5 @@
+import { isRecord } from './mock-values'
+
 /** 게시판 목 서버의 규칙. 실제 서버가 지켜야 할 규칙과 같다 */
 
 /** 저장 형식이 바뀌면 올려서 옛 저장 데이터를 버린다 */
@@ -38,7 +40,6 @@ export type BoardFailure = { ok: false; status: 400 | 403 | 404; message: string
 export type BoardResult = { ok: true; state: BoardState } | BoardFailure
 
 const fail = (status: BoardFailure['status'], message: string): BoardFailure => ({ ok: false, status, message })
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 const field = (body: unknown, name: string, max: number): string => {
   const value = isRecord(body) ? body[name] : undefined
   return typeof value === 'string' ? value.trim().slice(0, max) : ''

@@ -1,6 +1,7 @@
-import { badQuery, includesText, isRecord, keywordOf, lengthOf, newestFirst, paginate, readActiveQuery, readPaging, readSortQuery, sortRows, trimmed, validationFailure } from './md-logic'
+import { badQuery, includesText, keywordOf, lengthOf, newestFirst, paginate, readActiveQuery, readPaging, readSortQuery, sortRows, validationFailure } from './md-logic'
 import { fail, ITEM_TYPES } from './md-types'
 import type { MdFailure, MdItem, MdItemType, MdResult, MdState } from './md-types'
+import { isRecord, text as trimmed } from './mock-values'
 
 const MAX_PRICE = 999_999_999_999
 

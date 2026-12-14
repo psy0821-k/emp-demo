@@ -6,6 +6,7 @@ import { EnrollmentList } from './enrollment-list'
 import type { CourseValues } from './training-api'
 import { useTrainingText } from './training-text'
 import { TRAINING_KEY, useTrainingAction, useTrainingApi } from './use-training'
+import { TableHead } from '../page-layout/table-head'
 
 const EMPTY: CourseValues = { title: '', date: '', capacity: 20, required: false, approval: 'auto' }
 const COLUMNS = ['title', 'date', 'seats', 'approval', 'required'] as const
@@ -67,16 +68,9 @@ export function TrainingPage({ canEdit }: { canEdit: boolean }) {
       {list.data !== undefined && list.data.items.length > 0 && (
         <div className="emp-table-wrap">
         <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
-              ))}
-              <th scope="col">{text('open')}</th>
-            </tr>
-          </thead>
+          <TableHead columns={COLUMNS} text={text}>
+            <th scope="col">{text('open')}</th>
+          </TableHead>
           <tbody>
             {list.data.items.map((course) => (
               <tr key={course.id}>

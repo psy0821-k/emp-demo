@@ -10,11 +10,10 @@ import { AssetExcel } from './asset-excel'
 import { AssetForm } from './asset-form'
 import { useAssetText } from './asset-text'
 import { ASSET_KEY, useAssetAction, useAssetApi, useAssetOptions } from './use-asset'
+import { STATUS_TONES } from './asset-status-tones'
+import { TableHead } from '../page-layout/table-head'
 
 const COLUMNS = ['number', 'name', 'category', 'department', 'location', 'manager', 'status'] as const
-
-/** 자산 상태의 색 */
-const STATUS_TONES = { active: 'ok', broken: 'danger', lost: 'warn', disposed: 'neutral' } as const
 
 /** 자산 목록: 검색, 필터, 등록. canEdit는 표시용이며 서버가 권한을 검증한다 */
 export function AssetListPage({ canEdit }: { canEdit: boolean }) {
@@ -74,15 +73,7 @@ export function AssetListPage({ canEdit }: { canEdit: boolean }) {
       {list.data !== undefined && list.data.items.length > 0 && (
         <div className="emp-table-wrap">
         <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
-              ))}
-            </tr>
-          </thead>
+          <TableHead columns={COLUMNS} text={text} />
           <tbody>
             {list.data.items.map((asset) => (
               <tr key={asset.id}>

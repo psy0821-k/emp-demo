@@ -1,7 +1,8 @@
 import { http, HttpResponse } from 'msw'
 import { loadInvState, replyInv } from './inv-handler-utils'
 import { addLocation, addWarehouse, setWarehouseActive } from './inv-logic'
-import { mdUrl, readBody, readId } from './md-handler-utils'
+import { mdUrl, readId } from './md-handler-utils'
+import { readJson as readBody } from './mock-values'
 
 /** 창고 목록, 등록, 폐지와 다시 사용, 보관 위치 추가 */
 export const warehouseHandlers = [

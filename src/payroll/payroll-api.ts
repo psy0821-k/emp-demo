@@ -1,8 +1,9 @@
 import type { HttpClient } from '../api/types'
-import { isSafeId, PAYROLL_PATH } from './payroll-config'
+import { PAYROLL_PATH } from './payroll-config'
 import type { PayrollConnection } from './payroll-config'
 import { ledgerSchema, payslipListSchema, settingsSchema, voucherSchema } from './payroll-types'
 import type { PayEdit, Rates, Wage } from './payroll-types'
+import { isSafeId } from '../api/safe-id'
 
 /** 급여. 금액 계산은 서버가 하며, 응답은 검증해 모양이 다르면 실패한다 */
 export function createPayrollApi(client: HttpClient, connection: Pick<PayrollConnection, 'basePath'> = {}) {

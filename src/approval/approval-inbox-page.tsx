@@ -6,15 +6,14 @@ import { APPROVAL_ROUTES, approvalDetailRoute } from './approval-config'
 import { useApprovalText } from './approval-text'
 import type { ApprovalBox } from './approval-types'
 import { APPROVAL_KEY, useApprovalApi } from './use-approval'
+import { FORM_KEYS, STATUS_KEYS, STATUS_TONES } from './approval-labels'
+import { TableHead } from '../page-layout/table-head'
 
 const BOXES = [
   { id: 'todo', label: 'boxTodo' },
   { id: 'mine', label: 'boxMine' },
 ] as const
 const COLUMNS = ['number', 'formType', 'title', 'requester', 'createdAt', 'status'] as const
-const FORM_KEYS = { general: 'formGeneral', leave: 'formLeave', expense: 'formExpense' } as const
-const STATUS_KEYS = { pending: 'statusPending', approved: 'statusApproved', rejected: 'statusRejected', withdrawn: 'statusWithdrawn' } as const
-const STATUS_TONES = { pending: 'warn', approved: 'ok', rejected: 'danger', withdrawn: 'neutral' } as const
 
 /** 결재함. 내가 결재할 차례인 문서와 내가 올린 문서를 나눠 보여 준다. 고른 칸은 주소에 담는다 */
 export function ApprovalInboxPage() {
@@ -44,15 +43,7 @@ export function ApprovalInboxPage() {
       {list.data !== undefined && list.data.items.length > 0 && (
         <div className="emp-table-wrap">
         <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
-              ))}
-            </tr>
-          </thead>
+          <TableHead columns={COLUMNS} text={text} />
           <tbody>
             {list.data.items.map((approval) => (
               <tr key={approval.id}>

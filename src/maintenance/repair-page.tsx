@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { useMaintenanceText } from './maintenance-text'
 import { RepairActions } from './repair-actions'
 import { MAINTENANCE_KEY, useMaintenanceAction, useMaintenanceApi, useMaintenanceOptions } from './use-maintenance'
+import { TableHead } from '../page-layout/table-head'
 
 const COLUMNS = ['reportedAt', 'asset', 'symptom', 'reporter', 'worker', 'dueDate', 'result', 'status'] as const
 
@@ -64,15 +65,7 @@ export function RepairPage({ canEdit }: { canEdit: boolean }) {
       {list.data !== undefined && list.data.items.length > 0 && (
         <div className="emp-table-wrap">
         <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
-              ))}
-            </tr>
-          </thead>
+          <TableHead columns={COLUMNS} text={text} />
           <tbody>
             {list.data.items.map((item) => (
               <tr key={item.id}>

@@ -4,14 +4,10 @@ import type { CertificateState } from './certificate-logic'
 import { hrStore } from './hr-handler-utils'
 import { API_BASE_URL } from './mock-config'
 import { errorReply } from './mock-reply'
+import { todayKey as today } from '../date/date-key'
 
 const BASE = `${API_BASE_URL}/certificates`
 const STORAGE_KEY = 'emp-mock-certificate'
-
-function today(now: Date = new Date()): string {
-  const pad = (value: number) => String(value).padStart(2, '0')
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
-}
 
 function loadCertificates(): CertificateState {
   try {

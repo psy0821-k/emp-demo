@@ -1,17 +1,10 @@
 import { useState } from 'react'
 import { useContractText } from './contract-text'
 import { useContractApi } from './use-contract'
+import { readAsDataUrl } from '../form/read-as-data-url'
 
 const MAX_FILE_BYTES = 1024 * 1024
 const ACCEPTED_FILES = '.pdf,.doc,.docx,.hwp,.hwpx,.png,.jpg,.jpeg'
-
-const readAsDataUrl = (file: File) =>
-  new Promise<string>((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onload = () => resolve(String(reader.result))
-    reader.onerror = () => reject(reader.error ?? new Error('파일을 읽지 못했습니다.'))
-    reader.readAsDataURL(file)
-  })
 
 interface ContractAttachmentProps {
   contractId: string

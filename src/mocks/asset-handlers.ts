@@ -5,16 +5,11 @@ import { loadAssets, saveAssets } from './asset-store'
 import { hrStore } from './hr-handler-utils'
 import { API_BASE_URL } from './mock-config'
 import { errorReply } from './mock-reply'
+import { readJson } from './mock-values'
+import { todayKey as today } from '../date/date-key'
 
 const ASSETS = `${API_BASE_URL}/assets`
 const AUDITS = `${API_BASE_URL}/asset-audits`
-
-const readJson = (request: Request): Promise<unknown> => request.json().catch(() => undefined)
-
-function today(now: Date = new Date()): string {
-  const pad = (value: number) => String(value).padStart(2, '0')
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
-}
 
 function reply(result: AssetResult, status = 200) {
   if (!result.ok) return errorReply(result.status, result.message)

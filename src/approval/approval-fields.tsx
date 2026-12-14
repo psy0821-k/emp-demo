@@ -3,8 +3,7 @@ import { EXPENSE_CATEGORIES, RECEIPT_MAX_BYTES, RECEIPT_TYPES } from './approval
 import { useApprovalText } from './approval-text'
 import type { ApprovalValues } from './approval-types'
 import { LEAVE_TYPES } from './approval-types'
-
-const LEAVE_KEYS = { annual: 'leaveAnnual', half: 'leaveHalf', sick: 'leaveSick' } as const
+import { LEAVE_KEYS } from './approval-labels'
 
 interface FieldsProps {
   values: ApprovalValues

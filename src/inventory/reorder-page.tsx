@@ -6,6 +6,7 @@ import { useInventoryText } from './inventory-text'
 import type { ReorderSuggestion } from './inventory-types'
 import { INVENTORY_KEY, useInventoryApi } from './use-inventory'
 import { useStockAction } from './use-stock-action'
+import { TableHead } from '../page-layout/table-head'
 
 const COLUMNS = ['itemName', 'safetyStock', 'reorderAvailable', 'reorderPending', 'reorderSuggested'] as const
 
@@ -35,16 +36,9 @@ export function ReorderPage({ canApprove }: { canApprove: boolean }) {
       {suggestions.data !== undefined && suggestions.data.items.length > 0 && (
         <div className="emp-table-wrap">
         <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
-              ))}
-              {canApprove && <th scope="col">{text('orderActions')}</th>}
-            </tr>
-          </thead>
+          <TableHead columns={COLUMNS} text={text}>
+            {canApprove && <th scope="col">{text('orderActions')}</th>}
+          </TableHead>
           <tbody>
             {suggestions.data.items.map((row) => (
               <tr key={row.itemId}>

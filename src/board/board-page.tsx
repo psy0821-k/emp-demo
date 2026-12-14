@@ -7,6 +7,7 @@ import { BOARD_ROUTES } from './board-config'
 import { useBoardText } from './board-text'
 import { PostForm } from './post-form'
 import { BOARD_KEY, useBoardAction, useBoardApi } from './use-board'
+import { TableHead } from '../page-layout/table-head'
 
 const COLUMNS = ['title', 'author', 'date', 'comments'] as const
 
@@ -48,15 +49,7 @@ export function BoardPage() {
       {list.data !== undefined && list.data.items.length > 0 && (
         <div className="emp-table-wrap">
         <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
-              ))}
-            </tr>
-          </thead>
+          <TableHead columns={COLUMNS} text={text} />
           <tbody>
             {list.data.items.map((post) => (
               <tr key={post.id}>

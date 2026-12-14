@@ -1,6 +1,7 @@
 import { http } from 'msw'
 import { addDepartment, renameDepartment } from './hr-department-logic'
-import { hrStore, hrUrl, notFoundReply, readBody, readId, replyWith } from './hr-handler-utils'
+import { hrStore, hrUrl, notFoundReply, readId, replyWith } from './hr-handler-utils'
+import { readJson as readBody } from './mock-values'
 
 /** 부서 등록과 이름 수정 */
 export const departmentWriteHandlers = [

@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import type { HttpClient } from '../api/types'
-import { BOARD_PATH, segment } from './board-config'
+import { BOARD_PATH } from './board-config'
+import { segment } from '../api/safe-id'
 
 const summarySchema = z.object({
   id: z.string(),

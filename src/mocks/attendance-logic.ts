@@ -1,3 +1,5 @@
+import { isRecord, isDateValue as isDate } from './mock-values'
+
 /** 근태 목 서버의 규칙. 실제 서버가 지켜야 할 규칙과 같다. 시각은 서버의 지역 시각 글자(`YYYY-MM-DD HH:mm`)다 */
 
 const SHIFT_CODES = ['day', 'evening', 'night', 'off'] as const
@@ -57,9 +59,6 @@ export type AttendanceFailure = { ok: false; status: 400 | 404 | 409; message: s
 export type AttendanceResult = { ok: true; state: AttendanceState } | AttendanceFailure
 
 const fail = (status: AttendanceFailure['status'], message: string): AttendanceFailure => ({ ok: false, status, message })
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
-const isDate = (value: unknown): value is string =>
-  typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`))
 const isTime = (value: unknown): value is string => typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value)
 
 /** 지역 시각 글자를 분 단위 숫자로. 차이만 쓰므로 시간대는 상관없다 */

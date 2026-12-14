@@ -2,6 +2,7 @@
 import type { HrState } from './hr-types'
 import { releaseStock } from './inv-logic'
 import type { InvRefs, InvState } from './inv-logic'
+import { isRecord } from './mock-values'
 
 const MAX_QUANTITY = 10_000
 
@@ -38,7 +39,6 @@ export type SupplyFailure = { ok: false; status: 400 | 404 | 409; message: strin
 export type SupplyResult = { ok: true; data: SupplyData } | SupplyFailure
 
 const fail = (status: SupplyFailure['status'], message: string): SupplyFailure => ({ ok: false, status, message })
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 const text = (value: unknown): string => (typeof value === 'string' ? value.trim().slice(0, 200) : '')
 
 export function createSupplyState(): SupplyState {

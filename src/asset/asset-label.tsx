@@ -1,13 +1,10 @@
 import type { Asset } from './asset-api'
 import { useAssetText } from './asset-text'
+import { createPrintStyle } from '../page-layout/print-style'
 
 const PRINT_CLASS = 'asset-label-print'
 /** 인쇄할 때는 라벨만 남긴다 */
-const PRINT_STYLE = `@media print {
-  body * { visibility: hidden; }
-  .${PRINT_CLASS}, .${PRINT_CLASS} * { visibility: visible; }
-  .${PRINT_CLASS} { position: absolute; top: 0; left: 0; }
-}`
+const PRINT_STYLE = createPrintStyle(PRINT_CLASS)
 
 /** 자산에 붙이는 라벨: 관리 번호와 이름 */
 export function AssetLabel({ asset }: { asset: Asset }) {

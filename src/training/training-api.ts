@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import type { HttpClient } from '../api/types'
-import { segment, TRAINING_PATH } from './training-config'
+import { TRAINING_PATH } from './training-config'
+import { segment } from '../api/safe-id'
 
 const enrollmentSchema = z.object({
   id: z.string(),

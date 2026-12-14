@@ -1,7 +1,8 @@
 import { http, HttpResponse } from 'msw'
-import { failureReply, mdStore, mdUrl, notFoundReply, readBody, readId, replyWith } from './md-handler-utils'
+import { failureReply, mdStore, mdUrl, notFoundReply, readId, replyWith } from './md-handler-utils'
 import { partnerHistory } from './md-partner-history'
 import { addPartner, listPartners, setPartnerActive, updatePartner } from './md-partner-logic'
+import { readJson as readBody } from './mock-values'
 
 /**
  * 거래처 목록(`q`, `type`, `active`, `page`, `size`), 상세, 등록, 수정, 폐지와 다시 사용(`PUT /{id}/active`).

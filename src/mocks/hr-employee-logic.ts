@@ -1,6 +1,7 @@
 import { isValidDate, isValidId, toEmployeeResponse } from './hr-logic'
 import { fail } from './hr-types'
 import type { HrEmployee, HrResult, HrState } from './hr-types'
+import { text as trimmed } from './mock-values'
 
 export const EMPLOYEE_NAME_MAX = 30
 export const POSITION_MAX = 30
@@ -21,7 +22,6 @@ interface EmployeeInput {
 }
 
 const asRecord = (body: unknown): Record<string, unknown> => (typeof body === 'object' && body !== null ? (body as Record<string, unknown>) : {})
-const trimmed = (value: unknown): string => (typeof value === 'string' ? value.trim() : '')
 
 /**
  * 등록, 수정 본문을 검증한다. 서버가 같은 규칙을 다시 확인한다는 것을 보여 주는 예시다.

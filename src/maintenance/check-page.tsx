@@ -5,6 +5,7 @@ import { useState } from 'react'
 import type { PlanValues } from './maintenance-api'
 import { useMaintenanceText } from './maintenance-text'
 import { MAINTENANCE_KEY, useMaintenanceAction, useMaintenanceApi, useMaintenanceOptions } from './use-maintenance'
+import { TableHead } from '../page-layout/table-head'
 
 const COLUMNS = ['asset', 'checkName', 'interval', 'nextDate', 'lastCheck'] as const
 const EMPTY: PlanValues = { assetId: '', title: '', intervalMonths: 3, nextDate: '' }
@@ -81,15 +82,7 @@ export function CheckPage({ canEdit }: { canEdit: boolean }) {
       {list.data !== undefined && list.data.items.length > 0 && (
         <div className="emp-table-wrap">
         <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
-              ))}
-            </tr>
-          </thead>
+          <TableHead columns={COLUMNS} text={text} />
           <tbody>
             {list.data.items.map((plan) => {
               const last = plan.logs.at(-1)

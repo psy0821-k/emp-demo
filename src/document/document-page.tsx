@@ -7,6 +7,7 @@ import { useDocumentConnection } from './document-context'
 import { DocumentDetail } from './document-detail'
 import { useDocumentText } from './document-text'
 import { FilePicker } from './file-picker'
+import { TableHead } from '../page-layout/table-head'
 
 const KEY = ['documents'] as const
 const COLUMNS = ['title', 'category', 'file', 'version', 'updatedAt'] as const
@@ -51,15 +52,7 @@ export function DocumentPage({ canEdit }: { canEdit: boolean }) {
       {list.data !== undefined && list.data.items.length > 0 && (
         <div className="emp-table-wrap">
         <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
-              ))}
-            </tr>
-          </thead>
+          <TableHead columns={COLUMNS} text={text} />
           <tbody>
             {list.data.items.map((item) => (
               <tr key={item.id}>
