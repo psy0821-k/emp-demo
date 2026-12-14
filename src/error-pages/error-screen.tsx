@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { useErrorText } from './error-text'
 
 interface ErrorScreenProps {
@@ -12,24 +12,14 @@ interface ErrorScreenProps {
   children?: ReactNode
 }
 
-const SCREEN_STYLE: CSSProperties = {
-  display: 'grid',
-  justifyItems: 'center',
-  gap: 12,
-  padding: '64px 16px',
-  textAlign: 'center',
-}
-
-const ACTIONS_STYLE: CSSProperties = { display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 8 }
-
 /** 오류 화면의 공통 바탕. 제목은 h1이다. 글자만 쓰며 HTML로 해석하지 않는다 */
 export function ErrorScreen({ code, title, description, role, children }: ErrorScreenProps) {
   return (
-    <main role={role} style={SCREEN_STYLE}>
-      {code !== undefined && <p style={{ margin: 0, fontSize: '3rem', fontWeight: 700, opacity: 0.4 }}>{code}</p>}
-      <h1 style={{ margin: 0 }}>{title}</h1>
-      {description !== undefined && <p style={{ margin: 0, maxWidth: 480 }}>{description}</p>}
-      {children !== undefined && <div style={ACTIONS_STYLE}>{children}</div>}
+    <main role={role} className="emp-error-screen">
+      {code !== undefined && <p className="emp-error-code">{code}</p>}
+      <h1>{title}</h1>
+      {description !== undefined && <p>{description}</p>}
+      {children !== undefined && <div className="emp-actions">{children}</div>}
     </main>
   )
 }

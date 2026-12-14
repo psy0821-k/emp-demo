@@ -22,12 +22,12 @@ export function MaintenancePage({ endsAt, contact, onRetry, title, description }
   return (
     <ErrorScreen title={title ?? text('maintenanceTitle')} description={description ?? text('maintenanceDescription')}>
       {endText !== undefined && (
-        <p style={{ margin: 0, width: '100%' }}>
+        <p>
           {text('maintenanceEnds')}: {endText}
         </p>
       )}
       {contact !== undefined && contact !== '' && (
-        <p style={{ margin: 0, width: '100%' }}>
+        <p>
           {text('maintenanceContact')}: {contact}
         </p>
       )}

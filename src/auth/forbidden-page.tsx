@@ -4,7 +4,8 @@ import { usePermissionText } from './permission-text'
 export function ForbiddenPage() {
   const text = usePermissionText()
   return (
-    <main>
+    <main className="emp-error-screen">
+      <p className="emp-error-code">403</p>
       <h1>{text('forbiddenTitle')}</h1>
       <p>{text('forbiddenDescription')}</p>
     </main>
