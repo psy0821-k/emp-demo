@@ -408,3 +408,45 @@ dialog::backdrop {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 페이지 이동 */
+.emp-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: var(--emp-space);
+}
+
+.emp-main .emp-pagination button {
+  min-width: 2.35rem;
+}
+
+.emp-main .emp-pagination button[aria-current='page'] {
+  color: var(--emp-color-primary-text);
+  background: var(--emp-color-text);
+  border-color: var(--emp-color-text);
+}
+
+/* 숫자 카드 */
+.emp-stat-card {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 1rem 1.15rem;
+  background: var(--emp-color-surface);
+  border: 1px solid var(--emp-color-border);
+  border-radius: var(--emp-radius);
+  box-shadow: var(--emp-shadow);
+}
+
+.emp-stat-title {
+  color: var(--emp-color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.emp-stat-value {
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+}

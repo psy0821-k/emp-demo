@@ -40,7 +40,7 @@ export function Pagination({ page, totalPages, onPageChange, label }: Pagination
   const current = Math.min(page, last)
 
   return (
-    <nav aria-label={label ?? text('navigation')}>
+    <nav className="emp-pagination" aria-label={label ?? text('navigation')}>
       <PageButton
         text={text('previous')}
         target={current - 1}

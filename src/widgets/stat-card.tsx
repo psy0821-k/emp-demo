@@ -21,14 +21,6 @@ interface StatCardProps {
   children?: ReactNode
 }
 
-const CARD_STYLE: CSSProperties = {
-  display: 'grid',
-  gap: 4,
-  padding: 16,
-  border: '1px solid currentColor',
-  borderRadius: 8,
-}
-
 /** 눈에는 보이지 않고 화면 낭독기만 읽는 글 */
 const HIDDEN_STYLE: CSSProperties = {
   position: 'absolute',
@@ -59,8 +51,8 @@ export function StatCard({ title, value, unit, compact, status = 'ready', errorM
   const formatted = formatStatValue(value, { locale, compact })
 
   return (
-    <div role="group" aria-labelledby={titleId} style={CARD_STYLE}>
-      <span id={titleId} style={{ opacity: 0.75 }}>
+    <div role="group" aria-labelledby={titleId} className="emp-stat-card">
+      <span id={titleId} className="emp-stat-title">
         {title}
       </span>
       {status === 'loading' && (
@@ -90,7 +82,7 @@ export function StatCard({ title, value, unit, compact, status = 'ready', errorM
             </div>
           ) : (
             <div>
-              <strong style={{ fontSize: '1.75rem' }}>{formatted}</strong>
+              <strong className="emp-stat-value">{formatted}</strong>
               {unit !== undefined && <span> {unit}</span>}
             </div>
           )}
