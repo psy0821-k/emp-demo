@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { LineEditForm } from './line-edit-form'
 import { usePayrollText } from './payroll-text'
 import { PAYROLL_KEY, usePayrollAction, usePayrollApi } from './use-payroll'
@@ -26,9 +28,11 @@ export function LedgerPage({ canEdit }: { canEdit: boolean }) {
 
   return (
     <section aria-labelledby="ledger-title">
-      <h2 id="ledger-title">{text('ledgerTitle')}</h2>
-      <p>{text('sampleRateNotice')}</p>
+      <PageHeader titleId="ledger-title" title={text('ledgerTitle')} />
       <p>
+        <StatusBadge tone="warn">{text('sampleRateNotice')}</StatusBadge>
+      </p>
+      <div className="emp-toolbar">
         <label>
           {text('month')}{' '}
           <input
@@ -40,23 +44,22 @@ export function LedgerPage({ canEdit }: { canEdit: boolean }) {
             }}
           />
         </label>
-      </p>
+        {data !== undefined && <StatusBadge tone={data.isClosed ? 'ok' : 'info'}>{text(data.isClosed ? 'closed' : 'open')}</StatusBadge>}
+      </div>
       <p role={action.message?.kind === 'error' ? 'alert' : 'status'}>{action.message?.text ?? ''}</p>
       {ledger.isPending && <p role="status">{text('loading')}</p>}
       {ledger.isError && <p role="alert">{text('loadFailed')}</p>}
       {data !== undefined && (
         <>
-          <p>
-            <strong>{text(data.isClosed ? 'closed' : 'open')}</strong>
-          </p>
           {data.unsetNames.length > 0 && (
             <p>
               {text('unsetWage')} {data.unsetNames.join(', ')}
             </p>
           )}
           {data.lines.length === 0 ? (
-            <p>{text('emptyLedger')}</p>
+            <p className="emp-empty">{text('emptyLedger')}</p>
           ) : (
+            <div className="emp-table-wrap">
             <table>
               <thead>
                 <tr>
@@ -73,17 +76,17 @@ export function LedgerPage({ canEdit }: { canEdit: boolean }) {
                   <tr key={line.userId}>
                     <th scope="row">{line.name}</th>
                     <td>{text(WAGE_KEYS[line.wageType])}</td>
-                    <td>{formatAmount(line.base)}</td>
-                    <td>{formatAmount(line.fixedOvertimePay)}</td>
-                    <td>{line.overtimeHours}</td>
-                    <td>{formatAmount(line.overtimePay)}</td>
-                    <td>{formatAmount(line.allowance)}</td>
-                    <td>{formatAmount(line.gross)}</td>
-                    <td>{formatAmount(line.totalDeduction)}</td>
-                    <td>
+                    <td className="emp-num">{formatAmount(line.base)}</td>
+                    <td className="emp-num">{formatAmount(line.fixedOvertimePay)}</td>
+                    <td className="emp-num">{line.overtimeHours}</td>
+                    <td className="emp-num">{formatAmount(line.overtimePay)}</td>
+                    <td className="emp-num">{formatAmount(line.allowance)}</td>
+                    <td className="emp-num">{formatAmount(line.gross)}</td>
+                    <td className="emp-num">{formatAmount(line.totalDeduction)}</td>
+                    <td className="emp-num">
                       <strong>{formatAmount(line.net)}</strong>
                     </td>
-                    <td>{formatAmount(line.companyTotal)}</td>
+                    <td className="emp-num">{formatAmount(line.companyTotal)}</td>
                     {canChange && (
                       <td>
                         <button type="button" onClick={() => setEditingId(line.userId)}>
@@ -95,19 +98,20 @@ export function LedgerPage({ canEdit }: { canEdit: boolean }) {
                 ))}
               </tbody>
             </table>
+            </div>
           )}
           {canEdit && (
-            <p>
+            <div className="emp-actions">
               {data.isClosed ? (
                 <button type="button" disabled={action.isPending} onClick={() => action.run(() => api.reopen(month))}>
                   {text('reopen')}
                 </button>
               ) : (
-                <button type="button" disabled={action.isPending || data.lines.length === 0} onClick={() => action.run(() => api.close(month))}>
+                <button type="button" className="emp-button--primary" disabled={action.isPending || data.lines.length === 0} onClick={() => action.run(() => api.close(month))}>
                   {text('close')}
                 </button>
               )}
-            </p>
+            </div>
           )}
         </>
       )}
