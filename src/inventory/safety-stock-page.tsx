@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
 import { useState } from 'react'
 import { parseSafetyStock } from './inventory-logic'
 import { useInventoryText } from './inventory-text'
@@ -19,9 +20,10 @@ export function SafetyStockPage() {
 
   return (
     <section aria-labelledby="safety-title">
-      <h2 id="safety-title">{text('safetyTitle')}</h2>
+      <PageHeader titleId="safety-title" title={text('safetyTitle')} />
       {items.isError && <p role="alert">{text('loadFailed')}</p>}
       <form
+        className="emp-op-form emp-panel"
         noValidate
         onSubmit={(event) => {
           event.preventDefault()
