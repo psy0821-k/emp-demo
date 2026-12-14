@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
 import { useState } from 'react'
 import { findOrderError } from './inventory-logic'
 import { useInventoryText } from './inventory-text'
@@ -26,12 +27,13 @@ export function ReorderPage({ canApprove }: { canApprove: boolean }) {
 
   return (
     <section aria-labelledby="reorder-title">
-      <h2 id="reorder-title">{text('reorderTitle')}</h2>
+      <PageHeader titleId="reorder-title" title={text('reorderTitle')} />
       <p role={approve.message?.kind === 'error' ? 'alert' : 'status'}>{approve.message?.text ?? ''}</p>
       {suggestions.isPending && <p role="status">{text('loading')}</p>}
       {suggestions.isError && <p role="alert">{text('loadFailed')}</p>}
-      {suggestions.data?.items.length === 0 && <p>{text('reorderEmpty')}</p>}
+      {suggestions.data?.items.length === 0 && <p className="emp-empty">{text('reorderEmpty')}</p>}
       {suggestions.data !== undefined && suggestions.data.items.length > 0 && (
+        <div className="emp-table-wrap">
         <table>
           <thead>
             <tr>
@@ -49,10 +51,12 @@ export function ReorderPage({ canApprove }: { canApprove: boolean }) {
                 <td>
                   {row.itemName} ({row.itemCode})
                 </td>
-                <td>{row.safetyStock}</td>
-                <td>{row.availableQuantity}</td>
-                <td>{row.pendingQuantity}</td>
-                <td>{row.suggestedQuantity}</td>
+                <td className="emp-num">{row.safetyStock}</td>
+                <td className="emp-num">{row.availableQuantity}</td>
+                <td className="emp-num">{row.pendingQuantity}</td>
+                <td className="emp-num">
+                  <strong>{row.suggestedQuantity}</strong>
+                </td>
                 {canApprove && (
                   <td>
                     <input
@@ -71,6 +75,7 @@ export function ReorderPage({ canApprove }: { canApprove: boolean }) {
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </section>
   )
