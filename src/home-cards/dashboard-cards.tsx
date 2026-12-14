@@ -49,12 +49,13 @@ export function DashboardCards({ client, canSee }: DashboardCardsProps) {
         </div>
       )}
       {cards.isSuccess && items.length === 0 && <p>{text('empty')}</p>}
-      <ul style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', listStyle: 'none', padding: 0 }}>
+      <ul className="emp-todo-list">
         {items.map((card) => (
           <li key={card.id}>
-            <Link to={card.link} style={{ display: 'block', padding: 16, border: '1px solid currentColor', borderRadius: 8 }}>
-              <span style={{ display: 'block' }}>{text(card.id)}</span>
-              <strong style={{ fontSize: '2rem' }}>{card.count}</strong>
+            {/* 처리할 것이 있는 카드만 눈에 띄게 한다 */}
+            <Link to={card.link} className={card.count > 0 ? 'emp-todo emp-todo--waiting' : 'emp-todo'}>
+              <span className="emp-todo-label">{text(card.id)}</span>
+              <strong className="emp-todo-count">{card.count}</strong>
             </Link>
           </li>
         ))}

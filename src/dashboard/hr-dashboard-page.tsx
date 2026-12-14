@@ -52,18 +52,18 @@ export function HrDashboardPage() {
       </CardGrid>
       {status === 'loading' && <p role="status">불러오는 중입니다.</p>}
       {data !== undefined && (
-        <>
-        <section aria-labelledby="hr-dashboard-by-department">
+        <div className="emp-chart-grid">
+        <section aria-labelledby="hr-dashboard-by-department" className="emp-panel">
           <h2 id="hr-dashboard-by-department">부서별 재직 인원</h2>
           <BarChart label="부서별 재직 인원" data={departmentData(data)} />
           <ChartDataTable caption="부서별 재직 인원" data={departmentData(data)} />
         </section>
-        <section aria-labelledby="hr-dashboard-trend">
+        <section aria-labelledby="hr-dashboard-trend" className="emp-panel">
           <h2 id="hr-dashboard-trend">입사·퇴사 추이</h2>
           <LineChart label="입사·퇴사 추이" data={trendData(data)} />
           <ChartDataTable caption="입사·퇴사 추이" data={trendData(data)} />
         </section>
-        </>
+        </div>
       )}
     </section>
   )
