@@ -1,35 +1,14 @@
-import type { ReactNode } from 'react'
-import { httpClient } from '../../api/http-client-instance'
 import { INVENTORY_ROUTES } from '../../inventory/inventory-config'
-import { InventoryClientContext } from '../../inventory/inventory-context'
 import { StockListPage } from '../../inventory/stock-list-page'
 import { StockReceivePage } from '../../inventory/stock-receive-page'
 import { PurchaseOrderPage } from '../../inventory/purchase-order-page'
-import { ReorderPage } from '../../inventory/reorder-page'
 import { StockReleasePage } from '../../inventory/stock-release-page'
 import { StockTransferPage } from '../../inventory/stock-transfer-page'
 import { StockCountPage } from '../../inventory/stock-count-page'
 import { SafetyStockPage } from '../../inventory/safety-stock-page'
 import { MovementListPage } from '../../inventory/movement-list-page'
-import { WarehousePage } from '../../inventory/warehouse-page'
 import type { AppFeature } from '../app-feature'
-import { useCanEdit } from './use-can-edit'
-
-const connection = { client: httpClient }
-
-function InventoryProvider({ children }: { children: ReactNode }) {
-  return <InventoryClientContext.Provider value={connection}>{children}</InventoryClientContext.Provider>
-}
-
-/** 창고 등록, 폐지 버튼은 창고 권한 페이지의 수정 권한이 있을 때만 보인다(서버가 최종으로 검증한다) */
-function WarehouseRoute() {
-  return <WarehousePage canEdit={useCanEdit(INVENTORY_ROUTES.warehouses)} />
-}
-
-/** 발주 제안의 승인 버튼은 발주 화면의 등록 권한이 있을 때만 보인다(서버가 최종으로 검증한다) */
-function ReorderRoute() {
-  return <ReorderPage canApprove={useCanEdit(INVENTORY_ROUTES.orders, 'create')} />
-}
+import { InventoryProvider, ReorderRoute, WarehouseRoute } from './inventory-views'
 
 /** 재고 화면. 권한 모듈과 함께면 아래 주소를 권한 페이지로 등록해야 열린다 */
 export const inventoryFeature: AppFeature = {
