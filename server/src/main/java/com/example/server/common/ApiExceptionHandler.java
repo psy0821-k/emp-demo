@@ -2,6 +2,7 @@ package com.example.server.common;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -18,6 +19,12 @@ public class ApiExceptionHandler {
             body.put("fieldErrors", error.fieldErrors());
         }
         return ResponseEntity.status(error.status()).body(body);
+    }
+
+    /** 동시에 같은 값을 저장해 DB 제약에 걸린 경우 */
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    ResponseEntity<Map<String, Object>> handleConstraint() {
+        return handle(ApiException.conflict("다른 요청과 겹쳤습니다. 새로고침한 뒤 다시 시도해 주세요."));
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
