@@ -962,3 +962,13 @@ dialog::backdrop {
   border-radius: 0.25rem;
   background: var(--emp-color-surface);
 }
+
+/* 긴 글을 쓰는 입력칸은 폼 폭을 다 쓴다 */
+.emp-main .emp-op-form label:has(> textarea) {
+  flex-basis: 100%;
+}
+
+.emp-main .emp-op-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+}
