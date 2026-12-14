@@ -16,12 +16,11 @@ import { approvedLeaves, loadAttendanceState, replyAttendance } from './attendan
 import { ensureHolidays } from './holidays'
 import { API_BASE_URL } from './mock-config'
 import { errorReply, unauthorizedReply } from './mock-handler-utils'
+import { readJson } from './mock-values'
 
 const BASE = `${API_BASE_URL}/attendance`
 const MONTH_PATTERN = /^\d{4}-\d{2}$/
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
-
-const readJson = (request: Request): Promise<unknown> => request.json().catch(() => undefined)
 const query = (url: string, name: string) => new URL(url).searchParams.get(name) ?? ''
 const pad = (value: number) => String(value).padStart(2, '0')
 

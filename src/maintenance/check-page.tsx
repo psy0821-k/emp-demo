@@ -1,8 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { useState } from 'react'
 import type { PlanValues } from './maintenance-api'
 import { useMaintenanceText } from './maintenance-text'
 import { MAINTENANCE_KEY, useMaintenanceAction, useMaintenanceApi, useMaintenanceOptions } from './use-maintenance'
+import { TableHead } from '../page-layout/table-head'
 
 const COLUMNS = ['asset', 'checkName', 'interval', 'nextDate', 'lastCheck'] as const
 const EMPTY: PlanValues = { assetId: '', title: '', intervalMonths: 3, nextDate: '' }
@@ -21,9 +24,10 @@ export function CheckPage({ canEdit }: { canEdit: boolean }) {
 
   return (
     <section aria-labelledby="check-title">
-      <h2 id="check-title">{text('checkTitle')}</h2>
+      <PageHeader titleId="check-title" title={text('checkTitle')} />
       {canEdit && (
         <form
+          className="emp-op-form emp-flow emp-panel"
           onSubmit={(event) => {
             event.preventDefault()
             action.run(
@@ -66,68 +70,65 @@ export function CheckPage({ canEdit }: { canEdit: boolean }) {
       )}
       <p role={action.message?.kind === 'error' ? 'alert' : 'status'}>{action.message?.text ?? ''}</p>
       {canEdit && (
-        <p>
+        <div className="emp-toolbar">
           <label>
             {text('checkNote')} <input maxLength={200} value={note} onChange={(event) => setNote(event.target.value)} />
           </label>
-        </p>
+        </div>
       )}
       {list.isPending && <p role="status">{text('loading')}</p>}
       {(list.isError || options.isError) && <p role="alert">{text('loadFailed')}</p>}
-      {list.data?.items.length === 0 && <p>{text('noChecks')}</p>}
+      {list.data?.items.length === 0 && <p className="emp-empty">{text('noChecks')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
-        <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {list.data.items.map((plan) => {
-              const last = plan.logs.at(-1)
-              return (
-                <tr key={plan.id}>
-                  <td>
-                    {plan.assetNumber} {plan.assetName}
-                  </td>
-                  <td>{plan.title}</td>
-                  <td>{plan.intervalMonths}</td>
-                  <td>
-                    {plan.nextDate}
-                    {plan.isOverdue && <strong> {text('overdue')}</strong>}
-                  </td>
-                  <td>
-                    {last === undefined ? '' : `${last.date} ${last.note}`}
-                    {canEdit && (
-                      <>
-                        {' '}
-                        <button
-                          type="button"
-                          disabled={action.isPending}
-                          onClick={() =>
-                            action.run(
-                              () => api.completePlan(plan.id, note),
-                              () => setNote(''),
-                            )
-                          }
-                        >
-                          {text('checkDone')}
-                        </button>{' '}
-                        <button type="button" disabled={action.isPending} onClick={() => action.run(() => api.removePlan(plan.id))}>
-                          {text('remove')}
-                        </button>
-                      </>
-                    )}
-                  </td>
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
+        <div className="emp-table-wrap">
+          <table>
+            <TableHead columns={COLUMNS} text={text} />
+            <tbody>
+              {list.data.items.map((plan) => {
+                const last = plan.logs.at(-1)
+                return (
+                  <tr key={plan.id}>
+                    <td>
+                      {plan.assetNumber} {plan.assetName}
+                    </td>
+                    <td>{plan.title}</td>
+                    <td>{plan.intervalMonths}</td>
+                    <td>
+                      {plan.nextDate} {plan.isOverdue && <StatusBadge tone="danger">{text('overdue')}</StatusBadge>}
+                    </td>
+                    <td>
+                      {last === undefined ? '' : `${last.date} ${last.note}`}
+                      {canEdit && (
+                        <span className="emp-row-actions">
+                          <button
+                            type="button"
+                            disabled={action.isPending}
+                            onClick={() =>
+                              action.run(
+                                () => api.completePlan(plan.id, note),
+                                () => setNote(''),
+                              )
+                            }
+                          >
+                            {text('checkDone')}
+                          </button>
+                          <button
+                            type="button"
+                            className="emp-button--danger"
+                            disabled={action.isPending}
+                            onClick={() => action.run(() => api.removePlan(plan.id))}
+                          >
+                            {text('remove')}
+                          </button>
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
     </section>
   )

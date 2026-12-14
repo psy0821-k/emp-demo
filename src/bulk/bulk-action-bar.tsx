@@ -63,7 +63,8 @@ export function BulkActionBar({ selectedIds, actions, onClearSelection, onComple
       {isRunning && <span role="status">{text('processing')}</span>}
       {state.phase === 'done' && currentAction !== undefined && (
         <div role="status" style={{ flexBasis: '100%' }}>
-          {currentAction.label} - {text('succeeded')}: {state.outcome.succeeded.length}, {text('failedCount')}: {state.outcome.failed.length}
+          {currentAction.label} - {text('succeeded')}: {state.outcome.succeeded.length}, {text('failedCount')}:{' '}
+          {state.outcome.failed.length}
           {state.outcome.failed.length > 0 && (
             <>
               <p style={{ margin: '4px 0' }}>

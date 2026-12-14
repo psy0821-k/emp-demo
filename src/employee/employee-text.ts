@@ -106,9 +106,7 @@ const MESSAGES: Record<EmployeeTextKey, string> = {
 /** 문구 안의 `{label}`, `{limit}` 자리를 채운다 */
 function fill(message: string, values: EmployeeTextValues | undefined): string {
   if (values === undefined) return message
-  return message
-    .replace('{label}', values.label ?? '')
-    .replace('{limit}', values.limit === undefined ? '' : String(values.limit))
+  return message.replace('{label}', values.label ?? '').replace('{limit}', values.limit === undefined ? '' : String(values.limit))
 }
 
 export const employeeText: EmployeeText = (key, values) => fill(MESSAGES[key], values)

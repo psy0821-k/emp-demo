@@ -40,7 +40,9 @@ export async function ensureHolidays(years: readonly string[]): Promise<void> {
   for (const year of new Set(years)) {
     if (readCache()[year] !== undefined) continue
     try {
-      const response = await fetch(bypass(`${HOLIDAY_API_URL}/${encodeURIComponent(year)}/${COUNTRY}`), { signal: AbortSignal.timeout(TIMEOUT_MS) })
+      const response = await fetch(bypass(`${HOLIDAY_API_URL}/${encodeURIComponent(year)}/${COUNTRY}`), {
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      })
       if (!response.ok) continue
       const holidays = parseHolidays(await response.json())
       if (Object.keys(holidays).length > 0) window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...readCache(), [year]: holidays }))

@@ -134,7 +134,8 @@ const MESSAGES: Record<ItemTextKey, string> = {
   importOpen: '일괄 등록',
   importClose: '일괄 등록 닫기',
   importTitle: 'CSV 일괄 등록',
-  importHelp: '양식과 같은 머리글의 CSV 파일을 고르면 등록 전에 모든 행을 확인합니다. 오류가 하나라도 있으면 한 건도 등록하지 않으며, 새 품목만 등록하고 기존 품목는 바꾸지 않습니다. 한 번에 {limit}건까지 등록할 수 있습니다.',
+  importHelp:
+    '양식과 같은 머리글의 CSV 파일을 고르면 등록 전에 모든 행을 확인합니다. 오류가 하나라도 있으면 한 건도 등록하지 않으며, 새 품목만 등록하고 기존 품목는 바꾸지 않습니다. 한 번에 {limit}건까지 등록할 수 있습니다.',
   importTemplate: '양식 내려받기',
   importChoose: 'CSV 파일 선택',
   importTooLarge: '파일은 {limit}MB 이하만 올릴 수 있습니다.',

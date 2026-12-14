@@ -17,7 +17,17 @@ export function listReorderSuggestions(state: InvState, refs: InvRefs, today: st
         .reduce((sum, order) => sum + order.quantity - order.receivedQuantity, 0)
       const suggestedQuantity = safetyStock - availableQuantity - pendingQuantity
       if (suggestedQuantity <= 0) return []
-      return [{ itemId: item.id, itemCode: item.itemCode, itemName: item.name, safetyStock, availableQuantity, pendingQuantity, suggestedQuantity }]
+      return [
+        {
+          itemId: item.id,
+          itemCode: item.itemCode,
+          itemName: item.name,
+          safetyStock,
+          availableQuantity,
+          pendingQuantity,
+          suggestedQuantity,
+        },
+      ]
     })
     .sort((a, b) => b.suggestedQuantity - a.suggestedQuantity)
 }

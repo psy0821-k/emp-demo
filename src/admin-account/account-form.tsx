@@ -68,16 +68,36 @@ export function AccountForm({ account, onSaved, onCancel }: AccountFormProps) {
 
   const roleError = errors.roleId
   return (
-    <form onSubmit={(event) => void submit(event)} noValidate aria-busy={isSaving} aria-label={text(isNew ? 'newTitle' : 'editTitle')}>
+    <form
+      className="emp-form emp-panel"
+      onSubmit={(event) => void submit(event)}
+      noValidate
+      aria-busy={isSaving}
+      aria-label={text(isNew ? 'newTitle' : 'editTitle')}
+    >
       <h3>{text(isNew ? 'newTitle' : 'editTitle')}</h3>
       {formError !== undefined && <p role="alert">{formError}</p>}
-      <FormField label={text('loginId')} name="loginId" value={values.loginId} onChange={change('loginId')} disabled={!isNew} autoComplete="off" error={errors.loginId} />
+      <FormField
+        label={text('loginId')}
+        name="loginId"
+        value={values.loginId}
+        onChange={change('loginId')}
+        disabled={!isNew}
+        autoComplete="off"
+        error={errors.loginId}
+      />
       <FormField label={text('name')} name="name" value={values.name} onChange={change('name')} autoComplete="off" error={errors.name} />
-      <FormField label={text('email')} name="email" type="email" value={values.email} onChange={change('email')} autoComplete="off" error={errors.email} />
-      <div style={{ marginBottom: 12 }}>
-        <label htmlFor={roleId} style={{ display: 'block', fontWeight: 700 }}>
-          {text('role')}
-        </label>
+      <FormField
+        label={text('email')}
+        name="email"
+        type="email"
+        value={values.email}
+        onChange={change('email')}
+        autoComplete="off"
+        error={errors.email}
+      />
+      <div className="emp-field">
+        <label htmlFor={roleId}>{text('role')}</label>
         <select
           id={roleId}
           name="roleId"
@@ -104,17 +124,19 @@ export function AccountForm({ account, onSaved, onCancel }: AccountFormProps) {
           </p>
         )}
         {roleError !== undefined && (
-          <p id={`${roleId}-error`} style={{ margin: '4px 0 0', color: 'var(--emp-color-danger, #b00020)' }}>
+          <p id={`${roleId}-error`} className="emp-field-error">
             {roleError}
           </p>
         )}
       </div>
-      <button type="submit" disabled={isSaving || roles.data === undefined}>
-        {isSaving ? text('saving') : text('save')}
-      </button>{' '}
-      <button type="button" onClick={onCancel} disabled={isSaving}>
-        {text('cancel')}
-      </button>
+      <div className="emp-actions">
+        <button type="submit" className="emp-button--primary" disabled={isSaving || roles.data === undefined}>
+          {isSaving ? text('saving') : text('save')}
+        </button>
+        <button type="button" onClick={onCancel} disabled={isSaving}>
+          {text('cancel')}
+        </button>
+      </div>
     </form>
   )
 }

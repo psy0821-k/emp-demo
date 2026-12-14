@@ -1,10 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
+import { PageHeader } from '../page-layout/page-header'
 import { CERTIFICATE_TYPES, createCertificateApi } from './certificate-api'
 import type { CertificateRequest } from './certificate-api'
 import { useCertificateConnection } from './certificate-context'
 import { CertificateSheet } from './certificate-sheet'
 import { useCertificateText } from './certificate-text'
+import { TableHead } from '../page-layout/table-head'
 
 const KEY = ['certificates'] as const
 const COLUMNS = ['number', 'type', 'name', 'purpose', 'issuedAt'] as const
@@ -35,8 +37,9 @@ export function CertificatePage() {
 
   return (
     <section aria-labelledby="certificate-title">
-      <h2 id="certificate-title">{text('pageTitle')}</h2>
+      <PageHeader titleId="certificate-title" title={text('pageTitle')} />
       <form
+        className="emp-toolbar"
         noValidate
         onSubmit={(event) => {
           event.preventDefault()
@@ -46,67 +49,62 @@ export function CertificatePage() {
           if (isComplete) issue.mutate(request)
         }}
       >
-        <p>
-          <label>
-            {text('type')}{' '}
-            <select value={request.type} onChange={(event) => change({ type: CERTIFICATE_TYPES.find((type) => type === event.target.value) ?? 'employment' })}>
-              {CERTIFICATE_TYPES.map((type) => (
-                <option key={type} value={type}>
-                  {text(type)}
-                </option>
-              ))}
-            </select>
-          </label>{' '}
-          <label>
-            {text('name')}{' '}
-            <select value={request.employeeId} onChange={(event) => change({ employeeId: event.target.value })}>
-              <option value="">{text('chooseEmployee')}</option>
-              {choices.map((employee) => (
-                <option key={employee.id} value={employee.id}>
-                  {employee.name}
-                </option>
-              ))}
-            </select>
-          </label>{' '}
-          <label>
-            {text('purpose')} <input maxLength={100} value={request.purpose} onChange={(event) => change({ purpose: event.target.value })} />
-          </label>{' '}
-          <button type="submit" disabled={issue.isPending}>
-            {text('issue')}
-          </button>
-        </p>
+        <label>
+          {text('type')}{' '}
+          <select
+            value={request.type}
+            onChange={(event) => change({ type: CERTIFICATE_TYPES.find((type) => type === event.target.value) ?? 'employment' })}
+          >
+            {CERTIFICATE_TYPES.map((type) => (
+              <option key={type} value={type}>
+                {text(type)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {text('name')}{' '}
+          <select value={request.employeeId} onChange={(event) => change({ employeeId: event.target.value })}>
+            <option value="">{text('chooseEmployee')}</option>
+            {choices.map((employee) => (
+              <option key={employee.id} value={employee.id}>
+                {employee.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {text('purpose')} <input maxLength={100} value={request.purpose} onChange={(event) => change({ purpose: event.target.value })} />
+        </label>
+        <button type="submit" disabled={issue.isPending}>
+          {text('issue')}
+        </button>
         <p role="alert">{error}</p>
       </form>
       {list.isPending && <p role="status">{text('loading')}</p>}
       {(list.isError || employees.isError) && <p role="alert">{text('loadFailed')}</p>}
-      {list.data?.items.length === 0 && <p>{text('empty')}</p>}
+      {list.data?.items.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
-        <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
+        <div className="emp-table-wrap">
+          <table>
+            <TableHead columns={COLUMNS} text={text} />
+            <tbody>
+              {list.data.items.map((item) => (
+                <tr key={item.id}>
+                  <td>
+                    <button type="button" aria-pressed={item.id === selectedId} onClick={() => setSelectedId(item.id)}>
+                      {item.number}
+                    </button>
+                  </td>
+                  <td>{text(item.type)}</td>
+                  <td>{item.employeeName}</td>
+                  <td>{item.purpose}</td>
+                  <td>{item.issuedAt}</td>
+                </tr>
               ))}
-            </tr>
-          </thead>
-          <tbody>
-            {list.data.items.map((item) => (
-              <tr key={item.id}>
-                <td>
-                  <button type="button" aria-pressed={item.id === selectedId} onClick={() => setSelectedId(item.id)}>
-                    {item.number}
-                  </button>
-                </td>
-                <td>{text(item.type)}</td>
-                <td>{item.employeeName}</td>
-                <td>{item.purpose}</td>
-                <td>{item.issuedAt}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+            </tbody>
+          </table>
+        </div>
       )}
       {selected !== undefined && <CertificateSheet certificate={selected} />}
     </section>

@@ -3,8 +3,7 @@ import { PERMISSION_PAGES } from '../../auth/permission-pages'
 
 const isHomeRoute = (route: string) => route === '/'
 
-const matchesPath = (route: string, pathname: string) =>
-  !isHomeRoute(route) && matchPath({ path: route, end: true }, pathname) !== null
+const matchesPath = (route: string, pathname: string) => !isHomeRoute(route) && matchPath({ path: route, end: true }, pathname) !== null
 
 /** 경로에 맞는 권한 페이지. 홈은 권한 없이 열므로 찾지 않는다. 없으면 undefined */
 export function findPermissionPage(pathname: string) {

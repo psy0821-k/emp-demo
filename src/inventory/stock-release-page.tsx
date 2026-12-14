@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { PageHeader } from '../page-layout/page-header'
 import { useSearchParams } from 'react-router'
 import { findReleaseError, todayText } from './inventory-logic'
 import { useInventoryText } from './inventory-text'
@@ -28,9 +29,10 @@ export function StockReleasePage() {
 
   return (
     <section aria-labelledby="release-title">
-      <h2 id="release-title">{text('releaseTitle')}</h2>
+      <PageHeader titleId="release-title" title={text('releaseTitle')} />
       {salesOrderId !== undefined && <p role="status">{text('releaseForOrder')}</p>}
       <form
+        className="emp-op-form emp-panel"
         noValidate
         onSubmit={(event) => {
           event.preventDefault()
@@ -41,12 +43,14 @@ export function StockReleasePage() {
         <StockPicker choice={choice} />
         <p>
           <label>
-            {text('quantity')} <input inputMode="numeric" value={values.quantity} maxLength={7} onChange={(event) => set('quantity', event.target.value)} />
+            {text('quantity')}{' '}
+            <input inputMode="numeric" value={values.quantity} maxLength={7} onChange={(event) => set('quantity', event.target.value)} />
           </label>
         </p>
         <p>
           <label>
-            {text('partnerOptional')} <input value={values.partnerId} maxLength={64} onChange={(event) => set('partnerId', event.target.value)} />
+            {text('partnerOptional')}{' '}
+            <input value={values.partnerId} maxLength={64} onChange={(event) => set('partnerId', event.target.value)} />
           </label>{' '}
           <label>
             {text('reason')} <input value={values.reason} maxLength={200} onChange={(event) => set('reason', event.target.value)} />

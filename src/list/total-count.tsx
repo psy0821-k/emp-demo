@@ -4,7 +4,5 @@ import { usePaginationText } from './pagination-text'
 export function TotalCount({ totalCount }: { totalCount: number | undefined }) {
   const text = usePaginationText()
   // 안내 영역은 항상 두고 문구만 바꿔야 화면 낭독기가 읽는다
-  return (
-    <p role="status">{totalCount === undefined ? '' : text('total', { count: totalCount })}</p>
-  )
+  return <p role="status">{totalCount === undefined ? '' : text('total', { count: totalCount })}</p>
 }

@@ -1,5 +1,6 @@
 /** 인사 발령 목 서버의 규칙. 실제 서버가 지켜야 할 규칙과 같다 */
 import type { HrEmployee, HrState } from './hr-types'
+import { isRecord, text, isDate } from './mock-values'
 
 const MAX_EMPLOYEES = 100
 
@@ -41,9 +42,6 @@ export type AppointmentFailure = { ok: false; status: 400 | 404 | 409; message: 
 export type AppointmentResult = { ok: true; data: AppointmentData } | AppointmentFailure
 
 const fail = (status: AppointmentFailure['status'], message: string): AppointmentFailure => ({ ok: false, status, message })
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
-const text = (value: unknown): string => (typeof value === 'string' ? value.trim() : '')
-const isDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`))
 
 export function createAppointmentState(): AppointmentState {
   return { version: APPOINTMENT_STATE_VERSION, nextId: 1, items: [] }
@@ -71,7 +69,8 @@ export function applyDue(data: AppointmentData, today: string): AppointmentData 
     .sort((a, b) => a.date.localeCompare(b.date))
   return due.reduce<AppointmentData>(({ appointments, hr }, item) => {
     const employee = hr.employees.find((row) => row.id === item.employeeId && row.status === 'active')
-    if (employee === undefined) return { hr, appointments: { ...appointments, items: appointments.items.filter((row) => row.id !== item.id) } }
+    if (employee === undefined)
+      return { hr, appointments: { ...appointments, items: appointments.items.filter((row) => row.id !== item.id) } }
     const next = moved(hr, employee, item)
     const applied: Appointment = { ...item, status: 'applied', before: placementOf(hr, employee), after: placementOf(hr, next) }
     return {
@@ -93,7 +92,8 @@ export function createAppointments(data: AppointmentData, body: unknown, today: 
   const departmentId = text(body['departmentId'])
   const positionId = text(body['positionId'])
   if (departmentId === '' && positionId === '') return fail(400, '새 부서나 새 직급을 골라 주세요.')
-  if (departmentId !== '' && !hr.departments.some((row) => row.id === departmentId && row.active)) return fail(400, '사용 중인 부서를 골라 주세요.')
+  if (departmentId !== '' && !hr.departments.some((row) => row.id === departmentId && row.active))
+    return fail(400, '사용 중인 부서를 골라 주세요.')
   if (positionId !== '' && !hr.positions.some((row) => row.id === positionId && row.kind === 'rank' && row.active)) {
     return fail(400, '사용 중인 직급을 골라 주세요.')
   }

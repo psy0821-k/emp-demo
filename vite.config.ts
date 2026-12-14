@@ -21,4 +21,6 @@ function removeMockWorker(): Plugin {
 
 export default defineConfig({
   plugins: [react(), removeMockWorker()],
+  // 실제 서버(server/)를 함께 쓸 때 /api 요청을 넘긴다. 목이 처리하는 요청은 여기까지 오지 않는다
+  server: { proxy: { '/api': 'http://localhost:4000' } },
 })

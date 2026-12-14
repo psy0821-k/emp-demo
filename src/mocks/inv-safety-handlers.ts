@@ -1,7 +1,8 @@
 import { http } from 'msw'
 import { loadInvState, readRefs, replyInv } from './inv-handler-utils'
 import { setSafetyStock } from './inv-logic'
-import { mdUrl, readBody } from './md-handler-utils'
+import { mdUrl } from './md-handler-utils'
+import { readJson as readBody } from './mock-values'
 
 /** 안전재고 설정 */
 export const safetyHandlers = [

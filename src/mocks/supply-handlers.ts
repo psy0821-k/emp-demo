@@ -14,11 +14,10 @@ import {
   usageByDepartment,
 } from './supply-logic'
 import type { SupplyData, SupplyResult, SupplyState } from './supply-logic'
+import { readJson } from './mock-values'
 
 const BASE = `${API_BASE_URL}/supplies`
 const STORAGE_KEY = 'emp-mock-supply'
-
-const readJson = (request: Request): Promise<unknown> => request.json().catch(() => undefined)
 
 function today(now: Date = new Date()): string {
   return now.toLocaleDateString('sv-SE')

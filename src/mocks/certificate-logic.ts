@@ -1,5 +1,6 @@
 /** 증명서 목 서버의 규칙. 실제 서버가 지켜야 할 규칙과 같다 */
 import type { HrState } from './hr-types'
+import { isRecord } from './mock-values'
 
 const TYPES = ['employment', 'career'] as const
 /** 증명서에 찍는 회사 이름. 실제 서버는 회사 정보에서 가져온다 */
@@ -33,7 +34,6 @@ export type CertificateFailure = { ok: false; status: 400 | 404 | 409; message: 
 export type CertificateResult = { ok: true; state: CertificateState; issued: Certificate } | CertificateFailure
 
 const fail = (status: CertificateFailure['status'], message: string): CertificateFailure => ({ ok: false, status, message })
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 
 export function createCertificateState(): CertificateState {
   return { version: CERTIFICATE_STATE_VERSION, items: [] }

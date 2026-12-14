@@ -1,10 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { BOARD_ROUTES } from './board-config'
 import { useBoardText } from './board-text'
 import { PostForm } from './post-form'
 import { BOARD_KEY, useBoardAction, useBoardApi } from './use-board'
+import { TableHead } from '../page-layout/table-head'
 
 const COLUMNS = ['title', 'author', 'date', 'comments'] as const
 
@@ -19,7 +22,7 @@ export function BoardPage() {
 
   return (
     <section aria-labelledby="board-title">
-      <h2 id="board-title">{text('pageTitle')}</h2>
+      <PageHeader titleId="board-title" title={text('pageTitle')} />
       <PostForm
         heading={text('write')}
         initial={{ title: '', body: '' }}
@@ -28,6 +31,7 @@ export function BoardPage() {
       />
       <p role={action.message?.kind === 'error' ? 'alert' : 'status'}>{action.message?.text ?? ''}</p>
       <form
+        className="emp-toolbar"
         role="search"
         onSubmit={(event) => {
           event.preventDefault()
@@ -36,37 +40,31 @@ export function BoardPage() {
       >
         <label>
           {text('keyword')} <input value={input} onChange={(event) => setInput(event.target.value)} />
-        </label>{' '}
+        </label>
         <button type="submit">{text('search')}</button>
       </form>
       {list.isPending && <p role="status">{text('loading')}</p>}
       {list.isError && <p role="alert">{text('loadFailed')}</p>}
-      {list.data?.items.length === 0 && <p>{text('empty')}</p>}
+      {list.data?.items.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
-        <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
+        <div className="emp-table-wrap">
+          <table>
+            <TableHead columns={COLUMNS} text={text} />
+            <tbody>
+              {list.data.items.map((post) => (
+                <tr key={post.id}>
+                  <td>
+                    {post.pinned && <StatusBadge tone="info">{text('pinned')}</StatusBadge>}{' '}
+                    <Link to={BOARD_ROUTES.detail.replace(':id', encodeURIComponent(post.id))}>{post.title}</Link>
+                  </td>
+                  <td>{post.authorName}</td>
+                  <td>{post.createdAt}</td>
+                  <td className="emp-num">{post.commentCount}</td>
+                </tr>
               ))}
-            </tr>
-          </thead>
-          <tbody>
-            {list.data.items.map((post) => (
-              <tr key={post.id}>
-                <td>
-                  {post.pinned && <strong>[{text('pinned')}] </strong>}
-                  <Link to={BOARD_ROUTES.detail.replace(':id', encodeURIComponent(post.id))}>{post.title}</Link>
-                </td>
-                <td>{post.authorName}</td>
-                <td>{post.createdAt}</td>
-                <td>{post.commentCount}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+            </tbody>
+          </table>
+        </div>
       )}
     </section>
   )

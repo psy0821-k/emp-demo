@@ -1,0 +1,58 @@
+# 화면(nginx), 서버(Spring Boot), DB(PostgreSQL)를 함께 띄운다. 실행 방법은 README.md에 있다
+name: emp-demo
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: emp_demo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD를 설정해 주세요}
+      TZ: Asia/Seoul
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U postgres -d emp_demo']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  server:
+    build:
+      context: ../server
+      dockerfile: ../deploy/server.Dockerfile
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/emp_demo
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD를 설정해 주세요}
+      APP_JWT_SECRET: ${APP_JWT_SECRET:?APP_JWT_SECRET을 설정해 주세요}
+      APP_SEED_ADMIN_PASSWORD: ${APP_SEED_ADMIN_PASSWORD:-}
+      APP_SEED_SAMPLE_DATA: ${APP_SEED_SAMPLE_DATA:-false}
+      # 비우면 키가 필요 없는 공휴일 API를 쓴다
+      APP_HOLIDAY_API_KEY: ${APP_HOLIDAY_API_KEY:-}
+      # http://localhost는 브라우저가 안전한 주소로 보므로 로컬에서도 true로 동작한다
+      APP_COOKIE_SECURE: ${APP_COOKIE_SECURE:-true}
+      # nginx가 보내는 X-Forwarded-For로 로그인 이력의 IP를 남긴다
+      APP_FORWARD_HEADERS: native
+      APP_OUTBOX_DIR: /data/outbox
+      TZ: Asia/Seoul
+    volumes:
+      - outbox:/data/outbox
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+    ports:
+      # HTTPS를 앞에서 처리하지 않으면 이 컴퓨터에서만 접속한다
+      - '${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:80'
+    depends_on:
+      - server
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  outbox:

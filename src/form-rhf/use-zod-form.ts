@@ -14,11 +14,7 @@ interface UseZodFormOptions<TInput extends FieldValues, TOutput> {
 }
 
 /** zod 검증, 서버 오류 표시, 중복 제출 방지를 갖춘 React Hook Form */
-export function useZodForm<TInput extends FieldValues, TOutput>({
-  schema,
-  defaultValues,
-  onSubmit,
-}: UseZodFormOptions<TInput, TOutput>) {
+export function useZodForm<TInput extends FieldValues, TOutput>({ schema, defaultValues, onSubmit }: UseZodFormOptions<TInput, TOutput>) {
   const form = useForm<TInput, unknown, TOutput>({
     resolver: zodResolver(schema),
     defaultValues,

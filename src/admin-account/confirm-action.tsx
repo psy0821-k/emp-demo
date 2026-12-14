@@ -58,7 +58,7 @@ export function ConfirmAction({ label, question, run, onDone }: ConfirmActionPro
     <span role="group" aria-label={label}>
       <span>{question} </span>
       {error !== undefined && <span role="alert">{error} </span>}
-      <button ref={confirmRef} type="button" onClick={() => void confirm()} disabled={isBusy}>
+      <button ref={confirmRef} type="button" className="emp-button--primary" onClick={() => void confirm()} disabled={isBusy}>
         {isBusy ? text('working') : text('confirm')}
       </button>{' '}
       <button type="button" onClick={() => setIsOpen(false)} disabled={isBusy}>

@@ -38,12 +38,7 @@ const SIGNED_OUT: PermissionState = { status: 'ready', userId: null, permissions
 const loadFromUser: PermissionLoader = (user) => user.permissions
 
 /** 조회 함수를 시간 제한 안에서 실행한다. 제한을 넘거나 취소되면 응답을 기다리지 않는다 */
-function loadWithDeadline(
-  load: PermissionLoader,
-  user: AuthUser,
-  controller: AbortController,
-  timeoutMs: number,
-): Promise<unknown> {
+function loadWithDeadline(load: PermissionLoader, user: AuthUser, controller: AbortController, timeoutMs: number): Promise<unknown> {
   const { signal } = controller
   const timer = setTimeout(() => controller.abort(new TimeoutError(undefined)), timeoutMs)
   return new Promise<unknown>((resolve, reject) => {
@@ -150,10 +145,7 @@ export async function verifyAccess(
 }
 
 /** 저장소가 아직 사용자 변경을 반영하지 못한 순간에도 이전 사용자의 권한을 보여 주지 않는다 */
-export function selectPermissionState(
-  state: PermissionState,
-  user: AuthUser | null,
-): PermissionState {
+export function selectPermissionState(state: PermissionState, user: AuthUser | null): PermissionState {
   if (user === null) return SIGNED_OUT
   if (state.userId !== user.id) return { status: 'loading', userId: user.id, permissions: {} }
   return state

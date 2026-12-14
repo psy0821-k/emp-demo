@@ -15,10 +15,16 @@ export const permissionFeature: AppFeature = {
   // 다른 기능은 이 파일을 읽은 뒤에 등록되므로 값은 앱이 읽을 때 계산한다
   get routes() {
     const owned = routePathsOfOtherFeatures()
-    return ROUTED_PAGES.filter(({ route }) => !owned.has(route)).map((page) => ({ path: page.route, element: <PermissionPlaceholderPage page={page} /> }))
+    return ROUTED_PAGES.filter(({ route }) => !owned.has(route)).map((page) => ({
+      path: page.route,
+      element: <PermissionPlaceholderPage page={page} />,
+    }))
   },
   get menu() {
     const owned = menuPathsOfOtherFeatures()
-    return ROUTED_PAGES.filter(({ route }) => isMenuRoute(route) && !owned.has(route)).map(({ route, title }) => ({ path: route, label: title }))
+    return ROUTED_PAGES.filter(({ route }) => isMenuRoute(route) && !owned.has(route)).map(({ route, title }) => ({
+      path: route,
+      label: title,
+    }))
   },
 }

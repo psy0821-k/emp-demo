@@ -19,10 +19,7 @@ function isSameValues(left: readonly string[], right: readonly string[]): boolea
  * 조건을 바꾼 새 쿼리를 만든다. 조건이 바뀌면 1페이지로 돌아가도록 page를 지운다.
  * 바뀐 것이 없으면 undefined를 돌려주어 이동하지 않게 한다.
  */
-export function changeConditions(
-  current: URLSearchParams,
-  update: ConditionUpdate,
-): URLSearchParams | undefined {
+export function changeConditions(current: URLSearchParams, update: ConditionUpdate): URLSearchParams | undefined {
   const changes = typeof update === 'function' ? update(current) : update
   const next = new URLSearchParams(current)
   let isChanged = false
@@ -40,7 +37,5 @@ export function changeConditions(
 
 /** 검색어, 일치 조건, 지정한 필터 키를 모두 지우는 변경 */
 export function clearConditions(filterKeys: readonly string[]): ConditionChanges {
-  return Object.fromEntries(
-    [SEARCH_KEY, MATCH_KEY, ...filterKeys].map((key) => [key, undefined]),
-  )
+  return Object.fromEntries([SEARCH_KEY, MATCH_KEY, ...filterKeys].map((key) => [key, undefined]))
 }

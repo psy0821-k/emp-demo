@@ -1,7 +1,8 @@
 import { http, HttpResponse } from 'msw'
 import { loadInvState, readRefs, replyInv } from './inv-handler-utils'
 import { cancelOrder, createOrder, listOrders } from './inv-order-logic'
-import { mdUrl, readBody } from './md-handler-utils'
+import { mdUrl } from './md-handler-utils'
+import { readJson as readBody } from './mock-values'
 
 /** 발주 */
 export const orderHandlers = [

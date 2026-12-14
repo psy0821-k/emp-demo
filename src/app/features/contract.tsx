@@ -10,8 +10,6 @@ export const contractFeature: AppFeature = {
     { path: CONTRACT_ROUTES.list, element: <ContractRoute /> },
     { path: CONTRACT_ROUTES.detail, element: <ContractDetailRoute /> },
   ],
-  menu: [
-    { path: CONTRACT_ROUTES.list, label: '계약 관리' },
-  ],
+  menu: [{ path: CONTRACT_ROUTES.list, label: '계약 관리' }],
   pageAliases: [{ path: CONTRACT_ROUTES.detail, pageRoute: CONTRACT_ROUTES.list, action: 'read' }],
 }

@@ -22,6 +22,7 @@ export function AppointmentForm({ options, disabled, onSubmit }: AppointmentForm
 
   return (
     <form
+      className="emp-panel"
       noValidate
       aria-labelledby="appointment-form-title"
       onSubmit={(event) => {
@@ -32,21 +33,23 @@ export function AppointmentForm({ options, disabled, onSubmit }: AppointmentForm
       }}
     >
       <h3 id="appointment-form-title">{text('formTitle')}</h3>
-      <fieldset>
+      <fieldset className="emp-check-list">
         <legend>{text('employees')}</legend>
         {options.employees.map((employee) => (
-          <label key={employee.id} style={{ display: 'block' }}>
-            <input type="checkbox" checked={values.employeeIds.includes(employee.id)} onChange={(event) => toggle(employee.id, event.target.checked)} />{' '}
+          <label key={employee.id}>
+            <input
+              type="checkbox"
+              checked={values.employeeIds.includes(employee.id)}
+              onChange={(event) => toggle(employee.id, event.target.checked)}
+            />{' '}
             {employee.name} ({employee.departmentName} {employee.position})
           </label>
         ))}
       </fieldset>
-      <p>
+      <div className="emp-field-row">
         <label>
           {text('date')} <input type="date" value={values.date} onChange={(event) => change({ date: event.target.value })} />
         </label>
-      </p>
-      <p>
         <label>
           {text('newDepartment')}{' '}
           <select value={values.departmentId} onChange={(event) => change({ departmentId: event.target.value })}>
@@ -57,7 +60,7 @@ export function AppointmentForm({ options, disabled, onSubmit }: AppointmentForm
               </option>
             ))}
           </select>
-        </label>{' '}
+        </label>
         <label>
           {text('newPosition')}{' '}
           <select value={values.positionId} onChange={(event) => change({ positionId: event.target.value })}>
@@ -69,12 +72,10 @@ export function AppointmentForm({ options, disabled, onSubmit }: AppointmentForm
             ))}
           </select>
         </label>
-      </p>
-      <p>
         <label>
           {text('reason')} <input maxLength={200} value={values.reason} onChange={(event) => change({ reason: event.target.value })} />
         </label>
-      </p>
+      </div>
       <p role="alert">{error}</p>
       <button type="submit" disabled={disabled}>
         {text('register')}

@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import type { HttpClient } from '../api/types'
-import { isSafeId, SUPPLY_PATH } from './supply-config'
+import { SUPPLY_PATH } from './supply-config'
+import { segment } from '../api/safe-id'
 
 const optionsSchema = z.object({
   departments: z.array(z.object({ id: z.string(), name: z.string() })),
@@ -28,11 +29,6 @@ export interface SupplyValues {
   itemId: string
   quantity: number
   note: string
-}
-
-function segment(id: string): string {
-  if (!isSafeId(id)) throw new Error('id 형식이 올바르지 않습니다.')
-  return encodeURIComponent(id)
 }
 
 /** 부서의 물품 요청과 지급. 재고 수량은 서버가 계산한다 */

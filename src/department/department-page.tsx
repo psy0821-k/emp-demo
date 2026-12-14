@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 import { toFormErrors } from '../ops-form/form-errors'
+import { PageHeader } from '../page-layout/page-header'
 import { TreeView } from '../tree/tree-view'
 import { DepartmentActiveControl } from './department-active-control'
 import { DepartmentForm } from './department-form'
@@ -68,70 +69,83 @@ export function DepartmentPage({ canEdit = false }: DepartmentPageProps) {
 
   return (
     <section aria-labelledby="department-title">
-      <h2 id="department-title">{text('manageTitle')}</h2>
-      {canEdit && (
-        <p>
-          <button type="button" onClick={() => openEditor({ mode: 'new', parentId: null })}>
+      <PageHeader titleId="department-title" title={text('manageTitle')}>
+        {canEdit && (
+          <button type="button" className="emp-button--primary" onClick={() => openEditor({ mode: 'new', parentId: null })}>
             {text('add')}
           </button>
-        </p>
-      )}
-      {list.length === 0 ? (
-        <p>{text('empty')}</p>
-      ) : (
-        <TreeView
-          items={items}
-          label={text('treeLabel')}
-          defaultExpanded="all"
-          onActivate={(item) => setSelectedId(item.id)}
-          rowProps={drag.rowProps}
-          onRowKeyDown={drag.onRowKeyDown}
-          description={drag.description}
-        />
-      )}
-      {message !== null && <p role={message.kind}>{message.body}</p>}
-
-      {selected !== undefined ? (
-        <div aria-label={selected.name} role="group">
-          <h3>{selected.name}</h3>
-          <p>
-            {text('leaderLabel')}: {selected.leader ?? text('noLeader')}
-            {selected.memberCount !== null && (
-              <>
-                {' · '}
-                {text('memberCountLabel')}: {selected.memberCount}
-              </>
-            )}
-          </p>
-          {canEdit && selected.active && (
-            <>
-              <button type="button" onClick={() => openEditor({ mode: 'edit', id: selected.id })}>
-                {text('edit')}
-              </button>{' '}
-              <button type="button" onClick={() => openEditor({ mode: 'new', parentId: selected.id })}>
-                {text('addChild')}
-              </button>{' '}
-            </>
+        )}
+      </PageHeader>
+      <div className="emp-split">
+        <div className="emp-split-side emp-panel">
+          {list.length === 0 ? (
+            <p>{text('empty')}</p>
+          ) : (
+            <TreeView
+              items={items}
+              label={text('treeLabel')}
+              defaultExpanded="all"
+              onActivate={(item) => setSelectedId(item.id)}
+              rowProps={drag.rowProps}
+              onRowKeyDown={drag.onRowKeyDown}
+              description={drag.description}
+            />
           )}
-          <DepartmentActiveControl department={selected} canEdit={canEdit} onFailed={() => setMessage({ kind: 'alert', body: text('changeFailed') })} />
-          <DepartmentMembers department={selected} />
         </div>
-      ) : (
-        list.length > 0 && <p>{text('selectHint')}</p>
-      )}
+        <div className="emp-split-body">
+          {message !== null && <p role={message.kind}>{message.body}</p>}
 
-      {canEdit && editor !== null && (editor.mode === 'new' || editing !== undefined) && (
-        <DepartmentForm
-          key={editor.mode === 'edit' ? editor.id : `new-${editor.parentId ?? 'top'}`}
-          department={editing ?? null}
-          parentId={editor.mode === 'new' ? editor.parentId : null}
-          parentChoices={list.filter((department) => department.active)}
-          isSaving={save.isPending}
-          error={save.isError ? (toFormErrors(save.error, [] as const, text('requestFailed')).form ?? text('requestFailed')) : undefined}
-          onSubmit={(values) => save.mutate(values)}
-          onCancel={() => openEditor(null)}
-        />
-      )}
+          {selected !== undefined ? (
+            <div aria-label={selected.name} role="group" className="emp-panel">
+              <h3>{selected.name}</h3>
+              <p>
+                {text('leaderLabel')}: {selected.leader ?? text('noLeader')}
+                {selected.memberCount !== null && (
+                  <>
+                    {' · '}
+                    {text('memberCountLabel')}: {selected.memberCount}
+                  </>
+                )}
+              </p>
+              <div className="emp-actions">
+                {canEdit && selected.active && (
+                  <>
+                    <button type="button" onClick={() => openEditor({ mode: 'edit', id: selected.id })}>
+                      {text('edit')}
+                    </button>{' '}
+                    <button type="button" onClick={() => openEditor({ mode: 'new', parentId: selected.id })}>
+                      {text('addChild')}
+                    </button>{' '}
+                  </>
+                )}
+                <DepartmentActiveControl
+                  department={selected}
+                  canEdit={canEdit}
+                  onFailed={() => setMessage({ kind: 'alert', body: text('changeFailed') })}
+                />
+              </div>
+              <DepartmentMembers department={selected} />
+            </div>
+          ) : (
+            list.length > 0 && <p className="emp-empty">{text('selectHint')}</p>
+          )}
+
+          {canEdit && editor !== null && (editor.mode === 'new' || editing !== undefined) && (
+            <DepartmentForm
+              key={editor.mode === 'edit' ? editor.id : `new-${editor.parentId ?? 'top'}`}
+              department={editing ?? null}
+              parentId={editor.mode === 'new' ? editor.parentId : null}
+              parentChoices={list.filter((department) => department.active)}
+              isSaving={save.isPending}
+              error={
+                save.isError ? (toFormErrors(save.error, [] as const, text('requestFailed')).form ?? text('requestFailed')) : undefined
+              }
+              onSubmit={(values) => save.mutate(values)}
+              onCancel={() => openEditor(null)}
+            />
+          )}
+        </div>
+      </div>
       <DepartmentOrgChart departments={list} />
     </section>
   )

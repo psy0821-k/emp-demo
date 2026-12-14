@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import type { HttpClient } from '../api/types'
-import { DOCUMENT_PATH, isSafeId } from './document-config'
+import { DOCUMENT_PATH } from './document-config'
+import { segment } from '../api/safe-id'
 
 const versionSchema = z.object({
   version: z.number(),
@@ -28,11 +29,6 @@ export interface UploadValues {
   fileName: string
   dataUrl: string
   note: string
-}
-
-function segment(id: string): string {
-  if (!isSafeId(id)) throw new Error('id 형식이 올바르지 않습니다.')
-  return encodeURIComponent(id)
 }
 
 /** 문서함. 파일 내용은 내려받을 때만 가져온다 */

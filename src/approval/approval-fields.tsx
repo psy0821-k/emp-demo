@@ -3,8 +3,7 @@ import { EXPENSE_CATEGORIES, RECEIPT_MAX_BYTES, RECEIPT_TYPES } from './approval
 import { useApprovalText } from './approval-text'
 import type { ApprovalValues } from './approval-types'
 import { LEAVE_TYPES } from './approval-types'
-
-const LEAVE_KEYS = { annual: 'leaveAnnual', half: 'leaveHalf', sick: 'leaveSick' } as const
+import { LEAVE_KEYS } from './approval-labels'
 
 interface FieldsProps {
   values: ApprovalValues
@@ -48,7 +47,8 @@ export function ExpenseFields({ values, onChange }: FieldsProps) {
         {text('usedAt')} <input type="date" value={values.usedAt} onChange={(event) => onChange({ usedAt: event.target.value })} />
       </label>{' '}
       <label>
-        {text('amount')} <input inputMode="numeric" maxLength={12} value={values.amount} onChange={(event) => onChange({ amount: event.target.value })} />
+        {text('amount')}{' '}
+        <input inputMode="numeric" maxLength={12} value={values.amount} onChange={(event) => onChange({ amount: event.target.value })} />
       </label>{' '}
       <label>
         {text('category')}{' '}

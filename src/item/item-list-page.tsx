@@ -1,4 +1,6 @@
 import { Link } from 'react-router'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { PageSizeSelect } from '../list/page-size-select'
 import { Pagination } from '../list/pagination'
 import { TotalCount } from '../list/total-count'
@@ -46,12 +48,23 @@ export function ItemListPage({ canEdit = false }: ItemListPageProps) {
 
   return (
     <section aria-labelledby="item-list-title">
-      <h2 id="item-list-title">{text('listTitle')}</h2>
-      <ItemSearchForm />
-      <p>
+      <PageHeader titleId="item-list-title" title={text('listTitle')}>
+        <ItemExport query={query} />
+        <ItemExcel query={query} />
+        {canEdit && (
+          <Link to={itemRoute('create')} className="emp-button emp-button--primary">
+            {text('add')}
+          </Link>
+        )}
+      </PageHeader>
+      <div className="emp-toolbar">
+        <ItemSearchForm />
         <label>
           {text('activeLabel')}{' '}
-          <select value={active} onChange={(event) => setActive(ACTIVE_FILTERS.find((filter) => filter === event.target.value) ?? 'active')}>
+          <select
+            value={active}
+            onChange={(event) => setActive(ACTIVE_FILTERS.find((filter) => filter === event.target.value) ?? 'active')}
+          >
             {ACTIVE_FILTERS.map((filter) => (
               <option key={filter} value={filter}>
                 {text(ACTIVE_TEXT[filter])}
@@ -59,14 +72,7 @@ export function ItemListPage({ canEdit = false }: ItemListPageProps) {
             ))}
           </select>
         </label>
-        {canEdit && (
-          <>
-            {' '}
-            <Link to={itemRoute('create')}>{text('add')}</Link>
-          </>
-        )}{' '}
-        <ItemExport query={query} /> <ItemExcel query={query} />
-      </p>
+      </div>
       {canEdit && <ItemImport />}
 
       <TotalCount totalCount={items.totalCount} />
@@ -79,35 +85,45 @@ export function ItemListPage({ canEdit = false }: ItemListPageProps) {
           </button>
         </div>
       )}
-      {!items.isError && items.totalCount === 0 && <p>{text('empty')}</p>}
+      {!items.isError && items.totalCount === 0 && <p className="emp-empty">{text('empty')}</p>}
       {!items.isError && items.items.length > 0 && (
-        <table aria-busy={items.isPrevious} style={{ opacity: items.isPrevious ? 0.5 : 1 }}>
-          <thead>
-            <tr>
-              <SortableHeader label={text('itemCode')} sortKey={ITEM_CODE_SORT_KEY} sort={sort} onSortChange={setSort} />
-              {LIST_FIELDS.map((field) => (
-                <SortableHeader key={field.key} label={field.label} sortKey={field.sortKey} sort={sort} onSortChange={setSort} />
-              ))}
-              <th scope="col">{text('status')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {items.items.map((item) => (
-              <tr key={item.id}>
-                <td>{item.itemCode}</td>
-                {LIST_FIELDS.map((field, index) => (
-                  <td key={field.key}>
-                    {index === 0 ? <Link to={itemRoute('detail', item.id)}>{fieldText(item, field, text)}</Link> : fieldText(item, field, text)}
-                  </td>
+        <div className="emp-table-wrap">
+          <table aria-busy={items.isPrevious} style={{ opacity: items.isPrevious ? 0.5 : 1 }}>
+            <thead>
+              <tr>
+                <SortableHeader label={text('itemCode')} sortKey={ITEM_CODE_SORT_KEY} sort={sort} onSortChange={setSort} />
+                {LIST_FIELDS.map((field) => (
+                  <SortableHeader key={field.key} label={field.label} sortKey={field.sortKey} sort={sort} onSortChange={setSort} />
                 ))}
-                <td>{text(item.active ? 'activeInUse' : 'activeClosed')}</td>
+                <th scope="col">{text('status')}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {items.items.map((item) => (
+                <tr key={item.id}>
+                  <td>{item.itemCode}</td>
+                  {LIST_FIELDS.map((field, index) => (
+                    <td key={field.key}>
+                      {index === 0 ? (
+                        <Link to={itemRoute('detail', item.id)}>{fieldText(item, field, text)}</Link>
+                      ) : (
+                        fieldText(item, field, text)
+                      )}
+                    </td>
+                  ))}
+                  <td>
+                    <StatusBadge tone={item.active ? 'ok' : 'neutral'}>{text(item.active ? 'activeInUse' : 'activeClosed')}</StatusBadge>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
-      <PageSizeSelect size={items.size} options={items.sizeOptions} onSizeChange={items.setSize} />
-      <Pagination page={items.page} totalPages={items.totalPages} onPageChange={items.setPage} />
+      <div className="emp-list-footer">
+        <PageSizeSelect size={items.size} options={items.sizeOptions} onSizeChange={items.setSize} />
+        <Pagination page={items.page} totalPages={items.totalPages} onPageChange={items.setPage} />
+      </div>
     </section>
   )
 }

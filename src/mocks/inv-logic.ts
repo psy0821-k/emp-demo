@@ -1,18 +1,8 @@
-import {
-  includesText,
-  isRecord,
-  isValidDateText,
-  isValidId,
-  paginate,
-  readPaging,
-  readSortQuery,
-  sortRows,
-  todayText,
-  trimmed,
-} from './md-logic'
+import { includesText, isValidDateText, isValidId, paginate, readPaging, readSortQuery, sortRows, todayText } from './md-logic'
 import { applyOrderReceipt } from './inv-order-logic'
 import { applySalesShipment } from './inv-sales-order-logic'
 import { SEED_PLACES } from './inv-seed-places'
+import { isRecord, text as trimmed } from './mock-values'
 
 /** 재고 목 데이터의 저장 형식 버전. 모양을 바꾸면 올려서 옛 저장 데이터를 버린다 */
 export const INV_STATE_VERSION = 3
@@ -140,7 +130,13 @@ export function createSeedInvState(refs: InvRefs, today: string = todayText()): 
         { id: 'l-2', name: SEED_PLACES.cold, condition: 'cold', active: true },
       ],
     },
-    { id: 'w-2', code: 'WH02', name: SEED_PLACES.branch, active: true, locations: [{ id: 'l-3', name: SEED_PLACES.branchShelf, condition: 'ambient', active: true }] },
+    {
+      id: 'w-2',
+      code: 'WH02',
+      name: SEED_PLACES.branch,
+      active: true,
+      locations: [{ id: 'l-3', name: SEED_PLACES.branchShelf, condition: 'ambient', active: true }],
+    },
   ]
   /** [수량, 유효기간까지 남은 일수, 창고, 위치, 안전재고] */
   const rows: Array<[number, number, string, string, number]> = [
@@ -153,26 +149,29 @@ export function createSeedInvState(refs: InvRefs, today: string = todayText()): 
   const stocks: InvStock[] = []
   const movements: InvMovement[] = []
   const safety: Record<string, number> = {}
-  refs.items.filter((item) => item.active).slice(0, rows.length).forEach((item, index) => {
-    const row = rows[index]
-    if (row === undefined) return
-    const [quantity, days, warehouseId, locationId, safetyStock] = row
-    const lotNumber = `LOT-${2601 + index}`
-    safety[item.id] = safetyStock
-    stocks.push({ id: `s-${index + 1}`, itemId: item.id, lotNumber, expiryDate: addDays(today, days), warehouseId, locationId, quantity })
-    movements.push({
-      id: `m-${index + 1}`,
-      type: 'receive',
-      itemCode: item.itemCode,
-      itemName: item.name,
-      lotNumber,
-      quantity,
-      occurredAt: `${addDays(today, index - rows.length)} 10:00`,
-      actor: '시험 사용자',
-      reason: '초기 입고',
-      partnerName: null,
+  refs.items
+    .filter((item) => item.active)
+    .slice(0, rows.length)
+    .forEach((item, index) => {
+      const row = rows[index]
+      if (row === undefined) return
+      const [quantity, days, warehouseId, locationId, safetyStock] = row
+      const lotNumber = `LOT-${2601 + index}`
+      safety[item.id] = safetyStock
+      stocks.push({ id: `s-${index + 1}`, itemId: item.id, lotNumber, expiryDate: addDays(today, days), warehouseId, locationId, quantity })
+      movements.push({
+        id: `m-${index + 1}`,
+        type: 'receive',
+        itemCode: item.itemCode,
+        itemName: item.name,
+        lotNumber,
+        quantity,
+        occurredAt: `${addDays(today, index - rows.length)} 10:00`,
+        actor: '시험 사용자',
+        reason: '초기 입고',
+        partnerName: null,
+      })
     })
-  })
   return { version: INV_STATE_VERSION, nextId: 100, warehouses, stocks, movements, orders: [], salesOrders: [], sales: [], safety }
 }
 
@@ -180,7 +179,8 @@ export function addWarehouse(state: InvState, body: unknown): InvResult<InvWareh
   const code = isRecord(body) ? trimmed(body['code']) : ''
   const name = isRecord(body) ? trimmed(body['name']) : ''
   if (!CODE_PATTERN.test(code) || name === '' || name.length > 50) return fail(400, '창고 코드와 이름을 확인해 주세요.')
-  if (state.warehouses.some((warehouse) => warehouse.code.toLowerCase() === code.toLowerCase())) return fail(409, '이미 있는 창고 코드입니다.')
+  if (state.warehouses.some((warehouse) => warehouse.code.toLowerCase() === code.toLowerCase()))
+    return fail(409, '이미 있는 창고 코드입니다.')
   const value: InvWarehouse = { id: `w-${state.nextId}`, code, name, active: true, locations: [] }
   return { ok: true, value, state: { ...state, nextId: state.nextId + 1, warehouses: [...state.warehouses, value] } }
 }
@@ -282,7 +282,8 @@ export function receiveStock(state: InvState, refs: InvRefs, body: unknown, now:
     return fail(400, '사용 중인 창고와 위치를 골라 주세요.')
   }
   const partnerId = body['partnerId']
-  const partner = typeof partnerId === 'string' && isValidId(partnerId) ? refs.partners.find((candidate) => candidate.id === partnerId) : undefined
+  const partner =
+    typeof partnerId === 'string' && isValidId(partnerId) ? refs.partners.find((candidate) => candidate.id === partnerId) : undefined
   if (typeof partnerId === 'string' && partnerId !== '' && (partner === undefined || !partner.active)) {
     return fail(400, '거래처를 찾을 수 없습니다.')
   }
@@ -291,7 +292,10 @@ export function receiveStock(state: InvState, refs: InvRefs, body: unknown, now:
   if (same !== undefined && same.expiryDate !== expiryDate) return fail(409, '같은 제조번호의 유효기간이 다릅니다.')
   const stocks =
     same === undefined
-      ? [...state.stocks, { id: `s-${state.nextId}`, itemId: item.id, lotNumber, expiryDate, warehouseId: warehouse.id, locationId: location.id, quantity }]
+      ? [
+          ...state.stocks,
+          { id: `s-${state.nextId}`, itemId: item.id, lotNumber, expiryDate, warehouseId: warehouse.id, locationId: location.id, quantity },
+        ]
       : state.stocks.map((stock) => (stock.id === same.id ? { ...stock, quantity: stock.quantity + quantity } : stock))
   const orderId = body['orderId']
   const applied = typeof orderId === 'string' ? applyOrderReceipt(state.orders, orderId, item.id, quantity) : undefined

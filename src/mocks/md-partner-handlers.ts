@@ -1,7 +1,8 @@
 import { http, HttpResponse } from 'msw'
-import { failureReply, mdStore, mdUrl, notFoundReply, readBody, readId, replyWith } from './md-handler-utils'
+import { failureReply, mdStore, mdUrl, notFoundReply, readId, replyWith } from './md-handler-utils'
 import { partnerHistory } from './md-partner-history'
 import { addPartner, listPartners, setPartnerActive, updatePartner } from './md-partner-logic'
+import { readJson as readBody } from './mock-values'
 
 /**
  * 거래처 목록(`q`, `type`, `active`, `page`, `size`), 상세, 등록, 수정, 폐지와 다시 사용(`PUT /{id}/active`).
@@ -22,14 +23,20 @@ export const partnerHandlers = [
     const partner = id === undefined ? undefined : mdStore.load().partners.find((row) => row.id === id)
     return partner === undefined ? notFoundReply('거래처') : HttpResponse.json(partner)
   }),
-  http.post(mdUrl('/partners'), async ({ request }) => replyWith(partnerHistory.create(addPartner(mdStore.load(), await readBody(request))), 201)),
+  http.post(mdUrl('/partners'), async ({ request }) =>
+    replyWith(partnerHistory.create(addPartner(mdStore.load(), await readBody(request))), 201),
+  ),
   http.put(mdUrl('/partners/:id'), async ({ params, request }) => {
     const id = readId(params)
     const state = mdStore.load()
-    return id === undefined ? notFoundReply('거래처') : replyWith(partnerHistory.update(state, updatePartner(state, id, await readBody(request))))
+    return id === undefined
+      ? notFoundReply('거래처')
+      : replyWith(partnerHistory.update(state, updatePartner(state, id, await readBody(request))))
   }),
   http.put(mdUrl('/partners/:id/active'), async ({ params, request }) => {
     const id = readId(params)
-    return id === undefined ? notFoundReply('거래처') : replyWith(partnerHistory.active(setPartnerActive(mdStore.load(), id, await readBody(request))))
+    return id === undefined
+      ? notFoundReply('거래처')
+      : replyWith(partnerHistory.active(setPartnerActive(mdStore.load(), id, await readBody(request))))
   }),
 ]

@@ -21,9 +21,10 @@ export function EnrollmentList({ course, canEdit, disabled, onEnroll, onDecide }
   const isFull = course.takenSeats >= course.capacity
 
   return (
-    <div>
+    <div className="emp-panel">
       <h3>{course.title}</h3>
       <form
+        className="emp-field-row"
         onSubmit={(event) => {
           event.preventDefault()
           onEnroll(employeeId)
@@ -39,7 +40,7 @@ export function EnrollmentList({ course, canEdit, disabled, onEnroll, onDecide }
               </option>
             ))}
           </select>
-        </label>{' '}
+        </label>
         <button type="submit" disabled={disabled || isFull || employeeId === ''}>
           {text('enroll')}
         </button>

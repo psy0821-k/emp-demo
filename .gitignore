@@ -2,3 +2,7 @@ node_modules
 dist
 *.local
 *.log
+
+# 배포용 비밀 값
+deploy/.env
+.env

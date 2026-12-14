@@ -21,6 +21,7 @@ export function AssetForm({ title, initial, options, disabled, onSubmit }: Asset
 
   return (
     <form
+      className="emp-op-form emp-panel"
       noValidate
       aria-label={title}
       onSubmit={(event) => {

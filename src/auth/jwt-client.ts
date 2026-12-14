@@ -36,8 +36,7 @@ export function jwtStrategy(overrides: Partial<JwtOptions> = {}): AuthStrategyFa
       expire()
     }
 
-    const postLogout = (client: HttpClient) =>
-      client.post<void>(options.logoutPath, undefined, { skipAuthRefresh: true })
+    const postLogout = (client: HttpClient) => client.post<void>(options.logoutPath, undefined, { skipAuthRefresh: true })
 
     /** 액세스 토큰만 만료되었으면 리프레시 쿠키가 남으므로, 갱신한 뒤 다시 요청한다 */
     const requestLogout = async (client: HttpClient) => {
@@ -72,11 +71,7 @@ export function jwtStrategy(overrides: Partial<JwtOptions> = {}): AuthStrategyFa
       login: async (client, request) => {
         // 이전 갱신의 응답 쿠키가 새 로그인의 쿠키를 덮어쓰지 않게 먼저 끝낸다
         await settle()
-        const { accessToken, user } = await client.post<TokenLoginResponse>(
-          options.loginPath,
-          request,
-          { skipAuthRefresh: true },
-        )
+        const { accessToken, user } = await client.post<TokenLoginResponse>(options.loginPath, request, { skipAuthRefresh: true })
         store.replace(accessToken)
         return user
       },

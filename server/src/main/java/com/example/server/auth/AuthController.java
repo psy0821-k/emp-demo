@@ -1,6 +1,7 @@
 package com.example.server.auth;
 
 import com.example.server.common.ApiException;
+import jakarta.servlet.http.HttpServletRequest;
 import java.time.Duration;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Value;
@@ -19,6 +20,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/auth")
 public class AuthController {
 
+    /** 감사 로그가 로그인 시도의 작업자를 읽는 요청 속성 */
+    public static final String LOGIN_ID_ATTRIBUTE = "loginId";
     private static final String COOKIE = "refreshToken";
 
     record LoginRequest(String loginId, String password, Boolean rememberMe) {
@@ -38,12 +41,14 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request) {
+    ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request, HttpServletRequest servletRequest) {
         if (request.loginId() == null || request.password() == null) {
             throw ApiException.badRequest("입력값을 확인해 주세요.");
         }
         boolean rememberMe = Boolean.TRUE.equals(request.rememberMe());
-        AuthService.Login login = auth.login(request.loginId().strip(), request.password(), rememberMe);
+        String loginId = request.loginId().strip();
+        servletRequest.setAttribute(LOGIN_ID_ATTRIBUTE, loginId);
+        AuthService.Login login = auth.login(loginId, request.password(), rememberMe, servletRequest.getRemoteAddr());
         // 로그인 유지를 켜지 않으면 브라우저를 닫을 때 지워지는 쿠키로 준다
         Duration maxAge = rememberMe ? AuthService.REMEMBERED_LOGIN : Duration.ofSeconds(-1);
         return ResponseEntity.ok()

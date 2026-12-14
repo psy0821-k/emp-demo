@@ -17,11 +17,7 @@ function isAllowed(item: MenuItem, isVisible: MenuVisibility | undefined): boole
 }
 
 /** 한 항목의 하위를 걸러 2단으로 펼친다. 숨겨진 항목의 하위는 함께 숨기고, 같은 id는 처음 것만 쓴다 */
-function collectChildren(
-  children: readonly MenuItem[],
-  isVisible: MenuVisibility | undefined,
-  seen: Set<string>,
-): MenuItem[] {
+function collectChildren(children: readonly MenuItem[], isVisible: MenuVisibility | undefined, seen: Set<string>): MenuItem[] {
   const result: MenuItem[] = []
   for (const child of children) {
     if (seen.has(child.id)) continue

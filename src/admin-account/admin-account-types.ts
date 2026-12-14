@@ -1,10 +1,9 @@
 import { z } from 'zod'
-
-const ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/
+import { isSafeId } from '../api/safe-id'
 
 /** 요청 경로에 들어가는 계정 번호의 형식. 맞지 않으면 요청하지 않고 실패한다 */
 export function assertValidAccountId(id: string): void {
-  if (!ID_PATTERN.test(id)) throw new Error('계정 번호 형식이 올바르지 않습니다.')
+  if (!isSafeId(id)) throw new Error('계정 번호 형식이 올바르지 않습니다.')
 }
 
 export const roleSchema = z.object({ id: z.string(), name: z.string() })

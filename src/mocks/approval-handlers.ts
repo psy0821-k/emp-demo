@@ -3,10 +3,9 @@ import { createApproval, decideApproval, findApproval, listApprovals, withdrawAp
 import { loadApprovalState, loadPeople, replyApproval } from './approval-store'
 import { API_BASE_URL } from './mock-config'
 import { errorReply, unauthorizedReply } from './mock-handler-utils'
+import { readJson } from './mock-values'
 
 const BASE = `${API_BASE_URL}/approvals`
-
-const readJson = (request: Request): Promise<unknown> => request.json().catch(() => undefined)
 
 function todayText(now: Date = new Date()): string {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`

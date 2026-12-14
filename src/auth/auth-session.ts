@@ -46,11 +46,7 @@ interface AuthSessionOptions {
 const ANONYMOUS: AuthState = { status: 'anonymous', user: null, isExpired: false }
 
 /** 인증 상태와 HTTP 클라이언트를 함께 만든다. React 밖에서도 동작한다 */
-export function createAuthSession({
-  strategy,
-  clientConfig,
-  allowInsecureHttp,
-}: AuthSessionOptions): AuthSession {
+export function createAuthSession({ strategy, clientConfig, allowInsecureHttp }: AuthSessionOptions): AuthSession {
   assertSecureUrl(clientConfig.baseUrl, allowInsecureHttp)
   let state: AuthState = { status: 'loading', user: null, isExpired: false }
   let restoring: Promise<void> | undefined
@@ -83,8 +79,7 @@ export function createAuthSession({
     getSessionVersion: () => generation,
   })
 
-  const toState = (user: AuthUser | null): AuthState =>
-    user === null ? ANONYMOUS : { status: 'authenticated', user, isExpired: false }
+  const toState = (user: AuthUser | null): AuthState => (user === null ? ANONYMOUS : { status: 'authenticated', user, isExpired: false })
 
   const runRestore = async () => {
     if (state.status === 'unavailable') setState({ ...ANONYMOUS, status: 'loading' })

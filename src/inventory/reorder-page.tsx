@@ -1,10 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
 import { useState } from 'react'
 import { findOrderError } from './inventory-logic'
 import { useInventoryText } from './inventory-text'
 import type { ReorderSuggestion } from './inventory-types'
 import { INVENTORY_KEY, useInventoryApi } from './use-inventory'
 import { useStockAction } from './use-stock-action'
+import { TableHead } from '../page-layout/table-head'
 
 const COLUMNS = ['itemName', 'safetyStock', 'reorderAvailable', 'reorderPending', 'reorderSuggested'] as const
 
@@ -26,51 +28,48 @@ export function ReorderPage({ canApprove }: { canApprove: boolean }) {
 
   return (
     <section aria-labelledby="reorder-title">
-      <h2 id="reorder-title">{text('reorderTitle')}</h2>
+      <PageHeader titleId="reorder-title" title={text('reorderTitle')} />
       <p role={approve.message?.kind === 'error' ? 'alert' : 'status'}>{approve.message?.text ?? ''}</p>
       {suggestions.isPending && <p role="status">{text('loading')}</p>}
       {suggestions.isError && <p role="alert">{text('loadFailed')}</p>}
-      {suggestions.data?.items.length === 0 && <p>{text('reorderEmpty')}</p>}
+      {suggestions.data?.items.length === 0 && <p className="emp-empty">{text('reorderEmpty')}</p>}
       {suggestions.data !== undefined && suggestions.data.items.length > 0 && (
-        <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
-              ))}
+        <div className="emp-table-wrap">
+          <table>
+            <TableHead columns={COLUMNS} text={text}>
               {canApprove && <th scope="col">{text('orderActions')}</th>}
-            </tr>
-          </thead>
-          <tbody>
-            {suggestions.data.items.map((row) => (
-              <tr key={row.itemId}>
-                <td>
-                  {row.itemName} ({row.itemCode})
-                </td>
-                <td>{row.safetyStock}</td>
-                <td>{row.availableQuantity}</td>
-                <td>{row.pendingQuantity}</td>
-                <td>{row.suggestedQuantity}</td>
-                {canApprove && (
+            </TableHead>
+            <tbody>
+              {suggestions.data.items.map((row) => (
+                <tr key={row.itemId}>
                   <td>
-                    <input
-                      aria-label={`${row.itemName} ${text('supplierName')}`}
-                      placeholder={text('supplierName')}
-                      value={suppliers[row.itemId] ?? ''}
-                      maxLength={50}
-                      onChange={(event) => setSuppliers((current) => ({ ...current, [row.itemId]: event.target.value }))}
-                    />{' '}
-                    <button type="button" disabled={approve.isPending} onClick={() => submit(row)}>
-                      {text('reorderApprove')}
-                    </button>
+                    {row.itemName} ({row.itemCode})
                   </td>
-                )}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                  <td className="emp-num">{row.safetyStock}</td>
+                  <td className="emp-num">{row.availableQuantity}</td>
+                  <td className="emp-num">{row.pendingQuantity}</td>
+                  <td className="emp-num">
+                    <strong>{row.suggestedQuantity}</strong>
+                  </td>
+                  {canApprove && (
+                    <td>
+                      <input
+                        aria-label={`${row.itemName} ${text('supplierName')}`}
+                        placeholder={text('supplierName')}
+                        value={suppliers[row.itemId] ?? ''}
+                        maxLength={50}
+                        onChange={(event) => setSuppliers((current) => ({ ...current, [row.itemId]: event.target.value }))}
+                      />{' '}
+                      <button type="button" disabled={approve.isPending} onClick={() => submit(row)}>
+                        {text('reorderApprove')}
+                      </button>
+                    </td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </section>
   )

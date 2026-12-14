@@ -34,7 +34,14 @@ export function LineChart({ label, data, valueFormat, height = 320 }: LineChartP
             <g key={`${seriesIndex}-${series.name}`} stroke={series.color} fill={series.color}>
               {segments.map((points, segmentIndex) =>
                 points.length > 1 ? (
-                  <polyline key={segmentIndex} points={points.join(' ')} fill="none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+                  <polyline
+                    key={segmentIndex}
+                    points={points.join(' ')}
+                    fill="none"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 ) : null,
               )}
               {series.values.map((value, index) =>

@@ -2,10 +2,7 @@
 function isUnsupportedBody(body: unknown): boolean {
   const binaryTypes = [URLSearchParams, Blob, ArrayBuffer, ReadableStream, Map, Set]
   return (
-    typeof body === 'function' ||
-    typeof body === 'symbol' ||
-    ArrayBuffer.isView(body) ||
-    binaryTypes.some((type) => body instanceof type)
+    typeof body === 'function' || typeof body === 'symbol' || ArrayBuffer.isView(body) || binaryTypes.some((type) => body instanceof type)
   )
 }
 

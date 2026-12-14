@@ -2,6 +2,7 @@ import { useId } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { formatStatValue } from './stat-format'
 import { useWidgetLocale, useWidgetText } from './widget-text'
+import { HIDDEN_STYLE } from '../page-layout/hidden-style'
 
 interface StatCardProps {
   title: string
@@ -19,24 +20,6 @@ interface StatCardProps {
   onRetry?: (() => void) | undefined
   /** 값 아래에 끼워 넣을 내용(증감 표시, 스파크라인 등). 준비된 상태에서만 보인다 */
   children?: ReactNode
-}
-
-const CARD_STYLE: CSSProperties = {
-  display: 'grid',
-  gap: 4,
-  padding: 16,
-  border: '1px solid currentColor',
-  borderRadius: 8,
-}
-
-/** 눈에는 보이지 않고 화면 낭독기만 읽는 글 */
-const HIDDEN_STYLE: CSSProperties = {
-  position: 'absolute',
-  width: 1,
-  height: 1,
-  overflow: 'hidden',
-  clip: 'rect(0 0 0 0)',
-  whiteSpace: 'nowrap',
 }
 
 const SKELETON_STYLE: CSSProperties = {
@@ -59,8 +42,8 @@ export function StatCard({ title, value, unit, compact, status = 'ready', errorM
   const formatted = formatStatValue(value, { locale, compact })
 
   return (
-    <div role="group" aria-labelledby={titleId} style={CARD_STYLE}>
-      <span id={titleId} style={{ opacity: 0.75 }}>
+    <div role="group" aria-labelledby={titleId} className="emp-stat-card">
+      <span id={titleId} className="emp-stat-title">
         {title}
       </span>
       {status === 'loading' && (
@@ -90,7 +73,7 @@ export function StatCard({ title, value, unit, compact, status = 'ready', errorM
             </div>
           ) : (
             <div>
-              <strong style={{ fontSize: '1.75rem' }}>{formatted}</strong>
+              <strong className="emp-stat-value">{formatted}</strong>
               {unit !== undefined && <span> {unit}</span>}
             </div>
           )}

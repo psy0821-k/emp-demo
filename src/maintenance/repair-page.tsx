@@ -1,10 +1,15 @@
 import { useQuery } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { useState } from 'react'
 import { useMaintenanceText } from './maintenance-text'
 import { RepairActions } from './repair-actions'
 import { MAINTENANCE_KEY, useMaintenanceAction, useMaintenanceApi, useMaintenanceOptions } from './use-maintenance'
+import { TableHead } from '../page-layout/table-head'
 
 const COLUMNS = ['reportedAt', 'asset', 'symptom', 'reporter', 'worker', 'dueDate', 'result', 'status'] as const
+
+const STATUS_TONES = { reported: 'danger', assigned: 'warn', done: 'ok' } as const
 
 /** 고장 접수와 작업 지시. 접수는 누구나, 지시와 완료는 canEdit(서버가 권한을 검증한다) */
 export function RepairPage({ canEdit }: { canEdit: boolean }) {
@@ -20,8 +25,9 @@ export function RepairPage({ canEdit }: { canEdit: boolean }) {
 
   return (
     <section aria-labelledby="repair-title">
-      <h2 id="repair-title">{text('repairTitle')}</h2>
+      <PageHeader titleId="repair-title" title={text('repairTitle')} />
       <form
+        className="emp-op-form emp-flow emp-panel"
         onSubmit={(event) => {
           event.preventDefault()
           action.run(
@@ -55,45 +61,39 @@ export function RepairPage({ canEdit }: { canEdit: boolean }) {
       <p role={action.message?.kind === 'error' ? 'alert' : 'status'}>{action.message?.text ?? ''}</p>
       {list.isPending && <p role="status">{text('loading')}</p>}
       {(list.isError || options.isError) && <p role="alert">{text('loadFailed')}</p>}
-      {list.data?.items.length === 0 && <p>{text('noRequests')}</p>}
+      {list.data?.items.length === 0 && <p className="emp-empty">{text('noRequests')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
-        <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
+        <div className="emp-table-wrap">
+          <table>
+            <TableHead columns={COLUMNS} text={text} />
+            <tbody>
+              {list.data.items.map((item) => (
+                <tr key={item.id}>
+                  <td>{item.reportedAt}</td>
+                  <td>
+                    {item.assetNumber} {item.assetName}
+                  </td>
+                  <td>{item.symptom}</td>
+                  <td>{item.reporterName}</td>
+                  <td>{item.workerName}</td>
+                  <td>{item.dueDate}</td>
+                  <td>{item.result}</td>
+                  <td>
+                    <StatusBadge tone={STATUS_TONES[item.status]}>{text(item.status)}</StatusBadge>
+                    {canEdit && item.status !== 'done' && (
+                      <>
+                        {' '}
+                        <button type="button" aria-pressed={item.id === selectedId} onClick={() => setSelectedId(item.id)}>
+                          {text('handle')}
+                        </button>
+                      </>
+                    )}
+                  </td>
+                </tr>
               ))}
-            </tr>
-          </thead>
-          <tbody>
-            {list.data.items.map((item) => (
-              <tr key={item.id}>
-                <td>{item.reportedAt}</td>
-                <td>
-                  {item.assetNumber} {item.assetName}
-                </td>
-                <td>{item.symptom}</td>
-                <td>{item.reporterName}</td>
-                <td>{item.workerName}</td>
-                <td>{item.dueDate}</td>
-                <td>{item.result}</td>
-                <td>
-                  {text(item.status)}
-                  {canEdit && item.status !== 'done' && (
-                    <>
-                      {' '}
-                      <button type="button" aria-pressed={item.id === selectedId} onClick={() => setSelectedId(item.id)}>
-                        {text('handle')}
-                      </button>
-                    </>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+            </tbody>
+          </table>
+        </div>
       )}
       {canEdit && selected !== undefined && (
         <RepairActions

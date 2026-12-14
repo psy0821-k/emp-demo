@@ -19,13 +19,7 @@ const PARTS: Record<string, string> = {
 const isXmlSafe = (letter: string): boolean => letter >= ' ' || letter === '\t' || letter === '\n' || letter === '\r'
 
 const escapeXml = (value: string): string =>
-  [...value]
-    .filter(isXmlSafe)
-    .join('')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
+  [...value].filter(isXmlSafe).join('').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }
 
@@ -51,18 +45,24 @@ export function createXlsx(headers: readonly string[], rows: readonly (readonly 
   const body = [headers, ...rows]
     .map((row, rowIndex) => {
       const cells = row.map(
-        (value, index) => `<c r="${columnName(index)}${rowIndex + 1}" t="inlineStr"><is><t xml:space="preserve">${escapeXml(value)}</t></is></c>`,
+        (value, index) =>
+          `<c r="${columnName(index)}${rowIndex + 1}" t="inlineStr"><is><t xml:space="preserve">${escapeXml(value)}</t></is></c>`,
       )
       return `<row r="${rowIndex + 1}">${cells.join('')}</row>`
     })
     .join('')
-  const parts = { ...PARTS, 'xl/worksheets/sheet1.xml': `<worksheet xmlns="${NS}/spreadsheetml/2006/main"><sheetData>${body}</sheetData></worksheet>` }
+  const parts = {
+    ...PARTS,
+    'xl/worksheets/sheet1.xml': `<worksheet xmlns="${NS}/spreadsheetml/2006/main"><sheetData>${body}</sheetData></worksheet>`,
+  }
   return zipSync(Object.fromEntries(Object.entries(parts).map(([name, xml]) => [name, strToU8(XML_HEAD + xml)])))
 }
 
 /** 요소 안의 모든 `<t>` 글자를 잇는다. 발음 표기(`rPh`)는 뺀다 */
 const readTexts = (xml: string): string =>
-  unescapeXml([...xml.replace(/<rPh[\s\S]*?<\/rPh>/g, '').matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)].map((match) => match[1] ?? '').join(''))
+  unescapeXml(
+    [...xml.replace(/<rPh[\s\S]*?<\/rPh>/g, '').matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)].map((match) => match[1] ?? '').join(''),
+  )
 
 function readCell(attributes: string, inner: string, shared: readonly string[]): string {
   const type = /\bt="(\w+)"/.exec(attributes)?.[1]
@@ -92,7 +92,8 @@ export function readXlsx(data: Uint8Array): string[][] {
   const sheet = sheetName === undefined ? undefined : files[sheetName]
   if (sheet === undefined) throw new Error('시트를 찾을 수 없습니다.')
   const strings = files['xl/sharedStrings.xml']
-  const shared = strings === undefined ? [] : [...strFromU8(strings).matchAll(/<si>([\s\S]*?)<\/si>/g)].map((match) => readTexts(match[1] ?? ''))
+  const shared =
+    strings === undefined ? [] : [...strFromU8(strings).matchAll(/<si>([\s\S]*?)<\/si>/g)].map((match) => readTexts(match[1] ?? ''))
   const rows: string[][] = []
   for (const [, attributes = '', inner = ''] of strFromU8(sheet).matchAll(/<row\b([^>]*?)(?:\/>|>([\s\S]*?)<\/row>)/g)) {
     const number = Number(/\br="(\d+)"/.exec(attributes)?.[1] ?? rows.length + 1)
@@ -109,7 +110,8 @@ export function readXlsx(data: Uint8Array): string[][] {
  */
 export function toDateText(value: string): string {
   const word = value.trim()
-  if (/^\d{5}(\.\d+)?$/.test(word)) return new Date(Date.UTC(1899, 11, 30) + Math.floor(Number(word)) * 86_400_000).toISOString().slice(0, 10)
+  if (/^\d{5}(\.\d+)?$/.test(word))
+    return new Date(Date.UTC(1899, 11, 30) + Math.floor(Number(word)) * 86_400_000).toISOString().slice(0, 10)
   const parts = /^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$/.exec(word)
   return parts === null ? word : `${parts[1]}-${parts[2]?.padStart(2, '0')}-${parts[3]?.padStart(2, '0')}`
 }

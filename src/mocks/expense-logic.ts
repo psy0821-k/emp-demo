@@ -1,5 +1,6 @@
 /** 경비와 예산 목 서버의 규칙. 실제 서버가 지켜야 할 규칙과 같다 */
 import { EXPENSE_CATEGORIES } from './approval-logic'
+import { isRecord, isDateValue as isDate } from './mock-values'
 
 const MAX_AMOUNT = 999_999_999_999
 
@@ -31,9 +32,6 @@ export type ExpenseFailure = { ok: false; status: 400 | 404 | 409; message: stri
 export type ExpenseResult = { ok: true; state: ExpenseState } | ExpenseFailure
 
 const fail = (status: ExpenseFailure['status'], message: string): ExpenseFailure => ({ ok: false, status, message })
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
-const isDate = (value: unknown): value is string =>
-  typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`))
 
 export function createExpenseState(): ExpenseState {
   return { version: EXPENSE_STATE_VERSION, payments: {}, budgets: {} }
@@ -71,6 +69,7 @@ export function setBudget(state: ExpenseState, body: unknown): ExpenseResult {
   const { year, category, amount } = body
   if (typeof year !== 'number' || !Number.isInteger(year) || year < 2000 || year > 9999) return fail(400, '연도를 확인해 주세요.')
   if (typeof category !== 'string' || !EXPENSE_CATEGORIES.includes(category)) return fail(400, '항목을 확인해 주세요.')
-  if (typeof amount !== 'number' || !Number.isInteger(amount) || amount < 0 || amount > MAX_AMOUNT) return fail(400, '예산 금액을 확인해 주세요.')
+  if (typeof amount !== 'number' || !Number.isInteger(amount) || amount < 0 || amount > MAX_AMOUNT)
+    return fail(400, '예산 금액을 확인해 주세요.')
   return { ok: true, state: { ...state, budgets: { ...state.budgets, [`${year}|${category}`]: amount } } }
 }

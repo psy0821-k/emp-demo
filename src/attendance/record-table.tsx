@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react'
 import { formatMinutes } from './attendance-format'
 import { useAttendanceText } from './attendance-text'
+import { StatusBadge } from '../page-layout/status-badge'
 import type { AttendanceRecord } from './attendance-types'
+import { ShiftBadge } from './shift-badge'
+import { TableHead } from '../page-layout/table-head'
 
-const SHIFT_KEYS = { day: 'shiftDay', evening: 'shiftEvening', night: 'shiftNight', off: 'shiftOff' } as const
 const COLUMNS = ['date', 'shift', 'clockInTime', 'clockOutTime', 'worked', 'overtime', 'remark'] as const
 
 interface RecordTableProps {
@@ -15,33 +17,33 @@ interface RecordTableProps {
 /** 출퇴근 기록 표. 내 근태와 근태 현황이 함께 쓴다 */
 export function RecordTable({ records, action }: RecordTableProps) {
   const text = useAttendanceText()
-  if (records.length === 0) return <p>{text('empty')}</p>
+  if (records.length === 0) return <p className="emp-empty">{text('empty')}</p>
   return (
-    <table>
-      <thead>
-        <tr>
-          {COLUMNS.map((key) => (
-            <th key={key} scope="col">
-              {text(key)}
-            </th>
-          ))}
+    <div className="emp-table-wrap">
+      <table>
+        <TableHead columns={COLUMNS} text={text}>
           {action !== undefined && <th scope="col">{text('correct')}</th>}
-        </tr>
-      </thead>
-      <tbody>
-        {records.map((record) => (
-          <tr key={record.id}>
-            <td>{record.date}</td>
-            <td>{text(SHIFT_KEYS[record.shift])}</td>
-            <td>{record.clockIn.slice(11)}</td>
-            <td>{record.clockOut?.slice(11) ?? '-'}</td>
-            <td>{record.clockOut === null ? '-' : formatMinutes(record.workedMinutes)}</td>
-            <td>{record.overtimeMinutes === 0 ? '-' : formatMinutes(record.overtimeMinutes)}</td>
-            <td>{[record.late && text('late'), record.early && text('early'), record.note].filter(Boolean).join(', ')}</td>
-            {action !== undefined && <td>{action(record)}</td>}
-          </tr>
-        ))}
-      </tbody>
-    </table>
+        </TableHead>
+        <tbody>
+          {records.map((record) => (
+            <tr key={record.id}>
+              <td>{record.date}</td>
+              <td>
+                <ShiftBadge shift={record.shift} />
+              </td>
+              <td>{record.clockIn.slice(11)}</td>
+              <td>{record.clockOut?.slice(11) ?? '-'}</td>
+              <td>{record.clockOut === null ? '-' : formatMinutes(record.workedMinutes)}</td>
+              <td>{record.overtimeMinutes === 0 ? '-' : formatMinutes(record.overtimeMinutes)}</td>
+              <td>
+                {record.late && <StatusBadge tone="danger">{text('late')}</StatusBadge>}{' '}
+                {record.early && <StatusBadge tone="warn">{text('early')}</StatusBadge>} {record.note}
+              </td>
+              {action !== undefined && <td>{action(record)}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }

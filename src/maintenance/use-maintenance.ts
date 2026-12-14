@@ -1,8 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useMemo, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { useMemo } from 'react'
 import { createMaintenanceApi } from './maintenance-api'
 import { useMaintenanceConnection } from './maintenance-context'
 import { useMaintenanceText } from './maintenance-text'
+import { useMessageAction } from '../action-message/use-message-action'
 
 export const MAINTENANCE_KEY = ['maintenance'] as const
 
@@ -21,22 +22,6 @@ export function useMaintenanceOptions() {
 /** 유지보수를 바꾸는 요청의 공통 처리: 결과 안내와 다시 받기 */
 export function useMaintenanceAction() {
   const text = useMaintenanceText()
-  const queryClient = useQueryClient()
-  const [message, setMessage] = useState<{ kind: 'error' | 'done'; text: string } | null>(null)
-  const action = useMutation({
-    mutationFn: (request: () => Promise<void>) => request(),
-    onSuccess: () => setMessage({ kind: 'done', text: text('saved') }),
-    onError: () => setMessage({ kind: 'error', text: text('actionFailed') }),
-    // 장비 상태도 바뀌므로 모두 다시 받는다
-    onSettled: () => queryClient.invalidateQueries(),
-  })
-  return {
-    message,
-    isPending: action.isPending,
-    run(request: () => Promise<void>, onDone?: () => void) {
-      if (action.isPending) return
-      setMessage(null)
-      action.mutate(request, onDone === undefined ? {} : { onSuccess: onDone })
-    },
-  }
+  // 장비 상태도 바뀌므로 모두 다시 받는다
+  return useMessageAction({ saved: text('saved'), failed: text('actionFailed') })
 }

@@ -22,7 +22,14 @@ export async function loadPeople(): Promise<{ me: MockUser | undefined; users: M
   const added = await Promise.all(
     missing.map(async ({ loginId, name }): Promise<MockUser> => {
       const salt = createSalt()
-      return { id: `u-${loginId}`, loginId, name, salt, passwordHash: await hashPassword(MOCK_PASSWORD, salt), role: { ...MOCK_ADMIN.role } }
+      return {
+        id: `u-${loginId}`,
+        loginId,
+        name,
+        salt,
+        passwordHash: await hashPassword(MOCK_PASSWORD, salt),
+        role: { ...MOCK_ADMIN.role },
+      }
     }),
   )
   const users = [...state.users, ...added]

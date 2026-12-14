@@ -48,6 +48,17 @@ public class Employee {
         this.employeeNo = "%d-%04d".formatted(joinedAt.getYear(), id);
     }
 
+    /** 인사 발령 반영. null인 항목은 그대로다 */
+    public void move(Long newDepartmentId, Position rank) {
+        if (newDepartmentId != null) {
+            this.departmentId = newDepartmentId;
+        }
+        if (rank != null) {
+            this.position = rank.getName();
+            this.positionId = rank.getId();
+        }
+    }
+
     boolean hasLeft() {
         return "left".equals(status);
     }

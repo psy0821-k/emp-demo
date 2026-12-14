@@ -4,6 +4,7 @@ import { useFeedbackText } from './feedback-text'
 import { toastStore } from './toast'
 import { visibleToasts } from './toast-store'
 import type { ToastItem, ToastKind } from './toast-store'
+import { HIDDEN_STYLE } from '../page-layout/hidden-style'
 
 const KIND_ICONS: Record<ToastKind, string> = {
   success: '✓',
@@ -28,16 +29,6 @@ const REGION_STYLE: CSSProperties = {
   flexDirection: 'column',
   gap: 8,
   width: 'min(360px, calc(100vw - 32px))',
-}
-
-/** 눈에는 보이지 않고 화면 낭독기만 읽는 글 */
-const HIDDEN_STYLE: CSSProperties = {
-  position: 'absolute',
-  width: 1,
-  height: 1,
-  overflow: 'hidden',
-  clip: 'rect(0 0 0 0)',
-  whiteSpace: 'nowrap',
 }
 
 function ToastView({ item }: { item: ToastItem }) {

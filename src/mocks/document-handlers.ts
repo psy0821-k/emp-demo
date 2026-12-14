@@ -4,11 +4,10 @@ import { addDocument, addVersion, createDocumentState, DOCUMENT_STATE_VERSION, e
 import type { DocumentResult, DocumentState } from './document-logic'
 import { API_BASE_URL } from './mock-config'
 import { errorReply, mockStore, unauthorizedReply } from './mock-handler-utils'
+import { readJson } from './mock-values'
 
 const BASE = `${API_BASE_URL}/documents`
 const STORAGE_KEY = 'emp-mock-document'
-
-const readJson = (request: Request): Promise<unknown> => request.json().catch(() => undefined)
 const today = () => new Date().toLocaleDateString('sv-SE')
 const me = async () => currentUser(await mockStore.load(), Date.now())
 

@@ -32,6 +32,7 @@ export function LineEditForm({ line, disabled, onSave, onCancel }: LineEditFormP
 
   return (
     <form
+      className="emp-panel"
       noValidate
       aria-label={`${line.name} ${text('edit')}`}
       onSubmit={(event) => {
@@ -41,15 +42,18 @@ export function LineEditForm({ line, disabled, onSave, onCancel }: LineEditFormP
     >
       <h3>{line.name}</h3>
       <p>{text('blankIsAuto')}</p>
-      <p>
+      <div className="emp-grid-fields">
         <label>
           {text('overtimeHours')}{' '}
-          <input inputMode="decimal" value={hours} placeholder={String(line.overtimeHours)} onChange={(event) => setHours(event.target.value)} />
+          <input
+            inputMode="decimal"
+            value={hours}
+            placeholder={String(line.overtimeHours)}
+            onChange={(event) => setHours(event.target.value)}
+          />
         </label>
-      </p>
-      {DEDUCTION_KEYS.map((key, index) => (
-        <p key={key}>
-          <label>
+        {DEDUCTION_KEYS.map((key, index) => (
+          <label key={key}>
             {text(key)}{' '}
             <input
               inputMode="numeric"
@@ -58,15 +62,17 @@ export function LineEditForm({ line, disabled, onSave, onCancel }: LineEditFormP
               onChange={(event) => setAmounts((current) => current.map((value, at) => (at === index ? event.target.value : value)))}
             />
           </label>
-        </p>
-      ))}
+        ))}
+      </div>
       <p role="alert">{error}</p>
-      <button type="submit" disabled={disabled}>
-        {text('save')}
-      </button>{' '}
-      <button type="button" onClick={onCancel}>
-        {text('cancel')}
-      </button>
+      <div className="emp-actions">
+        <button type="submit" disabled={disabled}>
+          {text('save')}
+        </button>
+        <button type="button" onClick={onCancel}>
+          {text('cancel')}
+        </button>
+      </div>
     </form>
   )
 }

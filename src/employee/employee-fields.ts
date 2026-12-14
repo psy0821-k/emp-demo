@@ -33,7 +33,15 @@ export interface EmployeeField {
  */
 export const EMPLOYEE_FIELDS: readonly EmployeeField[] = [
   { key: 'name', label: '이름', kind: 'text', required: true, inList: true, maxLength: 30 },
-  { key: 'departmentId', label: '소속 부서', kind: 'select', required: true, inList: true, source: 'departments', displayKey: 'departmentName' },
+  {
+    key: 'departmentId',
+    label: '소속 부서',
+    kind: 'select',
+    required: true,
+    inList: true,
+    source: 'departments',
+    displayKey: 'departmentName',
+  },
   { key: 'position', label: '직급', kind: 'text', required: false, inList: true, maxLength: 30 },
   { key: 'joinedAt', label: '입사일', kind: 'date', required: true, inList: true },
   { key: 'email', label: '이메일', kind: 'email', required: false, inList: false, maxLength: 100 },

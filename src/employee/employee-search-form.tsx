@@ -22,7 +22,13 @@ function SearchInput({ initial, onSearch }: SearchInputProps) {
     <form onSubmit={submit} role="search">
       <label>
         {text('searchLabel')}{' '}
-        <input type="search" name="keyword" value={draft} placeholder={text('searchHint')} onChange={(event) => setDraft(event.target.value)} />
+        <input
+          type="search"
+          name="keyword"
+          value={draft}
+          placeholder={text('searchHint')}
+          onChange={(event) => setDraft(event.target.value)}
+        />
       </label>{' '}
       <button type="submit">{text('searchButton')}</button>
     </form>

@@ -21,15 +21,27 @@ export function LoginPage({ footer }: LoginPageProps) {
   const location = useLocation()
   if (status === 'authenticated') return <Navigate to={getReturnPath(location.state, '/')} replace />
   return (
-    <main className="emp-login">
-      <h1>로그인</h1>
-      <LoginForm />
-      {footer}
-      {MockHint !== undefined && (
-        <Suspense fallback={null}>
-          <MockHint />
-        </Suspense>
-      )}
-    </main>
+    <div className="emp-login-screen">
+      <section className="emp-login-intro" aria-label="서비스 소개">
+        <p className="emp-login-brand">demo</p>
+        <p className="emp-login-headline">병원의 하루를 이어 주는 직원·물품 관리</p>
+        {/* 3교대 근무 띠: 근무표와 같은 색을 쓴다 */}
+        <ul className="emp-shift-band">
+          <li data-shift="day">주간</li>
+          <li data-shift="evening">오후</li>
+          <li data-shift="night">야간</li>
+        </ul>
+      </section>
+      <main className="emp-login">
+        <h1>로그인</h1>
+        <LoginForm />
+        {footer}
+        {MockHint !== undefined && (
+          <Suspense fallback={null}>
+            <MockHint />
+          </Suspense>
+        )}
+      </main>
+    </div>
   )
 }

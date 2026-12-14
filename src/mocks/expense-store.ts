@@ -34,7 +34,16 @@ export function replyExpense(result: ExpenseResult) {
 export function approvedExpenses(): ApprovedExpense[] {
   return loadApprovalState().docs.flatMap((doc) =>
     doc.status === 'approved' && doc.expense !== null
-      ? [{ docId: doc.id, number: doc.number, title: doc.title, requesterId: doc.requesterId, requesterName: doc.requesterName, ...doc.expense }]
+      ? [
+          {
+            docId: doc.id,
+            number: doc.number,
+            title: doc.title,
+            requesterId: doc.requesterId,
+            requesterName: doc.requesterName,
+            ...doc.expense,
+          },
+        ]
       : [],
   )
 }

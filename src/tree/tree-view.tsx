@@ -1,9 +1,10 @@
 import { useId, useMemo, useRef, useState } from 'react'
-import type { CSSProperties, HTMLAttributes, KeyboardEvent, ReactNode } from 'react'
+import type { HTMLAttributes, KeyboardEvent, ReactNode } from 'react'
 import { buildTree, visibleRows } from './tree-build'
 import { initialExpanded, toggleExpanded } from './tree-expansion'
 import type { InitialExpansion } from './tree-expansion'
 import type { TreeItem, TreeRow } from './tree-types'
+import { HIDDEN_STYLE } from '../page-layout/hidden-style'
 
 interface TreeViewProps {
   /** 서버가 주는 평평한 목록(id, parentId) */
@@ -25,20 +26,21 @@ interface TreeViewProps {
 }
 
 const INDENT_PX = 20
-const HIDDEN_STYLE: CSSProperties = {
-  position: 'absolute',
-  width: 1,
-  height: 1,
-  overflow: 'hidden',
-  clip: 'rect(0 0 0 0)',
-  whiteSpace: 'nowrap',
-}
 
 /**
  * 펼치고 접는 트리. 평평한 목록을 트리로 바꿔 보이고 방향키로 조작한다.
  * 순환, 고아 노드, 중복 id가 있어도 멈추지 않는다(순환에 속한 노드는 그리지 않는다).
  */
-export function TreeView({ items, label, defaultExpanded = 'none', onActivate, renderPrefix, rowProps, onRowKeyDown, description }: TreeViewProps) {
+export function TreeView({
+  items,
+  label,
+  defaultExpanded = 'none',
+  onActivate,
+  renderPrefix,
+  rowProps,
+  onRowKeyDown,
+  description,
+}: TreeViewProps) {
   const model = useMemo(() => buildTree(items), [items])
   const [expandedIds, setExpandedIds] = useState(() => initialExpanded(model, defaultExpanded))
   const [focusedId, setFocusedId] = useState<string | undefined>(undefined)

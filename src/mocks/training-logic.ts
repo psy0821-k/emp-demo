@@ -1,5 +1,6 @@
 /** 교육 목 서버의 규칙. 실제 서버가 지켜야 할 규칙과 같다 */
 import type { HrState } from './hr-types'
+import { isRecord, isDate } from './mock-values'
 
 /** 저장 형식이 바뀌면 올려서 옛 저장 데이터를 버린다 */
 export const TRAINING_STATE_VERSION = 1
@@ -34,12 +35,10 @@ export type TrainingFailure = { ok: false; status: 400 | 404 | 409; message: str
 export type TrainingResult = { ok: true; state: TrainingState } | TrainingFailure
 
 const fail = (status: TrainingFailure['status'], message: string): TrainingFailure => ({ ok: false, status, message })
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 const field = (body: unknown, name: string, max = 100): string => {
   const value = isRecord(body) ? body[name] : undefined
   return typeof value === 'string' ? value.trim().slice(0, max) : ''
 }
-const isDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`))
 
 export function createTrainingState(): TrainingState {
   return { version: TRAINING_STATE_VERSION, nextId: 1, courses: [] }
@@ -78,7 +77,8 @@ export function enroll(state: TrainingState, hr: HrState, courseId: string, body
   if (course === undefined) return fail(404, '과정을 찾을 수 없습니다.')
   const employee = hr.employees.find((row) => row.id === field(body, 'employeeId', 64) && row.status === 'active')
   if (employee === undefined) return fail(400, '직원을 골라 주세요.')
-  if (course.enrollments.some((row) => row.employeeId === employee.id && row.status !== 'rejected')) return fail(409, '이미 신청한 직원입니다.')
+  if (course.enrollments.some((row) => row.employeeId === employee.id && row.status !== 'rejected'))
+    return fail(409, '이미 신청한 직원입니다.')
   if (takenSeats(course) >= course.capacity) return fail(409, '정원이 찼습니다.')
   const added: Enrollment = {
     id: `enroll-${state.nextId}`,
@@ -91,7 +91,13 @@ export function enroll(state: TrainingState, hr: HrState, courseId: string, body
 }
 
 /** 승인과 반려는 대기 중인 신청에, 수료는 교육일부터 확정한 신청에만 한다 */
-export function decideEnrollment(state: TrainingState, courseId: string, enrollmentId: string, action: EnrollmentAction, today: string): TrainingResult {
+export function decideEnrollment(
+  state: TrainingState,
+  courseId: string,
+  enrollmentId: string,
+  action: EnrollmentAction,
+  today: string,
+): TrainingResult {
   const course = state.courses.find((row) => row.id === courseId)
   const enrollment = course?.enrollments.find((row) => row.id === enrollmentId)
   if (course === undefined || enrollment === undefined) return fail(404, '신청을 찾을 수 없습니다.')

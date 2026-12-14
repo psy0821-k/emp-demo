@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { Link, useParams } from 'react-router'
 import { formatBusinessNumber } from '../inputs/business-number'
 import { ActiveAction } from './active-action'
@@ -38,7 +40,16 @@ export function PartnerDetailPage({ canEdit = false }: PartnerDetailPageProps) {
 
   return (
     <section aria-labelledby="partner-detail-title">
-      <h2 id="partner-detail-title">{text('detailTitle')}</h2>
+      <PageHeader titleId="partner-detail-title" title={text('detailTitle')}>
+        <Link to={partnerRoute('list')} className="emp-button">
+          {text('backToList')}
+        </Link>
+        {canEdit && partner.isSuccess && partner.data.active && (
+          <Link to={partnerRoute('edit', partner.data.id)} className="emp-button emp-button--primary">
+            {text('edit')}
+          </Link>
+        )}
+      </PageHeader>
       {partner.isPending && <p role="status">{text('loading')}</p>}
       {partner.isError && (
         <div>
@@ -50,36 +61,34 @@ export function PartnerDetailPage({ canEdit = false }: PartnerDetailPageProps) {
       )}
       {partner.isSuccess && (
         <>
-          <dl>
-            <dt>{text('partnerCode')}</dt>
-            <dd>{partner.data.partnerCode}</dd>
-            {PARTNER_FIELDS.map((field) => (
-              <div key={field.key}>
-                <dt>{field.label}</dt>
-                <dd>{valueText(partner.data, field, text)}</dd>
-              </div>
-            ))}
-            <dt>{text('status')}</dt>
-            <dd>{text(partner.data.active ? 'activeInUse' : 'activeClosed')}</dd>
-          </dl>
+          <div className="emp-panel">
+            <dl>
+              <dt>{text('partnerCode')}</dt>
+              <dd>{partner.data.partnerCode}</dd>
+              {PARTNER_FIELDS.map((field) => (
+                <div key={field.key}>
+                  <dt>{field.label}</dt>
+                  <dd>{valueText(partner.data, field, text)}</dd>
+                </div>
+              ))}
+              <dt>{text('status')}</dt>
+              <dd>
+                <StatusBadge tone={partner.data.active ? 'ok' : 'neutral'}>
+                  {text(partner.data.active ? 'activeInUse' : 'activeClosed')}
+                </StatusBadge>
+              </dd>
+            </dl>
+          </div>
           {canEdit && (
-            <p>
-              {partner.data.active && (
-                <>
-                  <Link to={partnerRoute('edit', partner.data.id)}>{text('edit')}</Link>{' '}
-                </>
-              )}
+            <div className="emp-actions">
               <ActiveAction partner={partner.data} onDone={setNotice} />
-            </p>
+            </div>
           )}
           <p role="status">{notice}</p>
           <PartnerContacts partnerId={partner.data.id} isLocked={!partner.data.active} canEdit={canEdit} />
           <PartnerHistory partnerId={partner.data.id} />
         </>
       )}
-      <p>
-        <Link to={partnerRoute('list')}>{text('backToList')}</Link>
-      </p>
     </section>
   )
 }

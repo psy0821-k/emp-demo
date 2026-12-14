@@ -27,6 +27,15 @@ public class ApiException extends RuntimeException {
         return new ApiException(HttpStatus.BAD_REQUEST, "입력값을 확인해 주세요.", fieldErrors);
     }
 
+    public static ApiException conflict(String message) {
+        return new ApiException(HttpStatus.CONFLICT, message);
+    }
+
+    /** 다른 값과 겹칠 때. 화면이 입력칸 옆에 보일 문구를 함께 준다 */
+    public static ApiException conflict(String message, Map<String, String> fieldErrors) {
+        return new ApiException(HttpStatus.CONFLICT, message, fieldErrors);
+    }
+
     public static ApiException notFound(String message) {
         return new ApiException(HttpStatus.NOT_FOUND, message);
     }

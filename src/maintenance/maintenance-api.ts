@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import type { HttpClient } from '../api/types'
-import { isSafeId, MAINTENANCE_PATH } from './maintenance-config'
+import { MAINTENANCE_PATH } from './maintenance-config'
+import { segment } from '../api/safe-id'
 
 const choiceSchema = z.object({ id: z.string(), name: z.string() })
 const optionsSchema = z.object({ assets: z.array(choiceSchema), employees: z.array(choiceSchema) })
@@ -45,11 +46,6 @@ export interface PlanValues {
   title: string
   intervalMonths: number
   nextDate: string
-}
-
-function segment(id: string): string {
-  if (!isSafeId(id)) throw new Error('id 형식이 올바르지 않습니다.')
-  return encodeURIComponent(id)
 }
 
 /** 고장 접수, 작업 지시, 정기 점검. 응답은 검증해 모양이 다르면 실패한다 */

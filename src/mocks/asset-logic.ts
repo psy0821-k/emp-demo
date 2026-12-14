@@ -1,5 +1,6 @@
 /** 장비·자산 목 서버의 규칙. 실제 서버가 지켜야 할 규칙과 같다 */
 import type { HrState } from './hr-types'
+import { isRecord } from './mock-values'
 
 const CATEGORIES = ['medical', 'it', 'furniture', 'supply', 'other'] as const
 const EDITABLE_STATUSES = ['active', 'broken', 'lost'] as const
@@ -59,7 +60,6 @@ export type AssetFailure = { ok: false; status: 400 | 404 | 409; message: string
 export type AssetResult = { ok: true; state: AssetState; id: string } | AssetFailure
 
 const fail = (status: AssetFailure['status'], message: string): AssetFailure => ({ ok: false, status, message })
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 const text = (value: unknown, max: number): string => (typeof value === 'string' ? value.trim().slice(0, max) : '')
 
 export function createAssetState(): AssetState {
@@ -163,7 +163,8 @@ export function markAudit(state: AssetState, id: string, body: unknown): AssetRe
   if ('ok' in audit) return audit
   const result = AUDIT_RESULTS.find((value) => isRecord(body) && value === body['result'])
   const assetId = isRecord(body) ? body['assetId'] : undefined
-  if (result === undefined || !audit.entries.some((entry) => entry.assetId === assetId)) return fail(400, '실사 대상과 결과를 확인해 주세요.')
+  if (result === undefined || !audit.entries.some((entry) => entry.assetId === assetId))
+    return fail(400, '실사 대상과 결과를 확인해 주세요.')
   const entries = audit.entries.map((entry) => (entry.assetId === assetId ? { ...entry, result } : entry))
   return { ok: true, id, state: replaceAudit(state, { ...audit, entries }) }
 }

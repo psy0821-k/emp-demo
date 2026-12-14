@@ -17,7 +17,5 @@ export function assertSecureUrl(
   const absolute = target.startsWith('//') ? `${pageProtocol}${target}` : target
   if (!/^http:/i.test(absolute)) return
   if (LOCAL_HOSTS.includes(new URL(absolute).hostname)) return
-  throw new Error(
-    '인증 요청은 HTTPS 주소를 써야 합니다. 사내망처럼 꼭 필요한 경우에만 allowInsecureHttp를 켜세요.',
-  )
+  throw new Error('인증 요청은 HTTPS 주소를 써야 합니다. 사내망처럼 꼭 필요한 경우에만 allowInsecureHttp를 켜세요.')
 }

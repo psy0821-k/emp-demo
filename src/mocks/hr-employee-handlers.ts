@@ -1,7 +1,8 @@
 import { http, HttpResponse } from 'msw'
 import { addEmployee, updateEmployee } from './hr-employee-logic'
-import { hrStore, hrUrl, notFoundReply, readBody, readId, replyWith } from './hr-handler-utils'
+import { hrStore, hrUrl, notFoundReply, readId, replyWith } from './hr-handler-utils'
 import { toEmployeeResponse } from './hr-logic'
+import { readJson as readBody } from './mock-values'
 
 /** 직원 상세, 등록, 수정. 사번은 서버가 정하고 퇴사한 직원의 수정은 거절한다 */
 export const employeeHandlers = [

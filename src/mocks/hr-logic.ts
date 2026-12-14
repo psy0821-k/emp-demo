@@ -1,13 +1,12 @@
 import { CARD_AREA_IDS, HR_STATE_VERSION, POSITION_KINDS } from './hr-types'
 import type { CardAreaId, HrCardRow, HrDepartment, HrEmployee, HrHistoryEvent, HrPosition, HrState, PositionKind } from './hr-types'
+import { isSafeId } from '../api/safe-id'
 
 export const MAX_PAGE_SIZE = 100
 const DEFAULT_PAGE_SIZE = 10
-/** 서버가 정하는 id의 허용 형식. 경로와 쿼리에 들어온 id는 이 확인을 거쳐 쓴다 */
-const ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 
-export const isValidId = (value: string): boolean => ID_PATTERN.test(value)
+export const isValidId = (value: string): boolean => isSafeId(value)
 
 /** 실제로 있는 날짜인지(2026-02-30 같은 값은 아니다) */
 export function isValidDate(value: string): boolean {
@@ -141,7 +140,14 @@ const isText = (value: unknown): value is string => typeof value === 'string'
 const isNullableText = (value: unknown): value is string | null => value === null || typeof value === 'string'
 
 function isDepartment(value: unknown): value is HrDepartment {
-  return isRecord(value) && isText(value['id']) && isValidId(value['id']) && isNullableText(value['parentId']) && isText(value['name']) && typeof value['active'] === 'boolean'
+  return (
+    isRecord(value) &&
+    isText(value['id']) &&
+    isValidId(value['id']) &&
+    isNullableText(value['parentId']) &&
+    isText(value['name']) &&
+    typeof value['active'] === 'boolean'
+  )
 }
 function isPosition(value: unknown): value is HrPosition {
   return (

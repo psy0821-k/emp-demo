@@ -22,11 +22,7 @@ export function toPublicUser({ id, name, role }: MockUser): PublicUser {
 }
 
 /** 아이디와 비밀번호가 맞으면 사용자를 돌려준다. 아이디가 없든 비밀번호가 틀리든 같은 결과다 */
-export async function verifyLogin(
-  state: MockState,
-  loginId: string,
-  password: string,
-): Promise<MockUser | undefined> {
+export async function verifyLogin(state: MockState, loginId: string, password: string): Promise<MockUser | undefined> {
   const user = state.users.find((candidate) => candidate.loginId === loginId)
   // 없는 아이디도 해시를 한 번 계산해 응답 시간 차이로 아이디 존재를 알 수 없게 한다
   const hash = await hashPassword(password, user?.salt ?? 'unknown')

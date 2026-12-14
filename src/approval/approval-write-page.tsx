@@ -1,15 +1,17 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
 import { useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
-import { APPROVAL_ROUTES, isSafeId } from './approval-config'
+import { APPROVAL_ROUTES } from './approval-config'
 import { ExpenseFields, LeaveFields } from './approval-fields'
 import { EMPTY_APPROVAL, findApprovalError, toApprovalValues } from './approval-logic'
 import { useApprovalText } from './approval-text'
 import { APPROVAL_FORMS } from './approval-types'
 import type { ApprovalValues } from './approval-types'
 import { APPROVAL_KEY, useApprovalApi } from './use-approval'
+import { isSafeId } from '../api/safe-id'
+import { FORM_KEYS } from './approval-labels'
 
-const FORM_KEYS = { general: 'formGeneral', leave: 'formLeave', expense: 'formExpense' } as const
 const APPROVER_KEYS = ['approver1', 'approver2', 'approver3'] as const
 
 /** 결재 작성. 주소에 from이 있으면 그 문서를 복사해 채운다 */
@@ -53,9 +55,10 @@ function ApprovalWriteForm({ initial }: { initial: ApprovalValues }) {
 
   return (
     <section aria-labelledby="approval-write-title">
-      <h2 id="approval-write-title">{text('writeTitle')}</h2>
+      <PageHeader titleId="approval-write-title" title={text('writeTitle')} />
       {approvers.isError && <p role="alert">{text('loadFailed')}</p>}
       <form
+        className="emp-op-form emp-panel"
         noValidate
         onSubmit={(event) => {
           event.preventDefault()
@@ -68,7 +71,10 @@ function ApprovalWriteForm({ initial }: { initial: ApprovalValues }) {
         <p>
           <label>
             {text('formType')}{' '}
-            <select value={values.form} onChange={(event) => change({ form: APPROVAL_FORMS.find((form) => form === event.target.value) ?? 'general' })}>
+            <select
+              value={values.form}
+              onChange={(event) => change({ form: APPROVAL_FORMS.find((form) => form === event.target.value) ?? 'general' })}
+            >
               {APPROVAL_FORMS.map((form) => (
                 <option key={form} value={form}>
                   {text(FORM_KEYS[form])}
@@ -86,7 +92,8 @@ function ApprovalWriteForm({ initial }: { initial: ApprovalValues }) {
         {values.form === 'expense' && <ExpenseFields values={values} onChange={change} />}
         <p>
           <label>
-            {text('content')} <textarea rows={5} maxLength={2000} value={values.content} onChange={(event) => change({ content: event.target.value })} />
+            {text('content')}{' '}
+            <textarea rows={5} maxLength={2000} value={values.content} onChange={(event) => change({ content: event.target.value })} />
           </label>
         </p>
         <p>
@@ -100,7 +107,7 @@ function ApprovalWriteForm({ initial }: { initial: ApprovalValues }) {
                     {person.name}
                   </option>
                 ))}
-              </select>{' '}
+              </select>
             </label>
           ))}
         </p>

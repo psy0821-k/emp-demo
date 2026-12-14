@@ -1,3 +1,5 @@
+import { isRecord, isDate } from './mock-values'
+
 /** 계약 목 서버의 규칙. 실제 서버가 지켜야 할 규칙과 같다 */
 
 /** 저장 형식이 바뀌면 올려서 옛 저장 데이터를 버린다 */
@@ -34,12 +36,10 @@ export type ContractFailure = { ok: false; status: 400 | 404 | 409; message: str
 export type ContractResult = { ok: true; state: ContractState } | ContractFailure
 
 const fail = (status: ContractFailure['status'], message: string): ContractFailure => ({ ok: false, status, message })
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 const field = (body: unknown, name: string, max = 200): string => {
   const value = isRecord(body) ? body[name] : undefined
   return typeof value === 'string' ? value.trim().slice(0, max) : ''
 }
-const isDate = (value: string) => /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`))
 const readAmount = (body: unknown): number | undefined => {
   const value = isRecord(body) ? body['amount'] : undefined
   return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= MAX_AMOUNT ? value : undefined

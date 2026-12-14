@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { useAdminText } from './admin-text'
 
 /** 본문 바로가기 링크가 가리키는 본문 영역의 id */
@@ -15,35 +15,36 @@ interface AdminLayoutProps {
   skipLabel?: string | undefined
 }
 
-const HIDDEN_STYLE: CSSProperties = {
-  position: 'absolute',
-  width: 1,
-  height: 1,
-  overflow: 'hidden',
-  clipPath: 'inset(50%)',
-  whiteSpace: 'nowrap',
-}
-
 /** 관리자 화면 틀. 헤더, 사이드바, 본문 자리를 잡고 키보드 사용자를 위한 본문 바로가기 링크를 둔다 */
 export function AdminLayout({ sidebar, header, children, skipLabel }: AdminLayoutProps) {
   const text = useAdminText()
-  const [isSkipFocused, setIsSkipFocused] = useState(false)
+  // 좁은 화면에서만 쓰는 메뉴 펼침 상태. 넓은 화면에서는 메뉴가 항상 보인다
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const hasSidebar = sidebar !== undefined && sidebar !== null
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-      <a
-        href={`#${MAIN_ID}`}
-        style={isSkipFocused ? { position: 'absolute', zIndex: 1, padding: 8, background: 'var(--emp-color-surface, #fff)' } : HIDDEN_STYLE}
-        onFocus={() => setIsSkipFocused(true)}
-        onBlur={() => setIsSkipFocused(false)}
-      >
+    <div className="emp-shell">
+      <a href={`#${MAIN_ID}`} className="emp-skip-link">
         {skipLabel ?? text('skipToContent')}
       </a>
       {header}
-      <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
-        {sidebar !== undefined && sidebar !== null && (
-          <aside style={{ flex: '0 0 240px', padding: 16, borderRight: '1px solid var(--emp-color-border, #ccc)' }}>{sidebar}</aside>
+      <div className="emp-shell-body">
+        {hasSidebar && (
+          <>
+            <button type="button" className="emp-menu-toggle" aria-expanded={isMenuOpen} onClick={() => setIsMenuOpen(!isMenuOpen)}>
+              {text(isMenuOpen ? 'closeMenu' : 'openMenu')}
+            </button>
+            <aside
+              className={isMenuOpen ? 'emp-menu emp-menu--open' : 'emp-menu'}
+              onClick={(event) => {
+                // 메뉴에서 화면을 고르면 접는다
+                if (event.target instanceof Element && event.target.closest('a') !== null) setIsMenuOpen(false)
+              }}
+            >
+              {sidebar}
+            </aside>
+          </>
         )}
-        <main id={MAIN_ID} tabIndex={-1} style={{ flex: 1, minWidth: 0, padding: 24 }}>
+        <main id={MAIN_ID} tabIndex={-1} className="emp-content">
           {children}
         </main>
       </div>

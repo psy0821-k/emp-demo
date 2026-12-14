@@ -1,4 +1,5 @@
 import { Link, useNavigate, useParams } from 'react-router'
+import { PageHeader } from '../page-layout/page-header'
 import { PARTNER_ID_PARAM, partnerRoute } from './partner-config'
 import { PartnerForm } from './partner-form'
 import { usePartnerText } from './partner-text'
@@ -10,8 +11,12 @@ export function PartnerCreatePage() {
   const navigate = useNavigate()
   return (
     <section aria-labelledby="partner-form-title">
-      <h2 id="partner-form-title">{text('newTitle')}</h2>
-      <PartnerForm partner={null} onSaved={(saved) => void navigate(partnerRoute('detail', saved.id))} onCancel={() => void navigate(partnerRoute('list'))} />
+      <PageHeader titleId="partner-form-title" title={text('newTitle')} />
+      <PartnerForm
+        partner={null}
+        onSaved={(saved) => void navigate(partnerRoute('detail', saved.id))}
+        onCancel={() => void navigate(partnerRoute('list'))}
+      />
     </section>
   )
 }
@@ -28,7 +33,7 @@ export function PartnerEditPage() {
 
   return (
     <section aria-labelledby="partner-form-title">
-      <h2 id="partner-form-title">{text('editTitle')}</h2>
+      <PageHeader titleId="partner-form-title" title={text('editTitle')} />
       {partner.isPending && <p role="status">{text('loading')}</p>}
       {partner.isError && (
         <div>

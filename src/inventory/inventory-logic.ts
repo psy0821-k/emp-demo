@@ -1,5 +1,16 @@
-import { EXPIRY_WARNING_DAYS, MAX_QUANTITY, isSafeId } from './inventory-config'
-import type { CountValues, OrderValues, PurchaseOrder, ReceiveValues, ReleaseValues, SalesOrder, SalesOrderValues, Stock, TransferValues } from './inventory-types'
+import { EXPIRY_WARNING_DAYS, MAX_QUANTITY } from './inventory-config'
+import type {
+  CountValues,
+  OrderValues,
+  PurchaseOrder,
+  ReceiveValues,
+  ReleaseValues,
+  SalesOrder,
+  SalesOrderValues,
+  Stock,
+  TransferValues,
+} from './inventory-types'
+import { isSafeId } from '../api/safe-id'
 
 export type ExpiryStatus = 'expired' | 'soon' | 'ok' | 'unknown'
 
@@ -43,14 +54,7 @@ export function isBelowSafety(stock: Pick<Stock, 'itemQuantity' | 'safetyStock'>
 }
 
 export type ReceiveErrorKey =
-  | 'errItem'
-  | 'errLot'
-  | 'errQuantity'
-  | 'errExpiry'
-  | 'errExpiryOrder'
-  | 'errManufacture'
-  | 'errWarehouse'
-  | 'errPartner'
+  'errItem' | 'errLot' | 'errQuantity' | 'errExpiry' | 'errExpiryOrder' | 'errManufacture' | 'errWarehouse' | 'errPartner'
 
 /** 수량 글자를 1 이상 한도 이하의 정수로 읽는다. 아니면 undefined */
 export function parseQuantity(value: string): number | undefined {
@@ -93,7 +97,17 @@ export function toReceiveBody(values: ReceiveValues) {
   }
 }
 
-export type StockActionErrorKey = 'errStock' | 'errExpired' | 'errQuantity' | 'errOverStock' | 'errWarehouse' | 'errSameLocation' | 'errPartner' | 'errActual' | 'errNoDifference' | 'errCountReason'
+export type StockActionErrorKey =
+  | 'errStock'
+  | 'errExpired'
+  | 'errQuantity'
+  | 'errOverStock'
+  | 'errWarehouse'
+  | 'errSameLocation'
+  | 'errPartner'
+  | 'errActual'
+  | 'errNoDifference'
+  | 'errCountReason'
 
 /** 재고에서 빼는 수량(출고, 이동)의 공통 검사 */
 function findOutgoingError(stock: Stock | undefined, quantityText: string): StockActionErrorKey | undefined {
@@ -111,7 +125,11 @@ export function findReleaseError(values: ReleaseValues, stock: Stock | undefined
   return values.partnerId !== '' && !isSafeId(values.partnerId) ? 'errPartner' : undefined
 }
 
-export function findTransferError(values: TransferValues, stock: Stock | undefined, destinationName: string | undefined): StockActionErrorKey | undefined {
+export function findTransferError(
+  values: TransferValues,
+  stock: Stock | undefined,
+  destinationName: string | undefined,
+): StockActionErrorKey | undefined {
   const error = findOutgoingError(stock, values.quantity)
   if (error !== undefined) return error
   if (!isSafeId(values.warehouseId) || !isSafeId(values.locationId)) return 'errWarehouse'

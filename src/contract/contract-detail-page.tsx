@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ContractAttachment } from './contract-attachment'
@@ -22,16 +23,17 @@ export function ContractDetailPage({ canEdit }: { canEdit: boolean }) {
 
   return (
     <section aria-labelledby="contract-detail-title">
-      <p>
-        <Link to={CONTRACT_ROUTES.list}>{text('back')}</Link>
-      </p>
-      <h2 id="contract-detail-title">{contract?.title ?? text('pageTitle')}</h2>
+      <PageHeader titleId="contract-detail-title" title={contract?.title ?? text('pageTitle')}>
+        <Link to={CONTRACT_ROUTES.list} className="emp-button">
+          {text('back')}
+        </Link>
+      </PageHeader>
       {detail.isPending && <p role="status">{text('loading')}</p>}
       {detail.isError && <p role="alert">{text('loadFailed')}</p>}
       <p role={action.message?.kind === 'error' ? 'alert' : 'status'}>{action.message?.text ?? ''}</p>
       {contract !== undefined && (
         <>
-          <p>
+          <p className="emp-panel">
             {contract.partnerName} · {contract.startDate} ~ {contract.endDate} · {formatAmount(contract.amount)} ·{' '}
             <strong>{text(contract.status)}</strong>
           </p>
@@ -46,6 +48,7 @@ export function ContractDetailPage({ canEdit }: { canEdit: boolean }) {
           {canChange && (
             <>
               <form
+                className="emp-op-form emp-flow emp-panel"
                 onSubmit={(event) => {
                   event.preventDefault()
                   action.run(
@@ -60,7 +63,13 @@ export function ContractDetailPage({ canEdit }: { canEdit: boolean }) {
                 </label>{' '}
                 <label>
                   {text('newAmount')}{' '}
-                  <input type="number" min={0} placeholder={String(contract.amount)} value={amount} onChange={(event) => setAmount(event.target.value)} />
+                  <input
+                    type="number"
+                    min={0}
+                    placeholder={String(contract.amount)}
+                    value={amount}
+                    onChange={(event) => setAmount(event.target.value)}
+                  />
                 </label>{' '}
                 <button type="submit" disabled={action.isPending || endDate <= contract.endDate}>
                   {text('renew')}
@@ -80,17 +89,22 @@ export function ContractDetailPage({ canEdit }: { canEdit: boolean }) {
                 disabled={action.isPending}
                 onSubmit={(values) => action.run(() => api.edit(id, values))}
               />
-              <p>
-                <button type="button" disabled={action.isPending} onClick={() => action.run(() => api.terminate(id))}>
+              <div className="emp-actions">
+                <button
+                  type="button"
+                  className="emp-button--danger"
+                  disabled={action.isPending}
+                  onClick={() => action.run(() => api.terminate(id))}
+                >
                   {text('terminate')}
                 </button>
-              </p>
+              </div>
             </>
           )}
           {contract.history.length > 0 && (
             <>
               <h3>{text('history')}</h3>
-              <ul>
+              <ul className="emp-row-list">
                 {contract.history.map((period) => (
                   <li key={period.endDate}>
                     {period.startDate} ~ {period.endDate} · {formatAmount(period.amount)}

@@ -1,8 +1,8 @@
 import type { QueryParams } from '../api/types'
 import { PAGE_KEY } from '../list/page-params'
 import type { TreeItem } from '../tree/tree-types'
-import { isSafeId } from './employee-config'
 import type { DepartmentSummary } from './use-department-list'
+import { isSafeId } from '../api/safe-id'
 
 /** 주소에 선택한 부서를 담는 이름 */
 export const DEPARTMENT_KEY = 'departmentId'

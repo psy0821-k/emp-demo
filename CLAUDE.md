@@ -12,9 +12,19 @@ bun run dev                  # 개발 서버 (목 서버 포함, http://localhos
 bun run build                # 타입 검사 + 빌드
 bunx tsc -p tsconfig.json    # 타입 검사만
 bun run preview              # 빌드 결과 확인 (목 서버가 없어 백엔드 필요)
+bun run lint                 # ESLint (Prettier 서식 검사 포함)
+bun run format               # Prettier로 서식 정리
 ```
 
-테스트 러너와 린터는 설정되어 있지 않다. 변경 검증은 타입 검사, 빌드, 개발 서버 화면 확인으로 한다. 시험 계정은 `README.md`에 있다.
+테스트 러너는 아직 없다(Vitest, Playwright 도입 예정). 변경 검증은 타입 검사, 린트, 빌드, 개발 서버 화면 확인으로 한다.
+
+시험 계정(비밀번호는 모두 `Admin1234!`):
+
+| 역할 | 실제 서버(`bootTestRun`) | 목 서버 |
+|---|---|---|
+| 관리자 | `ADMIN` | `ADMIN` |
+| 팀장 | `manager01` | `MANAGER` |
+| 직원 | `staff01` | `STAFF` |
 
 ## 프로젝트 배경
 
@@ -43,9 +53,9 @@ bun run preview              # 빌드 결과 확인 (목 서버가 없어 백엔
 
 ### 인증과 HTTP 클라이언트
 
-클라이언트가 두 개다. `api/http-client-instance.ts`의 `httpClient`는 기본 주소만 가지며 기능 화면들이 이것을 쓴다. `auth/auth-instance.ts`의 `authSession.client`는 액세스 토큰(`Authorization`)과 갱신을 처리한다. 따라서 현재 기능 요청에는 토큰이 붙지 않는다. 목 서버에서는 동작하지만 JWT로 보호한 실제 서버를 연결하려면 이 연결을 바꿔야 한다.
+`auth/auth-instance.ts`의 `authSession.client`가 액세스 토큰(`Authorization`)과 갱신을 처리한다. `api/http-client-instance.ts`의 `httpClient`는 이 클라이언트를 그대로 내보내며 기능 화면들이 쓴다.
 
-`@security` 표시가 있는 파일(`auth/secure-url.ts`, `auth/token-store.ts`, `auth/return-path.ts`, `list-sort/sort-params.ts`)이 보안 규칙의 단일 지점이다. 액세스 토큰은 메모리에만 둔다.
+`@security` 표시가 있는 파일(`api/safe-id.ts`, `auth/secure-url.ts`, `auth/token-store.ts`, `auth/return-path.ts`, `list-sort/sort-params.ts`)이 보안 규칙의 단일 지점이다. 액세스 토큰은 메모리에만 둔다.
 
 ### 목 서버
 
@@ -56,12 +66,14 @@ bun run preview              # 빌드 결과 확인 (목 서버가 없어 백엔
 
 ## 백엔드 (`server/`)
 
-Spring Boot(Java 25, Gradle, PostgreSQL, Flyway)이며 인증, 부서, 직원만 구현했다. 실행 방법과 환경 변수는 `server/README.md`에 있다. 화면은 아직 이 서버에 연결하지 않았다.
+Spring Boot(Java 25, Gradle, PostgreSQL, Flyway)이며 화면이 호출하는 API를 모두 구현했다. 실행 방법과 환경 변수는 `server/README.md`에 있다. `.env.local`(저장소 루트)에 `VITE_ENABLE_SERVER=true`를 두면 `src/mocks/server-routes.ts`에 적힌 API는 실제 서버가 처리한다. 서버에 API를 추가하면 그 목록에도 적는다.
 
 ```bash
-cd server && ./gradlew test   # 임시 PostgreSQL로 실행
+cd server && ./gradlew test          # 임시 PostgreSQL로 실행
+cd server && ./gradlew bootTestRun   # 화면용 로컬 서버. 데이터는 server/data/postgres에 남는다
 ```
 
 - API 계약의 기준은 `src/mocks/`의 핸들러와 화면의 zod 스키마다. 검증 규칙과 오류 문구를 목 서버와 맞춘다.
 - 오류 응답은 `{ message, fieldErrors? }`다(`common/ApiException`).
-- 권한은 컨트롤러에서 `Access.require`로 검사한다. 역할 정의 `roles.json`은 `src/auth/default-roles.ts`에서 뽑은 것이다.
+- 권한은 컨트롤러에서 `Access.require`로 검사한다. 역할(`ADMIN`, `MANAGER`, `STAFF`)은 `roles.json`과 `src/auth/default-roles.ts`에 같이 있으므로 함께 바꾼다.
+- 본인 자료만 보여야 하는 API(급여명세서, 경비, 근태, 결재)는 서버가 로그인한 계정으로 거른다.

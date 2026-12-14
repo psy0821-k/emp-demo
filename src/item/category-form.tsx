@@ -47,7 +47,7 @@ export function CategoryForm({ category, parentId, parentChoices, isSaving, erro
   }
 
   return (
-    <form onSubmit={submit} noValidate aria-label={text(isNew ? 'categoryNewTitle' : 'categoryEditTitle')}>
+    <form className="emp-panel" onSubmit={submit} noValidate aria-label={text(isNew ? 'categoryNewTitle' : 'categoryEditTitle')}>
       <h3>{text(isNew ? 'categoryNewTitle' : 'categoryEditTitle')}</h3>
       {error !== undefined && <p role="alert">{error}</p>}
       <FormField
@@ -62,10 +62,8 @@ export function CategoryForm({ category, parentId, parentChoices, isSaving, erro
         error={nameError}
       />
       {isNew && (
-        <div style={{ marginBottom: 12 }}>
-          <label htmlFor={parentFieldId} style={{ display: 'block', fontWeight: 700 }}>
-            {text('categoryParent')}
-          </label>
+        <div className="emp-field">
+          <label htmlFor={parentFieldId}>{text('categoryParent')}</label>
           <select id={parentFieldId} value={parent} onChange={(event) => setParent(event.target.value)}>
             <option value="">{text('topLevel')}</option>
             {parentChoices.map((choice) => (
@@ -76,12 +74,14 @@ export function CategoryForm({ category, parentId, parentChoices, isSaving, erro
           </select>
         </div>
       )}
-      <button type="submit" disabled={isSaving}>
-        {isSaving ? text('saving') : text('save')}
-      </button>{' '}
-      <button type="button" onClick={onCancel}>
-        {text('cancel')}
-      </button>
+      <div className="emp-actions">
+        <button type="submit" disabled={isSaving}>
+          {isSaving ? text('saving') : text('save')}
+        </button>
+        <button type="button" onClick={onCancel}>
+          {text('cancel')}
+        </button>
+      </div>
     </form>
   )
 }

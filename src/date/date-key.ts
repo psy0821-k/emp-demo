@@ -48,3 +48,8 @@ export function shiftMonth(month: string, amount: number): string {
 export function monthRange(month: string): { from: string; to: string } {
   return { from: `${month}-01`, to: addDays(`${shiftMonth(month, 1)}-01`, -1) }
 }
+
+/** 사용자의 기기 기준 이번 달 */
+export function currentMonthKey(now = new Date()): string {
+  return toMonthKey(todayKey(now))
+}

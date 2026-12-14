@@ -45,7 +45,16 @@ export const ITEM_TYPE_OPTIONS: readonly ItemFieldOption[] = [
  */
 export const ITEM_FIELDS: readonly ItemField[] = [
   { key: 'name', label: '품목명', kind: 'text', required: true, inList: true, maxLength: 50, sortKey: 'name' },
-  { key: 'categoryId', label: '분류', kind: 'select', required: true, inList: true, source: 'categories', displayKey: 'categoryName', sortKey: 'categoryName' },
+  {
+    key: 'categoryId',
+    label: '분류',
+    kind: 'select',
+    required: true,
+    inList: true,
+    source: 'categories',
+    displayKey: 'categoryName',
+    sortKey: 'categoryName',
+  },
   { key: 'type', label: '유형', kind: 'select', required: true, inList: true, options: ITEM_TYPE_OPTIONS, sortKey: 'type' },
   { key: 'spec', label: '규격', kind: 'text', required: false, inList: false, maxLength: 100 },
   { key: 'unitId', label: '단위', kind: 'select', required: true, inList: true, source: 'units', displayKey: 'unitName' },

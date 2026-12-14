@@ -17,6 +17,7 @@ export function PostForm({ heading, initial, disabled, onSubmit }: PostFormProps
 
   return (
     <form
+      className="emp-op-form emp-panel"
       onSubmit={(event) => {
         event.preventDefault()
         onSubmit(values, () => setValues(initial))
@@ -30,7 +31,8 @@ export function PostForm({ heading, initial, disabled, onSubmit }: PostFormProps
       </p>
       <p>
         <label>
-          {text('body')} <textarea rows={5} cols={60} maxLength={4000} value={values.body} onChange={(event) => change({ body: event.target.value })} />
+          {text('body')}{' '}
+          <textarea rows={5} cols={60} maxLength={4000} value={values.body} onChange={(event) => change({ body: event.target.value })} />
         </label>
       </p>
       <button type="submit" disabled={disabled || values.title.trim() === '' || values.body.trim() === ''}>

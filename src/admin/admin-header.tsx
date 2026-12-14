@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { useAdminText } from './admin-text'
 import type { AdminUser } from './admin-types'
 
@@ -13,20 +13,18 @@ interface AdminHeaderProps {
   actions?: ReactNode
 }
 
-const ROW_STYLE: CSSProperties = { display: 'flex', alignItems: 'center', gap: 12 }
-
 /** 관리자 화면 위쪽 막대. 사용자 이름과 역할, 로그아웃 버튼, 오른쪽 자리를 보인다 */
 export function AdminHeader({ title, user, onLogout, actions }: AdminHeaderProps) {
   const text = useAdminText()
   return (
-    <header style={{ ...ROW_STYLE, justifyContent: 'space-between', padding: '8px 16px', borderBottom: '1px solid var(--emp-color-border, #ccc)' }}>
-      <div>{title}</div>
-      <div style={ROW_STYLE}>
+    <header className="emp-header">
+      <div className="emp-header-title">{title}</div>
+      <div className="emp-header-tools">
         {actions}
         {user !== undefined && (
           <span>
             {user.name}
-            {user.role !== undefined && <small style={{ marginLeft: 6 }}>{user.role}</small>}
+            {user.role !== undefined && <small>{user.role}</small>}
           </span>
         )}
         {onLogout !== undefined && (

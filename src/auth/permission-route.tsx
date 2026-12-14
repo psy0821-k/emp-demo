@@ -24,12 +24,7 @@ export function PermissionRoute(props: PermissionRouteProps) {
 }
 
 /** 권한 변경은 화면을 이동할 때 반영한다. 확인이 끝나기 전에는 페이지를 그리지 않는다 */
-function VerifiedOutlet({
-  pageId,
-  action = 'read',
-  fallback,
-  forbidden = <ForbiddenPage />,
-}: PermissionRouteProps) {
+function VerifiedOutlet({ pageId, action = 'read', fallback, forbidden = <ForbiddenPage /> }: PermissionRouteProps) {
   const { status, error, can, retry, verify } = usePermission()
   const text = usePermissionText()
   const [check, setCheck] = useState<'checking' | 'verified' | 'failed'>('checking')

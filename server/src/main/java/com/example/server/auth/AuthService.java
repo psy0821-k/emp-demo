@@ -26,10 +26,12 @@ public class AuthService {
     static final Duration REMEMBERED_LOGIN = Duration.ofDays(7);
     private static final Duration SHORT_LOGIN = Duration.ofHours(8);
     private static final Duration ACCESS_TOKEN_LIFETIME = Duration.ofMinutes(15);
+    private static final int MAX_FAILED_ATTEMPTS = 5;
+    private static final Duration BLOCK_TIME = Duration.ofMinutes(15);
     /** BCrypt가 받는 비밀번호의 최대 바이트 수 */
     private static final int PASSWORD_MAX_BYTES = 72;
 
-    public record User(String id, String name, RoleName role, Map<String, Map<String, Integer>> permissions) {
+    public record User(String id, String loginId, String name, RoleName role, Map<String, Map<String, Integer>> permissions) {
     }
 
     public record RoleName(String id, String name) {
@@ -40,6 +42,7 @@ public class AuthService {
 
     private final AccountRepository accounts;
     private final RefreshTokenRepository refreshTokens;
+    private final LoginHistoryRepository history;
     private final PasswordEncoder passwords;
     private final JwtEncoder jwtEncoder;
     private final Roles roles;
@@ -47,28 +50,43 @@ public class AuthService {
     /** 없는 아이디도 해시를 비교해 응답 시간으로 아이디 존재를 알 수 없게 한다 */
     private final String dummyHash;
 
-    public AuthService(AccountRepository accounts, RefreshTokenRepository refreshTokens, PasswordEncoder passwords,
-            JwtEncoder jwtEncoder, Roles roles) {
+    public AuthService(AccountRepository accounts, RefreshTokenRepository refreshTokens, LoginHistoryRepository history,
+            PasswordEncoder passwords, JwtEncoder jwtEncoder, Roles roles) {
         this.accounts = accounts;
         this.refreshTokens = refreshTokens;
+        this.history = history;
         this.passwords = passwords;
         this.jwtEncoder = jwtEncoder;
         this.roles = roles;
         this.dummyHash = passwords.encode("unknown");
     }
 
-    @Transactional
-    public Login login(String loginId, String password, boolean rememberMe) {
-        Account account = accounts.findByLoginId(loginId).orElse(null);
+    /** 실패해도 시도 횟수와 이력은 남겨야 하므로 ApiException에는 되돌리지 않는다 */
+    @Transactional(noRollbackFor = ApiException.class)
+    public Login login(String loginId, String password, boolean rememberMe, String ip) {
+        Account account = accounts.findForLogin(loginId).orElse(null);
+        Instant now = Instant.now();
         boolean isTooLong = password.getBytes(StandardCharsets.UTF_8).length > PASSWORD_MAX_BYTES;
         boolean isMatch = passwords.matches(isTooLong ? "" : password, account == null ? dummyHash : account.getPasswordHash());
-        if (account == null || account.isLocked() || isTooLong || !isMatch) {
-            throw new ApiException(HttpStatus.UNAUTHORIZED, "아이디 또는 비밀번호가 올바르지 않습니다.");
+        if (account == null) {
+            throw loginFailure();
         }
+        String reason = account.isLocked() ? "잠긴 계정"
+                : account.isBlocked(now) ? "로그인 시도 초과"
+                : isTooLong || !isMatch ? "비밀번호 불일치" : null;
+        history.save(new LoginHistory(account.getId(), now, ip, reason));
+        if (reason != null) {
+            if (reason.equals("비밀번호 불일치")) {
+                account.failLogin(now, MAX_FAILED_ATTEMPTS, BLOCK_TIME);
+            }
+            throw loginFailure();
+        }
+        account.succeedLogin(now);
+        refreshTokens.deleteByAccountIdAndExpiresAtBefore(account.getId(), now);
         byte[] bytes = new byte[32];
         random.nextBytes(bytes);
         String refreshToken = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
-        Instant expiresAt = Instant.now().plus(rememberMe ? REMEMBERED_LOGIN : SHORT_LOGIN);
+        Instant expiresAt = now.plus(rememberMe ? REMEMBERED_LOGIN : SHORT_LOGIN);
         refreshTokens.save(new RefreshToken(hash(refreshToken), account.getId(), expiresAt));
         return new Login(accessToken(account), refreshToken, toUser(account));
     }
@@ -89,9 +107,14 @@ public class AuthService {
         refreshTokens.deleteById(hash(refreshToken));
     }
 
+    /** 차단, 잠금, 없는 아이디를 구분해 알려 주지 않는다 */
+    private static ApiException loginFailure() {
+        return new ApiException(HttpStatus.UNAUTHORIZED, "아이디 또는 비밀번호가 올바르지 않습니다.");
+    }
+
     public User toUser(Account account) {
         Roles.Role role = roles.find(account.getRoleId()).orElse(null);
-        return new User(String.valueOf(account.getId()), account.getName(),
+        return new User(String.valueOf(account.getId()), account.getLoginId(), account.getName(),
                 role == null ? null : new RoleName(role.id(), role.name()),
                 role == null ? Map.of() : role.permissions());
     }

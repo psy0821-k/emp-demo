@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
 import { useState } from 'react'
 import { findTransferError } from './inventory-logic'
 import { useInventoryText } from './inventory-text'
@@ -22,14 +23,16 @@ export function StockTransferPage() {
   })
   const warehouses = useQuery({ queryKey: [...INVENTORY_KEY, 'warehouses'], queryFn: ({ signal }) => api.warehouses(signal) })
   const activeWarehouses = (warehouses.data ?? []).filter((warehouse) => warehouse.active)
-  const locations = activeWarehouses.find((warehouse) => warehouse.id === values.warehouseId)?.locations.filter((location) => location.active) ?? []
+  const locations =
+    activeWarehouses.find((warehouse) => warehouse.id === values.warehouseId)?.locations.filter((location) => location.active) ?? []
   const set = (key: keyof typeof EMPTY, value: string) => setValues((current) => ({ ...current, [key]: value }))
 
   return (
     <section aria-labelledby="transfer-title">
-      <h2 id="transfer-title">{text('transferTitle')}</h2>
+      <PageHeader titleId="transfer-title" title={text('transferTitle')} />
       {warehouses.isError && <p role="alert">{text('loadFailed')}</p>}
       <form
+        className="emp-op-form emp-panel"
         noValidate
         onSubmit={(event) => {
           event.preventDefault()
@@ -41,7 +44,8 @@ export function StockTransferPage() {
         <StockPicker choice={choice} />
         <p>
           <label>
-            {text('quantity')} <input inputMode="numeric" value={values.quantity} maxLength={7} onChange={(event) => set('quantity', event.target.value)} />
+            {text('quantity')}{' '}
+            <input inputMode="numeric" value={values.quantity} maxLength={7} onChange={(event) => set('quantity', event.target.value)} />
           </label>
         </p>
         <p>

@@ -3,8 +3,26 @@ import type { HttpClient, QueryParams } from '../api/types'
 import { inventoryPath } from './inventory-config'
 import type { InventoryConnection } from './inventory-config'
 import { toReceiveBody } from './inventory-logic'
-import { itemOptionPageSchema, movementPageSchema, orderPageSchema, reorderPageSchema, salesOrderPageSchema, salesPageSchema, stockPageSchema, warehouseSchema } from './inventory-types'
-import type { CountValues, ItemOption, OrderValues, ReceiveValues, ReleaseValues, SalesFilter, SalesOrderValues, TransferValues } from './inventory-types'
+import {
+  itemOptionPageSchema,
+  movementPageSchema,
+  orderPageSchema,
+  reorderPageSchema,
+  salesOrderPageSchema,
+  salesPageSchema,
+  stockPageSchema,
+  warehouseSchema,
+} from './inventory-types'
+import type {
+  CountValues,
+  ItemOption,
+  OrderValues,
+  ReceiveValues,
+  ReleaseValues,
+  SalesFilter,
+  SalesOrderValues,
+  TransferValues,
+} from './inventory-types'
 
 /** 재고 조회, 창고 관리, 입고 등록. 응답은 검증하고 모양이 다르면 실패한다 */
 export function createInventoryApi(client: HttpClient, connection: Pick<InventoryConnection, 'paths'> = {}) {
@@ -29,7 +47,9 @@ export function createInventoryApi(client: HttpClient, connection: Pick<Inventor
     },
     /** 입고 등록 화면에서 고르는 사용 중 품목(품목 모듈의 목록 응답을 쓴다) */
     async items(signal?: AbortSignal) {
-      return itemOptionPageSchema.parse(await client.get(inventoryPath(connection, 'items'), { query: { active: 'true', size: 200, page: 1 }, signal }))
+      return itemOptionPageSchema.parse(
+        await client.get(inventoryPath(connection, 'items'), { query: { active: 'true', size: 200, page: 1 }, signal }),
+      )
     },
     /** 입고를 등록한다. 재고 수량은 서버가 이력으로 계산하며 화면은 수량을 직접 바꾸지 않는다 */
     async receive(values: ReceiveValues) {
@@ -85,7 +105,9 @@ export function createInventoryApi(client: HttpClient, connection: Pick<Inventor
       await client.post(inventoryPath(connection, 'orders', id, 'cancel'))
     },
     async salesOrders(signal?: AbortSignal) {
-      return salesOrderPageSchema.parse(await client.get(inventoryPath(connection, 'salesOrders'), { query: { page: 1, size: 100 }, signal }))
+      return salesOrderPageSchema.parse(
+        await client.get(inventoryPath(connection, 'salesOrders'), { query: { page: 1, size: 100 }, signal }),
+      )
     },
     async createSalesOrder(values: SalesOrderValues) {
       await client.post(inventoryPath(connection, 'salesOrders'), {

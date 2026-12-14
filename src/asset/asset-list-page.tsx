@@ -1,4 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { ASSET_CATEGORIES, ASSET_STATUSES, EMPTY_ASSET } from './asset-api'
@@ -8,6 +10,8 @@ import { AssetExcel } from './asset-excel'
 import { AssetForm } from './asset-form'
 import { useAssetText } from './asset-text'
 import { ASSET_KEY, useAssetAction, useAssetApi, useAssetOptions } from './use-asset'
+import { STATUS_TONES } from './asset-status-tones'
+import { TableHead } from '../page-layout/table-head'
 
 const COLUMNS = ['number', 'name', 'category', 'department', 'location', 'manager', 'status'] as const
 
@@ -23,11 +27,11 @@ export function AssetListPage({ canEdit }: { canEdit: boolean }) {
 
   return (
     <section aria-labelledby="asset-title">
-      <h2 id="asset-title">{text('pageTitle')}</h2>
-      <p>
+      <PageHeader titleId="asset-title" title={text('pageTitle')} />
+      <div className="emp-toolbar">
         <label>
           {text('search')} <input type="search" value={filter.q} onChange={(event) => change({ q: event.target.value })} />
-        </label>{' '}
+        </label>
         <label>
           {text('category')}{' '}
           <select value={filter.category} onChange={(event) => change({ category: event.target.value })}>
@@ -38,7 +42,7 @@ export function AssetListPage({ canEdit }: { canEdit: boolean }) {
               </option>
             ))}
           </select>
-        </label>{' '}
+        </label>
         <label>
           {text('department')}{' '}
           <select value={filter.departmentId} onChange={(event) => change({ departmentId: event.target.value })}>
@@ -49,7 +53,7 @@ export function AssetListPage({ canEdit }: { canEdit: boolean }) {
               </option>
             ))}
           </select>
-        </label>{' '}
+        </label>
         <label>
           {text('status')}{' '}
           <select value={filter.status} onChange={(event) => change({ status: event.target.value })}>
@@ -61,38 +65,34 @@ export function AssetListPage({ canEdit }: { canEdit: boolean }) {
             ))}
           </select>
         </label>
-      </p>
+      </div>
       <AssetExcel filter={filter} canEdit={canEdit} />
       {list.isPending && <p role="status">{text('loading')}</p>}
       {(list.isError || options.isError) && <p role="alert">{text('loadFailed')}</p>}
-      {list.data?.items.length === 0 && <p>{text('empty')}</p>}
+      {list.data?.items.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
-        <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
+        <div className="emp-table-wrap">
+          <table>
+            <TableHead columns={COLUMNS} text={text} />
+            <tbody>
+              {list.data.items.map((asset) => (
+                <tr key={asset.id}>
+                  <td>
+                    <Link to={assetDetailRoute(asset.id)}>{asset.number}</Link>
+                  </td>
+                  <td>{asset.name}</td>
+                  <td>{text(asset.category)}</td>
+                  <td>{asset.departmentName}</td>
+                  <td>{asset.location}</td>
+                  <td>{asset.managerName}</td>
+                  <td>
+                    <StatusBadge tone={STATUS_TONES[asset.status]}>{text(asset.status)}</StatusBadge>
+                  </td>
+                </tr>
               ))}
-            </tr>
-          </thead>
-          <tbody>
-            {list.data.items.map((asset) => (
-              <tr key={asset.id}>
-                <td>
-                  <Link to={assetDetailRoute(asset.id)}>{asset.number}</Link>
-                </td>
-                <td>{asset.name}</td>
-                <td>{text(asset.category)}</td>
-                <td>{asset.departmentName}</td>
-                <td>{asset.location}</td>
-                <td>{asset.managerName}</td>
-                <td>{text(asset.status)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+            </tbody>
+          </table>
+        </div>
       )}
       <p role={action.message?.kind === 'error' ? 'alert' : 'status'}>{action.message?.text ?? ''}</p>
       {canEdit && options.data !== undefined && (

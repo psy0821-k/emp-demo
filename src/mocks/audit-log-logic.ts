@@ -44,7 +44,9 @@ export function searchAuditLog(entries: readonly AuditEntry[], filter: AuditFilt
   return entries
     .filter((entry) => {
       const day = localDay(entry.at)
-      return entry.actor.toLowerCase().includes(actor) && (filter.from === '' || day >= filter.from) && (filter.to === '' || day <= filter.to)
+      return (
+        entry.actor.toLowerCase().includes(actor) && (filter.from === '' || day >= filter.from) && (filter.to === '' || day <= filter.to)
+      )
     })
     .reverse()
 }

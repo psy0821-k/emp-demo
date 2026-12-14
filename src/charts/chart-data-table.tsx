@@ -10,10 +10,7 @@ interface BaseProps {
 }
 
 type ChartDataTableProps = BaseProps &
-  (
-    | { data: CartesianChartData; slices?: undefined }
-    | { slices: readonly DonutSlice[]; data?: undefined }
-  )
+  ({ data: CartesianChartData; slices?: undefined } | { slices: readonly DonutSlice[]; data?: undefined })
 
 const CELL_STYLE = { padding: '4px 12px', borderBottom: '1px solid var(--emp-color-border, #ddd)', textAlign: 'right' } as const
 const HEAD_STYLE = { ...CELL_STYLE, fontWeight: 600 } as const
@@ -37,9 +34,15 @@ export function ChartDataTable({ caption, valueFormat, data, slices }: ChartData
         <caption>{caption}</caption>
         <thead>
           <tr>
-            <th scope="col" style={{ ...HEAD_STYLE, textAlign: 'left' }}>{text('labelHeader')}</th>
-            <th scope="col" style={HEAD_STYLE}>{text('valueHeader')}</th>
-            <th scope="col" style={HEAD_STYLE}>{text('ratioHeader')}</th>
+            <th scope="col" style={{ ...HEAD_STYLE, textAlign: 'left' }}>
+              {text('labelHeader')}
+            </th>
+            <th scope="col" style={HEAD_STYLE}>
+              {text('valueHeader')}
+            </th>
+            <th scope="col" style={HEAD_STYLE}>
+              {text('ratioHeader')}
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -47,7 +50,9 @@ export function ChartDataTable({ caption, valueFormat, data, slices }: ChartData
             const value = toChartNumber(slice.value)
             return (
               <tr key={`${index}-${slice.label}`}>
-                <th scope="row" style={{ ...CELL_STYLE, textAlign: 'left', fontWeight: 400 }}>{slice.label}</th>
+                <th scope="row" style={{ ...CELL_STYLE, textAlign: 'left', fontWeight: 400 }}>
+                  {slice.label}
+                </th>
                 <td style={CELL_STYLE}>{show(slice.value)}</td>
                 <td style={CELL_STYLE}>{value !== null && value > 0 && total > 0 ? formatRatio(value / total) : '-'}</td>
               </tr>
@@ -63,7 +68,9 @@ export function ChartDataTable({ caption, valueFormat, data, slices }: ChartData
       <caption>{caption}</caption>
       <thead>
         <tr>
-          <th scope="col" style={{ ...HEAD_STYLE, textAlign: 'left' }}>{text('categoryHeader')}</th>
+          <th scope="col" style={{ ...HEAD_STYLE, textAlign: 'left' }}>
+            {text('categoryHeader')}
+          </th>
           {data.series.map((series, index) => (
             <th key={`${index}-${series.name}`} scope="col" style={HEAD_STYLE}>
               {series.name}
@@ -74,7 +81,9 @@ export function ChartDataTable({ caption, valueFormat, data, slices }: ChartData
       <tbody>
         {data.categories.map((category, row) => (
           <tr key={`${row}-${category}`}>
-            <th scope="row" style={{ ...CELL_STYLE, textAlign: 'left', fontWeight: 400 }}>{category}</th>
+            <th scope="row" style={{ ...CELL_STYLE, textAlign: 'left', fontWeight: 400 }}>
+              {category}
+            </th>
             {data.series.map((series, column) => (
               <td key={`${column}-${series.name}`} style={CELL_STYLE}>
                 {show(series.values[row])}

@@ -63,7 +63,8 @@ export function createSeedHrState(): HrState {
       photoUrl: null,
     })
     history.push({ id: `h${history.length + 1}`, employeeId: `e${number}`, type: 'join', date: joinedAt, reason: null })
-    if (isLeft) history.push({ id: `h${history.length + 1}`, employeeId: `e${number}`, type: 'leave', date: '2026-03-15', reason: '개인 사유' })
+    if (isLeft)
+      history.push({ id: `h${history.length + 1}`, employeeId: `e${number}`, type: 'leave', date: '2026-03-15', reason: '개인 사유' })
   }
 
   const cards = createSeedCards()
@@ -86,12 +87,32 @@ export function createSeedHrState(): HrState {
 /** 앞쪽 직원 몇 명의 인사 카드 예시. 화면에서 영역마다 표가 어떻게 보이는지 확인하는 용도다 */
 function createSeedCards(): HrCardRow[] {
   const rows: Omit<HrCardRow, 'id'>[] = [
-    { employeeId: 'e1', area: 'education', values: { school: '한국대학교', major: '경영학', degree: 'bachelor', enteredAt: '2010-03-02', graduatedAt: '2014-02-20' } },
-    { employeeId: 'e1', area: 'education', values: { school: '서울대학원', major: '경영학', degree: 'master', enteredAt: '2014-03-03', graduatedAt: '2016-02-19' } },
-    { employeeId: 'e1', area: 'career', values: { company: '(주)가나다', jobTitle: '사원', startedAt: '2016-03-02', endedAt: '2017-12-29', duty: '영업 지원' } },
-    { employeeId: 'e1', area: 'license', values: { name: '정보처리기사', issuer: '한국산업인력공단', acquiredAt: '2015-08-21', expiresAt: '' } },
+    {
+      employeeId: 'e1',
+      area: 'education',
+      values: { school: '한국대학교', major: '경영학', degree: 'bachelor', enteredAt: '2010-03-02', graduatedAt: '2014-02-20' },
+    },
+    {
+      employeeId: 'e1',
+      area: 'education',
+      values: { school: '서울대학원', major: '경영학', degree: 'master', enteredAt: '2014-03-03', graduatedAt: '2016-02-19' },
+    },
+    {
+      employeeId: 'e1',
+      area: 'career',
+      values: { company: '(주)가나다', jobTitle: '사원', startedAt: '2016-03-02', endedAt: '2017-12-29', duty: '영업 지원' },
+    },
+    {
+      employeeId: 'e1',
+      area: 'license',
+      values: { name: '정보처리기사', issuer: '한국산업인력공단', acquiredAt: '2015-08-21', expiresAt: '' },
+    },
     { employeeId: 'e1', area: 'family', values: { name: '김부모', relation: '부', birthday: '1960-05-01', livesTogether: 'no' } },
-    { employeeId: 'e2', area: 'education', values: { school: '부산대학교', major: '전자공학', degree: 'bachelor', enteredAt: '2011-03-02', graduatedAt: '2015-02-20' } },
+    {
+      employeeId: 'e2',
+      area: 'education',
+      values: { school: '부산대학교', major: '전자공학', degree: 'bachelor', enteredAt: '2011-03-02', graduatedAt: '2015-02-20' },
+    },
     { employeeId: 'e2', area: 'family', values: { name: '이배우자', relation: '배우자', birthday: '1989-09-12', livesTogether: 'yes' } },
   ]
   return rows.map((row, index) => ({ ...row, id: `c${index + 1}` }))

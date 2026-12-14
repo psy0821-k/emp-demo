@@ -1,10 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { useMemo, useState } from 'react'
 import { createSupplyApi } from './supply-api'
 import type { SupplyValues } from './supply-api'
 import { useSupplyConnection } from './supply-context'
 import { useSupplyText } from './supply-text'
 import { SupplyUsage } from './supply-usage'
+import { TableHead } from '../page-layout/table-head'
 
 const KEY = ['supplies'] as const
 const COLUMNS = ['requestedAt', 'department', 'item', 'quantity', 'requester', 'note', 'status'] as const
@@ -30,8 +33,9 @@ export function SupplyPage({ canEdit }: { canEdit: boolean }) {
 
   return (
     <section aria-labelledby="supply-title">
-      <h2 id="supply-title">{text('pageTitle')}</h2>
+      <PageHeader titleId="supply-title" title={text('pageTitle')} />
       <form
+        className="emp-toolbar"
         onSubmit={(event) => {
           event.preventDefault()
           action.mutate(() => api.request(values), { onSuccess: () => setValues(EMPTY) })
@@ -47,7 +51,7 @@ export function SupplyPage({ canEdit }: { canEdit: boolean }) {
               </option>
             ))}
           </select>
-        </label>{' '}
+        </label>
         <label>
           {text('item')}{' '}
           <select value={values.itemId} onChange={(event) => change({ itemId: event.target.value })}>
@@ -58,14 +62,14 @@ export function SupplyPage({ canEdit }: { canEdit: boolean }) {
               </option>
             ))}
           </select>
-        </label>{' '}
+        </label>
         <label>
           {text('quantity')}{' '}
           <input type="number" min={1} value={values.quantity} onChange={(event) => change({ quantity: Number(event.target.value) })} />
-        </label>{' '}
+        </label>
         <label>
           {text('note')} <input maxLength={200} value={values.note} onChange={(event) => change({ note: event.target.value })} />
-        </label>{' '}
+        </label>
         <button type="submit" disabled={action.isPending || !isComplete}>
           {text('request')}
         </button>
@@ -80,50 +84,44 @@ export function SupplyPage({ canEdit }: { canEdit: boolean }) {
           </label>
         </p>
       )}
-      {list.data?.items.length === 0 && <p>{text('empty')}</p>}
+      {list.data?.items.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
-        <table>
-          <thead>
-            <tr>
-              {COLUMNS.map((key) => (
-                <th key={key} scope="col">
-                  {text(key)}
-                </th>
+        <div className="emp-table-wrap">
+          <table>
+            <TableHead columns={COLUMNS} text={text} />
+            <tbody>
+              {list.data.items.map((item) => (
+                <tr key={item.id}>
+                  <td>{item.requestedAt}</td>
+                  <td>{item.departmentName}</td>
+                  <td>{item.itemName}</td>
+                  <td className="emp-num">{item.quantity}</td>
+                  <td>{item.requesterName}</td>
+                  <td>{item.note}</td>
+                  <td>
+                    <StatusBadge tone={item.status === 'requested' ? 'warn' : 'neutral'}>{text(item.status)}</StatusBadge>
+                    {item.reason !== '' && ` (${item.reason})`}
+                    {canEdit && item.status === 'requested' && (
+                      <span className="emp-row-actions">
+                        <button type="button" disabled={action.isPending} onClick={() => action.mutate(() => api.issue(item.id))}>
+                          {text('issue')}
+                        </button>
+                        <button
+                          type="button"
+                          className="emp-button--danger"
+                          disabled={action.isPending || reason.trim() === ''}
+                          onClick={() => action.mutate(() => api.reject(item.id, reason), { onSuccess: () => setReason('') })}
+                        >
+                          {text('reject')}
+                        </button>
+                      </span>
+                    )}
+                  </td>
+                </tr>
               ))}
-            </tr>
-          </thead>
-          <tbody>
-            {list.data.items.map((item) => (
-              <tr key={item.id}>
-                <td>{item.requestedAt}</td>
-                <td>{item.departmentName}</td>
-                <td>{item.itemName}</td>
-                <td>{item.quantity}</td>
-                <td>{item.requesterName}</td>
-                <td>{item.note}</td>
-                <td>
-                  {text(item.status)}
-                  {item.reason !== '' && ` (${item.reason})`}
-                  {canEdit && item.status === 'requested' && (
-                    <>
-                      {' '}
-                      <button type="button" disabled={action.isPending} onClick={() => action.mutate(() => api.issue(item.id))}>
-                        {text('issue')}
-                      </button>{' '}
-                      <button
-                        type="button"
-                        disabled={action.isPending || reason.trim() === ''}
-                        onClick={() => action.mutate(() => api.reject(item.id, reason), { onSuccess: () => setReason('') })}
-                      >
-                        {text('reject')}
-                      </button>
-                    </>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+            </tbody>
+          </table>
+        </div>
       )}
       <SupplyUsage api={api} />
     </section>

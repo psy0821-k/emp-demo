@@ -1,0 +1,298 @@
+/* 틀: 헤더, 영역별 메뉴, 본문 */
+[data-section='home'] {
+  --emp-section: var(--emp-section-home);
+}
+
+[data-section='people'] {
+  --emp-section: var(--emp-section-people);
+}
+
+[data-section='work'] {
+  --emp-section: var(--emp-section-work);
+}
+
+[data-section='supply'] {
+  --emp-section: var(--emp-section-supply);
+}
+
+[data-section='facility'] {
+  --emp-section: var(--emp-section-facility);
+}
+
+[data-section='office'] {
+  --emp-section: var(--emp-section-office);
+}
+
+[data-section='admin'] {
+  --emp-section: var(--emp-section-admin);
+}
+
+.emp-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.emp-skip-link {
+  position: absolute;
+  z-index: 10;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.5rem var(--emp-space);
+  background: var(--emp-color-surface);
+  transform: translateY(-200%);
+}
+
+.emp-skip-link:focus {
+  transform: none;
+}
+
+.emp-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-between;
+  background: var(--emp-color-surface);
+  border-bottom: 1px solid var(--emp-color-border);
+}
+
+.emp-header-title {
+  display: flex;
+}
+
+.emp-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: var(--emp-menu-width);
+  min-height: 3.6rem;
+  padding: 0 1.1rem;
+  color: var(--emp-color-primary-text);
+  text-decoration: none;
+  background: var(--emp-color-text);
+}
+
+/* 환자 손목 밴드의 색 띠에서 가져온 표식 */
+.emp-brand::before {
+  content: '';
+  width: 0.45rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  background: linear-gradient(var(--emp-shift-day) 0 33%, var(--emp-shift-evening) 33% 66%, #9fc3ea 66%);
+}
+
+.emp-brand strong {
+  font-size: 1.35rem;
+  letter-spacing: -0.04em;
+}
+
+.emp-brand span {
+  font-size: 0.82rem;
+  opacity: 0.8;
+}
+
+.emp-header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--emp-space);
+  padding: 0.5rem 1.1rem;
+}
+
+.emp-header :where(input, select, button) {
+  font: inherit;
+  min-height: 2.2rem;
+  padding: 0.25rem var(--emp-space);
+  color: inherit;
+  border: 1px solid var(--emp-color-border);
+  border-radius: var(--emp-radius-small);
+  background: var(--emp-color-surface);
+}
+
+.emp-header input[type='search'] {
+  width: min(18rem, 60vw);
+  background: var(--emp-color-surface-sunken);
+}
+
+.emp-header button {
+  cursor: pointer;
+}
+
+.emp-header :focus-visible {
+  outline: 3px solid var(--emp-color-primary);
+  outline-offset: 2px;
+}
+
+.emp-shell-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.emp-menu {
+  flex: 0 0 var(--emp-menu-width);
+  padding: var(--emp-space) 0 calc(var(--emp-space) * 3);
+  background: var(--emp-color-surface);
+  border-right: 1px solid var(--emp-color-border);
+}
+
+.emp-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.emp-menu a {
+  display: block;
+  padding: 0.35rem 1.1rem;
+  color: inherit;
+  text-decoration: none;
+  border-left: 5px solid transparent;
+}
+
+.emp-menu a:hover {
+  background: var(--emp-color-surface-sunken);
+}
+
+.emp-menu a[aria-current='page'] {
+  font-weight: 700;
+  background: var(--emp-color-primary-soft);
+  border-left-color: var(--emp-section);
+}
+
+/* 영역 이름은 색 분류 탭 모양의 드롭다운 단추다 */
+.emp-menu-group {
+  margin-top: 0.25rem;
+}
+
+.emp-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0 1.1rem;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.emp-menu-button:hover {
+  background: var(--emp-color-surface-sunken);
+}
+
+.emp-menu-button:focus-visible {
+  outline: 3px solid var(--emp-color-primary);
+  outline-offset: -3px;
+}
+
+/* 펼침 표시 */
+.emp-menu-button::after {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+}
+
+.emp-menu-button[aria-expanded='true']::after {
+  transform: rotate(45deg);
+}
+
+.emp-menu-button > .emp-menu-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--emp-section);
+}
+
+.emp-menu-button > .emp-menu-name::before {
+  content: '';
+  width: 0.9rem;
+  height: 0.55rem;
+  border-radius: 2px 2px 0 0;
+  background: var(--emp-section);
+}
+
+.emp-menu-group a {
+  padding-left: 2.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emp-menu-button::after {
+    transition: none;
+  }
+}
+
+.emp-menu-toggle {
+  display: none;
+}
+
+.emp-content {
+  flex: 1;
+  min-width: 0;
+  padding: calc(var(--emp-space) * 2);
+}
+
+.emp-main {
+  max-width: 90rem;
+}
+
+.emp-header-tools,
+.emp-header-actions {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 760px) {
+  .emp-brand {
+    width: auto;
+  }
+
+  .emp-header-title {
+    width: 100%;
+  }
+
+  .emp-brand {
+    flex: 1;
+  }
+
+  .emp-shell-body {
+    flex-direction: column;
+  }
+
+  .emp-menu-toggle {
+    display: block;
+    min-height: 2.75rem;
+    font: inherit;
+    font-weight: 700;
+    color: inherit;
+    border: 0;
+    border-bottom: 1px solid var(--emp-color-border);
+    background: var(--emp-color-surface);
+    cursor: pointer;
+  }
+
+  .emp-menu {
+    display: none;
+    flex-basis: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--emp-color-border);
+  }
+
+  .emp-menu--open {
+    display: block;
+  }
+
+  .emp-content {
+    padding: var(--emp-space);
+  }
+}

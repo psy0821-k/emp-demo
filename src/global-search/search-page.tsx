@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
 import { Link, useSearchParams } from 'react-router'
 import { z } from 'zod'
 import { SEARCH_PATH } from './global-search-config'
@@ -36,23 +37,24 @@ export function SearchPage({ canSee }: { canSee: (route: string) => boolean }) {
 
   return (
     <section aria-labelledby="search-title">
-      <h2 id="search-title">{text('pageTitle')}</h2>
-      {keyword === '' && <p>{text('guide')}</p>}
+      <PageHeader titleId="search-title" title={text('pageTitle')} />
+      {keyword === '' && <p className="emp-empty">{text('guide')}</p>}
       {search.isLoading && <p role="status">{text('loading')}</p>}
       {search.isError && <p role="alert">{text('loadFailed')}</p>}
-      {search.data !== undefined && items.length === 0 && <p>{text('empty')}</p>}
+      {search.data !== undefined && items.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {TYPES.map((type) => {
         const rows = items.filter((item) => item.type === type)
         if (rows.length === 0) return null
         return (
-          <div key={type}>
+          <div key={type} className="emp-panel emp-result-group">
             <h3>
               {text(type)} ({rows.length})
             </h3>
-            <ul>
+            <ul className="emp-row-list">
               {rows.map((row) => (
                 <li key={row.id}>
-                  <Link to={row.link}>{row.title}</Link> {row.detail}
+                  <Link to={row.link}>{row.title}</Link>
+                  <small>{row.detail}</small>
                 </li>
               ))}
             </ul>

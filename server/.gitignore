@@ -1,4 +1,6 @@
 HELP.md
+# 임시 비밀번호가 담긴다
+outbox/
 .gradle
 build/
 !gradle/wrapper/gradle-wrapper.jar
@@ -35,3 +37,6 @@ out/
 
 ### VS Code ###
 .vscode/
+
+# 로컬 실행용 DB 파일
+data/

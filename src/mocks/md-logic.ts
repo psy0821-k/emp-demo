@@ -1,12 +1,9 @@
 import { fail } from './md-types'
 import type { MdFailure } from './md-types'
-
-const ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/
+import { isSafeId } from '../api/safe-id'
 
 /** 경로에 들어온 id가 허용한 형식인지 */
-export const isValidId = (value: string): boolean => ID_PATTERN.test(value)
-
-export const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
+export const isValidId = (value: string): boolean => isSafeId(value)
 
 /** 한 쪽 최대 크기. CSV 내려받기가 500건씩 요청한다 */
 export const MAX_PAGE_SIZE = 500
@@ -30,8 +27,6 @@ export function paginate<T>(rows: readonly T[], page: number, size: number): { i
 
 /** 최근 등록순(배열의 뒤쪽이 최근) */
 export const newestFirst = <T>(rows: readonly T[]): T[] => [...rows].reverse()
-
-export const trimmed = (value: unknown): string => (typeof value === 'string' ? value.trim() : '')
 
 export const lengthOf = (text: string): number => Array.from(text).length
 
@@ -109,4 +104,5 @@ function checkDigitOf(base: string): number {
 export const makeBusinessNumber = (base: string): string => `${base}${checkDigitOf(base)}`
 
 /** 10자리 숫자와 검증 숫자가 맞는지. 실제 등록 여부는 확인하지 않는다 */
-export const isValidBusinessNumber = (digits: string): boolean => /^\d{10}$/.test(digits) && makeBusinessNumber(digits.slice(0, 9)) === digits
+export const isValidBusinessNumber = (digits: string): boolean =>
+  /^\d{10}$/.test(digits) && makeBusinessNumber(digits.slice(0, 9)) === digits

@@ -18,26 +18,28 @@ export function SupplyUsage({ api }: { api: ReturnType<typeof createSupplyApi> }
         {text('month')} <input type="month" value={month} onChange={(event) => setMonth(event.target.value || currentMonth())} />
       </label>
       {usage.isError && <p role="alert">{text('loadFailed')}</p>}
-      {usage.data?.items.length === 0 && <p>{text('noUsage')}</p>}
+      {usage.data?.items.length === 0 && <p className="emp-empty">{text('noUsage')}</p>}
       {usage.data !== undefined && usage.data.items.length > 0 && (
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">{text('department')}</th>
-              <th scope="col">{text('item')}</th>
-              <th scope="col">{text('quantity')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {usage.data.items.map((row) => (
-              <tr key={`${row.departmentName} ${row.itemName}`}>
-                <td>{row.departmentName}</td>
-                <td>{row.itemName}</td>
-                <td>{row.quantity}</td>
+        <div className="emp-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{text('department')}</th>
+                <th scope="col">{text('item')}</th>
+                <th scope="col">{text('quantity')}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {usage.data.items.map((row) => (
+                <tr key={`${row.departmentName} ${row.itemName}`}>
+                  <td>{row.departmentName}</td>
+                  <td>{row.itemName}</td>
+                  <td className="emp-num">{row.quantity}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </>
   )

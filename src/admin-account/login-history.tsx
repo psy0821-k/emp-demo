@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { StatusBadge } from '../page-layout/status-badge'
 import { DEFAULT_PAGE_SIZE } from './admin-account-config'
 import { useAdminAccountText } from './admin-account-text'
 import { formatDateTime } from './format-date-time'
@@ -30,28 +31,32 @@ export function LoginHistory({ accountId, pageSize = DEFAULT_PAGE_SIZE }: LoginH
   return (
     <div>
       {history.data.items.length === 0 ? (
-        <p>{text('noHistory')}</p>
+        <p className="emp-empty">{text('noHistory')}</p>
       ) : (
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">{text('time')}</th>
-              <th scope="col">{text('ip')}</th>
-              <th scope="col">{text('result')}</th>
-              <th scope="col">{text('reason')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {history.data.items.map((record, index) => (
-              <tr key={`${index}-${record.at}`}>
-                <td>{formatDateTime(record.at)}</td>
-                <td>{record.ip}</td>
-                <td>{record.success ? text('success') : text('failure')}</td>
-                <td>{record.reason ?? ''}</td>
+        <div className="emp-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{text('time')}</th>
+                <th scope="col">{text('ip')}</th>
+                <th scope="col">{text('result')}</th>
+                <th scope="col">{text('reason')}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {history.data.items.map((record, index) => (
+                <tr key={`${index}-${record.at}`}>
+                  <td>{formatDateTime(record.at)}</td>
+                  <td>{record.ip}</td>
+                  <td>
+                    <StatusBadge tone={record.success ? 'ok' : 'danger'}>{record.success ? text('success') : text('failure')}</StatusBadge>
+                  </td>
+                  <td>{record.reason ?? ''}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
       <Pager page={page} pageSize={pageSize} total={history.data.total} onChange={setPage} />
     </div>

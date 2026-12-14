@@ -27,10 +27,7 @@ export interface AuthState {
 
 /** 세션과 JWT가 각각 구현하는 인증 방식 */
 export interface AuthStrategy {
-  clientConfig: Pick<
-    HttpClientConfig,
-    'getHeaders' | 'credentials' | 'onUnauthorized' | 'onRetryUnauthorized'
-  >
+  clientConfig: Pick<HttpClientConfig, 'getHeaders' | 'credentials' | 'onUnauthorized' | 'onRetryUnauthorized'>
   login: (client: HttpClient, request: LoginRequest) => Promise<AuthUser>
   /** 서버나 SDK에서 로그인 상태를 확인한다. 로그인되어 있지 않으면 null, 확인할 수 없으면 던진다 */
   restore: (client: HttpClient) => Promise<AuthUser | null>

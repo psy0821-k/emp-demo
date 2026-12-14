@@ -10,8 +10,6 @@ export const boardFeature: AppFeature = {
     { path: BOARD_ROUTES.list, element: <BoardRoute /> },
     { path: BOARD_ROUTES.detail, element: <PostDetailRoute /> },
   ],
-  menu: [
-    { path: BOARD_ROUTES.list, label: '게시판' },
-  ],
+  menu: [{ path: BOARD_ROUTES.list, label: '게시판' }],
   pageAliases: [{ path: BOARD_ROUTES.detail, pageRoute: BOARD_ROUTES.list, action: 'read' }],
 }

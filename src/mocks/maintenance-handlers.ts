@@ -15,21 +15,17 @@ import {
 import type { MaintenanceData, MaintenanceResult, MaintenanceState } from './maintenance-logic'
 import { API_BASE_URL } from './mock-config'
 import { errorReply, mockStore, unauthorizedReply } from './mock-handler-utils'
+import { readJson } from './mock-values'
+import { todayKey as today } from '../date/date-key'
 
 const BASE = `${API_BASE_URL}/maintenance`
 const STORAGE_KEY = 'emp-mock-maintenance'
 
-const readJson = (request: Request): Promise<unknown> => request.json().catch(() => undefined)
-
-function today(now: Date = new Date()): string {
-  const pad = (value: number) => String(value).padStart(2, '0')
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
-}
-
 export function loadMaintenance(): MaintenanceState {
   try {
     const raw = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? 'null') as Partial<MaintenanceState> | null
-    if (raw?.version === MAINTENANCE_STATE_VERSION && Array.isArray(raw.requests) && Array.isArray(raw.plans)) return raw as MaintenanceState
+    if (raw?.version === MAINTENANCE_STATE_VERSION && Array.isArray(raw.requests) && Array.isArray(raw.plans))
+      return raw as MaintenanceState
   } catch {
     // 읽지 못하면 빈 상태를 쓴다
   }

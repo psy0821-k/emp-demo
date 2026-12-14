@@ -1,4 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { ActiveToggle } from './active-toggle'
@@ -47,7 +49,7 @@ export function UnitPage({ canEdit = false }: UnitPageProps) {
 
   return (
     <section aria-labelledby="item-unit-title">
-      <h2 id="item-unit-title">{text('unitTitle')}</h2>
+      <PageHeader titleId="item-unit-title" title={text('unitTitle')} />
       {list.isPending && <p role="status">{text('loading')}</p>}
       {list.isError && (
         <div>
@@ -59,13 +61,14 @@ export function UnitPage({ canEdit = false }: UnitPageProps) {
       )}
       {list.isSuccess &&
         (list.data.length === 0 ? (
-          <p>{text('unitEmpty')}</p>
+          <p className="emp-empty">{text('unitEmpty')}</p>
         ) : (
-          <ul>
+          <ul className="emp-row-list">
             {list.data.map((unit) => (
               <li key={unit.id} style={{ opacity: unit.active ? 1 : 0.6 }}>
-                {unit.name}
-                {!unit.active && ` (${text('inactiveMark')})`}{' '}
+                <span>
+                  {unit.name} {!unit.active && <StatusBadge>{text('inactiveMark')}</StatusBadge>}
+                </span>
                 <ActiveToggle
                   active={unit.active}
                   send={(active) => client.put<unknown>(itemPath(unitsPath, unit.id, 'active'), { active })}
@@ -80,7 +83,7 @@ export function UnitPage({ canEdit = false }: UnitPageProps) {
         ))}
       {failed && <p role="alert">{text('unitChangeFailed')}</p>}
       {canEdit && (
-        <form onSubmit={submit} noValidate aria-label={text('unitAdd')}>
+        <form className="emp-toolbar" onSubmit={submit} noValidate aria-label={text('unitAdd')}>
           <label>
             {text('unitName')}{' '}
             <input
@@ -93,7 +96,7 @@ export function UnitPage({ canEdit = false }: UnitPageProps) {
                 setNameError(undefined)
               }}
             />
-          </label>{' '}
+          </label>
           <button type="submit" disabled={create.isPending}>
             {text('unitAdd')}
           </button>

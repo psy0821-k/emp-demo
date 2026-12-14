@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
+import { PageHeader } from '../page-layout/page-header'
 import { usePayrollText } from './payroll-text'
 import { DEDUCTION_KEYS } from './payroll-types'
 import type { Payslip } from './payroll-types'
@@ -19,14 +20,14 @@ export function PayslipPage() {
 
   return (
     <section aria-labelledby="payslip-title">
-      <h2 id="payslip-title">{text('payslipTitle')}</h2>
+      <PageHeader titleId="payslip-title" title={text('payslipTitle')} />
       {slips.isPending && <p role="status">{text('loading')}</p>}
       {slips.isError && <p role="alert">{text('loadFailed')}</p>}
-      {slips.data?.length === 0 && <p>{text('emptyPayslip')}</p>}
+      {slips.data?.length === 0 && <p className="emp-empty">{text('emptyPayslip')}</p>}
       {slips.data !== undefined && selected !== undefined && (
         <>
           <style>{PRINT_STYLE}</style>
-          <p>
+          <div className="emp-toolbar">
             <label>
               {text('month')}{' '}
               <select value={selected.month} onChange={(event) => setMonth(event.target.value)}>
@@ -36,11 +37,11 @@ export function PayslipPage() {
                   </option>
                 ))}
               </select>
-            </label>{' '}
+            </label>
             <button type="button" onClick={() => window.print()}>
               {text('print')}
             </button>
-          </p>
+          </div>
           <PayslipSheet slip={selected} />
         </>
       )}
@@ -58,7 +59,7 @@ function PayslipSheet({ slip }: { slip: Payslip }) {
     [text('net'), slip.net] as const,
   ]
   return (
-    <table className={PRINT_CLASS}>
+    <table className={`${PRINT_CLASS} emp-slip`}>
       <caption>
         {slip.month} {text('payslipTitle')} · {slip.name} · {text('overtimeHours')} {slip.overtimeHours}
         <br />
@@ -68,7 +69,7 @@ function PayslipSheet({ slip }: { slip: Payslip }) {
         {rows.map(([label, amount]) => (
           <tr key={label}>
             <th scope="row">{label}</th>
-            <td>{formatAmount(amount)}</td>
+            <td className="emp-num">{formatAmount(amount)}</td>
           </tr>
         ))}
       </tbody>
