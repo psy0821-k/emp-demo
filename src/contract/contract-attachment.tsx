@@ -55,7 +55,7 @@ export function ContractAttachment({ contractId, fileName, canUpload, disabled, 
   }
 
   return (
-    <div>
+    <div className="emp-panel">
       <h3>{text('attachment')}</h3>
       {fileName === '' ? (
         <p>{text('noAttachment')}</p>
