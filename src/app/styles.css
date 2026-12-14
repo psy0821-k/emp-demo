@@ -801,3 +801,29 @@ dialog::backdrop {
 .emp-main thead th button:hover {
   text-decoration: underline;
 }
+
+/* 여러 칸을 한 줄에 흘려 놓는 입력. 제목과 안내는 한 줄을 다 쓴다 */
+.emp-main form.emp-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--emp-space) calc(var(--emp-space) * 1.5);
+  max-width: none;
+}
+
+.emp-main form.emp-flow > :is(h3, p) {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.emp-main form.emp-flow > p[role='alert']:empty {
+  display: none;
+}
+
+/* 항목 요약 한 줄 */
+.emp-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem var(--emp-space);
+}

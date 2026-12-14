@@ -1,4 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { ASSET_CATEGORIES, ASSET_STATUSES, EMPTY_ASSET } from './asset-api'
@@ -10,6 +12,9 @@ import { useAssetText } from './asset-text'
 import { ASSET_KEY, useAssetAction, useAssetApi, useAssetOptions } from './use-asset'
 
 const COLUMNS = ['number', 'name', 'category', 'department', 'location', 'manager', 'status'] as const
+
+/** 자산 상태의 색 */
+const STATUS_TONES = { active: 'ok', broken: 'danger', lost: 'warn', disposed: 'neutral' } as const
 
 /** 자산 목록: 검색, 필터, 등록. canEdit는 표시용이며 서버가 권한을 검증한다 */
 export function AssetListPage({ canEdit }: { canEdit: boolean }) {
@@ -23,11 +28,11 @@ export function AssetListPage({ canEdit }: { canEdit: boolean }) {
 
   return (
     <section aria-labelledby="asset-title">
-      <h2 id="asset-title">{text('pageTitle')}</h2>
-      <p>
+      <PageHeader titleId="asset-title" title={text('pageTitle')} />
+      <div className="emp-toolbar">
         <label>
           {text('search')} <input type="search" value={filter.q} onChange={(event) => change({ q: event.target.value })} />
-        </label>{' '}
+        </label>
         <label>
           {text('category')}{' '}
           <select value={filter.category} onChange={(event) => change({ category: event.target.value })}>
@@ -38,7 +43,7 @@ export function AssetListPage({ canEdit }: { canEdit: boolean }) {
               </option>
             ))}
           </select>
-        </label>{' '}
+        </label>
         <label>
           {text('department')}{' '}
           <select value={filter.departmentId} onChange={(event) => change({ departmentId: event.target.value })}>
@@ -49,7 +54,7 @@ export function AssetListPage({ canEdit }: { canEdit: boolean }) {
               </option>
             ))}
           </select>
-        </label>{' '}
+        </label>
         <label>
           {text('status')}{' '}
           <select value={filter.status} onChange={(event) => change({ status: event.target.value })}>
@@ -61,12 +66,13 @@ export function AssetListPage({ canEdit }: { canEdit: boolean }) {
             ))}
           </select>
         </label>
-      </p>
+      </div>
       <AssetExcel filter={filter} canEdit={canEdit} />
       {list.isPending && <p role="status">{text('loading')}</p>}
       {(list.isError || options.isError) && <p role="alert">{text('loadFailed')}</p>}
-      {list.data?.items.length === 0 && <p>{text('empty')}</p>}
+      {list.data?.items.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
+        <div className="emp-table-wrap">
         <table>
           <thead>
             <tr>
@@ -88,11 +94,14 @@ export function AssetListPage({ canEdit }: { canEdit: boolean }) {
                 <td>{asset.departmentName}</td>
                 <td>{asset.location}</td>
                 <td>{asset.managerName}</td>
-                <td>{text(asset.status)}</td>
+                <td>
+                  <StatusBadge tone={STATUS_TONES[asset.status]}>{text(asset.status)}</StatusBadge>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
+        </div>
       )}
       <p role={action.message?.kind === 'error' ? 'alert' : 'status'}>{action.message?.text ?? ''}</p>
       {canEdit && options.data !== undefined && (
