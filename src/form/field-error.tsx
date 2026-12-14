@@ -7,7 +7,7 @@ interface FieldErrorProps {
 export function FieldError({ id, message }: FieldErrorProps) {
   if (message === undefined) return null
   return (
-    <p id={id} role="alert">
+    <p id={id} role="alert" className="emp-field-error">
       {message}
     </p>
   )
