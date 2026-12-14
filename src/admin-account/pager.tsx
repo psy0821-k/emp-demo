@@ -14,13 +14,13 @@ export function Pager({ page, pageSize, total, onChange, disabled }: PagerProps)
   const text = useAdminAccountText()
   const pages = totalPages(total, pageSize)
   return (
-    <nav aria-label={text('pagination')} style={{ margin: '8px 0' }}>
+    <nav className="emp-pagination" aria-label={text('pagination')}>
       <button type="button" onClick={() => onChange(page - 1)} disabled={disabled === true || page <= 1}>
         {text('prevPage')}
-      </button>{' '}
+      </button>
       <span aria-current="page">
         {page} / {pages}
-      </span>{' '}
+      </span>
       <button type="button" onClick={() => onChange(page + 1)} disabled={disabled === true || page >= pages}>
         {text('nextPage')}
       </button>

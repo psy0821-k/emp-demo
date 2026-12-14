@@ -1,4 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { AccountForm } from './account-form'
@@ -51,18 +53,18 @@ export function AccountListPage({ canEdit = false, currentAccountId, pageSize = 
 
   return (
     <section aria-labelledby="admin-account-title">
-      <h2 id="admin-account-title">{text('manageTitle')}</h2>
-      <form onSubmit={search} role="search" style={{ marginBottom: 12 }}>
+      <PageHeader titleId="admin-account-title" title={text('manageTitle')} />
+      <form onSubmit={search} role="search" className="emp-toolbar">
         <label>
           {text('searchLabel')}{' '}
           <input type="search" name="query" value={draft} placeholder={text('searchHint')} onChange={(event) => setDraft(event.target.value)} />
-        </label>{' '}
+        </label>
         <button type="submit">{text('searchButton')}</button>
         {canEdit && (
           <>
-            {' '}
             <button
               type="button"
+              className="emp-button--primary"
               onClick={() => {
                 setNotice('')
                 setEditor({ account: null })
@@ -83,8 +85,9 @@ export function AccountListPage({ canEdit = false, currentAccountId, pageSize = 
           </button>
         </div>
       )}
-      {accounts.data !== undefined && accounts.data.items.length === 0 && <p>{text('noAccounts')}</p>}
+      {accounts.data !== undefined && accounts.data.items.length === 0 && <p className="emp-empty">{text('noAccounts')}</p>}
       {accounts.data !== undefined && accounts.data.items.length > 0 && (
+        <div className="emp-table-wrap">
         <table>
           <thead>
             <tr>
@@ -106,9 +109,12 @@ export function AccountListPage({ canEdit = false, currentAccountId, pageSize = 
                   <td>{account.name}</td>
                   <td>{account.email}</td>
                   <td>{account.role.name}</td>
-                  <td>{account.locked ? text('lockedMark') : text('active')}</td>
+                  <td>
+                    <StatusBadge tone={account.locked ? 'danger' : 'ok'}>{account.locked ? text('lockedMark') : text('active')}</StatusBadge>
+                  </td>
                   <td>{account.lastLoginAt === null ? text('never') : formatDateTime(account.lastLoginAt)}</td>
                   <td>
+                    <span className="emp-row-actions">
                     {canEdit && (
                       <button
                         type="button"
@@ -119,24 +125,26 @@ export function AccountListPage({ canEdit = false, currentAccountId, pageSize = 
                       >
                         {text('edit')}
                       </button>
-                    )}{' '}
-                    {canEdit && !isSelf && <LockAction account={account} onChanged={changed} />}{' '}
-                    {canEdit && !isSelf && <ResetAction account={account} onChanged={changed} />}{' '}
+                    )}
+                    {canEdit && !isSelf && <LockAction account={account} onChanged={changed} />}
+                    {canEdit && !isSelf && <ResetAction account={account} onChanged={changed} />}
                     <HistoryButton
                       isOpen={historyFor?.id === account.id}
                       onToggle={() => setHistoryFor((current) => (current?.id === account.id ? null : account))}
                     />
+                    </span>
                   </td>
                 </tr>
               )
             })}
           </tbody>
         </table>
+        </div>
       )}
       {accounts.data !== undefined && <Pager page={page} pageSize={pageSize} total={accounts.data.total} onChange={setPage} />}
 
       {historyFor !== null && (
-        <section aria-label={`${text('history')}: ${historyFor.name}`}>
+        <section className="emp-panel" aria-label={`${text('history')}: ${historyFor.name}`}>
           <h3>
             {text('history')}: {historyFor.name}
           </h3>
