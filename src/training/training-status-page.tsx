@@ -1,4 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { useTrainingText } from './training-text'
 import { TRAINING_KEY, useTrainingApi } from './use-training'
 
@@ -10,11 +12,12 @@ export function TrainingStatusPage() {
 
   return (
     <section aria-labelledby="training-status-title">
-      <h2 id="training-status-title">{text('statusTitle')}</h2>
+      <PageHeader titleId="training-status-title" title={text('statusTitle')} />
       {missing.isPending && <p role="status">{text('loading')}</p>}
       {missing.isError && <p role="alert">{text('loadFailed')}</p>}
-      {missing.data?.items.length === 0 && <p>{text('noMissing')}</p>}
+      {missing.data?.items.length === 0 && <p className="emp-empty">{text('noMissing')}</p>}
       {missing.data !== undefined && missing.data.items.length > 0 && (
+        <div className="emp-table-wrap">
         <table>
           <thead>
             <tr>
@@ -26,11 +29,20 @@ export function TrainingStatusPage() {
             {missing.data.items.map((row) => (
               <tr key={row.employeeId}>
                 <td>{row.employeeName}</td>
-                <td>{row.courseTitles.join(', ')}</td>
+                <td>
+                  <span className="emp-row-actions">
+                    {row.courseTitles.map((title) => (
+                      <StatusBadge key={title} tone="warn">
+                        {title}
+                      </StatusBadge>
+                    ))}
+                  </span>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </section>
   )
