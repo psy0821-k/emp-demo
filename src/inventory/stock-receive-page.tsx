@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { PageHeader } from '../page-layout/page-header'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { findReceiveError } from './inventory-logic'
@@ -56,10 +57,11 @@ export function StockReceivePage() {
 
   return (
     <section aria-labelledby="receive-title">
-      <h2 id="receive-title">{text('receiveTitle')}</h2>
+      <PageHeader titleId="receive-title" title={text('receiveTitle')} />
       {loadFailed && <p role="alert">{text('loadFailed')}</p>}
       {orderId !== undefined && <p role="status">{text('receiveForOrder')}</p>}
       <form
+        className="emp-op-form emp-panel"
         noValidate
         onSubmit={(event) => {
           event.preventDefault()
