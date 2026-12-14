@@ -259,6 +259,522 @@ export const DEFAULT_ROLES: ExampleRole[] = [
         "delete": 1
       }
     }
+  },
+  {
+    "id": "MANAGER",
+    "name": "팀장",
+    "permissions": {
+      "departments": {
+        "create": 0,
+        "read": 1,
+        "update": 0,
+        "delete": 0
+      },
+      "employees": {
+        "create": 0,
+        "read": 1,
+        "update": 0,
+        "delete": 0
+      },
+      "appointments": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "certificates": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "approvals": {
+        "create": 1,
+        "read": 1,
+        "update": 1,
+        "delete": 0
+      },
+      "attendance": {
+        "create": 1,
+        "read": 1,
+        "update": 1,
+        "delete": 0
+      },
+      "attendance-schedule": {
+        "create": 0,
+        "read": 1,
+        "update": 1,
+        "delete": 0
+      },
+      "attendance-team": {
+        "create": 0,
+        "read": 1,
+        "update": 1,
+        "delete": 0
+      },
+      "attendance-settings": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "payroll": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "payroll-settings": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "payroll-payslips": {
+        "create": 0,
+        "read": 1,
+        "update": 0,
+        "delete": 0
+      },
+      "payroll-voucher": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "expenses": {
+        "create": 0,
+        "read": 1,
+        "update": 0,
+        "delete": 0
+      },
+      "expenses-payments": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "expenses-budgets": {
+        "create": 0,
+        "read": 1,
+        "update": 0,
+        "delete": 0
+      },
+      "partners": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "items": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "item-categories": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "units": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "inventory-warehouses": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "inventory-receive": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "inventory-stocks": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "inventory-movements": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "inventory-orders": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "inventory-release": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "inventory-transfer": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "inventory-count": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "inventory-safety": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "inventory-reorder": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "supplies": {
+        "create": 1,
+        "read": 1,
+        "update": 1,
+        "delete": 0
+      },
+      "assets": {
+        "create": 0,
+        "read": 1,
+        "update": 0,
+        "delete": 0
+      },
+      "asset-audits": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "maintenance": {
+        "create": 1,
+        "read": 1,
+        "update": 1,
+        "delete": 0
+      },
+      "maintenance-checks": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "documents": {
+        "create": 1,
+        "read": 1,
+        "update": 1,
+        "delete": 0
+      },
+      "admin-accounts": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "audit-logs": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "trainings": {
+        "create": 0,
+        "read": 1,
+        "update": 0,
+        "delete": 0
+      },
+      "training-status": {
+        "create": 0,
+        "read": 1,
+        "update": 0,
+        "delete": 0
+      },
+      "contracts": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "board": {
+        "create": 1,
+        "read": 1,
+        "update": 1,
+        "delete": 1
+      }
+    }
+  },
+  {
+    "id": "STAFF",
+    "name": "직원",
+    "permissions": {
+      "departments": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "employees": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "appointments": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "certificates": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "approvals": {
+        "create": 1,
+        "read": 1,
+        "update": 1,
+        "delete": 0
+      },
+      "attendance": {
+        "create": 1,
+        "read": 1,
+        "update": 1,
+        "delete": 0
+      },
+      "attendance-schedule": {
+        "create": 0,
+        "read": 1,
+        "update": 0,
+        "delete": 0
+      },
+      "attendance-team": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "attendance-settings": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "payroll": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "payroll-settings": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "payroll-payslips": {
+        "create": 0,
+        "read": 1,
+        "update": 0,
+        "delete": 0
+      },
+      "payroll-voucher": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "expenses": {
+        "create": 0,
+        "read": 1,
+        "update": 0,
+        "delete": 0
+      },
+      "expenses-payments": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "expenses-budgets": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "partners": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "items": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "item-categories": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "units": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "inventory-warehouses": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "inventory-receive": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "inventory-stocks": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "inventory-movements": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "inventory-orders": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "inventory-release": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "inventory-transfer": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "inventory-count": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "inventory-safety": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "inventory-reorder": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "supplies": {
+        "create": 1,
+        "read": 1,
+        "update": 0,
+        "delete": 0
+      },
+      "assets": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "asset-audits": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "maintenance": {
+        "create": 1,
+        "read": 1,
+        "update": 0,
+        "delete": 0
+      },
+      "maintenance-checks": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "documents": {
+        "create": 0,
+        "read": 1,
+        "update": 0,
+        "delete": 0
+      },
+      "admin-accounts": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "audit-logs": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "trainings": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "training-status": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "contracts": {
+        "create": 0,
+        "read": 0,
+        "update": 0,
+        "delete": 0
+      },
+      "board": {
+        "create": 1,
+        "read": 1,
+        "update": 1,
+        "delete": 1
+      }
+    }
   }
 ]
 

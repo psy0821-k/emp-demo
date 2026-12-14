@@ -37,3 +37,6 @@ out/
 
 ### VS Code ###
 .vscode/
+
+# 로컬 실행용 DB 파일
+data/

@@ -27,7 +27,7 @@ $env:APP_SEED_ADMIN_PASSWORD = '<첫 ADMIN 계정 비밀번호>'
 
 ## 화면과 함께 실행
 
-설치된 DB 없이 임시 PostgreSQL로 서버를 띄운다. 끄면 데이터가 사라진다. 환경 변수는 위의 `APP_JWT_SECRET`, `APP_SEED_ADMIN_PASSWORD`를 설정하고, `DB_PASSWORD`에는 아무 값이나 넣는다.
+설치된 DB 없이 내장 PostgreSQL로 서버를 띄운다. 데이터는 `data/postgres`에 남는다(`LOCAL_DB_DIR`로 변경). 처음부터 다시 시작하려면 서버를 끄고 이 폴더를 지운다. 팀장(`manager01`)과 직원(`staff01`) 시험 계정이 `APP_SEED_ADMIN_PASSWORD`와 같은 비밀번호로 만들어진다. 운영에서는 아래 "실행"처럼 설치한 PostgreSQL을 쓴다. 환경 변수는 위의 `APP_JWT_SECRET`, `APP_SEED_ADMIN_PASSWORD`를 설정하고, `DB_PASSWORD`에는 아무 값이나 넣는다.
 
 ```powershell
 .\gradlew.bat bootTestRun
