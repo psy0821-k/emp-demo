@@ -1,6 +1,8 @@
 # 비밀 값은 파일에 적지 않고 환경 변수로 받는다
 server:
   port: 4000
+  # 프록시 뒤에 두면 native로 두어 전달 헤더의 사용자 IP를 읽는다
+  forward-headers-strategy: ${APP_FORWARD_HEADERS:none}
   servlet:
     context-path: /api
 spring:
@@ -25,3 +27,5 @@ app:
   holiday-api-url: ${APP_HOLIDAY_API_URL:https://date.nager.at/api/v3/PublicHolidays}
   # 증명서에 찍는 회사 이름
   company-name: ${APP_COMPANY_NAME:(주)예시회사}
+  # true면 직원이 없을 때 시연용 직원을 넣는다
+  seed-sample-data: ${APP_SEED_SAMPLE_DATA:false}

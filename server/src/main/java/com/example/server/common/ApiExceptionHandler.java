@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
@@ -25,6 +26,11 @@ public class ApiExceptionHandler {
     @ExceptionHandler(DataIntegrityViolationException.class)
     ResponseEntity<Map<String, Object>> handleConstraint() {
         return handle(ApiException.conflict("다른 요청과 겹쳤습니다. 새로고침한 뒤 다시 시도해 주세요."));
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    ResponseEntity<Map<String, Object>> handleNoResource() {
+        return handle(ApiException.notFound("찾을 수 없습니다."));
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)

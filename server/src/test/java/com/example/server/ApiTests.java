@@ -14,6 +14,11 @@ import org.springframework.test.web.servlet.MvcResult;
 class ApiTests extends ApiTestBase {
 
     @Test
+    void unknownPathAnswersInTheErrorFormat() throws Exception {
+        read("/no-such-path", adminToken()).andExpect(status().isNotFound()).andExpect(jsonPath("$.message").isNotEmpty());
+    }
+
+    @Test
     void loginRefreshLogout() throws Exception {
         MvcResult login = login("ADMIN", PASSWORD).andExpect(status().isOk())
                 .andExpect(jsonPath("$.user.permissions.employees.read").value(1))
