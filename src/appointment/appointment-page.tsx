@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { AppointmentForm } from './appointment-form'
 import { useAppointmentText } from './appointment-text'
 import { APPOINTMENT_KEY, useAppointmentAction, useAppointmentApi } from './use-appointment'
@@ -17,8 +19,8 @@ export function AppointmentPage({ canEdit }: { canEdit: boolean }) {
 
   return (
     <section aria-labelledby="appointment-title">
-      <h2 id="appointment-title">{text('pageTitle')}</h2>
-      <p>
+      <PageHeader titleId="appointment-title" title={text('pageTitle')} />
+      <div className="emp-toolbar">
         <label>
           {text('employee')}{' '}
           <select value={employeeId} onChange={(event) => setEmployeeId(event.target.value)}>
@@ -30,12 +32,13 @@ export function AppointmentPage({ canEdit }: { canEdit: boolean }) {
             ))}
           </select>
         </label>
-      </p>
+      </div>
       <p role={action.message?.kind === 'error' ? 'alert' : 'status'}>{action.message?.text ?? ''}</p>
       {list.isPending && <p role="status">{text('loading')}</p>}
       {(list.isError || options.isError) && <p role="alert">{text('loadFailed')}</p>}
-      {list.data?.items.length === 0 && <p>{text('empty')}</p>}
+      {list.data?.items.length === 0 && <p className="emp-empty">{text('empty')}</p>}
       {list.data !== undefined && list.data.items.length > 0 && (
+        <div className="emp-table-wrap">
         <table>
           <thead>
             <tr>
@@ -59,20 +62,20 @@ export function AppointmentPage({ canEdit }: { canEdit: boolean }) {
                 </td>
                 <td>{item.reason}</td>
                 <td>
-                  {text(item.status)}
+                  <StatusBadge tone={item.status === 'scheduled' ? 'info' : 'ok'}>{text(item.status)}</StatusBadge>
                   {canEdit && item.status === 'scheduled' && (
-                    <>
-                      {' '}
-                      <button type="button" disabled={action.isPending} onClick={() => action.run(() => api.cancel(item.id))}>
+                    <span className="emp-row-actions">
+                      <button type="button" className="emp-button--danger" disabled={action.isPending} onClick={() => action.run(() => api.cancel(item.id))}>
                         {text('cancel')}
                       </button>
-                    </>
+                    </span>
                   )}
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
+        </div>
       )}
       {canEdit && options.data !== undefined && (
         <AppointmentForm options={options.data} disabled={action.isPending} onSubmit={(values, reset) => action.run(() => api.create(values), reset)} />

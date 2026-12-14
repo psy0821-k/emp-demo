@@ -601,3 +601,11 @@ dialog::backdrop {
   background: var(--emp-color-primary);
   border-color: var(--emp-color-primary);
 }
+
+/* 낭독용으로 항상 두는 빈 안내 영역은 자리를 차지하지 않는다 */
+.emp-main p[role='alert']:empty,
+.emp-main p[role='status']:empty {
+  margin: 0;
+  padding: 0;
+  background: none;
+}
