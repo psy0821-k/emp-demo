@@ -928,3 +928,28 @@ dialog::backdrop {
 .emp-main .emp-result-group h3 {
   margin-top: 0;
 }
+
+/* 입력 묶음 상자(엑셀 등록, 설정 등) */
+.emp-main fieldset:not([class]) {
+  margin: var(--emp-space) 0;
+  padding: var(--emp-space);
+  border: 1px solid var(--emp-color-border);
+  border-radius: 0.5rem;
+  background: var(--emp-color-surface);
+}
+
+.emp-main fieldset:not([class]) > legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+.emp-main fieldset:not([class]) > legend + * {
+  clear: left;
+}
+
+.emp-pagination {
+  align-items: center;
+}
