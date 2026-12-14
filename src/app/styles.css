@@ -753,3 +753,36 @@ dialog::backdrop {
 .emp-row-list > li + li {
   border-top: 1px solid var(--emp-color-border);
 }
+
+/* 입출고 같은 처리 입력: 라벨을 입력칸 위에 두고, 한 줄(p)에 관련 항목을 나란히 놓는다 */
+.emp-main .emp-op-form {
+  max-width: 52rem;
+}
+
+.emp-op-form p:not([role]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--emp-space) calc(var(--emp-space) * 1.5);
+  margin: 0 0 var(--emp-space);
+}
+
+.emp-op-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 12rem;
+  max-width: 100%;
+  font-weight: 600;
+}
+
+.emp-op-form label > :is(input, select) {
+  max-width: 100%;
+  font-weight: 400;
+}
+
+.emp-op-form output {
+  align-self: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+}

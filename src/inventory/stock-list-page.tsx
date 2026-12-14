@@ -1,4 +1,6 @@
 import { useSearchParams } from 'react-router'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { PageSizeSelect } from '../list/page-size-select'
 import { Pagination } from '../list/pagination'
 import { TotalCount } from '../list/total-count'
@@ -53,8 +55,9 @@ export function StockListPage() {
 
   return (
     <section aria-labelledby="stock-title">
-      <h2 id="stock-title">{text('stockTitle')}</h2>
+      <PageHeader titleId="stock-title" title={text('stockTitle')} />
       <form
+        className="emp-toolbar"
         key={params.toString()}
         onSubmit={(event) => {
           event.preventDefault()
@@ -63,19 +66,19 @@ export function StockListPage() {
       >
         <label>
           {text('filterItem')} <input name="item" maxLength={50} defaultValue={params.get('item') ?? ''} />
-        </label>{' '}
+        </label>
         <label>
           {text('filterLot')} <input name="lot" maxLength={30} defaultValue={params.get('lot') ?? ''} />
-        </label>{' '}
+        </label>
         <label>
           {text('filterWarehouse')} <input name="warehouse" maxLength={50} defaultValue={params.get('warehouse') ?? ''} />
-        </label>{' '}
+        </label>
         <label>
           <input type="checkbox" name="expiring" defaultChecked={expiring} /> {text('filterExpiring')}
-        </label>{' '}
+        </label>
         <label>
           <input type="checkbox" name="shortage" defaultChecked={shortage} /> {text('filterShortage')}
-        </label>{' '}
+        </label>
         <button type="submit">{text('search')}</button>
       </form>
 
@@ -90,8 +93,9 @@ export function StockListPage() {
           </button>
         </div>
       )}
-      {!stocks.isError && stocks.totalCount === 0 && <p>{text('empty')}</p>}
+      {!stocks.isError && stocks.totalCount === 0 && <p className="emp-empty">{text('empty')}</p>}
       {!stocks.isError && stocks.items.length > 0 && (
+        <div className="emp-table-wrap">
         <table aria-busy={stocks.isPrevious} style={{ opacity: stocks.isPrevious ? 0.5 : 1 }}>
           <thead>
             <tr>
@@ -115,31 +119,33 @@ export function StockListPage() {
                   <td>{stock.itemName}</td>
                   <td>{stock.lotNumber}</td>
                   <td>
-                    {stock.expiryDate}
-                    {status === 'expired' && <strong> {text('badgeExpired')}</strong>}
+                    {stock.expiryDate}{' '}
+                    {status === 'expired' && <StatusBadge tone="danger">{text('badgeExpired')}</StatusBadge>}
                     {status === 'soon' && days !== undefined && (
-                      <strong>
-                        {' '}
+                      <StatusBadge tone="warn">
                         {text('badgeSoon')} ({text('daysLeft', { count: days })})
-                      </strong>
+                      </StatusBadge>
                     )}
-                    {status === 'unknown' && <strong> {text('badgeUnknown')}</strong>}
+                    {status === 'unknown' && <StatusBadge>{text('badgeUnknown')}</StatusBadge>}
                   </td>
                   <td>{stock.warehouseName}</td>
                   <td>{stock.locationName}</td>
-                  <td>{stock.quantity}</td>
+                  <td className="emp-num">{stock.quantity}</td>
                   <td>
-                    {stock.safetyStock ?? '-'}
-                    {isBelowSafety(stock) && <strong> {text('badgeShortage')}</strong>}
+                    {stock.safetyStock ?? '-'}{' '}
+                    {isBelowSafety(stock) && <StatusBadge tone="danger">{text('badgeShortage')}</StatusBadge>}
                   </td>
                 </tr>
               )
             })}
           </tbody>
         </table>
+        </div>
       )}
-      <PageSizeSelect size={stocks.size} options={stocks.sizeOptions} onSizeChange={stocks.setSize} />
-      <Pagination page={stocks.page} totalPages={stocks.totalPages} onPageChange={stocks.setPage} />
+      <div className="emp-list-footer">
+        <PageSizeSelect size={stocks.size} options={stocks.sizeOptions} onSizeChange={stocks.setSize} />
+        <Pagination page={stocks.page} totalPages={stocks.totalPages} onPageChange={stocks.setPage} />
+      </div>
     </section>
   )
 }
