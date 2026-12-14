@@ -1,7 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { PageHeader } from '../page-layout/page-header'
-import { StatusBadge } from '../page-layout/status-badge'
 import { usePayrollText } from './payroll-text'
 import { RATE_KEYS } from './payroll-types'
 import type { Rates } from './payroll-types'
@@ -36,9 +35,7 @@ export function PayrollSettingsPage({ canEdit }: { canEdit: boolean }) {
             />
           ))}
           <h3>{text('ratesTitle')}</h3>
-          <p>
-            <StatusBadge tone="warn">{text('sampleRateNotice')}</StatusBadge>
-          </p>
+          <p className="emp-notice">{text('sampleRateNotice')}</p>
           <RatesForm initial={settings.data.rates} canEdit={canEdit} disabled={action.isPending} onSave={(rates) => action.run(() => api.setRates(rates))} />
         </>
       )}

@@ -953,3 +953,12 @@ dialog::backdrop {
 .emp-pagination {
   align-items: center;
 }
+
+/* 화면 전체에 해당하는 주의 문구. 길면 줄을 바꾼다 */
+.emp-notice {
+  margin: 0 0 var(--emp-space);
+  padding: 0.6rem var(--emp-space);
+  border-left: 0.25rem solid var(--emp-color-warn);
+  border-radius: 0.25rem;
+  background: var(--emp-color-surface);
+}

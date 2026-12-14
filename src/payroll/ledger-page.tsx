@@ -29,9 +29,7 @@ export function LedgerPage({ canEdit }: { canEdit: boolean }) {
   return (
     <section aria-labelledby="ledger-title">
       <PageHeader titleId="ledger-title" title={text('ledgerTitle')} />
-      <p>
-        <StatusBadge tone="warn">{text('sampleRateNotice')}</StatusBadge>
-      </p>
+      <p className="emp-notice">{text('sampleRateNotice')}</p>
       <div className="emp-toolbar">
         <label>
           {text('month')}{' '}
