@@ -719,3 +719,14 @@ dialog::backdrop {
   font-weight: 800;
   border-top: 2px solid var(--emp-color-text-muted);
 }
+
+/* 확인을 한 번 더 묻는 줄 */
+.emp-main [role='alertdialog'] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  background: var(--emp-color-danger-soft);
+  border-radius: var(--emp-radius-small);
+}

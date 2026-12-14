@@ -1,4 +1,6 @@
 import { Link } from 'react-router'
+import { PageHeader } from '../page-layout/page-header'
+import { StatusBadge } from '../page-layout/status-badge'
 import { PageSizeSelect } from '../list/page-size-select'
 import { Pagination } from '../list/pagination'
 import { TotalCount } from '../list/total-count'
@@ -57,9 +59,17 @@ export function PartnerListPage({ canEdit = false }: PartnerListPageProps) {
 
   return (
     <section aria-labelledby="partner-list-title">
-      <h2 id="partner-list-title">{text('listTitle')}</h2>
-      <PartnerSearchForm />
-      <p>
+      <PageHeader titleId="partner-list-title" title={text('listTitle')}>
+        <PartnerExport query={query} />
+        <PartnerExcel query={query} />
+        {canEdit && (
+          <Link to={partnerRoute('create')} className="emp-button emp-button--primary">
+            {text('add')}
+          </Link>
+        )}
+      </PageHeader>
+      <div className="emp-toolbar">
+        <PartnerSearchForm />
         <label>
           {text('activeLabel')}{' '}
           <select value={active} onChange={(event) => setActive(ACTIVE_FILTERS.find((filter) => filter === event.target.value) ?? 'active')}>
@@ -70,14 +80,7 @@ export function PartnerListPage({ canEdit = false }: PartnerListPageProps) {
             ))}
           </select>
         </label>
-        {canEdit && (
-          <>
-            {' '}
-            <Link to={partnerRoute('create')}>{text('add')}</Link>
-          </>
-        )}{' '}
-        <PartnerExport query={query} /> <PartnerExcel query={query} />
-      </p>
+      </div>
       {canEdit && <PartnerImport />}
 
       <TotalCount totalCount={partners.totalCount} />
@@ -90,8 +93,9 @@ export function PartnerListPage({ canEdit = false }: PartnerListPageProps) {
           </button>
         </div>
       )}
-      {!partners.isError && partners.totalCount === 0 && <p>{text('empty')}</p>}
+      {!partners.isError && partners.totalCount === 0 && <p className="emp-empty">{text('empty')}</p>}
       {!partners.isError && partners.items.length > 0 && (
+        <div className="emp-table-wrap">
         <table aria-busy={partners.isPrevious} style={{ opacity: partners.isPrevious ? 0.5 : 1 }}>
           <thead>
             <tr>
@@ -111,14 +115,19 @@ export function PartnerListPage({ canEdit = false }: PartnerListPageProps) {
                     {index === 0 ? <Link to={partnerRoute('detail', partner.id)}>{cellText(partner, field, text)}</Link> : cellText(partner, field, text)}
                   </td>
                 ))}
-                <td>{text(partner.active ? 'activeInUse' : 'activeClosed')}</td>
+                <td>
+                  <StatusBadge tone={partner.active ? 'ok' : 'neutral'}>{text(partner.active ? 'activeInUse' : 'activeClosed')}</StatusBadge>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
+        </div>
       )}
-      <PageSizeSelect size={partners.size} options={partners.sizeOptions} onSizeChange={partners.setSize} />
-      <Pagination page={partners.page} totalPages={partners.totalPages} onPageChange={partners.setPage} />
+      <div className="emp-list-footer">
+        <PageSizeSelect size={partners.size} options={partners.sizeOptions} onSizeChange={partners.setSize} />
+        <Pagination page={partners.page} totalPages={partners.totalPages} onPageChange={partners.setPage} />
+      </div>
     </section>
   )
 }
