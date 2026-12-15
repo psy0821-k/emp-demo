@@ -18,7 +18,8 @@ import type { EmployeeTextKey } from '../../employee/employee-text-keys'
 import { displayText } from '../../employee/employee-types'
 import type { Employee } from '../../employee/employee-types'
 import { useDepartmentFilter } from '../../hooks/useDepartmentFilter'
-import { EMPLOYEES_KEY, useEmployeeApi } from '../../hooks/useEmployees'
+import { useEmployeeApi } from '../../hooks/useEmployees'
+import { EMPLOYEES_KEY } from '../../configs/query-keys'
 
 const STATUS_TEXT: Record<StatusFilter, EmployeeTextKey> = { active: 'statusActive', left: 'statusLeft', all: 'statusAll' }
 

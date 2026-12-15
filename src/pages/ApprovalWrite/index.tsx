@@ -8,9 +8,10 @@ import { EMPTY_APPROVAL, findApprovalError, toApprovalValues } from '../../appro
 import { useApprovalText } from '../../approval/approval-text'
 import { APPROVAL_FORMS } from '../../approval/approval-types'
 import type { ApprovalValues } from '../../approval/approval-types'
-import { APPROVAL_KEY, useApprovalApi } from '../../hooks/useApproval'
+import { useApprovalApi } from '../../hooks/useApproval'
 import { isSafeId } from '../../api/safe-id'
 import { FORM_KEYS } from '../../approval/approval-labels'
+import { APPROVAL_KEY } from '../../configs/query-keys'
 
 const APPROVER_KEYS = ['approver1', 'approver2', 'approver3'] as const
 

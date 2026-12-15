@@ -6,7 +6,8 @@ import { CONDITION_TEXT } from '../../inventory/condition-text'
 import { useInventoryText } from '../../inventory/inventory-text'
 import { STORAGE_CONDITIONS } from '../../inventory/inventory-types'
 import type { StorageCondition, Warehouse } from '../../inventory/inventory-types'
-import { INVENTORY_KEY, useInventoryApi } from '../../hooks/useInventory'
+import { useInventoryApi } from '../../hooks/useInventory'
+import { INVENTORY_KEY } from '../../configs/query-keys'
 
 const WAREHOUSES_KEY = [...INVENTORY_KEY, 'warehouses'] as const
 const CODE_PATTERN = /^[A-Za-z0-9_-]{1,20}$/

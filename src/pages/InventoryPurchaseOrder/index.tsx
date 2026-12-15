@@ -7,8 +7,9 @@ import { INVENTORY_ROUTES } from '../../inventory/inventory-config'
 import { findOrderError, remainingQuantity } from '../../inventory/inventory-logic'
 import { useInventoryText } from '../../inventory/inventory-text'
 import type { OrderValues, PurchaseOrder } from '../../inventory/inventory-types'
-import { INVENTORY_KEY, useInventoryApi } from '../../hooks/useInventory'
+import { useInventoryApi } from '../../hooks/useInventory'
 import { useStockAction } from '../../hooks/useStockAction'
+import { INVENTORY_KEY } from '../../configs/query-keys'
 
 const EMPTY: OrderValues = { supplierName: '', itemId: '', quantity: '' }
 const STATUS_KEYS = { open: 'orderOpen', done: 'orderDone', cancelled: 'orderCancelled' } as const

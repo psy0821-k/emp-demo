@@ -5,9 +5,10 @@ import { findTransferError } from '../../inventory/inventory-logic'
 import { useInventoryText } from '../../inventory/inventory-text'
 import type { TransferValues } from '../../inventory/inventory-types'
 import { StockPicker } from '../../inventory/stock-picker'
-import { INVENTORY_KEY, useInventoryApi } from '../../hooks/useInventory'
+import { useInventoryApi } from '../../hooks/useInventory'
 import { useStockAction } from '../../hooks/useStockAction'
 import { useStockChoice } from '../../hooks/useStockChoice'
+import { INVENTORY_KEY } from '../../configs/query-keys'
 
 const EMPTY: Omit<TransferValues, 'stockId'> = { quantity: '', warehouseId: '', locationId: '', reason: '' }
 

@@ -13,7 +13,8 @@ import { HistoryButton, HistoryPanel } from '../../admin-account/history-action'
 import { LockAction } from '../../admin-account/lock-action'
 import { Pager } from '../../admin-account/pager'
 import { ResetAction } from '../../admin-account/reset-action'
-import { ACCOUNTS_KEY, useAccounts } from '../../hooks/useAdminAccounts'
+import { useAccounts } from '../../hooks/useAdminAccounts'
+import { ACCOUNTS_KEY } from '../../configs/query-keys'
 
 interface AccountListPageProps {
   /** 등록, 수정, 잠금, 초기화를 보일지. 화면 편의일 뿐이며 서버가 쓰기 권한을 최종으로 검증한다. 기본은 보기만 */

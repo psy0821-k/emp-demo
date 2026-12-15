@@ -19,7 +19,8 @@ import { ItemSearchForm } from '../../item/item-search-form'
 import { ACTIVE_FILTERS, ACTIVE_TEXT, activeQuery, typeQuery } from '../../item/item-status'
 import { useItemText } from '../../item/item-text'
 import type { Item } from '../../item/item-types'
-import { ITEMS_KEY, useItemApi } from '../../hooks/useItems'
+import { useItemApi } from '../../hooks/useItems'
+import { ITEMS_KEY } from '../../configs/query-keys'
 
 const LIST_FIELDS = ITEM_FIELDS.filter((field) => field.inList)
 /** 정렬할 수 있는 열: 코드와 항목 정의에서 정렬 기준을 정한 열 */

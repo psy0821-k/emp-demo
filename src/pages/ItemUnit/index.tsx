@@ -5,11 +5,11 @@ import { useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { ActiveToggle } from '../../item/active-toggle'
 import { DEFAULT_UNITS_PATH, itemPath } from '../../item/item-config'
-import { useItemConnection } from '../../item/item-context'
+import { useItemConnection } from '../../contexts/ItemContext'
 import { useItemText } from '../../item/item-text'
 import { UNIT_NAME_MAX, validateName } from '../../item/name-validation'
-import { createUnitApi } from '../../item/unit-api'
-import { ITEMS_KEY } from '../../hooks/useItems'
+import { createUnitApi } from '../../services/unit-api'
+import { ITEMS_KEY } from '../../configs/query-keys'
 
 interface UnitPageProps {
   /** 추가와 폐지를 보일지. 화면 편의일 뿐이며 서버가 쓰기 권한을 최종으로 검증한다. 기본은 보기만 */

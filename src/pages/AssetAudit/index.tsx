@@ -1,10 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
 import { useState } from 'react'
-import { AUDIT_RESULTS } from '../../asset/asset-api'
+import { AUDIT_RESULTS } from '../../services/asset-api'
 import { useAssetText } from '../../asset/asset-text'
-import { ASSET_KEY, useAssetAction, useAssetApi } from '../../hooks/useAsset'
+import { useAssetAction, useAssetApi } from '../../hooks/useAsset'
 import { TableHead } from '../../page-layout/table-head'
+import { ASSET_KEY } from '../../configs/query-keys'
 
 const COLUMNS = ['number', 'name', 'location', 'result'] as const
 

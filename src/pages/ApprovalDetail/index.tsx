@@ -6,10 +6,11 @@ import { Link, useParams } from 'react-router'
 import { APPROVAL_ROUTES } from '../../approval/approval-config'
 import { useApprovalText } from '../../approval/approval-text'
 import type { Approval } from '../../approval/approval-types'
-import { APPROVAL_KEY, useApprovalApi } from '../../hooks/useApproval'
+import { useApprovalApi } from '../../hooks/useApproval'
 import { formatAmount } from '../../region/format-region'
 import { isSafeId } from '../../api/safe-id'
 import { FORM_KEYS, STATUS_KEYS, STATUS_TONES, LEAVE_KEYS } from '../../approval/approval-labels'
+import { APPROVAL_KEY } from '../../configs/query-keys'
 
 const STEP_TONES = { waiting: 'warn', approved: 'ok', rejected: 'danger' } as const
 const STEP_KEYS = { waiting: 'stepWaiting', approved: 'stepApproved', rejected: 'statusRejected' } as const

@@ -3,10 +3,11 @@ import { useState } from 'react'
 import { PageHeader } from '../Header'
 import { StatusBadge } from '../../page-layout/status-badge'
 import { EnrollmentList } from '../../training/enrollment-list'
-import type { CourseValues } from '../../training/training-api'
+import type { CourseValues } from '../../services/training-api'
 import { useTrainingText } from '../../training/training-text'
-import { TRAINING_KEY, useTrainingAction, useTrainingApi } from '../../hooks/useTraining'
+import { useTrainingAction, useTrainingApi } from '../../hooks/useTraining'
 import { TableHead } from '../../page-layout/table-head'
+import { TRAINING_KEY } from '../../configs/query-keys'
 
 const EMPTY: CourseValues = { title: '', date: '', capacity: 20, required: false, approval: 'auto' }
 const COLUMNS = ['title', 'date', 'seats', 'approval', 'required'] as const

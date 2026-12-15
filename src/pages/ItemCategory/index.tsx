@@ -9,10 +9,10 @@ import type { CategoryFormValues } from '../../item/category-form'
 import { useCategoryMove } from '../../item/category-move'
 import { toCategoryTreeItems } from '../../item/category-tree-items'
 import { DEFAULT_CATEGORIES_PATH, itemPath } from '../../item/item-config'
-import { useItemConnection } from '../../item/item-context'
+import { useItemConnection } from '../../contexts/ItemContext'
 import { useItemText } from '../../item/item-text'
 import { useCategories, useCategoryApi } from '../../hooks/useCategories'
-import { ITEMS_KEY } from '../../hooks/useItems'
+import { ITEMS_KEY } from '../../configs/query-keys'
 
 interface CategoryPageProps {
   /** 등록, 수정, 옮기기, 폐지를 보일지. 화면 편의일 뿐이며 서버가 쓰기 권한을 최종으로 검증한다. 기본은 보기만 */

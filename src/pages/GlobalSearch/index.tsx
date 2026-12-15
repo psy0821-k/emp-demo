@@ -3,7 +3,7 @@ import { PageHeader } from '../Header'
 import { Link, useSearchParams } from 'react-router'
 import { z } from 'zod'
 import { SEARCH_PATH } from '../../global-search/global-search-config'
-import { useSearchConnection } from '../../global-search/global-search-context'
+import { useSearchConnection } from '../../contexts/GlobalSearchContext'
 import { useGlobalSearchText } from '../../global-search/global-search-text'
 
 const TYPES = ['employee', 'patient', 'partner', 'item', 'asset', 'document'] as const

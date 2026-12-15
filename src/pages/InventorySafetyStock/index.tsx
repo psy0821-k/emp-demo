@@ -3,8 +3,9 @@ import { PageHeader } from '../Header'
 import { useState } from 'react'
 import { parseSafetyStock } from '../../inventory/inventory-logic'
 import { useInventoryText } from '../../inventory/inventory-text'
-import { INVENTORY_KEY, useInventoryApi } from '../../hooks/useInventory'
+import { useInventoryApi } from '../../hooks/useInventory'
 import { useStockAction } from '../../hooks/useStockAction'
+import { INVENTORY_KEY } from '../../configs/query-keys'
 
 /** 품목별 안전재고 설정. 전체 재고가 이 수량에 못 미치면 현재고 화면에 표시된다. 품목 모듈은 바꾸지 않는다 */
 export function SafetyStockPage() {

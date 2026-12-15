@@ -7,7 +7,8 @@ import { usePagination } from '../../hooks/usePagination'
 import { MOVEMENT_TEXT } from '../../inventory/condition-text'
 import { useInventoryText } from '../../inventory/inventory-text'
 import type { Movement } from '../../inventory/inventory-types'
-import { INVENTORY_KEY, useInventoryApi } from '../../hooks/useInventory'
+import { useInventoryApi } from '../../hooks/useInventory'
+import { INVENTORY_KEY } from '../../configs/query-keys'
 
 /** 입출고 이력(지우거나 고칠 수 없는 기록). 사유와 처리자는 글자로만 표시한다 */
 export function MovementListPage() {

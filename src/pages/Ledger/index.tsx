@@ -4,10 +4,11 @@ import { PageHeader } from '../Header'
 import { StatusBadge } from '../../page-layout/status-badge'
 import { LineEditForm } from '../../payroll/line-edit-form'
 import { usePayrollText } from '../../payroll/payroll-text'
-import { PAYROLL_KEY, usePayrollAction, usePayrollApi } from '../../hooks/usePayroll'
+import { usePayrollAction, usePayrollApi } from '../../hooks/usePayroll'
 import { formatAmount } from '../../region/format-region'
 import { currentMonthKey as currentMonth } from '../../date/date-key'
 import { TableHead } from '../../page-layout/table-head'
+import { PAYROLL_KEY } from '../../configs/query-keys'
 
 const COLUMNS = [
   'employee',

@@ -6,8 +6,9 @@ import { ContractAttachment } from '../../contract/contract-attachment'
 import { CONTRACT_ROUTES } from '../../contract/contract-config'
 import { ContractForm } from '../../contract/contract-form'
 import { useContractText } from '../../contract/contract-text'
-import { CONTRACT_KEY, useContractAction, useContractApi } from '../../hooks/useContract'
+import { useContractAction, useContractApi } from '../../hooks/useContract'
 import { formatAmount } from '../../region/format-region'
+import { CONTRACT_KEY } from '../../configs/query-keys'
 
 /** 계약 한 건: 정보, 첨부, 갱신, 해지. 변경은 canEdit이고 해지한 계약은 보기만 한다 */
 export function ContractDetailPage({ canEdit }: { canEdit: boolean }) {

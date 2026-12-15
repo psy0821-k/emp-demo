@@ -22,7 +22,8 @@ import { usePartnerText } from '../../partner/partner-text'
 import type { PartnerText } from '../../partner/partner-text-keys'
 import { readText } from '../../partner/partner-types'
 import type { Partner } from '../../partner/partner-types'
-import { PARTNERS_KEY, usePartnerApi } from '../../hooks/usePartners'
+import { usePartnerApi } from '../../hooks/usePartners'
+import { PARTNERS_KEY } from '../../configs/query-keys'
 
 const LIST_FIELDS = PARTNER_FIELDS.filter((field) => field.inList)
 /** 정렬할 수 있는 열: 코드와 항목 정의에서 정렬 기준을 정한 열 */

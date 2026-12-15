@@ -3,13 +3,14 @@ import { PageHeader } from '../Header'
 import { StatusBadge } from '../../page-layout/status-badge'
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { CONTRACT_STATUSES, EMPTY_CONTRACT } from '../../contract/contract-api'
+import { CONTRACT_STATUSES, EMPTY_CONTRACT } from '../../services/contract-api'
 import { CONTRACT_ROUTES } from '../../contract/contract-config'
 import { ContractForm } from '../../contract/contract-form'
 import { useContractText } from '../../contract/contract-text'
-import { CONTRACT_KEY, useContractAction, useContractApi } from '../../hooks/useContract'
+import { useContractAction, useContractApi } from '../../hooks/useContract'
 import { formatAmount } from '../../region/format-region'
 import { TableHead } from '../../page-layout/table-head'
+import { CONTRACT_KEY } from '../../configs/query-keys'
 
 const COLUMNS = ['title', 'partner', 'period', 'amount', 'status'] as const
 

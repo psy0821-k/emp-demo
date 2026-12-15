@@ -5,8 +5,9 @@ import { currentMonth, formatMinutes } from '../../attendance/attendance-format'
 import { useAttendanceText } from '../../attendance/attendance-text'
 import type { AttendanceRecord, CorrectionValues } from '../../attendance/attendance-types'
 import { RecordTable } from '../../attendance/record-table'
-import { ATTENDANCE_KEY, useAttendanceAction, useAttendanceApi } from '../../hooks/useAttendance'
+import { useAttendanceAction, useAttendanceApi } from '../../hooks/useAttendance'
 import { TableHead } from '../../page-layout/table-head'
+import { ATTENDANCE_KEY } from '../../configs/query-keys'
 
 const COLUMNS = ['employee', 'workDays', 'lateCount', 'earlyCount', 'overtime', 'usedLeave'] as const
 

@@ -4,8 +4,9 @@ import { PageHeader } from '../Header'
 import { StatusBadge } from '../../page-layout/status-badge'
 import { AppointmentForm } from '../../appointment/appointment-form'
 import { useAppointmentText } from '../../appointment/appointment-text'
-import { APPOINTMENT_KEY, useAppointmentAction, useAppointmentApi } from '../../hooks/useAppointment'
+import { useAppointmentAction, useAppointmentApi } from '../../hooks/useAppointment'
 import { TableHead } from '../../page-layout/table-head'
+import { APPOINTMENT_KEY } from '../../configs/query-keys'
 
 const COLUMNS = ['date', 'employee', 'before', 'after', 'reason', 'status'] as const
 

@@ -13,7 +13,8 @@ import { useInventoryText } from '../../inventory/inventory-text'
 import { StockExcel } from '../../inventory/stock-excel'
 import { StockFilterForm } from '../../inventory/stock-filter-form'
 import type { Stock } from '../../inventory/inventory-types'
-import { INVENTORY_KEY, useInventoryApi } from '../../hooks/useInventory'
+import { useInventoryApi } from '../../hooks/useInventory'
+import { INVENTORY_KEY } from '../../configs/query-keys'
 
 const SORT_KEYS = ['itemName', 'lotNumber', 'expiryDate', 'quantity']
 const FILTER_KEYS = ['item', 'lot', 'warehouse'] as const

@@ -5,7 +5,8 @@ import { useSearchParams } from 'react-router'
 import { findReceiveError } from '../../inventory/inventory-logic'
 import { useInventoryText } from '../../inventory/inventory-text'
 import type { ReceiveValues } from '../../inventory/inventory-types'
-import { INVENTORY_KEY, useInventoryApi } from '../../hooks/useInventory'
+import { useInventoryApi } from '../../hooks/useInventory'
+import { INVENTORY_KEY } from '../../configs/query-keys'
 
 const EMPTY: ReceiveValues = {
   itemId: '',

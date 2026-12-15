@@ -8,8 +8,9 @@ import { ASSET_ROUTES } from '../../asset/asset-config'
 import { AssetForm } from '../../asset/asset-form'
 import { AssetLabel } from '../../asset/asset-label'
 import { useAssetText } from '../../asset/asset-text'
-import { ASSET_KEY, useAssetAction, useAssetApi, useAssetOptions } from '../../hooks/useAsset'
+import { useAssetAction, useAssetApi, useAssetOptions } from '../../hooks/useAsset'
 import { STATUS_TONES } from '../../asset/asset-status-tones'
+import { ASSET_KEY } from '../../configs/query-keys'
 
 /** 자산 상세: 수정(위치 옮기기 포함), 이동 기록, 라벨 인쇄, 폐기 */
 export function AssetDetailPage({ canEdit }: { canEdit: boolean }) {
