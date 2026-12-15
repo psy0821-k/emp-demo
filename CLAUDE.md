@@ -37,7 +37,8 @@ bun run format               # Prettier로 서식 정리
 
 ### 기능 모듈과 앱 연결의 분리
 
-- `src/<모듈>/`: 화면, 훅, API, 스키마, 문구. `src/app/`을 import하지 않는다. 다른 모듈은 `api`, `form`, `list`, `list-query`, `tree`, `excel` 같은 공용 모듈을 가져다 쓴다.
+- `src/pages/<화면이름>/index.tsx`: 화면(페이지) 컴포넌트. 폴더 이름은 PascalCase다. 공용 페이지 헤더는 `pages/Header`에 있다.
+- `src/<모듈>/`: 화면을 구성하는 컴포넌트, 훅, API, 스키마, 문구. `src/app/`을 import하지 않는다. 다른 모듈은 `api`, `form`, `list`, `list-query`, `tree`, `excel` 같은 공용 모듈을 가져다 쓴다.
 - `src/app/features/`: 모듈을 앱에 연결한다. `<기능>.tsx`는 `AppFeature`(`app/app-feature.ts`)를 정의하고, `<기능>-views.tsx`는 Provider와 권한을 주입한 화면을 만든다.
 - `src/app/features.ts`의 `APP_FEATURES`가 등록 목록이다. `app/app.tsx`가 여기서 라우트, 메뉴, 가드, Provider를 모은다. 순서가 의미를 가진다(선행 기능이 앞, 먼저 등록한 Provider가 바깥).
 

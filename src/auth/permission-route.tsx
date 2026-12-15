@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Outlet, useLocation } from 'react-router'
-import { ForbiddenPage } from '../pages/Fotbidden'
+import { ForbiddenPage } from '../pages/Forbidden'
 import type { PageId } from './permission-pages'
 import type { CrudAction } from './permission-types'
 import { usePermissionText } from './permission-text'
