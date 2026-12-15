@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { isValidBusinessNumber, normalizeBusinessNumber } from '../inputs/business-number'
+import { isValidBusinessNumber, normalizeBusinessNumber } from '../utils/business-number'
 import { CUSTOMER_KEY, SUPPLIER_KEY } from './partner-fields'
 import type { PartnerField } from './partner-fields'
 import type { Partner, PartnerValues } from './partner-types'

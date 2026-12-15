@@ -1,4 +1,4 @@
-import { todayKey } from '../date/date-key'
+import { todayKey } from '../utils/date-key'
 import type { DateRangeValue } from './date-range'
 import { useDateRangeText } from './date-range-text'
 import { DEFAULT_QUICK_RANGES, isQuickRangeId } from './quick-ranges'

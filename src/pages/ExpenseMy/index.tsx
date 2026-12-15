@@ -5,7 +5,7 @@ import { ExpenseTable } from '../../expense/expense-table'
 import { useExpenseText } from '../../expense/expense-text'
 import { useExpenseApi } from '../../hooks/useExpense'
 import { formatAmount } from '../../region/format-region'
-import { currentMonthKey as currentMonth } from '../../date/date-key'
+import { currentMonthKey as currentMonth } from '../../utils/date-key'
 import { EXPENSE_KEY } from '../../configs/query-keys'
 
 /** 내 경비: 승인된 내 지출과 지급 상태, 한 달 합계. 청구는 결재의 지출 양식으로 한다 */

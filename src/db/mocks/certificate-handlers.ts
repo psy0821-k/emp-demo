@@ -4,7 +4,7 @@ import type { CertificateState } from './certificate-logic'
 import { hrStore } from './hr-handler-utils'
 import { API_BASE_URL } from './mock-config'
 import { errorReply } from './mock-reply'
-import { todayKey as today } from '../../date/date-key'
+import { todayKey as today } from '../../utils/date-key'
 
 const BASE = `${API_BASE_URL}/certificates`
 const STORAGE_KEY = 'emp-mock-certificate'

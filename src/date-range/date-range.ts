@@ -1,4 +1,4 @@
-import { isDateKey, toUtc } from '../date/date-key'
+import { isDateKey, toUtc } from '../utils/date-key'
 
 /** 기간. 날짜는 시간대가 어긋나지 않도록 YYYY-MM-DD 문자열이고, 비어 있으면 빈 문자열이다 */
 export interface DateRangeValue {

@@ -6,7 +6,7 @@ import { LineEditForm } from '../../payroll/line-edit-form'
 import { usePayrollText } from '../../payroll/payroll-text'
 import { usePayrollAction, usePayrollApi } from '../../hooks/usePayroll'
 import { formatAmount } from '../../region/format-region'
-import { currentMonthKey as currentMonth } from '../../date/date-key'
+import { currentMonthKey as currentMonth } from '../../utils/date-key'
 import { TableHead } from '../../page-layout/table-head'
 import { PAYROLL_KEY } from '../../configs/query-keys'
 

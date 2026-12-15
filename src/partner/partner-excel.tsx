@@ -1,7 +1,7 @@
 import type { QueryParams } from '../api/types'
 import { collectPages } from '../csv-export/export-pages'
 import { ExcelDownload } from '../excel/excel-download'
-import { formatBusinessNumber } from '../inputs/business-number'
+import { formatBusinessNumber } from '../utils/business-number'
 import { PARTNER_FIELDS } from './partner-fields'
 import { usePartnerText } from './partner-text'
 import { readText } from './partner-types'

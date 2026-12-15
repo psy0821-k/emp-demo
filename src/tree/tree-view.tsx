@@ -4,7 +4,7 @@ import { buildTree, visibleRows } from './tree-build'
 import { initialExpanded, toggleExpanded } from './tree-expansion'
 import type { InitialExpansion } from './tree-expansion'
 import type { TreeItem, TreeRow } from './tree-types'
-import { HIDDEN_STYLE } from '../page-layout/hidden-style'
+import { HIDDEN_STYLE } from '../utils/hidden-style'
 
 interface TreeViewProps {
   /** 서버가 주는 평평한 목록(id, parentId) */

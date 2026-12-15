@@ -6,7 +6,7 @@ import { ExpenseTable } from '../../expense/expense-table'
 import { useExpenseText } from '../../expense/expense-text'
 import { useExpenseAction, useExpenseApi } from '../../hooks/useExpense'
 import { formatAmount } from '../../region/format-region'
-import { todayKey as today } from '../../date/date-key'
+import { todayKey as today } from '../../utils/date-key'
 import { EXPENSE_KEY } from '../../configs/query-keys'
 
 const STATUSES: PaymentStatus[] = ['waiting', 'paid']

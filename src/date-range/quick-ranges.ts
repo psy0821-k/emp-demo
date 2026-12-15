@@ -1,4 +1,4 @@
-import { addDays, monthRange, shiftMonth, toMonthKey } from '../date/date-key'
+import { addDays, monthRange, shiftMonth, toMonthKey } from '../utils/date-key'
 import type { DateRangeValue } from './date-range'
 
 export type QuickRangeId = 'today' | 'yesterday' | 'last7' | 'last30' | 'thisMonth' | 'lastMonth'

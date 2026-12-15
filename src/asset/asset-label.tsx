@@ -1,6 +1,6 @@
 import type { Asset } from '../services/asset-api'
 import { useAssetText } from './asset-text'
-import { createPrintStyle } from '../page-layout/print-style'
+import { createPrintStyle } from '../utils/print-style'
 
 const PRINT_CLASS = 'asset-label-print'
 /** 인쇄할 때는 라벨만 남긴다 */

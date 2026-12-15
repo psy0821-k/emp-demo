@@ -2,7 +2,7 @@ import { useId } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { formatStatValue } from './stat-format'
 import { useWidgetLocale, useWidgetText } from './widget-text'
-import { HIDDEN_STYLE } from '../page-layout/hidden-style'
+import { HIDDEN_STYLE } from '../utils/hidden-style'
 
 interface StatCardProps {
   title: string

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { BREAKPOINTS } from '../responsive/breakpoints'
+import { BREAKPOINTS } from '../utils/breakpoints'
 
 export type Breakpoint = 'mobile' | 'tablet' | 'desktop'
 

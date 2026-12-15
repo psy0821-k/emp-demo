@@ -16,7 +16,7 @@ import type { MaintenanceData, MaintenanceResult, MaintenanceState } from './mai
 import { API_BASE_URL } from './mock-config'
 import { errorReply, mockStore, unauthorizedReply } from './mock-handler-utils'
 import { readJson } from './mock-values'
-import { todayKey as today } from '../../date/date-key'
+import { todayKey as today } from '../../utils/date-key'
 
 const BASE = `${API_BASE_URL}/maintenance`
 const STORAGE_KEY = 'emp-mock-maintenance'

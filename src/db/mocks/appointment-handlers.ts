@@ -5,7 +5,7 @@ import { hrStore } from './hr-handler-utils'
 import { API_BASE_URL } from './mock-config'
 import { errorReply } from './mock-reply'
 import { readJson } from './mock-values'
-import { todayKey as today } from '../../date/date-key'
+import { todayKey as today } from '../../utils/date-key'
 
 const BASE = `${API_BASE_URL}/appointments`
 const STORAGE_KEY = 'emp-mock-appointment'
