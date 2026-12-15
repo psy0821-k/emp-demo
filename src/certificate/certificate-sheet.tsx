@@ -1,4 +1,4 @@
-import type { Certificate } from './certificate-api'
+import type { Certificate } from '../services/certificate-api'
 import { useCertificateText } from './certificate-text'
 
 const PRINT_CLASS = 'certificate-print'

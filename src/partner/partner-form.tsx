@@ -14,7 +14,8 @@ import { SimilarPartnerNotice } from './similar-partner-notice'
 import { usePartnerText } from './partner-text'
 import type { Partner } from './partner-types'
 import { useSimilarPartners } from '../hooks/useSimilarPartners'
-import { PARTNERS_KEY, usePartnerApi } from '../hooks/usePartners'
+import { usePartnerApi } from '../hooks/usePartners'
+import { PARTNERS_KEY } from '../configs/query-keys'
 
 interface PartnerFormProps {
   /** 고칠 거래처. 없으면 새 거래처다 */

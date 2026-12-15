@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { PostValues } from './board-api'
+import type { PostValues } from '../services/board-api'
 import { useBoardText } from './board-text'
 
 interface PostFormProps {

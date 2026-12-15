@@ -2,7 +2,8 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useItemText } from './item-text'
 import type { Item } from './item-types'
-import { ITEMS_KEY, useItemApi } from '../hooks/useItems'
+import { useItemApi } from '../hooks/useItems'
+import { ITEMS_KEY } from '../configs/query-keys'
 
 interface ActiveActionProps {
   item: Item

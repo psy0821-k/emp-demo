@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { MaintenanceOptions, RepairRequest, WorkOrder } from './maintenance-api'
+import type { MaintenanceOptions, RepairRequest, WorkOrder } from '../services/maintenance-api'
 import { useMaintenanceText } from './maintenance-text'
 
 interface RepairActionsProps {

@@ -4,10 +4,11 @@ import { useExcelText } from '../excel/excel-text'
 import { ExcelUpload } from '../excel/excel-upload'
 import type { RowResult } from '../excel/parse-sheet'
 import { toDateText } from '../excel/xlsx'
-import { ASSET_CATEGORIES } from './asset-api'
-import type { AssetFilter, AssetValues } from './asset-api'
+import { ASSET_CATEGORIES } from '../services/asset-api'
+import type { AssetFilter, AssetValues } from '../services/asset-api'
 import { useAssetText } from './asset-text'
-import { ASSET_KEY, useAssetApi, useAssetOptions } from '../hooks/useAsset'
+import { useAssetApi, useAssetOptions } from '../hooks/useAsset'
+import { ASSET_KEY } from '../configs/query-keys'
 
 const COLUMNS = ['name', 'category', 'department', 'location', 'manager', 'purchasedAt', 'memo'] as const
 

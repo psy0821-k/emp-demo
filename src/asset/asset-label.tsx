@@ -1,4 +1,4 @@
-import type { Asset } from './asset-api'
+import type { Asset } from '../services/asset-api'
 import { useAssetText } from './asset-text'
 import { createPrintStyle } from '../page-layout/print-style'
 

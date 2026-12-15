@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { StatusBadge } from '../page-layout/status-badge'
-import type { Expense } from './expense-api'
+import type { Expense } from '../services/expense-api'
 import { useExpenseText } from './expense-text'
 import { formatAmount } from '../region/format-region'
 

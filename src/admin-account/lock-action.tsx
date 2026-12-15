@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
-import { createAccountLockApi } from './account-lock-api'
-import { useAdminAccountConnection } from './admin-account-context'
+import { createAccountLockApi } from '../services/account-lock-api'
+import { useAdminAccountConnection } from '../contexts/AdminAccountContext'
 import { useAdminAccountText } from './admin-account-text'
 import type { AccountActionProps } from './admin-account-types'
 import { ConfirmAction } from './confirm-action'

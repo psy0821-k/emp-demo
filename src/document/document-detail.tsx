@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { DocumentItem, UploadValues } from './document-api'
+import type { DocumentItem, UploadValues } from '../services/document-api'
 import { useDocumentText } from './document-text'
 import { FilePicker } from './file-picker'
 

@@ -12,7 +12,8 @@ import { useEmployeeText } from './employee-text'
 import { displayText } from './employee-types'
 import type { EmployeeValues } from './employee-types'
 import { useDepartmentList } from '../hooks/useDepartmentList'
-import { EMPLOYEES_KEY, useEmployeeApi } from '../hooks/useEmployees'
+import { useEmployeeApi } from '../hooks/useEmployees'
+import { EMPLOYEES_KEY } from '../configs/query-keys'
 
 /** 직원 목록의 엑셀 내려받기와 일괄 등록. 내려받기는 지금 조건의 결과를 담는다 */
 export function EmployeeExcel({ query, canEdit }: { query: QueryParams; canEdit: boolean }) {

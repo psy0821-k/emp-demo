@@ -14,7 +14,8 @@ import type { Employee } from './employee-types'
 import { PhotoField } from './photo-field'
 import { useFieldOptions } from '../hooks/useEmployeeFieldOptions'
 import { usePhotoDraft } from '../hooks/usePhotoDraft'
-import { EMPLOYEES_KEY, useEmployeeApi } from '../hooks/useEmployees'
+import { useEmployeeApi } from '../hooks/useEmployees'
+import { EMPLOYEES_KEY } from '../configs/query-keys'
 
 interface EmployeeFormProps {
   /** 고칠 직원. 없으면 새 직원이다 */

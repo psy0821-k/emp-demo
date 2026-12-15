@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { AppointmentOptions, AppointmentValues } from './appointment-api'
+import type { AppointmentOptions, AppointmentValues } from '../services/appointment-api'
 import { useAppointmentText } from './appointment-text'
 
 const EMPTY: AppointmentValues = { employeeIds: [], date: '', departmentId: '', positionId: '', reason: '' }

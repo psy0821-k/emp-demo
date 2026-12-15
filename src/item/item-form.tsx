@@ -14,7 +14,8 @@ import { readText } from './item-types'
 import type { Item } from './item-types'
 import { useFieldOptions } from '../hooks/useItemFieldOptions'
 import { useImageDraft } from '../hooks/useImageDraft'
-import { ITEMS_KEY, useItemApi } from '../hooks/useItems'
+import { useItemApi } from '../hooks/useItems'
+import { ITEMS_KEY } from '../configs/query-keys'
 
 interface ItemFormProps {
   /** 고칠 품목. 없으면 새 품목이다 */

@@ -1,9 +1,9 @@
 import { useMemo } from 'react'
-import { useAdminAccountConnection } from './admin-account-context'
+import { useAdminAccountConnection } from '../contexts/AdminAccountContext'
 import { useAdminAccountText } from './admin-account-text'
 import type { AccountActionProps } from './admin-account-types'
 import { ConfirmAction } from './confirm-action'
-import { createPasswordResetApi } from './password-reset-api'
+import { createPasswordResetApi } from '../services/password-reset-api'
 
 /** 비밀번호 초기화. 임시 비밀번호는 서버가 사용자에게 전달하며 화면은 비밀번호를 받지도 보이지도 않는다 */
 export function ResetAction({ account, onChanged }: AccountActionProps) {

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { ASSET_CATEGORIES, EDITABLE_STATUSES } from './asset-api'
-import type { AssetOptions, AssetValues } from './asset-api'
+import { ASSET_CATEGORIES, EDITABLE_STATUSES } from '../services/asset-api'
+import type { AssetOptions, AssetValues } from '../services/asset-api'
 import { useAssetText } from './asset-text'
 
 interface AssetFormProps {
