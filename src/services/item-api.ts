@@ -1,7 +1,8 @@
 import type { HttpClient, QueryParams } from '../types/api-types'
 import { itemPath } from '../configs/item-config'
 import type { ItemApiOptions } from '../configs/item-config'
-import { ITEM_FIELDS, toRequestBody } from '../components/Item'
+import { ITEM_FIELDS } from '../types/item-field-types'
+import { toRequestBody } from '../utils/item-schema'
 import { itemPageSchema, itemSchema } from '../types/item-types'
 import type { ItemValues } from '../types/item-types'
 

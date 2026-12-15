@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { findSimilarPartners, normalizePartnerName, searchKeywordOf } from '../components/Partner'
+import { findSimilarPartners, normalizePartnerName, searchKeywordOf } from '../utils/partner-name'
 import { useDebounce } from './useDebounce'
 import { usePartnerApi } from './usePartners'
 import { PARTNERS_KEY } from '../configs/query-keys'

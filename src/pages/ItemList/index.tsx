@@ -11,14 +11,13 @@ import {
   ItemExport,
   ItemImport,
   fieldText,
-  ITEM_CODE_SORT_KEY,
-  ITEM_FIELDS,
   ItemSearchForm,
   ACTIVE_FILTERS,
   ACTIVE_TEXT,
   activeQuery,
   typeQuery,
 } from '../../components/Item'
+import { ITEM_CODE_SORT_KEY, ITEM_FIELDS } from '../../types/item-field-types'
 import { itemRoute } from '../../configs/item-config'
 import { useItemText } from '../../locales/item-text'
 import type { Item } from '../../types/item-types'

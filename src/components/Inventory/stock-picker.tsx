@@ -1,4 +1,4 @@
-import { expiryStatus, findFirstExpiring, todayText } from './inventory-logic'
+import { expiryStatus, findFirstExpiring, todayText } from '../../utils/inventory-logic'
 import { useInventoryText } from '../../locales/inventory-text'
 import type { StockChoice } from '../../hooks/useStockChoice'
 

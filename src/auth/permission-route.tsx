@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Outlet, useLocation } from 'react-router'
-import { ForbiddenPage } from '../pages/Forbidden'
 import type { PageId } from '../configs/permission-pages'
 import type { CrudAction } from '../types/permission-types'
 import { usePermissionText } from '../locales/permission-text'
@@ -13,7 +12,8 @@ interface PermissionRouteProps {
   action?: CrudAction | undefined
   /** 권한을 확인하는 동안 보여 줄 화면 */
   fallback?: ReactNode | undefined
-  forbidden?: ReactNode | undefined
+  /** 권한이 없을 때 보여 줄 화면 */
+  forbidden: ReactNode
 }
 
 /** 조회(`action`을 주면 그 동작) 권한이 있는 사용자에게만 페이지를 보여 준다. 로그인 검사는 ProtectedRoute가 한다 */
@@ -24,7 +24,7 @@ export function PermissionRoute(props: PermissionRouteProps) {
 }
 
 /** 권한 변경은 화면을 이동할 때 반영한다. 확인이 끝나기 전에는 페이지를 그리지 않는다 */
-function VerifiedOutlet({ pageId, action = 'read', fallback, forbidden = <ForbiddenPage /> }: PermissionRouteProps) {
+function VerifiedOutlet({ pageId, action = 'read', fallback, forbidden }: PermissionRouteProps) {
   const { status, error, can, retry, verify } = usePermission()
   const text = usePermissionText()
   const [check, setCheck] = useState<'checking' | 'verified' | 'failed'>('checking')

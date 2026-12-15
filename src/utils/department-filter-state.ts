@@ -1,9 +1,7 @@
-import type { QueryParams } from '../../types/api-types'
-import type { TreeItem } from '../../types/tree-types'
-import type { DepartmentSummary } from '../../hooks/useDepartmentList'
-import { isSafeId } from '../../api/safe-id'
+import type { QueryParams } from '../types/api-types'
+import { isSafeId } from '../api/safe-id'
 
-import { PAGE_KEY } from '../../configs/search-param-keys'
+import { PAGE_KEY } from '../configs/search-param-keys'
 /** 주소에 선택한 부서를 담는 이름 */
 export const DEPARTMENT_KEY = 'departmentId'
 
@@ -25,11 +23,4 @@ export function withDepartment(current: URLSearchParams, departmentId: string | 
   else next.set(DEPARTMENT_KEY, departmentId)
   next.delete(PAGE_KEY)
   return next
-}
-
-/** 트리에 보일 줄. 사용 중인 부서만 보이고 목록 순서를 따른다 */
-export function toFilterItems(departments: readonly DepartmentSummary[]): TreeItem[] {
-  return departments
-    .filter((department) => department.active)
-    .map((department) => ({ id: department.id, parentId: department.parentId, label: department.name }))
 }

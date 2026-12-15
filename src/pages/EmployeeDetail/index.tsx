@@ -8,11 +8,11 @@ import {
   EmployeePhoto,
   EmployeeChangeHistory,
   EmployeeHistory,
-  EMPLOYEE_FIELDS,
   statusTextKey,
   LeaveAction,
   RehireAction,
 } from '../../components/Employee'
+import { EMPLOYEE_FIELDS } from '../../types/employee-field-types'
 import { useEmployeeText } from '../../locales/employee-text'
 import { displayText } from '../../types/employee-types'
 import { useEmployee } from '../../hooks/useEmployees'

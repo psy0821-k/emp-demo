@@ -7,12 +7,12 @@ import {
   useEmployeeConditions,
   DepartmentFilterPanel,
   EmployeeExcel,
-  EMPLOYEE_FIELDS,
   EmployeeSearchForm,
   STATUS_FILTERS,
   statusQuery,
   statusTextKey,
 } from '../../components/Employee'
+import { EMPLOYEE_FIELDS } from '../../types/employee-field-types'
 import type { StatusFilter } from '../../components/Employee'
 import { employeeRoute } from '../../configs/employee-config'
 import { useEmployeeText } from '../../locales/employee-text'

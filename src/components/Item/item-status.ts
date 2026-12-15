@@ -1,5 +1,5 @@
 import type { QueryParams } from '../../types/api-types'
-import { ITEM_TYPE_OPTIONS } from './item-fields'
+import { ITEM_TYPE_OPTIONS } from '../../types/item-field-types'
 import type { ItemTextKey } from '../../locales/item-text-keys'
 
 /** 목록의 사용 여부 선택. `all`은 사용 중과 폐지를 함께 본다 */

@@ -1,5 +1,5 @@
-import { EXPENSE_CATEGORIES } from '../../configs/approval-config'
-import type { Approval, ApprovalValues } from '../../types/approval-types'
+import { EXPENSE_CATEGORIES } from '../configs/approval-config'
+import type { Approval, ApprovalValues } from '../types/approval-types'
 
 export const EMPTY_APPROVAL: ApprovalValues = {
   form: 'general',

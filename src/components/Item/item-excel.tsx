@@ -1,7 +1,7 @@
 import type { QueryParams } from '../../types/api-types'
 import { collectPages } from '../../utils/export-pages'
 import { ExcelDownload } from '../Excel/excel-download'
-import { ITEM_FIELDS } from './item-fields'
+import { ITEM_FIELDS } from '../../types/item-field-types'
 import { fieldText } from './item-format'
 import { useItemText } from '../../locales/item-text'
 import { useItemApi } from '../../hooks/useItems'

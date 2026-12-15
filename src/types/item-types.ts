@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { ItemField } from '../components/Item'
+import type { ItemField } from './item-field-types'
 
 /**
  * 서버가 주는 품목 한 건. 서버가 정하는 값(코드, 사용 여부)은 검증하고,

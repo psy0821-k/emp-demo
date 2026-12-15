@@ -11,15 +11,14 @@ import {
   PartnerExcel,
   PartnerExport,
   PartnerImport,
-  PARTNER_CODE_SORT_KEY,
-  PARTNER_FIELDS,
   PartnerSearchForm,
   ACTIVE_FILTERS,
   ACTIVE_TEXT,
   activeQuery,
   typeQuery,
 } from '../../components/Partner'
-import type { PartnerField } from '../../components/Partner'
+import { PARTNER_CODE_SORT_KEY, PARTNER_FIELDS } from '../../types/partner-field-types'
+import type { PartnerField } from '../../types/partner-field-types'
 import { partnerRoute } from '../../configs/partner-config'
 import { usePartnerText } from '../../locales/partner-text'
 import type { PartnerText } from '../../locales/partner-text-keys'

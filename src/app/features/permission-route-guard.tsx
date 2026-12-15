@@ -13,5 +13,5 @@ export function PermissionRouteGuard() {
   if (isOpenPath(pathname)) return <Outlet />
   const access = resolveRouteAccess(pathname)
   if (access === undefined) return <ForbiddenPage />
-  return <PermissionRoute pageId={access.page.id} action={access.action} />
+  return <PermissionRoute pageId={access.page.id} action={access.action} forbidden={<ForbiddenPage />} />
 }

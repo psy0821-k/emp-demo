@@ -1,5 +1,5 @@
 import type { UseFormReturn } from 'react-hook-form'
-import type { EmployeeField, EmployeeFieldOption } from './employee-fields'
+import type { EmployeeField, EmployeeFieldOption } from '../../types/employee-field-types'
 import type { EmployeeValues } from '../../types/employee-types'
 
 /** 소속 부서 입력칸이 받는 값. 선택 상자와 선택 팝업이 같은 모양을 쓴다 */

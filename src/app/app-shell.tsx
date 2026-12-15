@@ -6,7 +6,7 @@ import { toMenuItems } from './app-menu-items'
 import { APP_FEATURES } from './features'
 import { HeaderActions } from './header-actions'
 import { findSectionId, toSectionMenu } from './menu-sections'
-import { useMenuFilter } from '../hooks/useMenuFilter'
+import { useMenuFilter } from './use-menu-filter'
 
 const HOME_MENU: AppMenuItem = { path: '/', label: '홈' }
 

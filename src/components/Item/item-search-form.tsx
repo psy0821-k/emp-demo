@@ -3,7 +3,7 @@ import { useLiveSearch } from '../../hooks/useLiveSearch'
 import { useUrlConditions } from '../../hooks/useUrlConditions'
 import type { HistoryMode } from '../../hooks/useUrlConditions'
 import { useItemConditions } from './item-conditions'
-import { ITEM_TYPE_OPTIONS } from './item-fields'
+import { ITEM_TYPE_OPTIONS } from '../../types/item-field-types'
 import { TYPE_FILTERS } from './item-status'
 import { useItemText } from '../../locales/item-text'
 

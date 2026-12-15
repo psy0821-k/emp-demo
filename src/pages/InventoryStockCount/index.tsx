@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { PageHeader } from '../Header'
-import { countDifference, findCountError, StockPicker } from '../../components/Inventory'
+import { StockPicker } from '../../components/Inventory'
+import { countDifference, findCountError } from '../../utils/inventory-logic'
 import { useInventoryText } from '../../locales/inventory-text'
 import type { CountValues } from '../../types/inventory-types'
 import { useInventoryApi } from '../../hooks/useInventory'

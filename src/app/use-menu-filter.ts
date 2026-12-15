@@ -1,4 +1,4 @@
-import { APP_FEATURES } from '../app/features'
+import { APP_FEATURES } from './features'
 
 const allowAll = () => true
 const useAllowAll = () => allowAll

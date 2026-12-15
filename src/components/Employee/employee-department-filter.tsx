@@ -1,5 +1,5 @@
 import { TreeView } from '../Tree/tree-view'
-import { toFilterItems } from './department-filter-state'
+import { toFilterItems } from './department-filter-items'
 import { useEmployeeText } from '../../locales/employee-text'
 import { useDepartmentList } from '../../hooks/useDepartmentList'
 
