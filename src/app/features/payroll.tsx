@@ -3,7 +3,7 @@ import { PayslipPage } from '../../pages/Payslip'
 import { VoucherPage } from '../../pages/Voucher'
 import type { AppFeature } from '../app-feature'
 import { PayrollProvider } from '../../contexts/PayrollContext/provider'
-import { LedgerRoute, PayrollSettingsRoute } from './payroll-views'
+import { LedgerRoute, PayrollSettingsRoute } from './payroll-routes'
 /** 급여 화면. 권한 모듈과 함께면 아래 주소를 권한 페이지로 등록해야 열린다 */
 export const payrollFeature: AppFeature = {
   name: '급여',

@@ -2,7 +2,7 @@ import { EMPLOYEE_ROUTE_PATTERNS } from '../../configs/employee-config'
 import { EmployeeCreatePage, EmployeeEditPage } from '../../pages/EmployeeForm'
 import type { AppFeature } from '../app-feature'
 import { EmployeeProvider } from '../../contexts/EmployeeContext/provider'
-import { EmployeeDetailRoute, EmployeeListRoute } from './employee-views'
+import { EmployeeDetailRoute, EmployeeListRoute } from './employee-routes'
 const LIST_ROUTE = EMPLOYEE_ROUTE_PATTERNS.list
 
 /**

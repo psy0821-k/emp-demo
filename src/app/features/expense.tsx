@@ -2,7 +2,7 @@ import { EXPENSE_ROUTES } from '../../configs/expense-config'
 import { MyExpensePage } from '../../pages/ExpenseMy'
 import type { AppFeature } from '../app-feature'
 import { ExpenseProvider } from '../../contexts/ExpenseContext/provider'
-import { BudgetRoute, PaymentRoute } from './expense-views'
+import { BudgetRoute, PaymentRoute } from './expense-routes'
 /** 경비와 예산 화면. 권한 모듈과 함께면 아래 주소를 권한 페이지로 등록해야 열린다 */
 export const expenseFeature: AppFeature = {
   name: '경비',

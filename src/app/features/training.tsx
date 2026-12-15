@@ -1,7 +1,7 @@
 import { TRAINING_ROUTES } from '../../configs/training-config'
 import type { AppFeature } from '../app-feature'
 import { TrainingProvider } from '../../contexts/TrainingContext/provider'
-import { TrainingRoute, TrainingStatusRoute } from './training-views'
+import { TrainingRoute, TrainingStatusRoute } from './training-routes'
 /** 교육 화면. 권한 모듈과 함께면 메뉴의 주소를 권한 페이지로 등록해야 열린다 */
 export const trainingFeature: AppFeature = {
   name: '교육',

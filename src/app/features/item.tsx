@@ -2,9 +2,8 @@ import { ITEM_ROUTE_PATTERNS } from '../../configs/item-config'
 import { ItemCreatePage, ItemEditPage } from '../../pages/ItemForm'
 import type { AppFeature } from '../app-feature'
 import { ItemProvider } from '../../contexts/ItemContext/provider'
-import { ItemDetailRoute, ItemListRoute } from './item-views'
-import { categoryMenu, categoryRoutes } from './item-categories'
-import { unitMenu, unitRoutes } from './item-units'
+import { CategoryRoute, ItemDetailRoute, ItemListRoute, UnitRoute } from './item-routes'
+import { ITEM_CATEGORIES_ROUTE, UNITS_ROUTE } from '../../configs/routes'
 
 const LIST_ROUTE = ITEM_ROUTE_PATTERNS.list
 
@@ -22,8 +21,8 @@ export const itemFeature: AppFeature = {
     { path: ITEM_ROUTE_PATTERNS.create, element: <ItemCreatePage /> },
     { path: ITEM_ROUTE_PATTERNS.detail, element: <ItemDetailRoute /> },
     { path: ITEM_ROUTE_PATTERNS.edit, element: <ItemEditPage /> },
-    ...categoryRoutes,
-    ...unitRoutes,
+    { path: ITEM_CATEGORIES_ROUTE, element: <CategoryRoute /> },
+    { path: UNITS_ROUTE, element: <UnitRoute /> },
   ],
   // 등록 주소가 상세 주소(:itemId)와도 맞으므로 등록을 먼저 둔다
   pageAliases: [
@@ -31,5 +30,9 @@ export const itemFeature: AppFeature = {
     { path: ITEM_ROUTE_PATTERNS.edit, pageRoute: LIST_ROUTE, action: 'update' },
     { path: ITEM_ROUTE_PATTERNS.detail, pageRoute: LIST_ROUTE, action: 'read' },
   ],
-  menu: [{ path: LIST_ROUTE, label: '품목' }, ...categoryMenu, ...unitMenu],
+  menu: [
+    { path: LIST_ROUTE, label: '품목' },
+    { path: ITEM_CATEGORIES_ROUTE, label: '품목 분류' },
+    { path: UNITS_ROUTE, label: '단위' },
+  ],
 }
