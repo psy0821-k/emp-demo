@@ -49,7 +49,7 @@ bun run format               # Prettier로 서식 정리
 - `src/styles/`: 전역 스타일. `main.css`가 진입점이며 `theme`(`--emp-*` 토큰) → `base`(요소 기본) → `ui`(`layout`, `components`) 레이어 순서로 불러온다. 한 화면에서만 쓰는 스타일은 `pages/<화면>/style.module.css`(CSS Module)에 둔다.
 - 의존은 `app → pages → components → hooks → services → types, utils, configs` 방향으로만 흐른다. 오른쪽이 왼쪽을 import하지 않는다. `APP_FEATURES`를 읽는 hook은 `hooks/`가 아니라 `app/`에 둔다.
 - `src/api/`, `src/auth/`: 통신과 인증 기반 코드(HTTP 클라이언트, 토큰, 권한 판단). `@security` 파일이 여기 있다. 컴포넌트는 `components/`를 가져다 쓰고 `src/app/`은 import하지 않는다.
-- `src/app/features/`: 화면과 컴포넌트를 앱에 연결한다. `<기능>.tsx`는 `AppFeature`(`app/app-feature.ts`)를 정의하고, `<기능>-routes.tsx`는 권한을 주입한 화면(Route 컴포넌트)을 만든다. 모듈에 API 클라이언트를 넣는 Provider는 `contexts/XxxContext/provider.tsx`에서 `createClientProvider`로 만든다. 권한은 `features/permission/`, 로그인은 `features/auth/`, 요청 설정은 `features/api/`, 알림·확인 창은 `features/feedback/`에 모아 둔다.
+- `src/app/features/`: 화면과 컴포넌트를 앱에 연결한다. `<기능>.tsx`는 `AppFeature`(`app/app-feature.ts`)를 정의하고, `<기능>-routes.tsx`는 권한을 주입한 화면(Route 컴포넌트)을 만든다. 모듈에 API 클라이언트를 넣는 Provider는 `contexts/XxxContext/provider.tsx`에서 `createClientProvider`로 만든다. 권한은 `features/permission/`, 요청 설정은 `features/api/`, 알림·확인 창은 `features/feedback/`에 모아 둔다.
 - `src/app/features.ts`의 `APP_FEATURES`가 등록 목록이다. `app/app.tsx`가 여기서 라우트, 메뉴, 가드, Provider를 모은다. 순서가 의미를 가진다(선행 기능이 앞, 먼저 등록한 Provider가 바깥).
 
 모듈은 API 클라이언트를 직접 import하지 않고 `contexts/XxxContext/context.ts`의 `XxxClientContext`로 `{ client, ...경로 }`를 받는다. 서버 경로는 이 값으로, 화면 주소는 `configs/<모듈>-config.ts`의 `*_ROUTE_PATTERNS`로 바꾼다.

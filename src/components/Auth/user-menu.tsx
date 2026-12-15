@@ -1,5 +1,5 @@
-import { useLogout } from '../../../hooks/useLogout'
-import { useAuth } from '../../../hooks/useAuth'
+import { useLogout } from '../../hooks/useLogout'
+import { useAuth } from '../../hooks/useAuth'
 
 /** 헤더의 사용자 이름과 로그아웃 버튼 */
 export function UserMenu() {
