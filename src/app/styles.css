@@ -1,6 +1,5 @@
 @import './colors.css';
 @import './shell.css';
-@import './login.css';
 
 :root {
   --emp-space: 0.75rem;

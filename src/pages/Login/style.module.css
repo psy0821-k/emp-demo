@@ -1,12 +1,12 @@
 /* 로그인: 왼쪽은 서비스 소개, 오른쪽은 입력 */
-.emp-login-screen {
+.screen {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   min-height: 100vh;
   background: var(--emp-color-surface);
 }
 
-.emp-login-intro {
+.intro {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -16,18 +16,18 @@
   background: var(--emp-color-text);
 }
 
-.emp-login-intro p {
+.intro p {
   margin: 0;
 }
 
-.emp-login-brand {
+.brand {
   margin-bottom: auto !important;
   font-size: 1.6rem;
   font-weight: 800;
   letter-spacing: -0.04em;
 }
 
-.emp-login-headline {
+.headline {
   max-width: 14em;
   text-wrap: balance;
   font-size: clamp(1.8rem, 3.6vw, 3.2rem);
@@ -36,7 +36,7 @@
   letter-spacing: -0.045em;
 }
 
-.emp-shift-band {
+.shiftBand {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 3px;
@@ -45,59 +45,59 @@
   list-style: none;
 }
 
-.emp-shift-band li {
+.shiftBand li {
   padding-top: 0.6rem;
   font-size: 0.85rem;
   border-top: 0.6rem solid var(--emp-shift-day);
 }
 
-.emp-shift-band li[data-shift='evening'] {
+.shiftBand li[data-shift='evening'] {
   border-top-color: var(--emp-shift-evening);
 }
 
-.emp-shift-band li[data-shift='night'] {
+.shiftBand li[data-shift='night'] {
   border-top-color: #8f93e6;
 }
 
-.emp-login {
+.login {
   align-self: center;
   justify-self: center;
   width: min(23rem, 100%);
   padding: 2rem 1.25rem;
 }
 
-.emp-login h1 {
+.login h1 {
   margin: 0 0 1.5rem;
   font-size: 1.7rem;
   letter-spacing: -0.03em;
 }
 
-.emp-login .emp-field input {
+.login :global(.emp-field) input {
   flex: 1;
   min-width: 0;
 }
 
-.emp-login button[type='submit'] {
+.login button[type='submit'] {
   width: 100%;
   min-height: 2.9rem;
   margin-top: 0.5rem;
 }
 
 @media (max-width: 760px) {
-  .emp-login-screen {
+  .screen {
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
   }
 
-  .emp-login-intro {
+  .intro {
     gap: 0.75rem;
   }
 
-  .emp-login-headline {
+  .headline {
     font-size: 1.5rem;
   }
 
-  .emp-login {
+  .login {
     align-self: start;
   }
 }
