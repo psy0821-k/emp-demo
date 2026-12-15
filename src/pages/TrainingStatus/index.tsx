@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
 import { StatusBadge } from '../../page-layout/status-badge'
 import { useTrainingText } from '../../training/training-text'
-import { TRAINING_KEY, useTrainingApi } from '../../training/use-training'
+import { TRAINING_KEY, useTrainingApi } from '../../hooks/useTraining'
 
 /** 필수 교육을 아직 수료하지 않은 직원. 보기 전용 화면 */
 export function TrainingStatusPage() {

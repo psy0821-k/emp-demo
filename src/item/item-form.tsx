@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { useZodForm } from '../form-rhf/use-zod-form'
+import { useZodForm } from '../hooks/useZodForm'
 import { CheckboxField } from '../form/checkbox-field'
 import { FormAlert } from '../form/form-alert'
 import { SelectField } from '../form/select-field'
@@ -12,9 +12,9 @@ import { buildItemSchema, initialValues } from './item-schema'
 import { useItemText } from './item-text'
 import { readText } from './item-types'
 import type { Item } from './item-types'
-import { useFieldOptions } from './use-field-options'
-import { useImageDraft } from './use-image-draft'
-import { ITEMS_KEY, useItemApi } from './use-items'
+import { useFieldOptions } from '../hooks/useItemFieldOptions'
+import { useImageDraft } from '../hooks/useImageDraft'
+import { ITEMS_KEY, useItemApi } from '../hooks/useItems'
 
 interface ItemFormProps {
   /** 고칠 품목. 없으면 새 품목이다 */

@@ -4,7 +4,7 @@ import { PageHeader } from '../Header'
 import { usePayrollText } from '../../payroll/payroll-text'
 import { RATE_KEYS } from '../../payroll/payroll-types'
 import type { Rates } from '../../payroll/payroll-types'
-import { PAYROLL_KEY, usePayrollAction, usePayrollApi } from '../../payroll/use-payroll'
+import { PAYROLL_KEY, usePayrollAction, usePayrollApi } from '../../hooks/usePayroll'
 import { WageForm } from '../../payroll/wage-form'
 
 /** 급여 설정: 직원별 임금 방식과 금액, 공제 요율. canEdit는 표시용이며 서버가 권한을 검증한다 */

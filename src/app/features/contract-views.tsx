@@ -4,7 +4,7 @@ import { CONTRACT_ROUTES } from '../../contract/contract-config'
 import { ContractClientContext } from '../../contract/contract-context'
 import { ContractPage } from '../../pages/ContractList'
 import { ContractDetailPage } from '../../pages/ContractDetail'
-import { useCanEdit } from './use-can-edit'
+import { useCanEdit } from '../../hooks/useCanEdit'
 
 const connection = { client: httpClient }
 

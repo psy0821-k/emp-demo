@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 import { FieldShell } from './field-shell'
-import { useFieldIds } from './use-field-ids'
+import { useFieldIds } from '../hooks/useFieldIds'
 
 interface FileFieldProps extends Omit<ComponentProps<'input'>, 'id' | 'type' | 'value' | 'defaultValue'> {
   label: string

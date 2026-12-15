@@ -4,7 +4,7 @@ import { TRAINING_ROUTES } from '../../training/training-config'
 import { TrainingClientContext } from '../../training/training-context'
 import { TrainingPage } from '../../pages/Training'
 import { TrainingStatusPage } from '../../pages/TrainingStatus'
-import { useCanEdit } from './use-can-edit'
+import { useCanEdit } from '../../hooks/useCanEdit'
 
 const connection = { client: httpClient }
 

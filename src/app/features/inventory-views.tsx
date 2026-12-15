@@ -4,7 +4,7 @@ import { INVENTORY_ROUTES } from '../../inventory/inventory-config'
 import { InventoryClientContext } from '../../inventory/inventory-context'
 import { ReorderPage } from '../../pages/InventoryReorder'
 import { WarehousePage } from '../../pages/InventoryWarehouse'
-import { useCanEdit } from './use-can-edit'
+import { useCanEdit } from '../../hooks/useCanEdit'
 
 const connection = { client: httpClient }
 

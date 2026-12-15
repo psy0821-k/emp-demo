@@ -1,5 +1,5 @@
 import { SEARCH_KEY } from '../list-query/conditions'
-import { useUrlConditions } from '../list-query/use-url-conditions'
+import { useUrlConditions } from '../hooks/useUrlConditions'
 import { readStatusFilter, STATUS_KEY, statusParam } from './employee-status'
 import type { StatusFilter } from './employee-status'
 

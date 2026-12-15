@@ -3,11 +3,11 @@ import type { ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router'
 import { getReturnPath } from '../../auth/return-path'
 import { LoginForm } from '../../auth/login-form'
-import { useAuth } from '../../auth/use-auth'
+import { useAuth } from '../../hooks/useAuth'
 
 /** 개발 모드에서만 불러온다. 배포 빌드에는 시험 계정 안내와 목 코드가 들어가지 않는다 */
 const MockHint = import.meta.env.DEV
-  ? lazy(() => import('../../mocks/mock-hint').then((module) => ({ default: module.MockHint })))
+  ? lazy(() => import('../../db/mocks/mock-hint').then((module) => ({ default: module.MockHint })))
   : undefined
 
 interface LoginPageProps {

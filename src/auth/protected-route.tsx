@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router'
 import { ConnectionError } from './connection-error'
-import { useAuth } from './use-auth'
+import { useAuth } from '../hooks/useAuth'
 
 interface ProtectedRouteProps {
   loginPath?: string | undefined

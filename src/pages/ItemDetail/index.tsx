@@ -10,7 +10,7 @@ import { ItemHistory } from '../../item/item-history'
 import { ItemImage } from '../../item/item-image'
 import { ItemPartnerPrices } from '../../item/item-partner-prices'
 import { useItemText } from '../../item/item-text'
-import { useItem } from '../../item/use-items'
+import { useItem } from '../../hooks/useItems'
 
 interface ItemDetailPageProps {
   /** 수정, 폐지 버튼을 보일지. 화면 편의일 뿐이며 서버가 쓰기 권한을 최종으로 검증한다. 기본은 보기만 */

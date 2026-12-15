@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import type { ContractValues } from './contract-api'
 import { useContractText } from './contract-text'
-import { CONTRACT_KEY, useContractApi } from './use-contract'
+import { CONTRACT_KEY, useContractApi } from '../hooks/useContract'
 
 interface ContractFormProps {
   title: string

@@ -38,19 +38,21 @@ bun run format               # Prettier로 서식 정리
 ### 기능 모듈과 앱 연결의 분리
 
 - `src/pages/<화면이름>/index.tsx`: 화면(페이지) 컴포넌트. 폴더 이름은 PascalCase다. 공용 페이지 헤더는 `pages/Header`에 있다.
-- `src/<모듈>/`: 화면을 구성하는 컴포넌트, 훅, API, 스키마, 문구. `src/app/`을 import하지 않는다. 다른 모듈은 `api`, `form`, `list`, `list-query`, `tree`, `excel` 같은 공용 모듈을 가져다 쓴다.
+- `src/hooks/useXxx.ts`: 커스텀 hook. 하위 폴더 없이 두며 파일 이름은 camelCase다.
+- `src/layouts/<이름>/index.tsx`: 화면 틀.
+- `src/<모듈>/`: 화면을 구성하는 컴포넌트, API, 스키마, 문구. `src/app/`을 import하지 않는다. 다른 모듈은 `api`, `form`, `list`, `list-query`, `tree`, `excel` 같은 공용 모듈을 가져다 쓴다.
 - `src/app/features/`: 모듈을 앱에 연결한다. `<기능>.tsx`는 `AppFeature`(`app/app-feature.ts`)를 정의하고, `<기능>-views.tsx`는 Provider와 권한을 주입한 화면을 만든다.
 - `src/app/features.ts`의 `APP_FEATURES`가 등록 목록이다. `app/app.tsx`가 여기서 라우트, 메뉴, 가드, Provider를 모은다. 순서가 의미를 가진다(선행 기능이 앞, 먼저 등록한 Provider가 바깥).
 
 모듈은 API 클라이언트를 직접 import하지 않고 `XxxClientContext`로 `{ client, ...경로 }`를 받는다. 서버 경로는 이 값으로, 화면 주소는 모듈 config의 `*_ROUTE_PATTERNS`로 바꾼다.
 
-모듈 안의 흐름은 `xxx-api.ts`(응답을 zod로 검증) → `use-xxx.ts`(TanStack Query) → 페이지 컴포넌트다. 화면 문구는 JSX에 직접 쓰지 않고 `xxx-text-keys.ts`(타입)와 `xxx-text.ts`(한국어 값)에 둔다. 목록의 검색·필터·페이지·정렬 상태는 URL에 둔다(`list-query`, `list-sort`).
+모듈 안의 흐름은 `xxx-api.ts`(응답을 zod로 검증) → `hooks/useXxx.ts`(TanStack Query) → 페이지 컴포넌트다. 화면 문구는 JSX에 직접 쓰지 않고 `xxx-text-keys.ts`(타입)와 `xxx-text.ts`(한국어 값)에 둔다. 목록의 검색·필터·페이지·정렬 상태는 URL에 둔다(`list-query`, `list-sort`).
 
 ### 권한
 
 - 권한 페이지는 `src/auth/permission-pages.ts`에 등록한다. 등록한 경로는 조회 권한을 검사하며, 등록하지 않은 하위 경로는 기능의 `pageAliases`가 있어야 열린다(없으면 차단). 동적 경로와 겹치면 별칭 선언 순서가 우선순위다.
 - 권한 페이지인데 실제 화면을 가진 기능이 없으면 자리 표시 화면이 뜬다.
-- 버튼 노출은 `app/features/use-can-edit.ts`로 정해 화면에 prop으로 넘긴다. 화면의 권한 검사는 편의일 뿐이고 서버가 최종 검증한다.
+- 버튼 노출은 `hooks/useCanEdit.ts`로 정해 화면에 prop으로 넘긴다. 화면의 권한 검사는 편의일 뿐이고 서버가 최종 검증한다.
 
 ### 인증과 HTTP 클라이언트
 
@@ -60,21 +62,21 @@ bun run format               # Prettier로 서식 정리
 
 ### 목 서버
 
-- `src/mocks/`의 MSW 핸들러가 개발 모드의 백엔드다. 새 API는 `*-handlers.ts`(요청 처리), `*-logic.ts`(규칙), `*-store.ts`(상태)로 나눠 작성하고 `mocks/handlers.ts`에 등록한다.
-- 감사 로그는 `mocks/audit-observer.ts`가 목 응답을 지켜보며 남기므로 핸들러마다 코드를 넣지 않는다.
+- `src/db/mocks/`의 MSW 핸들러가 개발 모드의 백엔드다. 새 API는 `*-handlers.ts`(요청 처리), `*-logic.ts`(규칙), `*-store.ts`(상태)로 나눠 작성하고 `db/mocks/handlers.ts`에 등록한다.
+- 감사 로그는 `db/mocks/audit-observer.ts`가 목 응답을 지켜보며 남기므로 핸들러마다 코드를 넣지 않는다.
 - 배포 빌드에는 목 서버가 들어가지 않는다(`main.tsx`의 DEV 분기, `vite.config.ts`의 `removeMockWorker`).
 - 실제 서버를 연결할 때는 `.env.local`에 `VITE_ENABLE_MOCK=false`, `VITE_API_BASE_URL`을 둔다. 서버가 제공해야 할 API 계약은 `INTEGRATION.md`에 있다.
 
 ## 백엔드 (`server/`)
 
-Spring Boot(Java 25, Gradle, PostgreSQL, Flyway)이며 화면이 호출하는 API를 모두 구현했다. 실행 방법과 환경 변수는 `server/README.md`에 있다. `.env.local`(저장소 루트)에 `VITE_ENABLE_SERVER=true`를 두면 `src/mocks/server-routes.ts`에 적힌 API는 실제 서버가 처리한다. 서버에 API를 추가하면 그 목록에도 적는다.
+Spring Boot(Java 25, Gradle, PostgreSQL, Flyway)이며 화면이 호출하는 API를 모두 구현했다. 실행 방법과 환경 변수는 `server/README.md`에 있다. `.env.local`(저장소 루트)에 `VITE_ENABLE_SERVER=true`를 두면 `src/db/mocks/server-routes.ts`에 적힌 API는 실제 서버가 처리한다. 서버에 API를 추가하면 그 목록에도 적는다.
 
 ```bash
 cd server && ./gradlew test          # 임시 PostgreSQL로 실행
 cd server && ./gradlew bootTestRun   # 화면용 로컬 서버. 데이터는 server/data/postgres에 남는다
 ```
 
-- API 계약의 기준은 `src/mocks/`의 핸들러와 화면의 zod 스키마다. 검증 규칙과 오류 문구를 목 서버와 맞춘다.
+- API 계약의 기준은 `src/db/mocks/`의 핸들러와 화면의 zod 스키마다. 검증 규칙과 오류 문구를 목 서버와 맞춘다.
 - 오류 응답은 `{ message, fieldErrors? }`다(`common/ApiException`).
 - 권한은 컨트롤러에서 `Access.require`로 검사한다. 역할(`ADMIN`, `MANAGER`, `STAFF`)은 `roles.json`과 `src/auth/default-roles.ts`에 같이 있으므로 함께 바꾼다.
 - 본인 자료만 보여야 하는 API(급여명세서, 경비, 근태, 결재)는 서버가 로그인한 계정으로 거른다.

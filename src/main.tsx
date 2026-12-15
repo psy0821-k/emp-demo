@@ -9,7 +9,7 @@ if (container === null) throw new Error('#root 요소가 없습니다.')
 async function bootstrap(root: HTMLElement) {
   // 개발 모드에서만 목 서버를 켠다. 배포 빌드에는 이 코드와 msw가 들어가지 않는다
   if (import.meta.env.DEV) {
-    const { startMocks } = await import('./mocks/start-mocks')
+    const { startMocks } = await import('./db/mocks/start-mocks')
     await startMocks()
   }
   createRoot(root).render(

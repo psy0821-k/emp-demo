@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 import { FieldShell } from './field-shell'
-import { useFieldIds } from './use-field-ids'
+import { useFieldIds } from '../hooks/useFieldIds'
 
 interface TextareaFieldProps extends Omit<ComponentProps<'textarea'>, 'id'> {
   label: string

@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { isValidBusinessNumber, normalizeBusinessNumber } from '../inputs/business-number'
 import { usePartnerText } from './partner-text'
-import { usePartnerApi } from './use-partners'
+import { usePartnerApi } from '../hooks/usePartners'
 
 const STATUS_KEYS = {
   active: 'businessStatusActive',

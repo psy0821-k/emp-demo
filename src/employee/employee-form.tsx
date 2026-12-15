@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { useZodForm } from '../form-rhf/use-zod-form'
+import { useZodForm } from '../hooks/useZodForm'
 import { FormAlert } from '../form/form-alert'
 import { SelectField } from '../form/select-field'
 import { SubmitButton } from '../form/submit-button'
@@ -12,9 +12,9 @@ import { useEmployeeText } from './employee-text'
 import { readText } from './employee-types'
 import type { Employee } from './employee-types'
 import { PhotoField } from './photo-field'
-import { useFieldOptions } from './use-field-options'
-import { usePhotoDraft } from './use-photo-draft'
-import { EMPLOYEES_KEY, useEmployeeApi } from './use-employees'
+import { useFieldOptions } from '../hooks/useEmployeeFieldOptions'
+import { usePhotoDraft } from '../hooks/usePhotoDraft'
+import { EMPLOYEES_KEY, useEmployeeApi } from '../hooks/useEmployees'
 
 interface EmployeeFormProps {
   /** 고칠 직원. 없으면 새 직원이다 */

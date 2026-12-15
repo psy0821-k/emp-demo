@@ -4,7 +4,7 @@ import { Modal } from '../feedback/modal'
 import { exceedsLimit } from './bulk-result'
 import { useBulkText } from './bulk-text'
 import type { BulkAction, BulkRunResult } from './bulk-types'
-import { useBulkRun } from './use-bulk-run'
+import { useBulkRun } from '../hooks/useBulkRun'
 
 interface BulkActionBarProps {
   /** 선택한 항목의 id. 표의 행 선택이나 다른 목록의 선택을 그대로 넘긴다 */

@@ -4,7 +4,7 @@ import { LedgerPage } from '../../pages/Ledger'
 import { PAYROLL_ROUTES } from '../../payroll/payroll-config'
 import { PayrollClientContext } from '../../payroll/payroll-context'
 import { PayrollSettingsPage } from '../../pages/PayrollSettings'
-import { useCanEdit } from './use-can-edit'
+import { useCanEdit } from '../../hooks/useCanEdit'
 
 const connection = { client: httpClient }
 

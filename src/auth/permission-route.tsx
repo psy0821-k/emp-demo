@@ -5,7 +5,7 @@ import { ForbiddenPage } from '../pages/Forbidden'
 import type { PageId } from './permission-pages'
 import type { CrudAction } from './permission-types'
 import { usePermissionText } from './permission-text'
-import { usePermission } from './use-permission'
+import { usePermission } from '../hooks/usePermission'
 
 interface PermissionRouteProps {
   pageId: PageId

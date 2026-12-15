@@ -3,7 +3,7 @@ import { PageHeader } from '../Header'
 import { useState } from 'react'
 import { ExpenseTable } from '../../expense/expense-table'
 import { useExpenseText } from '../../expense/expense-text'
-import { EXPENSE_KEY, useExpenseApi } from '../../expense/use-expense'
+import { EXPENSE_KEY, useExpenseApi } from '../../hooks/useExpense'
 import { formatAmount } from '../../region/format-region'
 import { currentMonthKey as currentMonth } from '../../date/date-key'
 

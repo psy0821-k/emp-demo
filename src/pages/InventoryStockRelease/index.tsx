@@ -5,9 +5,9 @@ import { findReleaseError, todayText } from '../../inventory/inventory-logic'
 import { useInventoryText } from '../../inventory/inventory-text'
 import type { ReleaseValues } from '../../inventory/inventory-types'
 import { StockPicker } from '../../inventory/stock-picker'
-import { useInventoryApi } from '../../inventory/use-inventory'
-import { useStockAction } from '../../inventory/use-stock-action'
-import { useStockChoice } from '../../inventory/use-stock-choice'
+import { useInventoryApi } from '../../hooks/useInventory'
+import { useStockAction } from '../../hooks/useStockAction'
+import { useStockChoice } from '../../hooks/useStockChoice'
 
 const EMPTY: Omit<ReleaseValues, 'stockId'> = { quantity: '', partnerId: '', reason: '' }
 

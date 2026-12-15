@@ -13,7 +13,7 @@ import { usePartnerText } from '../../partner/partner-text'
 import type { PartnerText } from '../../partner/partner-text-keys'
 import { readText } from '../../partner/partner-types'
 import type { Partner } from '../../partner/partner-types'
-import { usePartner } from '../../partner/use-partners'
+import { usePartner } from '../../hooks/usePartners'
 
 /** 상세에 보일 값. 체크 항목은 예, 아니오이고 사업자등록번호는 하이픈을 넣어 보인다 */
 function valueText(partner: Partner, field: PartnerField, text: PartnerText): string {

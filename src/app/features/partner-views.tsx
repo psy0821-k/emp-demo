@@ -4,7 +4,7 @@ import { PARTNER_ROUTE_PATTERNS } from '../../partner/partner-config'
 import { PartnerClientContext } from '../../partner/partner-context'
 import { PartnerDetailPage } from '../../pages/PartnerDetail'
 import { PartnerListPage } from '../../pages/PartnerList'
-import { useCanEdit } from './use-can-edit'
+import { useCanEdit } from '../../hooks/useCanEdit'
 
 const connection = { client: httpClient }
 const LIST_ROUTE = PARTNER_ROUTE_PATTERNS.list

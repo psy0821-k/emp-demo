@@ -3,11 +3,11 @@ import { PageHeader } from '../Header'
 import { StatusBadge } from '../../page-layout/status-badge'
 import { Pagination } from '../../list/pagination'
 import { TotalCount } from '../../list/total-count'
-import { usePagination } from '../../list/use-pagination'
+import { usePagination } from '../../hooks/usePagination'
 import { MOVEMENT_TEXT } from '../../inventory/condition-text'
 import { useInventoryText } from '../../inventory/inventory-text'
 import type { Movement } from '../../inventory/inventory-types'
-import { INVENTORY_KEY, useInventoryApi } from '../../inventory/use-inventory'
+import { INVENTORY_KEY, useInventoryApi } from '../../hooks/useInventory'
 
 /** 입출고 이력(지우거나 고칠 수 없는 기록). 사유와 처리자는 글자로만 표시한다 */
 export function MovementListPage() {

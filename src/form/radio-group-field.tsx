@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react'
 import { FieldError } from './field-error'
 import type { FieldOption } from './field-option'
-import { useFieldIds } from './use-field-ids'
+import { useFieldIds } from '../hooks/useFieldIds'
 
 interface RadioGroupFieldProps extends Omit<ComponentProps<'input'>, 'id' | 'type' | 'value'> {
   label: string

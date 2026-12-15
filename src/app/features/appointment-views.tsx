@@ -3,7 +3,7 @@ import { httpClient } from '../../api/http-client-instance'
 import { APPOINTMENT_ROUTE } from '../../appointment/appointment-config'
 import { AppointmentClientContext } from '../../appointment/appointment-context'
 import { AppointmentPage } from '../../pages/Appointment'
-import { useCanEdit } from './use-can-edit'
+import { useCanEdit } from '../../hooks/useCanEdit'
 
 const connection = { client: httpClient }
 

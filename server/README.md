@@ -35,7 +35,7 @@ $env:APP_SEED_ADMIN_PASSWORD = '<첫 ADMIN 계정 비밀번호>'
 
 화면은 저장소 루트에서 `.env.local`에 `VITE_ENABLE_SERVER=true`를 넣고 `bun run dev`로 실행한다. 서버가 구현한 API는 서버가, 나머지는 목이 처리한다.
 
-- 구현한 API 목록은 `src/mocks/server-routes.ts`에 있다. 서버에 API를 추가하면 여기에도 적는다.
+- 구현한 API 목록은 `src/db/mocks/server-routes.ts`에 있다. 서버에 API를 추가하면 여기에도 적는다.
 - 목 없이 서버만 쓰려면 `.env.local`에 `VITE_ENABLE_MOCK=false`를 넣는다. `/api` 요청은 개발 서버가 `localhost:4000`으로 넘긴다.
 - 직원 예시 데이터가 필요하면 서버를 실행할 때 `APP_SEED_SAMPLE_DATA=true`를 설정한다.
 

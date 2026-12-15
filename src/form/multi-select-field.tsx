@@ -1,6 +1,6 @@
 import { FieldError } from './field-error'
 import type { FieldOption } from './field-option'
-import { useFieldIds } from './use-field-ids'
+import { useFieldIds } from '../hooks/useFieldIds'
 
 interface MultiSelectFieldProps {
   label: string

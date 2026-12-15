@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { PermissionContext } from './permission-context'
 import { createPermissionStore } from './permission-store'
 import type { PermissionLoader } from './permission-store'
-import { useAuth } from './use-auth'
+import { useAuth } from '../hooks/useAuth'
 
 interface PermissionProviderProps {
   /** 권한 조회 함수. 없으면 로그인 사용자 응답의 permissions를 쓴다. 처음 값만 사용한다 */

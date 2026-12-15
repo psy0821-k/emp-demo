@@ -13,7 +13,7 @@ import { useEmployeeText } from '../../employee/employee-text'
 import { displayText } from '../../employee/employee-types'
 import { LeaveAction } from '../../employee/leave-action'
 import { RehireAction } from '../../employee/rehire-action'
-import { useEmployee } from '../../employee/use-employees'
+import { useEmployee } from '../../hooks/useEmployees'
 
 interface EmployeeDetailPageProps {
   /** 수정, 퇴사 처리, 재입사 처리 버튼을 보일지. 화면 편의일 뿐이며 서버가 쓰기 권한을 최종으로 검증한다. 기본은 보기만 */

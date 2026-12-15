@@ -5,7 +5,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { BOARD_ROUTES } from '../../board/board-config'
 import { useBoardText } from '../../board/board-text'
 import { PostForm } from '../../board/post-form'
-import { BOARD_KEY, useBoardAction, useBoardApi } from '../../board/use-board'
+import { BOARD_KEY, useBoardAction, useBoardApi } from '../../hooks/useBoard'
 
 /** 글 본문과 댓글. 수정·삭제·고정 버튼은 서버가 허용한 사람에게만 보인다 */
 export function PostDetailPage() {

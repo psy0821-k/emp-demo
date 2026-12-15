@@ -1,13 +1,13 @@
 import { Link, Outlet, useLocation } from 'react-router'
 import { AdminHeader } from '../admin/admin-header'
-import { AdminLayout } from '../admin/admin-layout'
+import { AdminLayout } from '../layouts/AdminLayout'
 import { SidebarMenu } from '../admin/sidebar-menu'
 import type { AppMenuItem } from './app-feature'
 import { toMenuItems } from './app-menu-items'
 import { APP_FEATURES } from './features'
 import { HeaderActions } from './header-actions'
 import { findSectionId, toSectionMenu } from './menu-sections'
-import { useMenuFilter } from './use-menu-filter'
+import { useMenuFilter } from '../hooks/useMenuFilter'
 
 const HOME_MENU: AppMenuItem = { path: '/', label: '홈' }
 

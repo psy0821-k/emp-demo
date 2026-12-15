@@ -4,7 +4,7 @@ import { EMPLOYEE_ROUTE_PATTERNS } from '../../employee/employee-config'
 import { EmployeeClientContext } from '../../employee/employee-context'
 import { EmployeeDetailPage } from '../../pages/EmployeeDetail'
 import { EmployeeListPage } from '../../pages/EmployeeList'
-import { useCanEdit } from './use-can-edit'
+import { useCanEdit } from '../../hooks/useCanEdit'
 
 const connection = { client: httpClient }
 const LIST_ROUTE = EMPLOYEE_ROUTE_PATTERNS.list

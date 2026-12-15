@@ -3,7 +3,7 @@ import { PageHeader } from '../Header'
 import { ITEM_ID_PARAM, itemRoute } from '../../item/item-config'
 import { ItemForm } from '../../item/item-form'
 import { useItemText } from '../../item/item-text'
-import { useItem } from '../../item/use-items'
+import { useItem } from '../../hooks/useItems'
 
 /** 품목 등록 화면. 저장하면 만든 품목의 상세로 간다 */
 export function ItemCreatePage() {

@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react'
 import type { FieldOption } from './field-option'
 import { FieldShell } from './field-shell'
-import { useFieldIds } from './use-field-ids'
+import { useFieldIds } from '../hooks/useFieldIds'
 
 interface SelectFieldProps extends Omit<ComponentProps<'select'>, 'id'> {
   label: string

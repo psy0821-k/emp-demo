@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import type { PageId } from './permission-pages'
 import type { CrudAction } from './permission-types'
-import { usePermission } from './use-permission'
+import { usePermission } from '../hooks/usePermission'
 
 interface PermissionGuardProps {
   pageId: PageId

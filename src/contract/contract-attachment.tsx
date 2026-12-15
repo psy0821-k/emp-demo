@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useContractText } from './contract-text'
-import { useContractApi } from './use-contract'
+import { useContractApi } from '../hooks/useContract'
 import { readAsDataUrl } from '../form/read-as-data-url'
 
 const MAX_FILE_BYTES = 1024 * 1024

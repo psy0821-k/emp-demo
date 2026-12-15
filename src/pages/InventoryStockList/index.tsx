@@ -4,15 +4,15 @@ import { StatusBadge } from '../../page-layout/status-badge'
 import { PageSizeSelect } from '../../list/page-size-select'
 import { Pagination } from '../../list/pagination'
 import { TotalCount } from '../../list/total-count'
-import { usePagination } from '../../list/use-pagination'
+import { usePagination } from '../../hooks/usePagination'
 import { SortableHeader } from '../../list-sort/sortable-header'
 import { toSortQuery } from '../../list-sort/sort-params'
-import { useListSort } from '../../list-sort/use-list-sort'
+import { useListSort } from '../../hooks/useListSort'
 import { daysUntil, expiryStatus, isBelowSafety, todayText } from '../../inventory/inventory-logic'
 import { useInventoryText } from '../../inventory/inventory-text'
 import { StockExcel } from '../../inventory/stock-excel'
 import type { Stock } from '../../inventory/inventory-types'
-import { INVENTORY_KEY, useInventoryApi } from '../../inventory/use-inventory'
+import { INVENTORY_KEY, useInventoryApi } from '../../hooks/useInventory'
 
 const SORT_KEYS = ['itemName', 'lotNumber', 'expiryDate', 'quantity']
 const FILTER_KEYS = ['item', 'lot', 'warehouse'] as const

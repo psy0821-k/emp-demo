@@ -5,9 +5,9 @@ import { findTransferError } from '../../inventory/inventory-logic'
 import { useInventoryText } from '../../inventory/inventory-text'
 import type { TransferValues } from '../../inventory/inventory-types'
 import { StockPicker } from '../../inventory/stock-picker'
-import { INVENTORY_KEY, useInventoryApi } from '../../inventory/use-inventory'
-import { useStockAction } from '../../inventory/use-stock-action'
-import { useStockChoice } from '../../inventory/use-stock-choice'
+import { INVENTORY_KEY, useInventoryApi } from '../../hooks/useInventory'
+import { useStockAction } from '../../hooks/useStockAction'
+import { useStockChoice } from '../../hooks/useStockChoice'
 
 const EMPTY: Omit<TransferValues, 'stockId'> = { quantity: '', warehouseId: '', locationId: '', reason: '' }
 

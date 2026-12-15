@@ -2,7 +2,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { usePartnerText } from './partner-text'
 import type { Partner } from './partner-types'
-import { PARTNERS_KEY, usePartnerApi } from './use-partners'
+import { PARTNERS_KEY, usePartnerApi } from '../hooks/usePartners'
 
 interface ActiveActionProps {
   partner: Partner

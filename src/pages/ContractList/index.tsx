@@ -7,7 +7,7 @@ import { CONTRACT_STATUSES, EMPTY_CONTRACT } from '../../contract/contract-api'
 import { CONTRACT_ROUTES } from '../../contract/contract-config'
 import { ContractForm } from '../../contract/contract-form'
 import { useContractText } from '../../contract/contract-text'
-import { CONTRACT_KEY, useContractAction, useContractApi } from '../../contract/use-contract'
+import { CONTRACT_KEY, useContractAction, useContractApi } from '../../hooks/useContract'
 import { formatAmount } from '../../region/format-region'
 import { TableHead } from '../../page-layout/table-head'
 

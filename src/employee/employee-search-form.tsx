@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { SEARCH_KEY } from '../list-query/conditions'
-import { useUrlConditions } from '../list-query/use-url-conditions'
+import { useUrlConditions } from '../hooks/useUrlConditions'
 import { useEmployeeText } from './employee-text'
 
 interface SearchInputProps {

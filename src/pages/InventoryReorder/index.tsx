@@ -4,8 +4,8 @@ import { useState } from 'react'
 import { findOrderError } from '../../inventory/inventory-logic'
 import { useInventoryText } from '../../inventory/inventory-text'
 import type { ReorderSuggestion } from '../../inventory/inventory-types'
-import { INVENTORY_KEY, useInventoryApi } from '../../inventory/use-inventory'
-import { useStockAction } from '../../inventory/use-stock-action'
+import { INVENTORY_KEY, useInventoryApi } from '../../hooks/useInventory'
+import { useStockAction } from '../../hooks/useStockAction'
 import { TableHead } from '../../page-layout/table-head'
 
 const COLUMNS = ['itemName', 'safetyStock', 'reorderAvailable', 'reorderPending', 'reorderSuggested'] as const

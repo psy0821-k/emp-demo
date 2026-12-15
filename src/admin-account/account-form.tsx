@@ -6,7 +6,7 @@ import { useAdminAccountText } from './admin-account-text'
 import type { Account } from './admin-account-types'
 import { toAccountFormValues, validateAccount } from './account-validation'
 import type { AccountField, AccountFormValues } from './account-validation'
-import { useAdminAccountApi, useRoles } from './use-admin-accounts'
+import { useAdminAccountApi, useRoles } from '../hooks/useAdminAccounts'
 
 interface AccountFormProps {
   /** 고칠 계정. 없으면 새 계정을 등록한다 */

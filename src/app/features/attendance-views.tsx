@@ -5,7 +5,7 @@ import { ATTENDANCE_ROUTES } from '../../attendance/attendance-config'
 import { AttendanceClientContext } from '../../attendance/attendance-context'
 import { SchedulePage } from '../../pages/AttendanceSchedule'
 import { TeamAttendancePage } from '../../pages/AttendanceTeam'
-import { useCanEdit } from './use-can-edit'
+import { useCanEdit } from '../../hooks/useCanEdit'
 
 const connection = { client: httpClient }
 

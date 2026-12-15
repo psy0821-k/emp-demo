@@ -1,5 +1,5 @@
 import { SEARCH_KEY } from '../list-query/conditions'
-import { useUrlConditions } from '../list-query/use-url-conditions'
+import { useUrlConditions } from '../hooks/useUrlConditions'
 import { ACTIVE_KEY, activeParam, readActiveFilter, readTypeFilter, TYPE_KEY, typeParam } from './partner-status'
 import type { ActiveFilter, TypeFilter } from './partner-status'
 

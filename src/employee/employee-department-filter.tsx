@@ -1,7 +1,7 @@
 import { TreeView } from '../tree/tree-view'
 import { toFilterItems } from './department-filter-state'
 import { useEmployeeText } from './employee-text'
-import { useDepartmentList } from './use-department-list'
+import { useDepartmentList } from '../hooks/useDepartmentList'
 
 interface DepartmentFilterPanelProps {
   departmentId: string | undefined

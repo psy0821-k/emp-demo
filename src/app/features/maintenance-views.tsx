@@ -4,7 +4,7 @@ import { CheckPage } from '../../pages/MaintenanceCheck'
 import { MAINTENANCE_ROUTES } from '../../maintenance/maintenance-config'
 import { MaintenanceClientContext } from '../../maintenance/maintenance-context'
 import { RepairPage } from '../../pages/MaintenanceRepair'
-import { useCanEdit } from './use-can-edit'
+import { useCanEdit } from '../../hooks/useCanEdit'
 
 const connection = { client: httpClient }
 

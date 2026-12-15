@@ -5,7 +5,7 @@ import { StatusBadge } from '../../page-layout/status-badge'
 import { EnrollmentList } from '../../training/enrollment-list'
 import type { CourseValues } from '../../training/training-api'
 import { useTrainingText } from '../../training/training-text'
-import { TRAINING_KEY, useTrainingAction, useTrainingApi } from '../../training/use-training'
+import { TRAINING_KEY, useTrainingAction, useTrainingApi } from '../../hooks/useTraining'
 import { TableHead } from '../../page-layout/table-head'
 
 const EMPTY: CourseValues = { title: '', date: '', capacity: 20, required: false, approval: 'auto' }

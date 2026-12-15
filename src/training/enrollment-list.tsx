@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import type { Course, EnrollmentAction } from './training-api'
 import { useTrainingText } from './training-text'
-import { TRAINING_KEY, useTrainingApi } from './use-training'
+import { TRAINING_KEY, useTrainingApi } from '../hooks/useTraining'
 
 interface EnrollmentListProps {
   course: Course

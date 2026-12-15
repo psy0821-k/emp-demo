@@ -3,7 +3,7 @@ import { httpClient } from '../../api/http-client-instance'
 import { DOCUMENT_ROUTE } from '../../document/document-config'
 import { DocumentClientContext } from '../../document/document-context'
 import { DocumentPage } from '../../pages/Document'
-import { useCanEdit } from './use-can-edit'
+import { useCanEdit } from '../../hooks/useCanEdit'
 
 const connection = { client: httpClient }
 

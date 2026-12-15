@@ -5,7 +5,7 @@ import { ASSET_ROUTES } from '../../asset/asset-config'
 import { AssetClientContext } from '../../asset/asset-context'
 import { AssetDetailPage } from '../../pages/AssetDetail'
 import { AssetListPage } from '../../pages/AssetList'
-import { useCanEdit } from './use-can-edit'
+import { useCanEdit } from '../../hooks/useCanEdit'
 
 const connection = { client: httpClient }
 

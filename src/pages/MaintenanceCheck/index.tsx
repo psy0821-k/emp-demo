@@ -4,7 +4,7 @@ import { StatusBadge } from '../../page-layout/status-badge'
 import { useState } from 'react'
 import type { PlanValues } from '../../maintenance/maintenance-api'
 import { useMaintenanceText } from '../../maintenance/maintenance-text'
-import { MAINTENANCE_KEY, useMaintenanceAction, useMaintenanceApi, useMaintenanceOptions } from '../../maintenance/use-maintenance'
+import { MAINTENANCE_KEY, useMaintenanceAction, useMaintenanceApi, useMaintenanceOptions } from '../../hooks/useMaintenance'
 import { TableHead } from '../../page-layout/table-head'
 
 const COLUMNS = ['asset', 'checkName', 'interval', 'nextDate', 'lastCheck'] as const

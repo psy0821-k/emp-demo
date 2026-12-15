@@ -7,7 +7,7 @@ import { toDateText } from '../excel/xlsx'
 import { ASSET_CATEGORIES } from './asset-api'
 import type { AssetFilter, AssetValues } from './asset-api'
 import { useAssetText } from './asset-text'
-import { ASSET_KEY, useAssetApi, useAssetOptions } from './use-asset'
+import { ASSET_KEY, useAssetApi, useAssetOptions } from '../hooks/useAsset'
 
 const COLUMNS = ['name', 'category', 'department', 'location', 'manager', 'purchasedAt', 'memo'] as const
 

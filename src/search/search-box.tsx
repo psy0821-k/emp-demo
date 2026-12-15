@@ -1,6 +1,6 @@
 import { MatchSelect } from './match-select'
 import { useSearchText } from './search-text'
-import { useSearchDraft } from './use-search-draft'
+import { useSearchDraft } from '../hooks/useSearchDraft'
 
 interface SearchBoxProps {
   label?: string | undefined

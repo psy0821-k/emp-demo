@@ -1,4 +1,4 @@
-import { useHrDashboard } from '../../dashboard/use-hr-dashboard'
+import { useHrDashboard } from '../../hooks/useHrDashboard'
 import { StatCard } from '../../widgets/stat-card'
 import { TrendBadge } from '../../widgets/trend-badge'
 import { CardGrid } from '../../widgets/card-grid'

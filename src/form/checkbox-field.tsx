@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 import { FieldError } from './field-error'
-import { useFieldIds } from './use-field-ids'
+import { useFieldIds } from '../hooks/useFieldIds'
 
 interface CheckboxFieldProps extends Omit<ComponentProps<'input'>, 'id' | 'type'> {
   label: string

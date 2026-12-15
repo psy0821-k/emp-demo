@@ -2,8 +2,8 @@ import type { ReactNode } from 'react'
 import { AccountListPage } from '../../pages/AdminAccountList'
 import { AdminAccountClientContext } from '../../admin-account/admin-account-context'
 import { httpClient } from '../../api/http-client-instance'
-import { useAuth } from '../../auth/use-auth'
-import { useCanEdit } from './use-can-edit'
+import { useAuth } from '../../hooks/useAuth'
+import { useCanEdit } from '../../hooks/useCanEdit'
 
 export const ADMIN_ACCOUNTS_ROUTE = '/admin-accounts'
 

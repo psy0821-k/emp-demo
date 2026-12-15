@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { SEARCH_KEY } from '../list-query/conditions'
-import { useUrlConditions } from '../list-query/use-url-conditions'
+import { useUrlConditions } from '../hooks/useUrlConditions'
 import { usePartnerConditions } from './partner-conditions'
 import { TYPE_FILTERS, TYPE_TEXT } from './partner-status'
 import { usePartnerText } from './partner-text'

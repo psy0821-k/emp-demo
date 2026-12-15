@@ -4,7 +4,7 @@ import { ITEM_ROUTE_PATTERNS } from '../../item/item-config'
 import { ItemClientContext } from '../../item/item-context'
 import { ItemDetailPage } from '../../pages/ItemDetail'
 import { ItemListPage } from '../../pages/ItemList'
-import { useCanEdit } from './use-can-edit'
+import { useCanEdit } from '../../hooks/useCanEdit'
 
 const connection = { client: httpClient }
 const LIST_ROUTE = ITEM_ROUTE_PATTERNS.list

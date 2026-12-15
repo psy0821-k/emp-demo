@@ -4,7 +4,7 @@ import { BudgetPage } from '../../pages/ExpenseBudget'
 import { EXPENSE_ROUTES } from '../../expense/expense-config'
 import { ExpenseClientContext } from '../../expense/expense-context'
 import { PaymentPage } from '../../pages/ExpensePayment'
-import { useCanEdit } from './use-can-edit'
+import { useCanEdit } from '../../hooks/useCanEdit'
 
 const connection = { client: httpClient }
 

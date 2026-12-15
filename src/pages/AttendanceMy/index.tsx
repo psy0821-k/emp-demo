@@ -5,7 +5,7 @@ import { currentMonth } from '../../attendance/attendance-format'
 import { useAttendanceText } from '../../attendance/attendance-text'
 import { RecordTable } from '../../attendance/record-table'
 import { ShiftBadge } from '../../attendance/shift-badge'
-import { ATTENDANCE_KEY, useAttendanceAction, useAttendanceApi } from '../../attendance/use-attendance'
+import { ATTENDANCE_KEY, useAttendanceAction, useAttendanceApi } from '../../hooks/useAttendance'
 
 /** 내 근태: 출근과 퇴근, 한 달의 기록, 남은 연차. 휴가는 결재의 휴가 양식으로 신청한다 */
 export function MyAttendancePage() {

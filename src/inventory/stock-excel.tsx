@@ -2,7 +2,7 @@ import type { QueryParams } from '../api/types'
 import { collectPages } from '../csv-export/export-pages'
 import { ExcelDownload } from '../excel/excel-download'
 import { useInventoryText } from './inventory-text'
-import { useInventoryApi } from './use-inventory'
+import { useInventoryApi } from '../hooks/useInventory'
 
 const HEADERS = ['itemCode', 'itemName', 'lotNumber', 'expiryDate', 'warehouse', 'location', 'quantity', 'safetyStock'] as const
 

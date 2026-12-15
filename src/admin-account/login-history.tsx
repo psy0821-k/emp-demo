@@ -4,7 +4,7 @@ import { DEFAULT_PAGE_SIZE } from './admin-account-config'
 import { useAdminAccountText } from './admin-account-text'
 import { formatDateTime } from './format-date-time'
 import { Pager } from './pager'
-import { useLoginHistory } from './use-login-history'
+import { useLoginHistory } from '../hooks/useLoginHistory'
 
 interface LoginHistoryProps {
   accountId: string

@@ -3,7 +3,7 @@ import { httpClient } from '../../api/http-client-instance'
 import { SUPPLY_ROUTE } from '../../supply/supply-config'
 import { SupplyClientContext } from '../../supply/supply-context'
 import { SupplyPage } from '../../pages/Supply'
-import { useCanEdit } from './use-can-edit'
+import { useCanEdit } from '../../hooks/useCanEdit'
 
 const connection = { client: httpClient }
 

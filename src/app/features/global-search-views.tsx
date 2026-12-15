@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
 import { SearchClientContext } from '../../global-search/global-search-context'
 import { SearchPage } from '../../pages/GlobalSearch'
-import { useCanSee } from './use-can-see'
+import { useCanSee } from '../../hooks/useCanSee'
 
 const connection = { client: httpClient }
 

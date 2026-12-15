@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { Fragment } from 'react'
-import { useZodForm } from '../form-rhf/use-zod-form'
+import { useZodForm } from '../hooks/useZodForm'
 import { CheckboxField } from '../form/checkbox-field'
 import { FormAlert } from '../form/form-alert'
 import { SubmitButton } from '../form/submit-button'
@@ -13,8 +13,8 @@ import { buildPartnerSchema, initialValues } from './partner-schema'
 import { SimilarPartnerNotice } from './similar-partner-notice'
 import { usePartnerText } from './partner-text'
 import type { Partner } from './partner-types'
-import { useSimilarPartners } from './use-similar-partners'
-import { PARTNERS_KEY, usePartnerApi } from './use-partners'
+import { useSimilarPartners } from '../hooks/useSimilarPartners'
+import { PARTNERS_KEY, usePartnerApi } from '../hooks/usePartners'
 
 interface PartnerFormProps {
   /** 고칠 거래처. 없으면 새 거래처다 */

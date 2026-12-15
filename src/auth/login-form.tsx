@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react'
 import { FormProvider } from 'react-hook-form'
-import { useZodForm } from '../form-rhf/use-zod-form'
+import { useZodForm } from '../hooks/useZodForm'
 import { FormAlert } from '../form/form-alert'
 import { SubmitButton } from '../form/submit-button'
 import { TextField } from '../form/text-field'
 import { useAuthText } from './auth-text'
 import { loginSchema } from './auth-schemas'
 import { PasswordField } from './password-field'
-import { useAuth } from './use-auth'
+import { useAuth } from '../hooks/useAuth'
 
 interface LoginFormProps {
   /** 로그인 식별자의 이름(예: 이메일) */

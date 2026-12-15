@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
 import { DepartmentClientContext } from '../../department/department-context'
 import { DepartmentPage } from '../../pages/Department'
-import { useCanEdit } from './use-can-edit'
+import { useCanEdit } from '../../hooks/useCanEdit'
 
 /** 부서 화면 경로. 권한 모듈과 함께면 이 경로를 권한 페이지로 등록한다 */
 export const DEPARTMENTS_ROUTE = '/departments'

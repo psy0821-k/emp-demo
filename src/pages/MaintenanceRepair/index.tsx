@@ -4,7 +4,7 @@ import { StatusBadge } from '../../page-layout/status-badge'
 import { useState } from 'react'
 import { useMaintenanceText } from '../../maintenance/maintenance-text'
 import { RepairActions } from '../../maintenance/repair-actions'
-import { MAINTENANCE_KEY, useMaintenanceAction, useMaintenanceApi, useMaintenanceOptions } from '../../maintenance/use-maintenance'
+import { MAINTENANCE_KEY, useMaintenanceAction, useMaintenanceApi, useMaintenanceOptions } from '../../hooks/useMaintenance'
 import { TableHead } from '../../page-layout/table-head'
 
 const COLUMNS = ['reportedAt', 'asset', 'symptom', 'reporter', 'worker', 'dueDate', 'result', 'status'] as const

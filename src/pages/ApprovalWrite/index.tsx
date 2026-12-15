@@ -8,7 +8,7 @@ import { EMPTY_APPROVAL, findApprovalError, toApprovalValues } from '../../appro
 import { useApprovalText } from '../../approval/approval-text'
 import { APPROVAL_FORMS } from '../../approval/approval-types'
 import type { ApprovalValues } from '../../approval/approval-types'
-import { APPROVAL_KEY, useApprovalApi } from '../../approval/use-approval'
+import { APPROVAL_KEY, useApprovalApi } from '../../hooks/useApproval'
 import { isSafeId } from '../../api/safe-id'
 import { FORM_KEYS } from '../../approval/approval-labels'
 

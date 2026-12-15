@@ -6,7 +6,7 @@ import { Link } from 'react-router'
 import { BOARD_ROUTES } from '../../board/board-config'
 import { useBoardText } from '../../board/board-text'
 import { PostForm } from '../../board/post-form'
-import { BOARD_KEY, useBoardAction, useBoardApi } from '../../board/use-board'
+import { BOARD_KEY, useBoardAction, useBoardApi } from '../../hooks/useBoard'
 import { TableHead } from '../../page-layout/table-head'
 
 const COLUMNS = ['title', 'author', 'date', 'comments'] as const

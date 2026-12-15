@@ -5,7 +5,7 @@ import { Link, useSearchParams } from 'react-router'
 import { APPROVAL_ROUTES, approvalDetailRoute } from '../../approval/approval-config'
 import { useApprovalText } from '../../approval/approval-text'
 import type { ApprovalBox } from '../../approval/approval-types'
-import { APPROVAL_KEY, useApprovalApi } from '../../approval/use-approval'
+import { APPROVAL_KEY, useApprovalApi } from '../../hooks/useApproval'
 import { FORM_KEYS, STATUS_KEYS, STATUS_TONES } from '../../approval/approval-labels'
 import { TableHead } from '../../page-layout/table-head'
 

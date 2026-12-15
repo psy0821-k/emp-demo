@@ -11,7 +11,7 @@ import { useDepartmentMove } from '../../department/department-move'
 import { DepartmentOrgChart } from '../../department/department-org-chart'
 import { useDepartmentText } from '../../department/department-text'
 import { toTreeItems } from '../../department/department-tree-items'
-import { DEPARTMENTS_KEY, useDepartmentApi, useDepartments } from '../../department/use-departments'
+import { DEPARTMENTS_KEY, useDepartmentApi, useDepartments } from '../../hooks/useDepartments'
 
 interface DepartmentPageProps {
   /** 등록, 수정, 옮기기, 폐지를 보일지. 화면 편의일 뿐이며 서버가 쓰기 권한을 최종으로 검증한다. 기본은 보기만 */

@@ -3,7 +3,7 @@ import { PageHeader } from '../Header'
 import { StatusBadge } from '../../page-layout/status-badge'
 import { useState } from 'react'
 import { useExpenseText } from '../../expense/expense-text'
-import { EXPENSE_KEY, useExpenseAction, useExpenseApi } from '../../expense/use-expense'
+import { EXPENSE_KEY, useExpenseAction, useExpenseApi } from '../../hooks/useExpense'
 import { formatAmount } from '../../region/format-region'
 import { TableHead } from '../../page-layout/table-head'
 

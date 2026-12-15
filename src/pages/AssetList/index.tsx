@@ -9,7 +9,7 @@ import { assetDetailRoute } from '../../asset/asset-config'
 import { AssetExcel } from '../../asset/asset-excel'
 import { AssetForm } from '../../asset/asset-form'
 import { useAssetText } from '../../asset/asset-text'
-import { ASSET_KEY, useAssetAction, useAssetApi, useAssetOptions } from '../../asset/use-asset'
+import { ASSET_KEY, useAssetAction, useAssetApi, useAssetOptions } from '../../hooks/useAsset'
 import { STATUS_TONES } from '../../asset/asset-status-tones'
 import { TableHead } from '../../page-layout/table-head'
 

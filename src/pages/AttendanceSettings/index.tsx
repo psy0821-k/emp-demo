@@ -5,7 +5,7 @@ import { useAttendanceText } from '../../attendance/attendance-text'
 import { ShiftBadge } from '../../attendance/shift-badge'
 import { WORK_SHIFTS } from '../../attendance/attendance-types'
 import type { AttendanceSettings } from '../../attendance/attendance-types'
-import { ATTENDANCE_KEY, useAttendanceAction, useAttendanceApi } from '../../attendance/use-attendance'
+import { ATTENDANCE_KEY, useAttendanceAction, useAttendanceApi } from '../../hooks/useAttendance'
 
 /** 근태 설정: 지각·조퇴 판단, 연차 일수, 근무 유형별 시간. canEdit는 표시용이며 서버가 권한을 검증한다 */
 export function AttendanceSettingsPage({ canEdit }: { canEdit: boolean }) {

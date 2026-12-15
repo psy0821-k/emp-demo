@@ -96,7 +96,7 @@
 아래 파일은 환경 변수를 Vite 방식(`import.meta.env`)으로 읽는다. Vite가 아닌 번들러를 쓰면 이 파일들의 읽는 줄만 그 번들러의 방식(예: `process.env`)으로 바꾼다.
 
 - `src/main.tsx`
-- `src/mocks/mock-config.ts`
+- `src/db/mocks/mock-config.ts`
 - `src/api/http-client-instance.ts`
 - `src/auth/auth-instance.ts`
 - `src/app/features/login-page.tsx`
