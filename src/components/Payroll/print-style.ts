@@ -1,4 +1,4 @@
-import { createPrintStyle } from '../utils/print-style'
+import { createPrintStyle } from '../../utils/print-style'
 
 /** 인쇄할 때는 이 이름이 붙은 표만 남긴다 */
 export const PRINT_CLASS = 'payroll-print'

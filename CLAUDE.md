@@ -45,7 +45,7 @@ bun run format               # Prettier로 서식 정리
 - `src/types/xxx-types.ts`: 모듈이 함께 쓰는 타입 파일. 응답 검증용 zod 스키마와 거기서 뽑은 타입, 관련 상수가 같이 있다. 하위 폴더 없이 두고 이름은 `<모듈>-types.ts`다. Context의 타입은 `contexts/XxxContext/types.ts`에 둔다.
 - `src/locales/xxx-text.ts`, `xxx-text-keys.ts`: 모듈의 화면 문구(한국어 값과 키 타입). 하위 폴더 없이 둔다. `components/<이름>/`의 문구는 그 컴포넌트 폴더에 둔다.
 - `src/utils/xxx.ts`: 화면과 무관한 순수 함수(날짜 키, 사업자번호, 숫자 추출, 반응형 기준 등). 하위 폴더 없이 두고 파일 이름은 kebab-case다.
-- `src/components/<이름>/`: 여러 화면이 가져다 쓰는 컴포넌트. 폴더 이름은 PascalCase이고, 그 컴포넌트만 쓰는 보조 함수와 문구는 같은 폴더에 둔다. 비슷한 컴포넌트는 한 폴더로 묶고 `index.ts`에서 내보내 필요한 것만 꺼내 쓴다(`Badge`: StatusBadge, TrendBadge / `Common`: StatCard, CardGrid, Sparkline / `Feedback`: Modal, ConfirmHost, ToastHost). 자체 상태나 문구를 가진 공용 묶음(`form`, `list` 등)은 `src/<모듈>/` 그대로 둔다.
+- `src/components/<이름>/`: 화면이 가져다 쓰는 컴포넌트. 폴더 이름은 PascalCase이고, 그 컴포넌트만 쓰는 보조 함수와 문구는 같은 폴더에 둔다. 비슷한 컴포넌트는 한 폴더로 묶고 `index.ts`에서 내보내 필요한 것만 꺼내 쓴다. 공용(`Badge`: StatusBadge, TrendBadge / `Common`: StatCard, CardGrid, Sparkline / `Feedback`: Modal, ConfirmHost, ToastHost)과 도메인(`Payroll`: LineEditForm, WageForm) 묶음이 있다. 도메인 묶음의 설정, 타입, 문구는 `configs`, `types`, `locales`에 둔다. 자체 상태나 문구를 가진 공용 묶음(`form`, `list` 등)은 `src/<모듈>/` 그대로 둔다.
 - `src/styles/`: 전역 스타일. `main.css`가 진입점이며 `theme`(`--emp-*` 토큰) → `base`(요소 기본) → `ui`(`layout`, `components`) 레이어 순서로 불러온다. 한 화면에서만 쓰는 스타일은 `pages/<화면>/style.module.css`(CSS Module)에 둔다.
 - `src/<모듈>/`: 화면을 구성하는 컴포넌트, API, 스키마, 문구. `src/app/`을 import하지 않는다. 다른 모듈은 `api`, `form`, `list`, `tree`, `excel` 같은 공용 모듈을 가져다 쓴다.
 - `src/app/features/`: 모듈을 앱에 연결한다. `<기능>.tsx`는 `AppFeature`(`app/app-feature.ts`)를 정의하고, `<기능>-views.tsx`는 Provider와 권한을 주입한 화면을 만든다.

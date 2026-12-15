@@ -5,7 +5,7 @@ import { usePayrollText } from '../../locales/payroll-text'
 import { RATE_KEYS } from '../../types/payroll-types'
 import type { Rates } from '../../types/payroll-types'
 import { usePayrollAction, usePayrollApi } from '../../hooks/usePayroll'
-import { WageForm } from '../../payroll/wage-form'
+import { WageForm } from '../../components/Payroll'
 import { PAYROLL_KEY } from '../../configs/query-keys'
 
 /** 급여 설정: 직원별 임금 방식과 금액, 공제 요율. canEdit는 표시용이며 서버가 권한을 검증한다 */
