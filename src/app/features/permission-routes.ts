@@ -1,5 +1,5 @@
 import { matchPath } from 'react-router'
-import { PERMISSION_PAGES } from '../../auth/permission-pages'
+import { PERMISSION_PAGES } from '../../configs/permission-pages'
 
 const isHomeRoute = (route: string) => route === '/'
 

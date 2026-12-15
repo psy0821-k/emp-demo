@@ -1,5 +1,5 @@
 import { useCallback, useContext, useSyncExternalStore } from 'react'
-import type { PageId } from '../auth/permission-pages'
+import type { PageId } from '../configs/permission-pages'
 import { PermissionContext } from '../contexts/PermissionContext'
 import { selectPermissionState, verifyAccess } from '../auth/permission-store'
 import type { PermissionState } from '../auth/permission-store'

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { PageId } from './permission-pages'
+import type { PageId } from '../configs/permission-pages'
 import type { CrudAction } from './permission-types'
 import { usePermission } from '../hooks/usePermission'
 

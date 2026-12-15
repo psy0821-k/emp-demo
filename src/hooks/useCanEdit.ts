@@ -1,4 +1,4 @@
-import { PERMISSION_PAGES } from '../auth/permission-pages'
+import { PERMISSION_PAGES } from '../configs/permission-pages'
 import { usePermission } from './usePermission'
 import type { PageAction } from '../app/app-feature'
 

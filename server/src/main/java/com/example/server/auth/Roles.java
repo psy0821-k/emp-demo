@@ -14,7 +14,7 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.ObjectMapper;
 
-/** 역할별 페이지 권한. 화면의 src/auth/default-roles.ts에서 뽑은 roles.json을 읽는다 */
+/** 역할별 페이지 권한. 화면의 src/db/mocks/default-roles.ts에서 뽑은 roles.json을 읽는다 */
 @Component
 public class Roles {
 

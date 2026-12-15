@@ -1,5 +1,5 @@
-import { DEFAULT_ROLES, NEW_USER_ROLE_ID } from '../../auth/default-roles'
-import { PERMISSION_PAGES } from '../../auth/permission-pages'
+import { DEFAULT_ROLES, NEW_USER_ROLE_ID } from './default-roles'
+import { PERMISSION_PAGES } from '../../configs/permission-pages'
 import { MOCK_ADMIN } from './mock-accounts'
 import type { MockRole, SeedAccount } from './mock-state'
 

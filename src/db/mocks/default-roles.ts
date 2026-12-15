@@ -1,4 +1,4 @@
-import type { ExampleRole } from './permission-types'
+import type { ExampleRole } from '../../auth/permission-types'
 
 /** 목 API 응답용 예시 데이터. 실제 권한 판단의 기본값으로 쓰지 않는다 */
 export const DEFAULT_ROLES: ExampleRole[] = [

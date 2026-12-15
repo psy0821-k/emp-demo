@@ -57,4 +57,4 @@ $env:APP_SEED_ADMIN_PASSWORD = '<첫 ADMIN 계정 비밀번호>'
 - 통합검색(`/search`)과 대시보드(`/dashboard/cards`, `/dashboard/hr`)는 권한에 맞게 거른 결과를 돌려준다.
 - 공휴일은 `APP_HOLIDAY_API_URL`(기본 Nager.Date)에서 받는다. `APP_HOLIDAY_API_KEY`에 [공공데이터포털 특일 정보 API](https://www.data.go.kr/data/15012690/openapi.do) 인증키를 넣으면 그 API를 대신 쓴다. `APP_HOLIDAY_API_URL`을 비우면 어느 쪽도 요청하지 않는다. 증명서의 회사 이름은 `APP_COMPANY_NAME`이다.
 - 로그인에 5회 연속 실패하면 15분 동안 막는다.
-- 역할 권한은 `src/main/resources/roles.json`에 있다. 화면의 `src/auth/default-roles.ts`에서 뽑은 값이므로 함께 바꾼다.
+- 역할 권한은 `src/main/resources/roles.json`에 있다. 화면의 `src/db/mocks/default-roles.ts`에서 뽑은 값이므로 함께 바꾼다.

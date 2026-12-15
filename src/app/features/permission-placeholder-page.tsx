@@ -1,5 +1,5 @@
 import { PermissionGuard } from '../../auth/permission-guard'
-import type { PageId } from '../../auth/permission-pages'
+import type { PageId } from '../../configs/permission-pages'
 
 /** 권한 페이지의 자리 표시 화면. 현재 역할이 할 수 있는 일을 보여 준다. 실제 화면으로 바꿔 끼운다 */
 export function PermissionPlaceholderPage({ page }: { page: { id: PageId; title: string } }) {

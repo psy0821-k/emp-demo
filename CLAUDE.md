@@ -55,7 +55,7 @@ bun run format               # Prettier로 서식 정리
 
 ### 권한
 
-- 권한 페이지는 `src/auth/permission-pages.ts`에 등록한다. 등록한 경로는 조회 권한을 검사하며, 등록하지 않은 하위 경로는 기능의 `pageAliases`가 있어야 열린다(없으면 차단). 동적 경로와 겹치면 별칭 선언 순서가 우선순위다.
+- 권한 페이지는 `src/configs/permission-pages.ts`에 등록한다. 등록한 경로는 조회 권한을 검사하며, 등록하지 않은 하위 경로는 기능의 `pageAliases`가 있어야 열린다(없으면 차단). 동적 경로와 겹치면 별칭 선언 순서가 우선순위다.
 - 권한 페이지인데 실제 화면을 가진 기능이 없으면 자리 표시 화면이 뜬다.
 - 버튼 노출은 `hooks/useCanEdit.ts`로 정해 화면에 prop으로 넘긴다. 화면의 권한 검사는 편의일 뿐이고 서버가 최종 검증한다.
 
@@ -83,5 +83,5 @@ cd server && ./gradlew bootTestRun   # 화면용 로컬 서버. 데이터는 ser
 
 - API 계약의 기준은 `src/db/mocks/`의 핸들러와 화면의 zod 스키마다. 검증 규칙과 오류 문구를 목 서버와 맞춘다.
 - 오류 응답은 `{ message, fieldErrors? }`다(`common/ApiException`).
-- 권한은 컨트롤러에서 `Access.require`로 검사한다. 역할(`ADMIN`, `MANAGER`, `STAFF`)은 `roles.json`과 `src/auth/default-roles.ts`에 같이 있으므로 함께 바꾼다.
+- 권한은 컨트롤러에서 `Access.require`로 검사한다. 역할(`ADMIN`, `MANAGER`, `STAFF`)은 `roles.json`과 `src/db/mocks/default-roles.ts`에 같이 있으므로 함께 바꾼다.
 - 본인 자료만 보여야 하는 API(급여명세서, 경비, 근태, 결재)는 서버가 로그인한 계정으로 거른다.

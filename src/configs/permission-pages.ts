@@ -1,4 +1,4 @@
-import type { PermissionPage } from './permission-types'
+import type { PermissionPage } from '../auth/permission-types'
 
 /** 권한을 적용하는 페이지 */
 export const PERMISSION_PAGES = [
