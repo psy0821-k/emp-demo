@@ -1,0 +1,67 @@
+:where(.emp-main, .emp-login, dialog) :where([role='alert']) {
+  color: var(--emp-color-danger);
+}
+
+.emp-main :where(p[role='alert']) {
+  padding: 0.6rem var(--emp-space);
+  background: var(--emp-color-danger-soft);
+  border-radius: var(--emp-radius-small);
+}
+
+.emp-main :where([role='status']) {
+  color: var(--emp-color-text-muted);
+}
+
+.emp-main :where(p[role='status']:empty) {
+  margin: 0;
+}
+
+.emp-main :where(fieldset) {
+  padding: var(--emp-space);
+  border: 1px solid var(--emp-color-border);
+  border-radius: var(--emp-radius);
+}
+
+.emp-main :where(dl) {
+  display: grid;
+  grid-template-columns: minmax(7rem, max-content) 1fr;
+  gap: 0.4rem calc(var(--emp-space) * 2);
+}
+
+.emp-main :where(dl > div) {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.emp-main :where(dt) {
+  color: var(--emp-color-text-muted);
+}
+
+.emp-main :where(dd) {
+  margin: 0;
+}
+
+:where(.emp-main, .emp-login, dialog) :where(:focus-visible),
+.emp-menu a:focus-visible {
+  outline: 3px solid var(--emp-color-primary);
+  outline-offset: 2px;
+}
+
+dialog {
+  color: var(--emp-color-text);
+  border: 1px solid var(--emp-color-border);
+  box-shadow: 0 18px 50px rgb(20 40 60 / 25%);
+}
+
+dialog::backdrop {
+  background: rgb(20 40 60 / 45%);
+}
+
+/* 낭독용으로 항상 두는 빈 안내 영역은 자리를 차지하지 않는다 */
+.emp-main p[role='alert']:empty,
+.emp-main p[role='status']:empty {
+  margin: 0;
+  padding: 0;
+  background: none;
+}

@@ -1,0 +1,31 @@
+/* 상태 표시. 색과 함께 글자로도 상태를 알 수 있다 */
+.emp-badge {
+  display: inline-block;
+  padding: 0.05rem 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--emp-color-text-muted);
+  background: var(--emp-color-bg);
+  border-radius: 999px;
+}
+
+.emp-badge--ok {
+  color: var(--emp-color-ok);
+  background: var(--emp-color-ok-soft);
+}
+
+.emp-badge--warn {
+  color: var(--emp-color-warn);
+  background: var(--emp-color-warn-soft);
+}
+
+.emp-badge--danger {
+  color: var(--emp-color-danger);
+  background: var(--emp-color-danger-soft);
+}
+
+.emp-badge--info {
+  color: var(--emp-color-primary-strong);
+  background: var(--emp-color-primary-soft);
+}

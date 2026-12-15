@@ -1,0 +1,111 @@
+/* 제목과 주 동작을 한 줄에 둔다 */
+.emp-main .emp-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--emp-space);
+  margin-bottom: calc(var(--emp-space) * 1.5);
+}
+
+.emp-main .emp-page-header .emp-page-title {
+  margin: 0;
+}
+
+.emp-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* 검색, 필터, 기간 이동 */
+.emp-main .emp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem calc(var(--emp-space) * 1.5);
+  margin: 0 0 var(--emp-space);
+  padding: var(--emp-space);
+  background: var(--emp-color-surface);
+  border: 1px solid var(--emp-color-border);
+  border-radius: var(--emp-radius);
+}
+
+.emp-main .emp-toolbar > * {
+  margin: 0;
+}
+
+/* 넓은 표는 화면이 아니라 표만 가로로 넘긴다 */
+.emp-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--emp-color-border);
+  border-radius: var(--emp-radius);
+  background: var(--emp-color-surface);
+}
+
+.emp-main .emp-table-wrap > table {
+  box-shadow: none;
+}
+
+.emp-table-wrap tr:first-child > * {
+  border-top: 0;
+}
+
+.emp-table-wrap tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.emp-main .emp-num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.emp-main .emp-panel {
+  margin-bottom: var(--emp-space);
+  padding: calc(var(--emp-space) * 1.5);
+  background: var(--emp-color-surface);
+  border: 1px solid var(--emp-color-border);
+  border-radius: var(--emp-radius);
+  box-shadow: var(--emp-shadow);
+}
+
+.emp-panel > :first-child {
+  margin-top: 0;
+}
+
+.emp-panel > :last-child {
+  margin-bottom: 0;
+}
+
+.emp-main .emp-empty {
+  padding: calc(var(--emp-space) * 3) var(--emp-space);
+  text-align: center;
+  color: var(--emp-color-text-muted);
+  border: 1px dashed var(--emp-color-border);
+  border-radius: var(--emp-radius);
+}
+
+.emp-main section + section {
+  margin-top: 1.75rem;
+}
+
+/* 왼쪽 보조 영역(트리 필터 등)과 본문 */
+.emp-split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--emp-space);
+}
+
+.emp-main .emp-split > .emp-split-side {
+  flex: 1 0 14rem;
+  max-width: 18rem;
+  margin: 0;
+}
+
+.emp-main .emp-split > .emp-split-body {
+  flex: 999 1 30rem;
+  min-width: 0;
+  margin: 0;
+}

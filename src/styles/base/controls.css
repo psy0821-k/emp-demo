@@ -1,0 +1,55 @@
+/* 기능 화면의 기본 모양. 클래스가 없는 요소도 같은 모양이 되게 틀 안의 요소에 준다 */
+:where(.emp-main, .emp-login, dialog) :where(button, input, select, textarea) {
+  font: inherit;
+  min-height: 2.35rem;
+  padding: 0.35rem var(--emp-space);
+  border: 1px solid var(--emp-color-border);
+  border-radius: var(--emp-radius-small);
+  background: var(--emp-color-surface);
+  color: inherit;
+}
+
+:where(.emp-main, .emp-login, dialog) :where(input[type='checkbox'], input[type='radio']) {
+  min-height: 0;
+  width: 1.05rem;
+  height: 1.05rem;
+  padding: 0;
+  vertical-align: -0.15rem;
+  accent-color: var(--emp-color-primary);
+}
+
+:where(.emp-main, .emp-login, dialog) :where(textarea) {
+  min-height: 6rem;
+  width: 100%;
+}
+
+:where(.emp-main, .emp-login, dialog) :where(button) {
+  cursor: pointer;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+:where(.emp-main, .emp-login, dialog) :where(button:hover:not(:disabled, [aria-disabled='true'])) {
+  border-color: var(--emp-color-primary);
+  background-color: var(--emp-color-primary-soft);
+}
+
+:where(.emp-main, .emp-login, dialog) :where(button[type='submit']) {
+  color: var(--emp-color-primary-text);
+  background: var(--emp-color-primary);
+  border-color: var(--emp-color-primary);
+}
+
+:where(.emp-main, .emp-login, dialog) :where(button[type='submit']:hover:not(:disabled)) {
+  background: var(--emp-color-primary-strong);
+}
+
+:where(.emp-main, .emp-login, dialog) :where(button:disabled, button[aria-disabled='true']) {
+  cursor: default;
+  opacity: 0.45;
+}
+
+:where(.emp-main, .emp-login, dialog) :where(a) {
+  color: var(--emp-color-primary);
+  text-underline-offset: 3px;
+}

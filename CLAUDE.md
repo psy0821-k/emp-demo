@@ -42,6 +42,7 @@ bun run format               # Prettier로 서식 정리
 - `src/services/xxx-api.ts`: 서버 요청과 응답 검증(zod). `src/contexts/XxxContext/context.ts`: 모듈에 client와 경로를 주입하는 Context. 둘 다 하위 폴더 없이 둔다. 공통 통신 코드는 `src/api/`에 있다.
 - `src/layouts/<이름>/index.tsx`: 화면 틀.
 - `src/configs/query-keys.ts`: TanStack Query 키. hook끼리 서로 import하지 않도록 한곳에 둔다.
+- `src/styles/`: 전역 스타일. `main.css`가 진입점이며 `theme`(`--emp-*` 토큰) → `base`(요소 기본) → `ui`(`layout`, `components`) 레이어 순서로 불러온다. 한 화면에서만 쓰는 스타일은 `pages/<화면>/style.module.css`(CSS Module)에 둔다.
 - `src/<모듈>/`: 화면을 구성하는 컴포넌트, API, 스키마, 문구. `src/app/`을 import하지 않는다. 다른 모듈은 `api`, `form`, `list`, `list-query`, `tree`, `excel` 같은 공용 모듈을 가져다 쓴다.
 - `src/app/features/`: 모듈을 앱에 연결한다. `<기능>.tsx`는 `AppFeature`(`app/app-feature.ts`)를 정의하고, `<기능>-views.tsx`는 Provider와 권한을 주입한 화면을 만든다.
 - `src/app/features.ts`의 `APP_FEATURES`가 등록 목록이다. `app/app.tsx`가 여기서 라우트, 메뉴, 가드, Provider를 모은다. 순서가 의미를 가진다(선행 기능이 앞, 먼저 등록한 Provider가 바깥).

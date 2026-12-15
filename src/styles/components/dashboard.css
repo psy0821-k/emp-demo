@@ -1,0 +1,84 @@
+/* 숫자 카드 */
+.emp-stat-card {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 1rem 1.15rem;
+  background: var(--emp-color-surface);
+  border: 1px solid var(--emp-color-border);
+  border-radius: var(--emp-radius);
+  box-shadow: var(--emp-shadow);
+}
+
+.emp-stat-title {
+  color: var(--emp-color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.emp-stat-value {
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+}
+
+/* 홈의 할 일 */
+.emp-todo-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr));
+  gap: var(--emp-space);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.emp-main a.emp-todo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 0.9rem 1rem;
+  color: var(--emp-color-text-muted);
+  text-decoration: none;
+  background: var(--emp-color-surface);
+  border: 1px solid var(--emp-color-border);
+  border-top: 5px solid var(--emp-color-border);
+  border-radius: var(--emp-radius);
+}
+
+.emp-main a.emp-todo:hover {
+  border-color: var(--emp-color-primary);
+}
+
+.emp-main a.emp-todo--waiting {
+  color: var(--emp-color-text);
+  border-top-color: var(--emp-shift-evening);
+  box-shadow: var(--emp-shadow);
+}
+
+.emp-todo-label {
+  font-weight: 600;
+}
+
+.emp-todo-count {
+  font-size: 2.2rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.emp-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+  gap: var(--emp-space);
+  margin-top: var(--emp-space);
+}
+
+.emp-main .emp-chart-grid > section {
+  min-width: 0;
+  margin: 0;
+}
+
+.emp-chart-grid svg {
+  max-width: 100%;
+  height: auto;
+}

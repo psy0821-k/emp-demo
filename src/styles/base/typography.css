@@ -1,0 +1,23 @@
+.emp-main :where(h1, h2, h3) {
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+/* 화면 제목: 왼쪽의 색 탭이 업무 영역을 알려 준다 */
+.emp-main > section > :where(h1, h2):first-child,
+.emp-main .emp-page-title {
+  margin: 0 0 calc(var(--emp-space) * 1.5);
+  padding-left: 0.8rem;
+  font-size: 1.55rem;
+  border-left: 6px solid var(--emp-section);
+}
+
+.emp-main :where(h2) {
+  margin: 1.75rem 0 var(--emp-space);
+  font-size: 1.15rem;
+}
+
+.emp-main :where(h3) {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1rem;
+}

@@ -1,0 +1,23 @@
+/* 내 근태의 오늘 */
+.emp-today {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--emp-space) calc(var(--emp-space) * 2);
+}
+
+.emp-today p {
+  margin: 0;
+}
+
+.emp-today-date {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.emp-main .emp-today button {
+  min-width: 7rem;
+  min-height: 3rem;
+}

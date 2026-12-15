@@ -1,0 +1,53 @@
+/* 3교대 근무 색. 근무표, 근태 기록, 내 근태가 같은 색을 쓴다 */
+.emp-shift {
+  display: inline-block;
+  min-width: 4.5rem;
+  padding: 0.1rem 0.6rem;
+  font-weight: 700;
+  text-align: center;
+  border-radius: var(--emp-radius-small);
+}
+
+.emp-shift--day {
+  background: var(--emp-shift-day);
+}
+
+.emp-shift--evening {
+  background: var(--emp-shift-evening);
+}
+
+.emp-shift--night {
+  color: var(--emp-color-primary-text);
+  background: var(--emp-shift-night);
+}
+
+.emp-shift--off {
+  color: var(--emp-color-text-muted);
+  background: var(--emp-shift-off);
+}
+
+.emp-main select.emp-shift {
+  width: 100%;
+  border-color: transparent;
+}
+
+.emp-main select.emp-shift--day {
+  background: var(--emp-shift-day);
+}
+
+.emp-main select.emp-shift--evening {
+  background: var(--emp-shift-evening);
+}
+
+.emp-main select.emp-shift--night {
+  background: var(--emp-shift-night);
+}
+
+.emp-main select.emp-shift--off {
+  background: var(--emp-shift-off);
+}
+
+.emp-shift option {
+  color: var(--emp-color-text);
+  background: var(--emp-color-surface);
+}

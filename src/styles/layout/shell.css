@@ -296,3 +296,11 @@
     padding: var(--emp-space);
   }
 }
+
+.emp-header-actions,
+.emp-user-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--emp-space);
+  font-weight: 400;
+}

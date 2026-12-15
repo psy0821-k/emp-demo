@@ -1,0 +1,58 @@
+.emp-main :where(table) {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--emp-color-surface);
+  box-shadow: var(--emp-shadow);
+}
+
+.emp-main :where(caption) {
+  padding: 0.35rem 0;
+  text-align: left;
+  color: var(--emp-color-text-muted);
+}
+
+.emp-main :where(th, td) {
+  padding: 0.6rem var(--emp-space);
+  text-align: left;
+  border: 1px solid var(--emp-color-border);
+  border-width: 1px 0;
+}
+
+.emp-main :where(thead th) {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--emp-color-text-muted);
+  background: var(--emp-color-surface-sunken);
+  border-bottom: 2px solid var(--emp-color-text-muted);
+  white-space: nowrap;
+}
+
+.emp-main :where(tbody tr:hover) {
+  background: var(--emp-color-primary-soft);
+}
+
+.emp-main :where(td button, td select, td input) {
+  min-height: 2rem;
+  padding-block: 0.15rem;
+}
+
+/* 정렬할 수 있는 열 제목은 글자처럼 보인다 */
+.emp-main thead th button,
+.emp-main thead th button:hover:not(:disabled) {
+  min-height: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+}
+
+.emp-main thead th button:hover {
+  text-decoration: underline;
+}
+
+.emp-main tfoot th,
+.emp-main tfoot td {
+  font-weight: 800;
+  border-top: 2px solid var(--emp-color-text-muted);
+}

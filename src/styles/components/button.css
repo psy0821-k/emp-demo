@@ -1,0 +1,49 @@
+/* 링크를 버튼 모양으로, 버튼을 강조·위험 모양으로 */
+.emp-main a.emp-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.35rem;
+  padding: 0.35rem var(--emp-space);
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--emp-color-border);
+  border-radius: var(--emp-radius-small);
+  background: var(--emp-color-surface);
+}
+
+.emp-main a.emp-button--primary {
+  color: var(--emp-color-primary-text);
+  background: var(--emp-color-primary);
+  border-color: var(--emp-color-primary);
+}
+
+.emp-main button.emp-button--danger {
+  color: var(--emp-color-danger);
+  border-color: var(--emp-color-danger);
+}
+
+.emp-main button.emp-button--danger:hover:not(:disabled) {
+  background: var(--emp-color-danger-soft);
+}
+
+.emp-main button.emp-button--primary,
+.emp-main button.emp-button--primary:hover:not(:disabled) {
+  color: var(--emp-color-primary-text);
+  background: var(--emp-color-primary);
+  border-color: var(--emp-color-primary);
+}
+
+/* 눌러서 고른 상태 */
+.emp-main button[aria-pressed='true'],
+.emp-main button[aria-pressed='true']:hover:not(:disabled) {
+  color: var(--emp-color-primary-text);
+  background: var(--emp-color-text);
+  border-color: var(--emp-color-text);
+}
+
+/* 결재함, 지급 상태처럼 나눠 보는 칸 */
+.emp-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 0 var(--emp-space);
+}

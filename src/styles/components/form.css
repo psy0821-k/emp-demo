@@ -1,0 +1,102 @@
+/* 입력 화면과 버튼 줄 */
+.emp-main .emp-form {
+  max-width: 40rem;
+}
+
+.emp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: var(--emp-space);
+}
+
+.emp-field-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--emp-space) calc(var(--emp-space) * 1.5);
+  margin: var(--emp-space) 0;
+}
+
+/* 입출고 같은 처리 입력: 라벨을 입력칸 위에 두고, 한 줄(p)에 관련 항목을 나란히 놓는다 */
+.emp-main .emp-op-form {
+  max-width: 52rem;
+}
+
+.emp-op-form p:not([role]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--emp-space) calc(var(--emp-space) * 1.5);
+  margin: 0 0 var(--emp-space);
+}
+
+.emp-op-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 12rem;
+  max-width: 100%;
+  font-weight: 600;
+}
+
+.emp-op-form label > :is(input, select) {
+  max-width: 100%;
+  font-weight: 400;
+}
+
+.emp-op-form output {
+  align-self: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+/* 여러 칸을 한 줄에 흘려 놓는 입력. 제목과 안내는 한 줄을 다 쓴다 */
+.emp-main form.emp-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--emp-space) calc(var(--emp-space) * 1.5);
+  max-width: none;
+}
+
+.emp-main form.emp-flow > :is(h3, p) {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.emp-main form.emp-flow > p[role='alert']:empty {
+  display: none;
+}
+
+/* 입력 묶음 상자(엑셀 등록, 설정 등) */
+.emp-main fieldset:not([class]) {
+  margin: var(--emp-space) 0;
+  padding: var(--emp-space);
+  border: 1px solid var(--emp-color-border);
+  border-radius: 0.5rem;
+  background: var(--emp-color-surface);
+}
+
+.emp-main fieldset:not([class]) > legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+.emp-main fieldset:not([class]) > legend + * {
+  clear: left;
+}
+
+/* 긴 글을 쓰는 입력칸은 폼 폭을 다 쓴다 */
+.emp-main .emp-op-form label:has(> textarea) {
+  flex-basis: 100%;
+}
+
+.emp-main .emp-op-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+}

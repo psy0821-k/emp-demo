@@ -1,0 +1,29 @@
+/*
+ * 레이어 우선순위 (낮음 → 높음). CSS Module은 레이어 밖이라 항상 이 레이어들보다 우선한다.
+ * layout과 components는 한 레이어(ui)에 둔다. 두 폴더의 규칙은 특이도로 겨루게 설계되어 있다.
+ */
+@layer theme, base, ui;
+
+@import './theme/theme.css' layer(theme);
+
+@import './base/base.css' layer(base);
+@import './base/controls.css' layer(base);
+@import './base/typography.css' layer(base);
+@import './base/tables.css' layer(base);
+@import './base/content.css' layer(base);
+
+@import './layout/shell.css' layer(ui);
+@import './layout/page.css' layer(ui);
+
+@import './components/badge.css' layer(ui);
+@import './components/button.css' layer(ui);
+@import './components/field.css' layer(ui);
+@import './components/form.css' layer(ui);
+@import './components/pagination.css' layer(ui);
+@import './components/dashboard.css' layer(ui);
+@import './components/list.css' layer(ui);
+@import './components/shift.css' layer(ui);
+@import './components/attendance.css' layer(ui);
+@import './components/payroll.css' layer(ui);
+@import './components/steps.css' layer(ui);
+@import './components/feedback.css' layer(ui);

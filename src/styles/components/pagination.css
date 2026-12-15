@@ -1,0 +1,36 @@
+/* 페이지 이동 */
+.emp-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: var(--emp-space);
+}
+
+.emp-main .emp-pagination button {
+  min-width: 2.35rem;
+}
+
+.emp-main .emp-pagination button[aria-current='page'] {
+  color: var(--emp-color-primary-text);
+  background: var(--emp-color-text);
+  border-color: var(--emp-color-text);
+}
+
+/* 목록 아래의 개수 선택과 페이지 이동 */
+.emp-list-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--emp-space);
+  margin-top: var(--emp-space);
+}
+
+.emp-list-footer .emp-pagination {
+  margin: 0;
+}
+
+.emp-pagination {
+  align-items: center;
+}

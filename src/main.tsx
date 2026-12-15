@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './app/app'
-import './app/styles.css'
+import './styles/main.css'
 
 const container = document.getElementById('root')
 if (container === null) throw new Error('#root 요소가 없습니다.')
