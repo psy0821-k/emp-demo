@@ -11,18 +11,18 @@ import { useListSort } from '../../hooks/useListSort'
 import { daysUntil, expiryStatus, isBelowSafety, todayText } from '../../inventory/inventory-logic'
 import { useInventoryText } from '../../inventory/inventory-text'
 import { StockExcel } from '../../inventory/stock-excel'
+import { StockFilterForm } from '../../inventory/stock-filter-form'
 import type { Stock } from '../../inventory/inventory-types'
 import { INVENTORY_KEY, useInventoryApi } from '../../hooks/useInventory'
 
 const SORT_KEYS = ['itemName', 'lotNumber', 'expiryDate', 'quantity']
 const FILTER_KEYS = ['item', 'lot', 'warehouse'] as const
-const PAGE_KEY = 'page'
 
 /** 현재고 조회. 조건과 정렬, 쪽은 주소에 담긴다. 유효기간 임박과 안전재고 미달을 표시한다 */
 export function StockListPage() {
   const text = useInventoryText()
   const api = useInventoryApi()
-  const [params, setParams] = useSearchParams()
+  const [params] = useSearchParams()
   const { sort, setSort } = useListSort(SORT_KEYS)
   const today = todayText()
   const expiring = params.get('expiring') === 'true'
@@ -39,52 +39,10 @@ export function StockListPage() {
     fetchPage: (request, signal) => api.stocks(request, signal),
   })
 
-  const submit = (form: HTMLFormElement) => {
-    const data = new FormData(form)
-    setParams((current) => {
-      const next = new URLSearchParams(current)
-      next.delete(PAGE_KEY)
-      for (const key of FILTER_KEYS) {
-        const value = String(data.get(key) ?? '').trim()
-        if (value === '') next.delete(key)
-        else next.set(key, value)
-      }
-      for (const key of ['expiring', 'shortage']) {
-        if (data.get(key) === 'on') next.set(key, 'true')
-        else next.delete(key)
-      }
-      return next
-    })
-  }
-
   return (
     <section aria-labelledby="stock-title">
       <PageHeader titleId="stock-title" title={text('stockTitle')} />
-      <form
-        className="emp-toolbar"
-        key={params.toString()}
-        onSubmit={(event) => {
-          event.preventDefault()
-          submit(event.currentTarget)
-        }}
-      >
-        <label>
-          {text('filterItem')} <input name="item" maxLength={50} defaultValue={params.get('item') ?? ''} />
-        </label>
-        <label>
-          {text('filterLot')} <input name="lot" maxLength={30} defaultValue={params.get('lot') ?? ''} />
-        </label>
-        <label>
-          {text('filterWarehouse')} <input name="warehouse" maxLength={50} defaultValue={params.get('warehouse') ?? ''} />
-        </label>
-        <label>
-          <input type="checkbox" name="expiring" defaultChecked={expiring} /> {text('filterExpiring')}
-        </label>
-        <label>
-          <input type="checkbox" name="shortage" defaultChecked={shortage} /> {text('filterShortage')}
-        </label>
-        <button type="submit">{text('search')}</button>
-      </form>
+      <StockFilterForm />
 
       <StockExcel query={query} />
       <TotalCount totalCount={stocks.totalCount} />
