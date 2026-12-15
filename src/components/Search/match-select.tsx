@@ -1,6 +1,6 @@
-import { MATCH_MODES } from './match-modes'
-import { useSearchText } from '../locales/search-text'
-import type { MatchMode } from '../types/search-types'
+import { MATCH_MODES } from '../../configs/match-modes'
+import { useSearchText } from '../../locales/search-text'
+import type { MatchMode } from '../../types/search-types'
 
 interface MatchSelectProps {
   value: MatchMode

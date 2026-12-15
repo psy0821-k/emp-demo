@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { useResetCount } from './useResetCount'
 import { useUrlConditions } from './useUrlConditions'
 import type { HistoryMode } from './useUrlConditions'
-import { MATCH_MODES } from '../search/match-modes'
-import { readSearchCondition, toSearchChanges } from '../search/search-query'
+import { MATCH_MODES } from '../configs/match-modes'
+import { readSearchCondition, toSearchChanges } from '../list/search-query'
 import type { SearchCondition } from '../types/search-types'
 
 function isSameCondition(left: SearchCondition, right: SearchCondition): boolean {
