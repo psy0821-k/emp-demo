@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import type { ReactNode } from 'react'
-import { AuthContext } from './auth-context'
-import type { AuthSession } from './auth-session'
+import { AuthContext } from '../contexts/AuthContext'
+import type { AuthSession } from '../contexts/AuthContext'
 import { syncAuthSession } from './auth-sync'
 
 interface AuthProviderProps {

@@ -2,7 +2,7 @@ import type { HttpClient } from '../api/types'
 import { fetchCurrentUser, isUnauthorized } from './fetch-current-user'
 import { createRefresher } from './refresh-token'
 import { createTokenStore } from './token-store'
-import type { AuthStrategyFactory, AuthUser } from './types'
+import type { AuthStrategyFactory, AuthUser } from '../contexts/AuthContext'
 
 export interface JwtOptions {
   loginPath: string

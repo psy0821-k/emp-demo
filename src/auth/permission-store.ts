@@ -1,10 +1,10 @@
 import { TimeoutError } from '../api/api-error'
-import type { AuthSession } from './auth-session'
+import type { AuthSession } from '../contexts/AuthContext'
 import { toPermissionErrorKind } from './permission-error'
 import type { PermissionErrorKind } from './permission-error'
 import { parsePermissions } from './permission-format'
 import type { PagePermissions } from './permission-types'
-import type { AuthUser } from './types'
+import type { AuthUser } from '../contexts/AuthContext'
 
 export const DEFAULT_PERMISSION_TIMEOUT_MS = 10_000
 

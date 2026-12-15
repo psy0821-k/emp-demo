@@ -1,4 +1,4 @@
-import type { HttpClient } from '../api/types'
+import type { InventoryConnection } from '../contexts/InventoryContext'
 import { isSafeId } from '../api/safe-id'
 
 /** 서버 경로의 기본 앞부분. 서버가 다르면 한 곳에서 바꾼다 */
@@ -19,11 +19,6 @@ export const EXPIRY_WARNING_DAYS = 90
 
 /** 한 번에 입고할 수 있는 최대 수량. 오입력을 막는 편의 한도이며 서버가 최종 판단한다 */
 export const MAX_QUANTITY = 1_000_000
-
-export interface InventoryConnection {
-  client: HttpClient
-  paths?: Partial<Record<keyof typeof INVENTORY_PATHS, string>> | undefined
-}
 
 /** 라우터에 등록할 화면 주소. 앱의 주소 체계에 맞게 한 곳에서 바꾼다 */
 export const INVENTORY_ROUTES = {

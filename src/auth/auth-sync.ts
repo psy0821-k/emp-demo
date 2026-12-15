@@ -1,4 +1,4 @@
-import type { AuthAction, AuthSession } from './auth-session'
+import type { AuthAction, AuthSession } from '../contexts/AuthContext'
 
 const CHANNEL_NAME = 'auth-sync'
 

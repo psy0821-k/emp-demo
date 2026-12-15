@@ -1,4 +1,4 @@
 import { createContext } from 'react'
-import type { AuthSession } from './auth-session'
+import type { AuthSession } from './types'
 
 export const AuthContext = createContext<AuthSession | null>(null)

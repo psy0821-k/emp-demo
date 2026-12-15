@@ -1,4 +1,3 @@
-import type { HttpClient } from '../api/types'
 import { isSafeId } from '../api/safe-id'
 
 /** 서버 경로의 기본 앞부분. 서버가 다르면 `basePath`로 한 곳에서 바꾼다 */
@@ -6,11 +5,6 @@ export const DEFAULT_BASE_PATH = '/partners'
 
 export interface PartnerApiOptions {
   basePath?: string | undefined
-}
-
-/** 거래처 화면이 쓰는 서버 연결 */
-export interface PartnerConnection extends PartnerApiOptions {
-  client: HttpClient
 }
 
 /** 라우터에 등록할 화면 주소. 앱의 주소 체계에 맞게 한 곳에서 바꾼다 */

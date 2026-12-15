@@ -1,4 +1,4 @@
-import type { HttpClient, HttpClientConfig } from '../api/types'
+import type { HttpClient, HttpClientConfig } from '../../api/types'
 
 type Flag = 0 | 1
 
@@ -45,3 +45,35 @@ export interface AuthStrategyContext {
 }
 
 export type AuthStrategyFactory = (context: AuthStrategyContext) => AuthStrategy
+
+/** 이 탭에서 사용자가 직접 한 로그인과 로그아웃 */
+export type AuthAction = { type: 'login'; userId: string } | { type: 'logout' }
+
+export interface RevalidateOptions {
+  /** 다른 계정으로 바뀐 것을 알고 확인한다. 확인하지 못하면 unavailable이 된다 */
+  accountChanged?: boolean | undefined
+}
+
+export interface AuthSession {
+  /** API 기본 주소. 간편로그인처럼 화면이 백엔드로 이동할 때 쓴다 */
+  apiBaseUrl: string
+  /** 인증이 연결된 HTTP 클라이언트. 앱의 모든 요청에 이것을 쓴다 */
+  client: HttpClient
+  getState: () => AuthState
+  subscribe: (listener: () => void) => () => void
+  /** 직접 한 로그인과 로그아웃만 알린다. 복구, 만료, 다른 탭의 반영은 알리지 않는다 */
+  onAction: (listener: (action: AuthAction) => void) => () => void
+  /** 접속 시의 복구. 확인하지 못해 unavailable이면 다시 부를 수 있다 */
+  restore: () => Promise<void>
+  /**
+   * 화면을 바꾸지 않고 로그인 상태를 다시 확인한다. 확인하지 못하면 상태를 그대로 두고 false를 돌려준다.
+   * 겹쳐 부르면 마지막 확인만 반영한다
+   */
+  revalidate: (options?: RevalidateOptions) => Promise<boolean>
+  /** 서버에 로그아웃을 요청하지 않고 이 탭의 로그인 상태만 지운다 */
+  forget: () => Promise<void>
+  login: (request: LoginRequest) => Promise<void>
+  logout: () => Promise<void>
+  /** 로그인 폼이 아닌 수단(예: 팝업 로그인)으로 로그인한 결과를 반영한다 */
+  signInWith: (signIn: () => Promise<AuthUser>) => Promise<void>
+}

@@ -1,4 +1,3 @@
-import type { HttpClient } from '../api/types'
 import { isSafeId } from '../api/safe-id'
 
 /** 서버 경로의 기본 앞부분. 서버가 다르면 `basePath`로 한 곳에서 바꾼다 */
@@ -13,14 +12,6 @@ export const DEFAULT_EMPLOYEES_PATH = '/employees'
 
 /** 직급, 직책 목록 경로의 기본값 */
 export const DEFAULT_POSITIONS_PATH = '/positions'
-
-/** 부서 화면이 쓰는 서버 연결 */
-export interface DepartmentConnection extends DepartmentApiOptions {
-  client: HttpClient
-  /** 소속 직원 보기와 직급·직책 관리가 쓰는 서버 경로. 서버가 다르면 한 곳에서 바꾼다 */
-  employeesPath?: string | undefined
-  positionsPath?: string | undefined
-}
 
 /** 앞부분과 뒷부분 사이에 `/`가 하나만 오게 잇는다. id가 허용 형식이 아니면 요청을 만들지 않고 오류를 던진다 */
 export function departmentPath(basePath: string | undefined, id?: string, tail?: string): string {

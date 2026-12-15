@@ -1,4 +1,4 @@
-import type { HttpClient } from '../api/types'
+import type { ApprovalConnection } from '../contexts/ApprovalContext'
 import { isSafeId } from '../api/safe-id'
 
 /** 서버 경로의 기본 앞부분. 서버가 다르면 한 곳에서 바꾼다 */
@@ -13,11 +13,6 @@ export const APPROVAL_ROUTES = {
   write: '/approvals/new',
   detail: '/approvals/:id',
 } as const
-
-export interface ApprovalConnection {
-  client: HttpClient
-  paths?: Partial<Record<keyof typeof APPROVAL_PATHS, string>> | undefined
-}
 
 /** 지출 항목. 바꾸면 서버의 목록도 함께 바꾼다 */
 export const EXPENSE_CATEGORIES = ['식비', '교통비', '비품', '접대비', '기타'] as const
