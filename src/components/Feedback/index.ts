@@ -1,6 +1,7 @@
 export { confirm } from './confirm'
 export type { ConfirmOptions } from './confirm-store'
 export { ConfirmHost } from './confirm-host'
+export { FeedbackProvider } from './feedback-provider'
 export { Modal } from './modal'
 export { toast } from './toast'
 export type { ToastOptions } from './toast-store'
