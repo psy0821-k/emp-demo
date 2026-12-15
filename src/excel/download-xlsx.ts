@@ -1,4 +1,4 @@
-import { safeCsvName } from '../csv-export/download-csv'
+import { safeCsvName } from './download-csv'
 import { createXlsx } from './xlsx'
 
 const XLSX_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'

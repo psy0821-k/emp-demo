@@ -1,5 +1,5 @@
 import type { QueryParams } from '../types/api-types'
-import { collectPages } from '../csv-export/export-pages'
+import { collectPages } from '../excel/export-pages'
 import { ExcelDownload } from '../excel/excel-download'
 import { ITEM_FIELDS } from './item-fields'
 import { fieldText } from './item-format'

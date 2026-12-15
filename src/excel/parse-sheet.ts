@@ -1,4 +1,4 @@
-import { readCsvTable } from '../csv-import/csv-table'
+import { readCsvTable } from './csv-table'
 import type { RowError } from '../types/import-types'
 
 import { IMPORT_MAX_ROWS } from '../configs/limits'

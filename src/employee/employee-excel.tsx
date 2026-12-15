@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import type { QueryParams } from '../types/api-types'
-import { collectPages } from '../csv-export/export-pages'
+import { collectPages } from '../excel/export-pages'
 import { ExcelDownload } from '../excel/excel-download'
 import { useExcelText } from '../excel/excel-text'
 import { ExcelUpload } from '../excel/excel-upload'
