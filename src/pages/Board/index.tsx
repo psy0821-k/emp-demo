@@ -7,6 +7,7 @@ import { BOARD_ROUTES } from '../../board/board-config'
 import { useBoardText } from '../../board/board-text'
 import { PostForm } from '../../board/post-form'
 import { BOARD_KEY, useBoardAction, useBoardApi } from '../../hooks/useBoard'
+import { useLiveSearch } from '../../hooks/useLiveSearch'
 import { TableHead } from '../../page-layout/table-head'
 
 const COLUMNS = ['title', 'author', 'date', 'comments'] as const
@@ -15,10 +16,10 @@ const COLUMNS = ['title', 'author', 'date', 'comments'] as const
 export function BoardPage() {
   const text = useBoardText()
   const api = useBoardApi()
-  const [input, setInput] = useState('')
   const [keyword, setKeyword] = useState('')
   const list = useQuery({ queryKey: [...BOARD_KEY, 'list', keyword], queryFn: ({ signal }) => api.list(keyword, signal) })
   const action = useBoardAction()
+  const search = useLiveSearch(keyword, setKeyword)
 
   return (
     <section aria-labelledby="board-title">
@@ -35,11 +36,11 @@ export function BoardPage() {
         role="search"
         onSubmit={(event) => {
           event.preventDefault()
-          setKeyword(input.trim())
+          search.submit()
         }}
       >
         <label>
-          {text('keyword')} <input value={input} onChange={(event) => setInput(event.target.value)} />
+          {text('keyword')} <input value={search.draft} onChange={(event) => search.setDraft(event.target.value)} />
         </label>
         <button type="submit">{text('search')}</button>
       </form>

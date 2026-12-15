@@ -1,23 +1,24 @@
-import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { SEARCH_KEY } from '../list-query/conditions'
+import { useLiveSearch } from '../hooks/useLiveSearch'
 import { useUrlConditions } from '../hooks/useUrlConditions'
+import type { HistoryMode } from '../hooks/useUrlConditions'
 import { usePartnerConditions } from './partner-conditions'
 import { TYPE_FILTERS, TYPE_TEXT } from './partner-status'
 import { usePartnerText } from './partner-text'
 
 interface SearchInputProps {
-  initial: string
-  onSearch: (keyword: string) => void
+  applied: string
+  onSearch: (keyword: string, history: HistoryMode) => void
 }
 
-function SearchInput({ initial, onSearch }: SearchInputProps) {
+function SearchInput({ applied, onSearch }: SearchInputProps) {
   const text = usePartnerText()
-  const [draft, setDraft] = useState(initial)
+  const { draft, setDraft, submit: search } = useLiveSearch(applied, onSearch)
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    onSearch(draft.trim())
+    search()
   }
 
   return (
@@ -45,7 +46,7 @@ export function PartnerSearchForm() {
   const current = params.get(SEARCH_KEY)?.trim() ?? ''
   return (
     <>
-      <SearchInput key={current} initial={current} onSearch={(keyword) => apply({ [SEARCH_KEY]: keyword })} />
+      <SearchInput applied={current} onSearch={(keyword, history) => apply({ [SEARCH_KEY]: keyword }, history)} />
       <label>
         {text('typeLabel')}{' '}
         <select value={type} onChange={(event) => setType(TYPE_FILTERS.find((filter) => filter === event.target.value) ?? 'all')}>

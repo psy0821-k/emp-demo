@@ -7,6 +7,7 @@ import { useDocumentConnection } from '../../document/document-context'
 import { DocumentDetail } from '../../document/document-detail'
 import { useDocumentText } from '../../document/document-text'
 import { FilePicker } from '../../document/file-picker'
+import { useDebounce } from '../../hooks/useDebounce'
 import { TableHead } from '../../page-layout/table-head'
 
 const KEY = ['documents'] as const
@@ -30,7 +31,8 @@ export function DocumentPage({ canEdit }: { canEdit: boolean }) {
   const [info, setInfo] = useState({ title: '', category: '' })
   const [file, setFile] = useState<Omit<UploadValues, 'note'> | null>(null)
   const [formKey, setFormKey] = useState(0)
-  const list = useQuery({ queryKey: [...KEY, keyword], queryFn: ({ signal }) => api.list(keyword, signal) })
+  const searchKeyword = useDebounce(keyword)
+  const list = useQuery({ queryKey: [...KEY, searchKeyword], queryFn: ({ signal }) => api.list(searchKeyword, signal) })
   const action = useMutation({
     mutationFn: (request: () => Promise<void>) => request(),
     onSettled: () => queryClient.invalidateQueries({ queryKey: KEY }),

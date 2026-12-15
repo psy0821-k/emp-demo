@@ -1,21 +1,22 @@
-import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { SEARCH_KEY } from '../list-query/conditions'
+import { useLiveSearch } from '../hooks/useLiveSearch'
 import { useUrlConditions } from '../hooks/useUrlConditions'
+import type { HistoryMode } from '../hooks/useUrlConditions'
 import { useEmployeeText } from './employee-text'
 
 interface SearchInputProps {
-  initial: string
-  onSearch: (keyword: string) => void
+  applied: string
+  onSearch: (keyword: string, history: HistoryMode) => void
 }
 
-function SearchInput({ initial, onSearch }: SearchInputProps) {
+function SearchInput({ applied, onSearch }: SearchInputProps) {
   const text = useEmployeeText()
-  const [draft, setDraft] = useState(initial)
+  const { draft, setDraft, submit: search } = useLiveSearch(applied, onSearch)
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    onSearch(draft.trim())
+    search()
   }
 
   return (
@@ -39,5 +40,5 @@ function SearchInput({ initial, onSearch }: SearchInputProps) {
 export function EmployeeSearchForm() {
   const { params, apply } = useUrlConditions()
   const current = params.get(SEARCH_KEY)?.trim() ?? ''
-  return <SearchInput key={current} initial={current} onSearch={(keyword) => apply({ [SEARCH_KEY]: keyword })} />
+  return <SearchInput applied={current} onSearch={(keyword, history) => apply({ [SEARCH_KEY]: keyword }, history)} />
 }

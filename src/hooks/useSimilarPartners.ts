@@ -1,10 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
 import { findSimilarPartners, normalizePartnerName, searchKeywordOf } from '../partner/partner-name'
+import { useDebounce } from './useDebounce'
 import { PARTNERS_KEY, usePartnerApi } from './usePartners'
 
-/** 입력이 멈춘 뒤 조회하기까지 기다리는 시간(밀리초) */
-const DEBOUNCE_MS = 400
 /** 후보로 받을 최대 건수. 같은 이름이 이보다 많이 있을 일은 드물다 */
 const CANDIDATE_SIZE = 50
 
@@ -14,12 +12,7 @@ const CANDIDATE_SIZE = 50
  */
 export function useSimilarPartners(name: string, selfId?: string) {
   const api = usePartnerApi()
-  const [debounced, setDebounced] = useState(name)
-
-  useEffect(() => {
-    const timer = setTimeout(() => setDebounced(name), DEBOUNCE_MS)
-    return () => clearTimeout(timer)
-  }, [name])
+  const debounced = useDebounce(name)
 
   const keyword = searchKeywordOf(debounced)
   const enabled = normalizePartnerName(debounced) !== ''

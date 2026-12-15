@@ -1,6 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
 import { StatusBadge } from '../../page-layout/status-badge'
+import { useLiveSearch } from '../../hooks/useLiveSearch'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { AccountForm } from '../../admin-account/account-form'
@@ -29,7 +30,6 @@ interface AccountListPageProps {
 export function AccountListPage({ canEdit = false, currentAccountId, pageSize = DEFAULT_PAGE_SIZE }: AccountListPageProps) {
   const text = useAdminAccountText()
   const queryClient = useQueryClient()
-  const [draft, setDraft] = useState('')
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(1)
   const [editor, setEditor] = useState<{ account: Account | null } | null>(null)
@@ -39,11 +39,15 @@ export function AccountListPage({ canEdit = false, currentAccountId, pageSize = 
 
   const refresh = () => queryClient.invalidateQueries({ queryKey: ACCOUNTS_KEY })
 
-  const search = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    setQuery(draft.trim())
+  const keywordSearch = useLiveSearch(query, (keyword) => {
+    setQuery(keyword)
     setPage(1)
     setHistoryFor(null)
+  })
+
+  const search = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    keywordSearch.submit()
   }
 
   const changed = (message: string) => {
@@ -60,9 +64,9 @@ export function AccountListPage({ canEdit = false, currentAccountId, pageSize = 
           <input
             type="search"
             name="query"
-            value={draft}
+            value={keywordSearch.draft}
             placeholder={text('searchHint')}
-            onChange={(event) => setDraft(event.target.value)}
+            onChange={(event) => keywordSearch.setDraft(event.target.value)}
           />
         </label>
         <button type="submit">{text('searchButton')}</button>

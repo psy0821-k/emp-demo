@@ -10,6 +10,7 @@ import { AssetExcel } from '../../asset/asset-excel'
 import { AssetForm } from '../../asset/asset-form'
 import { useAssetText } from '../../asset/asset-text'
 import { ASSET_KEY, useAssetAction, useAssetApi, useAssetOptions } from '../../hooks/useAsset'
+import { useDebounce } from '../../hooks/useDebounce'
 import { STATUS_TONES } from '../../asset/asset-status-tones'
 import { TableHead } from '../../page-layout/table-head'
 
@@ -21,7 +22,9 @@ export function AssetListPage({ canEdit }: { canEdit: boolean }) {
   const api = useAssetApi()
   const [filter, setFilter] = useState<AssetFilter>({ q: '', category: '', departmentId: '', status: '' })
   const options = useAssetOptions()
-  const list = useQuery({ queryKey: [...ASSET_KEY, 'list', filter], queryFn: ({ signal }) => api.list(filter, signal) })
+  // 입력하는 검색어만 늦추고 선택 조건은 바로 반영한다
+  const query = { ...filter, q: useDebounce(filter.q) }
+  const list = useQuery({ queryKey: [...ASSET_KEY, 'list', query], queryFn: ({ signal }) => api.list(query, signal) })
   const action = useAssetAction()
   const change = (next: Partial<AssetFilter>) => setFilter((current) => ({ ...current, ...next }))
 

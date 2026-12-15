@@ -8,6 +8,7 @@ import { Pagination } from '../../list/pagination'
 import { AUDIT_LOG_PATH } from '../../audit-log/audit-log-config'
 import { useAuditLogConnection } from '../../audit-log/audit-log-context'
 import { useAuditLogText } from '../../audit-log/audit-log-text'
+import { useDebounce } from '../../hooks/useDebounce'
 import { TableHead } from '../../page-layout/table-head'
 
 const PAGE_SIZE = 20
@@ -32,10 +33,12 @@ export function AuditLogPage() {
   const { client } = useAuditLogConnection()
   const [filter, setFilter] = useState({ actor: '', from: '', to: '' })
   const [page, setPage] = useState(1)
+  // 입력하는 작업자만 늦추고 기간은 바로 반영한다
+  const applied = { ...filter, actor: useDebounce(filter.actor) }
   const logs = useQuery({
-    queryKey: ['audit-logs', filter, page],
+    queryKey: ['audit-logs', applied, page],
     queryFn: async ({ signal }) => {
-      const query = Object.fromEntries(Object.entries(filter).filter(([, value]) => value !== ''))
+      const query = Object.fromEntries(Object.entries(applied).filter(([, value]) => value !== ''))
       return pageSchema.parse(await client.get(AUDIT_LOG_PATH, { query: { ...query, page, size: PAGE_SIZE }, signal }))
     },
     staleTime: 0,
