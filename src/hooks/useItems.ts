@@ -1,9 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
-import { createItemApi } from '../item/item-api'
-import { useItemConnection } from '../item/item-context'
-
-export const ITEMS_KEY = ['items'] as const
+import { createItemApi } from '../services/item-api'
+import { useItemConnection } from '../contexts/ItemContext'
+import { ITEMS_KEY } from '../configs/query-keys'
 
 /** 품목 한 개의 변경 이력 캐시 이름. 단가 등 이력을 남기는 변경이 끝나면 이 이름으로 다시 받는다 */
 export const itemHistoryKey = (itemId: string) => [...ITEMS_KEY, 'history', itemId] as const

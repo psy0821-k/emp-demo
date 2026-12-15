@@ -1,10 +1,9 @@
 import { useMemo } from 'react'
-import { createExpenseApi } from '../expense/expense-api'
-import { useExpenseConnection } from '../expense/expense-context'
+import { createExpenseApi } from '../services/expense-api'
+import { useExpenseConnection } from '../contexts/ExpenseContext'
 import { useExpenseText } from '../expense/expense-text'
 import { useMessageAction } from './useMessageAction'
-
-export const EXPENSE_KEY = ['expense'] as const
+import { EXPENSE_KEY } from '../configs/query-keys'
 
 /** 경비 API. 연결이 바뀔 때만 다시 만든다 */
 export function useExpenseApi() {

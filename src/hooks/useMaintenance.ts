@@ -1,11 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
-import { createMaintenanceApi } from '../maintenance/maintenance-api'
-import { useMaintenanceConnection } from '../maintenance/maintenance-context'
+import { createMaintenanceApi } from '../services/maintenance-api'
+import { useMaintenanceConnection } from '../contexts/MaintenanceContext'
 import { useMaintenanceText } from '../maintenance/maintenance-text'
 import { useMessageAction } from './useMessageAction'
-
-export const MAINTENANCE_KEY = ['maintenance'] as const
+import { MAINTENANCE_KEY } from '../configs/query-keys'
 
 /** 유지보수 API. 연결이 바뀔 때만 다시 만든다 */
 export function useMaintenanceApi() {

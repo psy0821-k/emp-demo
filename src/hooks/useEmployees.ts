@@ -1,9 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
-import { createEmployeeApi } from '../employee/employee-api'
-import { useEmployeeConnection } from '../employee/employee-context'
-
-export const EMPLOYEES_KEY = ['employees'] as const
+import { createEmployeeApi } from '../services/employee-api'
+import { useEmployeeConnection } from '../contexts/EmployeeContext'
+import { EMPLOYEES_KEY } from '../configs/query-keys'
 
 /** 직원 API. 연결이 바뀔 때만 다시 만든다 */
 export function useEmployeeApi() {

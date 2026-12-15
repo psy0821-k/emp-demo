@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 import { z } from 'zod'
 import { DEFAULT_POSITIONS_PATH } from '../employee/employee-config'
-import { useEmployeeConnection } from '../employee/employee-context'
+import { useEmployeeConnection } from '../contexts/EmployeeContext'
 import type { EmployeeField, EmployeeFieldOption } from '../employee/employee-fields'
 import { useDepartmentList } from './useDepartmentList'
 import type { DepartmentSummary } from './useDepartmentList'
-import { EMPLOYEES_KEY } from './useEmployees'
+import { EMPLOYEES_KEY } from '../configs/query-keys'
 
 const positionListSchema = z.array(z.object({ id: z.string(), kind: z.string(), name: z.string(), active: z.boolean() }))
 

@@ -1,10 +1,8 @@
 import { useMemo } from 'react'
-import { createAppointmentApi } from '../appointment/appointment-api'
-import { useAppointmentConnection } from '../appointment/appointment-context'
+import { createAppointmentApi } from '../services/appointment-api'
+import { useAppointmentConnection } from '../contexts/AppointmentContext'
 import { useAppointmentText } from '../appointment/appointment-text'
 import { useMessageAction } from './useMessageAction'
-
-export const APPOINTMENT_KEY = ['appointments'] as const
 
 /** 발령 API. 연결이 바뀔 때만 다시 만든다 */
 export function useAppointmentApi() {

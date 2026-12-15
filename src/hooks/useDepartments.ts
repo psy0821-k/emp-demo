@@ -1,9 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
-import { createDepartmentApi } from '../department/department-api'
-import { useDepartmentConnection } from '../department/department-context'
-
-export const DEPARTMENTS_KEY = ['departments'] as const
+import { createDepartmentApi } from '../services/department-api'
+import { useDepartmentConnection } from '../contexts/DepartmentContext'
+import { DEPARTMENTS_KEY } from '../configs/query-keys'
 
 /** 부서 API. 연결이 바뀔 때만 다시 만든다 */
 export function useDepartmentApi() {

@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
-import { useAdminAccountConnection } from '../admin-account/admin-account-context'
-import { createLoginHistoryApi } from '../admin-account/login-history-api'
+import { useAdminAccountConnection } from '../contexts/AdminAccountContext'
+import { createLoginHistoryApi } from '../services/login-history-api'
 
 export const historyKey = (id: string, page: number) => ['admin-accounts', 'history', id, page] as const
 

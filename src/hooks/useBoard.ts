@@ -1,10 +1,8 @@
 import { useMemo } from 'react'
-import { createBoardApi } from '../board/board-api'
-import { useBoardConnection } from '../board/board-context'
+import { createBoardApi } from '../services/board-api'
+import { useBoardConnection } from '../contexts/BoardContext'
 import { useBoardText } from '../board/board-text'
 import { useMessageAction } from './useMessageAction'
-
-export const BOARD_KEY = ['board'] as const
 
 /** 게시판 API. 연결이 바뀔 때만 다시 만든다 */
 export function useBoardApi() {

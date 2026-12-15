@@ -1,10 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
-import { createAdminAccountApi } from '../admin-account/admin-account-api'
-import { useAdminAccountConnection } from '../admin-account/admin-account-context'
+import { createAdminAccountApi } from '../services/admin-account-api'
+import { useAdminAccountConnection } from '../contexts/AdminAccountContext'
+import { ACCOUNTS_KEY, ROLES_KEY } from '../configs/query-keys'
 
-export const ACCOUNTS_KEY = ['admin-accounts', 'list'] as const
-export const ROLES_KEY = ['admin-accounts', 'roles'] as const
 export const accountsKey = (query: string, page: number) => [...ACCOUNTS_KEY, query, page] as const
 
 /** 계정 API. 연결이 바뀔 때만 다시 만든다 */

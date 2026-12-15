@@ -1,5 +1,5 @@
 import { useContext, useSyncExternalStore } from 'react'
-import { AuthContext } from '../auth/auth-context'
+import { AuthContext } from '../contexts/AuthContext'
 
 /** 인증 상태와 동작. AuthProvider 안에서 쓴다 */
 export function useAuth() {

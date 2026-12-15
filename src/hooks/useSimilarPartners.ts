@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { findSimilarPartners, normalizePartnerName, searchKeywordOf } from '../partner/partner-name'
 import { useDebounce } from './useDebounce'
-import { PARTNERS_KEY, usePartnerApi } from './usePartners'
+import { usePartnerApi } from './usePartners'
+import { PARTNERS_KEY } from '../configs/query-keys'
 
 /** 후보로 받을 최대 건수. 같은 이름이 이보다 많이 있을 일은 드물다 */
 const CANDIDATE_SIZE = 50

@@ -1,10 +1,9 @@
 import { useMemo } from 'react'
-import { createAttendanceApi } from '../attendance/attendance-api'
-import { useAttendanceConnection } from '../attendance/attendance-context'
+import { createAttendanceApi } from '../services/attendance-api'
+import { useAttendanceConnection } from '../contexts/AttendanceContext'
 import { useAttendanceText } from '../attendance/attendance-text'
 import { useMessageAction } from './useMessageAction'
-
-export const ATTENDANCE_KEY = ['attendance'] as const
+import { ATTENDANCE_KEY } from '../configs/query-keys'
 
 /** 근태 API. 연결이 바뀔 때만 다시 만든다 */
 export function useAttendanceApi() {

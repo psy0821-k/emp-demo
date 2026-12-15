@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 import { z } from 'zod'
 import { DEFAULT_CATEGORIES_PATH, DEFAULT_UNITS_PATH } from '../item/item-config'
-import { useItemConnection } from '../item/item-context'
+import { useItemConnection } from '../contexts/ItemContext'
 import type { ItemField, ItemFieldOption } from '../item/item-fields'
-import { ITEMS_KEY } from './useItems'
+import { ITEMS_KEY } from '../configs/query-keys'
 
 const categoryListSchema = z.array(z.object({ id: z.string(), parentId: z.string().nullish(), name: z.string(), active: z.boolean() }))
 const unitListSchema = z.array(z.object({ id: z.string(), name: z.string(), active: z.boolean() }))

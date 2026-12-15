@@ -1,10 +1,8 @@
 import { useMemo } from 'react'
-import { createTrainingApi } from '../training/training-api'
-import { useTrainingConnection } from '../training/training-context'
+import { createTrainingApi } from '../services/training-api'
+import { useTrainingConnection } from '../contexts/TrainingContext'
 import { useTrainingText } from '../training/training-text'
 import { useMessageAction } from './useMessageAction'
-
-export const TRAINING_KEY = ['training'] as const
 
 /** 교육 API. 연결이 바뀔 때만 다시 만든다 */
 export function useTrainingApi() {

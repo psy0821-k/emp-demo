@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useInventoryText } from '../inventory/inventory-text'
 import type { InventoryTextKey } from '../inventory/inventory-text-keys'
-import { INVENTORY_KEY } from './useInventory'
+import { INVENTORY_KEY } from '../configs/query-keys'
 
 /** 재고를 바꾸는 요청의 공통 처리: 중복 제출 방지, 결과 안내, 성공하면 폼 비우기와 목록 새로 받기 */
 export function useStockAction(doneKey: InventoryTextKey, onDone: () => void) {

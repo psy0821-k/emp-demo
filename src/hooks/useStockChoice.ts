@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
-import { INVENTORY_KEY, useInventoryApi } from './useInventory'
+import { useInventoryApi } from './useInventory'
+import { INVENTORY_KEY } from '../configs/query-keys'
 
 /** 품목을 고른 뒤 그 품목의 재고 한 줄을 고르는 상태. 출고, 이동, 실사가 함께 쓴다 */
 export function useStockChoice(initialItemId = '') {

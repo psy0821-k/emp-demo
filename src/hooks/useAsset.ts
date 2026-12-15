@@ -1,11 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
-import { createAssetApi } from '../asset/asset-api'
-import { useAssetConnection } from '../asset/asset-context'
+import { createAssetApi } from '../services/asset-api'
+import { useAssetConnection } from '../contexts/AssetContext'
 import { useAssetText } from '../asset/asset-text'
 import { useMessageAction } from './useMessageAction'
-
-export const ASSET_KEY = ['assets'] as const
+import { ASSET_KEY } from '../configs/query-keys'
 
 /** 자산 API. 연결이 바뀔 때만 다시 만든다 */
 export function useAssetApi() {

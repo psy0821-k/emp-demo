@@ -1,9 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
-import { createPartnerApi } from '../partner/partner-api'
-import { usePartnerConnection } from '../partner/partner-context'
-
-export const PARTNERS_KEY = ['partners'] as const
+import { createPartnerApi } from '../services/partner-api'
+import { usePartnerConnection } from '../contexts/PartnerContext'
+import { PARTNERS_KEY } from '../configs/query-keys'
 
 /** 거래처 한 곳의 변경 이력 캐시 이름. 담당자 등 이력을 남기는 변경이 끝나면 이 이름으로 다시 받는다 */
 export const partnerHistoryKey = (partnerId: string) => [...PARTNERS_KEY, 'history', partnerId] as const

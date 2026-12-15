@@ -1,10 +1,9 @@
 import { useMemo } from 'react'
-import { createPayrollApi } from '../payroll/payroll-api'
-import { usePayrollConnection } from '../payroll/payroll-context'
+import { createPayrollApi } from '../services/payroll-api'
+import { usePayrollConnection } from '../contexts/PayrollContext'
 import { usePayrollText } from '../payroll/payroll-text'
 import { useMessageAction } from './useMessageAction'
-
-export const PAYROLL_KEY = ['payroll'] as const
+import { PAYROLL_KEY } from '../configs/query-keys'
 
 /** 급여 API. 연결이 바뀔 때만 다시 만든다 */
 export function usePayrollApi() {
