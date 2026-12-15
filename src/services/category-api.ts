@@ -1,5 +1,5 @@
 import type { HttpClient } from '../api/types'
-import { DEFAULT_CATEGORIES_PATH, itemPath } from '../item/item-config'
+import { DEFAULT_CATEGORIES_PATH, itemPath } from '../configs/item-config'
 import { categoryListSchema, categorySchema } from '../item/category-types'
 import type { CreateCategoryInput, UpdateCategoryInput } from '../item/category-types'
 

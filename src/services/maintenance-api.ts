@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { HttpClient } from '../api/types'
-import { MAINTENANCE_PATH } from '../maintenance/maintenance-config'
+import { MAINTENANCE_PATH } from '../configs/maintenance-config'
 import { segment } from '../api/safe-id'
 
 const choiceSchema = z.object({ id: z.string(), name: z.string() })

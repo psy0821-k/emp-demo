@@ -1,4 +1,4 @@
-import { APPOINTMENT_ROUTE } from '../../appointment/appointment-config'
+import { APPOINTMENT_ROUTE } from '../../configs/appointment-config'
 import type { AppFeature } from '../app-feature'
 import { AppointmentProvider, AppointmentRoute } from './appointment-views'
 

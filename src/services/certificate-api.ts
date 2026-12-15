@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { HttpClient } from '../api/types'
-import { CERTIFICATE_PATH } from '../certificate/certificate-config'
+import { CERTIFICATE_PATH } from '../configs/certificate-config'
 import type { CertificateConnection } from '../contexts/CertificateContext'
 
 export const CERTIFICATE_TYPES = ['employment', 'career'] as const

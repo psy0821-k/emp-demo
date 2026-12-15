@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { StatusBadge } from '../page-layout/status-badge'
-import { DEFAULT_PAGE_SIZE } from './admin-account-config'
+import { DEFAULT_PAGE_SIZE } from '../configs/admin-account-config'
 import { useAdminAccountText } from './admin-account-text'
 import { formatDateTime } from './format-date-time'
 import { Pager } from './pager'

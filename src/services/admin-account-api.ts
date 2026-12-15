@@ -1,6 +1,6 @@
 import type { HttpClient } from '../api/types'
-import { adminAccountPath } from '../admin-account/admin-account-config'
-import type { AdminAccountApiOptions } from '../admin-account/admin-account-config'
+import { adminAccountPath } from '../configs/admin-account-config'
+import type { AdminAccountApiOptions } from '../configs/admin-account-config'
 import { accountPageSchema, accountSchema, assertValidAccountId, roleListSchema } from '../admin-account/admin-account-types'
 import type { AccountInput } from '../admin-account/admin-account-types'
 

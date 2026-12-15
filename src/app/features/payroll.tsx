@@ -1,4 +1,4 @@
-import { PAYROLL_ROUTES } from '../../payroll/payroll-config'
+import { PAYROLL_ROUTES } from '../../configs/payroll-config'
 import { PayslipPage } from '../../pages/Payslip'
 import { VoucherPage } from '../../pages/Voucher'
 import type { AppFeature } from '../app-feature'

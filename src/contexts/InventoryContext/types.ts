@@ -1,5 +1,5 @@
 import type { HttpClient } from '../../api/types'
-import type { INVENTORY_PATHS } from '../../inventory/inventory-config'
+import type { INVENTORY_PATHS } from '../../configs/inventory-config'
 
 export interface InventoryConnection {
   client: HttpClient

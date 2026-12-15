@@ -1,5 +1,5 @@
 import type { HttpClient } from '../api/types'
-import { approvalPath } from '../approval/approval-config'
+import { approvalPath } from '../configs/approval-config'
 import type { ApprovalConnection } from '../contexts/ApprovalContext'
 import { toApprovalBody } from '../approval/approval-logic'
 import { approvalPageSchema, approvalSchema, approverListSchema } from '../approval/approval-types'

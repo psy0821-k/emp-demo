@@ -1,4 +1,4 @@
-import { BOARD_ROUTES } from '../../board/board-config'
+import { BOARD_ROUTES } from '../../configs/board-config'
 import type { AppFeature } from '../app-feature'
 import { BoardProvider, BoardRoute, PostDetailRoute } from './board-views'
 

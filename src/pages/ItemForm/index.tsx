@@ -1,6 +1,6 @@
 import { Link, useNavigate, useParams } from 'react-router'
 import { PageHeader } from '../Header'
-import { ITEM_ID_PARAM, itemRoute } from '../../item/item-config'
+import { ITEM_ID_PARAM, itemRoute } from '../../configs/item-config'
 import { ItemForm } from '../../item/item-form'
 import { useItemText } from '../../item/item-text'
 import { useItem } from '../../hooks/useItems'

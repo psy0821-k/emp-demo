@@ -1,5 +1,5 @@
 import type { HttpClient } from '../../api/types'
-import type { DepartmentApiOptions } from '../../department/department-config'
+import type { DepartmentApiOptions } from '../../configs/department-config'
 
 /** 부서 화면이 쓰는 서버 연결 */
 export interface DepartmentConnection extends DepartmentApiOptions {

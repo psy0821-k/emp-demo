@@ -1,5 +1,5 @@
 import type { HttpClient } from '../api/types'
-import { PAYROLL_PATH } from '../payroll/payroll-config'
+import { PAYROLL_PATH } from '../configs/payroll-config'
 import type { PayrollConnection } from '../contexts/PayrollContext'
 import { ledgerSchema, payslipListSchema, settingsSchema, voucherSchema } from '../payroll/payroll-types'
 import type { PayEdit, Rates, Wage } from '../payroll/payroll-types'

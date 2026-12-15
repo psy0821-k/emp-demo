@@ -3,8 +3,8 @@ import { useEffect } from 'react'
 import type { QueryParams } from '../api/types'
 import { getTotalPages, lastPageToMove } from '../list/page-params'
 import { parsePageResponse } from '../list/page-response'
-import { PAGE_SIZE } from '../list/page-size-config'
-import type { PageSizeConfig } from '../list/page-size-config'
+import { PAGE_SIZE } from '../configs/page-size-config'
+import type { PageSizeConfig } from '../configs/page-size-config'
 import { usePageParams } from './usePageParams'
 
 export interface PaginationOptions {

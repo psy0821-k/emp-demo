@@ -1,4 +1,4 @@
-import { PARTNER_ROUTE_PATTERNS } from '../../partner/partner-config'
+import { PARTNER_ROUTE_PATTERNS } from '../../configs/partner-config'
 import { PartnerCreatePage, PartnerEditPage } from '../../pages/PartnerForm'
 import type { AppFeature } from '../app-feature'
 import { PartnerDetailRoute, PartnerListRoute, PartnerProvider } from './partner-views'

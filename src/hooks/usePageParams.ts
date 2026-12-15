@@ -1,7 +1,7 @@
 import { useSearchParams } from 'react-router'
 import { changePageParams, readPage, readSize } from '../list/page-params'
 import type { PageChanges } from '../list/page-params'
-import type { PageSizeConfig } from '../list/page-size-config'
+import type { PageSizeConfig } from '../configs/page-size-config'
 
 /**
  * URL Search Params의 page, size를 읽고 바꾼다.

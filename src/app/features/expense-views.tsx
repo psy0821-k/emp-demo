@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
 import { BudgetPage } from '../../pages/ExpenseBudget'
-import { EXPENSE_ROUTES } from '../../expense/expense-config'
+import { EXPENSE_ROUTES } from '../../configs/expense-config'
 import { ExpenseClientContext } from '../../contexts/ExpenseContext'
 import { PaymentPage } from '../../pages/ExpensePayment'
 import { useCanEdit } from '../../hooks/useCanEdit'

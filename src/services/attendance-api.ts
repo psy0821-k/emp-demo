@@ -1,5 +1,5 @@
 import type { HttpClient } from '../api/types'
-import { ATTENDANCE_PATH } from '../attendance/attendance-config'
+import { ATTENDANCE_PATH } from '../configs/attendance-config'
 import type { AttendanceConnection } from '../contexts/AttendanceContext'
 import { myAttendanceSchema, settingsSchema, teamSchema, weekScheduleSchema } from '../attendance/attendance-types'
 import type { AttendanceSettings, CorrectionValues, ShiftCode } from '../attendance/attendance-types'

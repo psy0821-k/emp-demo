@@ -1,4 +1,4 @@
-import type { PageSizeConfig } from './page-size-config'
+import type { PageSizeConfig } from '../configs/page-size-config'
 
 export const PAGE_KEY = 'page'
 export const SIZE_KEY = 'size'

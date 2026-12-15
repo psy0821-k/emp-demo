@@ -1,5 +1,5 @@
 import type { HttpClient } from '../../api/types'
-import type { ItemApiOptions } from '../../item/item-config'
+import type { ItemApiOptions } from '../../configs/item-config'
 
 /** 품목 화면이 쓰는 서버 연결 */
 export interface ItemConnection extends ItemApiOptions {

@@ -1,4 +1,4 @@
-import { EXPIRY_WARNING_DAYS, MAX_QUANTITY } from './inventory-config'
+import { EXPIRY_WARNING_DAYS, MAX_QUANTITY } from '../configs/inventory-config'
 import type {
   CountValues,
   OrderValues,

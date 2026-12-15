@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { HttpClient } from '../api/types'
-import { APPOINTMENT_PATH } from '../appointment/appointment-config'
+import { APPOINTMENT_PATH } from '../configs/appointment-config'
 import type { AppointmentConnection } from '../contexts/AppointmentContext'
 import { isSafeId } from '../api/safe-id'
 

@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { HttpClient, QueryParams } from '../api/types'
-import { inventoryPath } from '../inventory/inventory-config'
+import { inventoryPath } from '../configs/inventory-config'
 import type { InventoryConnection } from '../contexts/InventoryContext'
 import { toReceiveBody } from '../inventory/inventory-logic'
 import {

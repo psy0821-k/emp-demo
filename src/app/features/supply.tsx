@@ -1,4 +1,4 @@
-import { SUPPLY_ROUTE } from '../../supply/supply-config'
+import { SUPPLY_ROUTE } from '../../configs/supply-config'
 import type { AppFeature } from '../app-feature'
 import { SupplyProvider, SupplyRoute } from './supply-views'
 

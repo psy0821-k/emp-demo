@@ -1,6 +1,6 @@
 import type { HttpClient } from '../api/types'
-import { departmentPath } from '../department/department-config'
-import type { DepartmentApiOptions } from '../department/department-config'
+import { departmentPath } from '../configs/department-config'
+import type { DepartmentApiOptions } from '../configs/department-config'
 import { departmentListSchema, departmentSchema } from '../department/department-types'
 import type { CreateDepartmentInput, UpdateDepartmentInput } from '../department/department-types'
 

@@ -1,4 +1,4 @@
-import { AUDIT_LOG_ROUTE } from '../../audit-log/audit-log-config'
+import { AUDIT_LOG_ROUTE } from '../../configs/audit-log-config'
 import { AuditLogPage } from '../../pages/AuditLog'
 import type { AppFeature } from '../app-feature'
 import { AuditLogProvider } from './audit-log-views'

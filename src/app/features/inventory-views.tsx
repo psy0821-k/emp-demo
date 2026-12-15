@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
-import { INVENTORY_ROUTES } from '../../inventory/inventory-config'
+import { INVENTORY_ROUTES } from '../../configs/inventory-config'
 import { InventoryClientContext } from '../../contexts/InventoryContext'
 import { ReorderPage } from '../../pages/InventoryReorder'
 import { WarehousePage } from '../../pages/InventoryWarehouse'

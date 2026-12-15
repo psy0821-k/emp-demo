@@ -1,6 +1,6 @@
 import type { HttpClient, QueryParams } from '../api/types'
-import { employeePath } from '../employee/employee-config'
-import type { EmployeeApiOptions } from '../employee/employee-config'
+import { employeePath } from '../configs/employee-config'
+import type { EmployeeApiOptions } from '../configs/employee-config'
 import { EMPLOYEE_FIELDS } from '../employee/employee-fields'
 import { trimValues } from '../employee/employee-schema'
 import { employeePageSchema, employeeSchema } from '../employee/employee-types'

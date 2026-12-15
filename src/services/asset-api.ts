@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { HttpClient } from '../api/types'
-import { ASSET_AUDIT_PATH, ASSET_PATH } from '../asset/asset-config'
+import { ASSET_AUDIT_PATH, ASSET_PATH } from '../configs/asset-config'
 import { segment } from '../api/safe-id'
 
 export const ASSET_CATEGORIES = ['medical', 'it', 'furniture', 'supply', 'other'] as const

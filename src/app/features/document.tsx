@@ -1,4 +1,4 @@
-import { DOCUMENT_ROUTE } from '../../document/document-config'
+import { DOCUMENT_ROUTE } from '../../configs/document-config'
 import type { AppFeature } from '../app-feature'
 import { DocumentProvider, DocumentRoute } from './document-views'
 

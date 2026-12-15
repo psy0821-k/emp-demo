@@ -1,4 +1,4 @@
-import { ASSET_ROUTES } from '../../asset/asset-config'
+import { ASSET_ROUTES } from '../../configs/asset-config'
 import type { AppFeature } from '../app-feature'
 import { AssetAuditRoute, AssetDetailRoute, AssetListRoute, AssetProvider } from './asset-views'
 

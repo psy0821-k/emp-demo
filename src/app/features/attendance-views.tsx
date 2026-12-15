@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
 import { AttendanceSettingsPage } from '../../pages/AttendanceSettings'
-import { ATTENDANCE_ROUTES } from '../../attendance/attendance-config'
+import { ATTENDANCE_ROUTES } from '../../configs/attendance-config'
 import { AttendanceClientContext } from '../../contexts/AttendanceContext'
 import { SchedulePage } from '../../pages/AttendanceSchedule'
 import { TeamAttendancePage } from '../../pages/AttendanceTeam'

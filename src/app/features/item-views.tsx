@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
-import { ITEM_ROUTE_PATTERNS } from '../../item/item-config'
+import { ITEM_ROUTE_PATTERNS } from '../../configs/item-config'
 import { ItemClientContext } from '../../contexts/ItemContext'
 import { ItemDetailPage } from '../../pages/ItemDetail'
 import { ItemListPage } from '../../pages/ItemList'

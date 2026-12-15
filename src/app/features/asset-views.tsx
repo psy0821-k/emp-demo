@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
 import { AssetAuditPage } from '../../pages/AssetAudit'
-import { ASSET_ROUTES } from '../../asset/asset-config'
+import { ASSET_ROUTES } from '../../configs/asset-config'
 import { AssetClientContext } from '../../contexts/AssetContext'
 import { AssetDetailPage } from '../../pages/AssetDetail'
 import { AssetListPage } from '../../pages/AssetList'

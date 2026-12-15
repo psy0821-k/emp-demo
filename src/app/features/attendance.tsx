@@ -1,4 +1,4 @@
-import { ATTENDANCE_ROUTES } from '../../attendance/attendance-config'
+import { ATTENDANCE_ROUTES } from '../../configs/attendance-config'
 import { MyAttendancePage } from '../../pages/AttendanceMy'
 import type { AppFeature } from '../app-feature'
 import { AttendanceProvider, AttendanceSettingsRoute, ScheduleRoute, TeamAttendanceRoute } from './attendance-views'

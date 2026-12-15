@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
-import { DOCUMENT_ROUTE } from '../../document/document-config'
+import { DOCUMENT_ROUTE } from '../../configs/document-config'
 import { DocumentClientContext } from '../../contexts/DocumentContext'
 import { DocumentPage } from '../../pages/Document'
 import { useCanEdit } from '../../hooks/useCanEdit'

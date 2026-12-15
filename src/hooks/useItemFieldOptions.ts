@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { z } from 'zod'
-import { DEFAULT_CATEGORIES_PATH, DEFAULT_UNITS_PATH } from '../item/item-config'
+import { DEFAULT_CATEGORIES_PATH, DEFAULT_UNITS_PATH } from '../configs/item-config'
 import { useItemConnection } from '../contexts/ItemContext'
 import type { ItemField, ItemFieldOption } from '../item/item-fields'
 import { ITEMS_KEY } from '../configs/query-keys'

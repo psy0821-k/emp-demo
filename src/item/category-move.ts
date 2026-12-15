@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { HTMLAttributes, KeyboardEvent } from 'react'
 import { useTreeDrag } from '../hooks/useTreeDrag'
 import type { TreeItem, TreeMove } from '../tree/tree-types'
-import { DEFAULT_CATEGORIES_PATH, itemPath } from './item-config'
+import { DEFAULT_CATEGORIES_PATH, itemPath } from '../configs/item-config'
 import { useItemConnection } from '../contexts/ItemContext'
 import { ITEMS_KEY } from '../configs/query-keys'
 

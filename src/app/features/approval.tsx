@@ -1,4 +1,4 @@
-import { APPROVAL_ROUTES } from '../../approval/approval-config'
+import { APPROVAL_ROUTES } from '../../configs/approval-config'
 import { ApprovalDetailPage } from '../../pages/ApprovalDetail'
 import { ApprovalInboxPage } from '../../pages/ApprovalInbox'
 import { ApprovalWritePage } from '../../pages/ApprovalWrite'

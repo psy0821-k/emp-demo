@@ -1,4 +1,4 @@
-import { MAINTENANCE_ROUTES } from '../../maintenance/maintenance-config'
+import { MAINTENANCE_ROUTES } from '../../configs/maintenance-config'
 import type { AppFeature } from '../app-feature'
 import { CheckRoute, MaintenanceProvider, RepairRoute } from './maintenance-views'
 

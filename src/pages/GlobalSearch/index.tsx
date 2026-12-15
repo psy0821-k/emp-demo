@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
 import { Link, useSearchParams } from 'react-router'
 import { z } from 'zod'
-import { SEARCH_PATH } from '../../global-search/global-search-config'
+import { SEARCH_PATH } from '../../configs/global-search-config'
 import { useSearchConnection } from '../../contexts/GlobalSearchContext'
 import { useGlobalSearchText } from '../../global-search/global-search-text'
 

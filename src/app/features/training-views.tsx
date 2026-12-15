@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
-import { TRAINING_ROUTES } from '../../training/training-config'
+import { TRAINING_ROUTES } from '../../configs/training-config'
 import { TrainingClientContext } from '../../contexts/TrainingContext'
 import { TrainingPage } from '../../pages/Training'
 import { TrainingStatusPage } from '../../pages/TrainingStatus'

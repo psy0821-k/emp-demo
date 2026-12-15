@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { UploadValues } from '../services/document-api'
-import { ACCEPTED_FILES, MAX_FILE_BYTES } from './document-config'
+import { ACCEPTED_FILES, MAX_FILE_BYTES } from '../configs/document-config'
 import { useDocumentText } from './document-text'
 import { readAsDataUrl } from '../form/read-as-data-url'
 

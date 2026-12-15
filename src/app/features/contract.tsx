@@ -1,4 +1,4 @@
-import { CONTRACT_ROUTES } from '../../contract/contract-config'
+import { CONTRACT_ROUTES } from '../../configs/contract-config'
 import type { AppFeature } from '../app-feature'
 import { ContractProvider, ContractRoute, ContractDetailRoute } from './contract-views'
 

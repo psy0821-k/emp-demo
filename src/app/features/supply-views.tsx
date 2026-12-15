@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
-import { SUPPLY_ROUTE } from '../../supply/supply-config'
+import { SUPPLY_ROUTE } from '../../configs/supply-config'
 import { SupplyClientContext } from '../../contexts/SupplyContext'
 import { SupplyPage } from '../../pages/Supply'
 import { useCanEdit } from '../../hooks/useCanEdit'

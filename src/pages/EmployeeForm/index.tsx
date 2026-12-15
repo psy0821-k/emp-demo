@@ -1,5 +1,5 @@
 import { Link, useNavigate, useParams } from 'react-router'
-import { EMPLOYEE_ID_PARAM, employeeRoute } from '../../employee/employee-config'
+import { EMPLOYEE_ID_PARAM, employeeRoute } from '../../configs/employee-config'
 import { EmployeeForm } from '../../employee/employee-form'
 import { PageHeader } from '../Header'
 import { useEmployeeText } from '../../employee/employee-text'

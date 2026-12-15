@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
-import { PARTNER_ROUTE_PATTERNS } from '../../partner/partner-config'
+import { PARTNER_ROUTE_PATTERNS } from '../../configs/partner-config'
 import { PartnerClientContext } from '../../contexts/PartnerContext'
 import { PartnerDetailPage } from '../../pages/PartnerDetail'
 import { PartnerListPage } from '../../pages/PartnerList'

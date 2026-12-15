@@ -1,4 +1,4 @@
-import { EXPENSE_CATEGORIES } from './approval-config'
+import { EXPENSE_CATEGORIES } from '../configs/approval-config'
 import type { Approval, ApprovalValues } from './approval-types'
 
 export const EMPTY_APPROVAL: ApprovalValues = {

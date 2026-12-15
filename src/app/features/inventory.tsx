@@ -1,4 +1,4 @@
-import { INVENTORY_ROUTES } from '../../inventory/inventory-config'
+import { INVENTORY_ROUTES } from '../../configs/inventory-config'
 import { StockListPage } from '../../pages/InventoryStockList'
 import { StockReceivePage } from '../../pages/InventoryStockReceive'
 import { PurchaseOrderPage } from '../../pages/InventoryPurchaseOrder'

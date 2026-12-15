@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
-import { EMPLOYEE_ROUTE_PATTERNS } from '../../employee/employee-config'
+import { EMPLOYEE_ROUTE_PATTERNS } from '../../configs/employee-config'
 import { EmployeeClientContext } from '../../contexts/EmployeeContext'
 import { EmployeeDetailPage } from '../../pages/EmployeeDetail'
 import { EmployeeListPage } from '../../pages/EmployeeList'

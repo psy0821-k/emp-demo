@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
-import { CONTRACT_ROUTES } from '../../contract/contract-config'
+import { CONTRACT_ROUTES } from '../../configs/contract-config'
 import { ContractClientContext } from '../../contexts/ContractContext'
 import { ContractPage } from '../../pages/ContractList'
 import { ContractDetailPage } from '../../pages/ContractDetail'

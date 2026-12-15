@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
 import { createCategoryApi } from '../services/category-api'
-import { DEFAULT_CATEGORIES_PATH } from '../item/item-config'
+import { DEFAULT_CATEGORIES_PATH } from '../configs/item-config'
 import { useItemConnection } from '../contexts/ItemContext'
 import { CATEGORY_TREE_KEY } from '../configs/query-keys'
 

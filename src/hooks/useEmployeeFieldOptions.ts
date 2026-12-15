@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { z } from 'zod'
-import { DEFAULT_POSITIONS_PATH } from '../employee/employee-config'
+import { DEFAULT_POSITIONS_PATH } from '../configs/employee-config'
 import { useEmployeeConnection } from '../contexts/EmployeeContext'
 import type { EmployeeField, EmployeeFieldOption } from '../employee/employee-fields'
 import { useDepartmentList } from './useDepartmentList'

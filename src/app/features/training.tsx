@@ -1,4 +1,4 @@
-import { TRAINING_ROUTES } from '../../training/training-config'
+import { TRAINING_ROUTES } from '../../configs/training-config'
 import type { AppFeature } from '../app-feature'
 import { TrainingProvider, TrainingRoute, TrainingStatusRoute } from './training-views'
 
