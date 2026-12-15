@@ -1,5 +1,5 @@
 import { SEARCH_ROUTE } from '../../configs/global-search-config'
-import { SearchBox } from '../../global-search/search-box'
+import { SearchBox } from '../../components/GlobalSearch'
 import type { AppFeature } from '../app-feature'
 import { GlobalSearchProvider, GlobalSearchRoute } from './global-search-views'
 
