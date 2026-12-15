@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
-import { AttendanceSettingsPage } from '../../attendance/attendance-settings-page'
+import { AttendanceSettingsPage } from '../../pages/AttendanceSettings'
 import { ATTENDANCE_ROUTES } from '../../attendance/attendance-config'
 import { AttendanceClientContext } from '../../attendance/attendance-context'
-import { SchedulePage } from '../../attendance/schedule-page'
-import { TeamAttendancePage } from '../../attendance/team-attendance-page'
+import { SchedulePage } from '../../pages/AttendanceSchedule'
+import { TeamAttendancePage } from '../../pages/AttendanceTeam'
 import { useCanEdit } from './use-can-edit'
 
 const connection = { client: httpClient }

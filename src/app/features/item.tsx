@@ -1,5 +1,5 @@
 import { ITEM_ROUTE_PATTERNS } from '../../item/item-config'
-import { ItemCreatePage, ItemEditPage } from '../../item/item-form-page'
+import { ItemCreatePage, ItemEditPage } from '../../pages/ItemForm'
 import type { AppFeature } from '../app-feature'
 import { ItemDetailRoute, ItemListRoute, ItemProvider } from './item-views'
 import { categoryMenu, categoryRoutes } from './item-categories'

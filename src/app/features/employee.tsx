@@ -1,5 +1,5 @@
 import { EMPLOYEE_ROUTE_PATTERNS } from '../../employee/employee-config'
-import { EmployeeCreatePage, EmployeeEditPage } from '../../employee/employee-form-page'
+import { EmployeeCreatePage, EmployeeEditPage } from '../../pages/EmployeeForm'
 import type { AppFeature } from '../app-feature'
 import { EmployeeDetailRoute, EmployeeListRoute, EmployeeProvider } from './employee-views'
 

@@ -1,5 +1,5 @@
 import { CERTIFICATE_ROUTE } from '../../certificate/certificate-config'
-import { CertificatePage } from '../../certificate/certificate-page'
+import { CertificatePage } from '../../pages/Certificate'
 import type { AppFeature } from '../app-feature'
 import { CertificateProvider } from './certificate-views'
 

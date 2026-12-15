@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
-import { BudgetPage } from '../../expense/budget-page'
+import { BudgetPage } from '../../pages/ExpenseBudget'
 import { EXPENSE_ROUTES } from '../../expense/expense-config'
 import { ExpenseClientContext } from '../../expense/expense-context'
-import { PaymentPage } from '../../expense/payment-page'
+import { PaymentPage } from '../../pages/ExpensePayment'
 import { useCanEdit } from './use-can-edit'
 
 const connection = { client: httpClient }

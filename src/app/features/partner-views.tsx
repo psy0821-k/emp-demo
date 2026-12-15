@@ -2,8 +2,8 @@ import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
 import { PARTNER_ROUTE_PATTERNS } from '../../partner/partner-config'
 import { PartnerClientContext } from '../../partner/partner-context'
-import { PartnerDetailPage } from '../../partner/partner-detail-page'
-import { PartnerListPage } from '../../partner/partner-list-page'
+import { PartnerDetailPage } from '../../pages/PartnerDetail'
+import { PartnerListPage } from '../../pages/PartnerList'
 import { useCanEdit } from './use-can-edit'
 
 const connection = { client: httpClient }

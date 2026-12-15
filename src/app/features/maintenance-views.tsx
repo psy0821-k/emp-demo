@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
-import { CheckPage } from '../../maintenance/check-page'
+import { CheckPage } from '../../pages/MaintenanceCheck'
 import { MAINTENANCE_ROUTES } from '../../maintenance/maintenance-config'
 import { MaintenanceClientContext } from '../../maintenance/maintenance-context'
-import { RepairPage } from '../../maintenance/repair-page'
+import { RepairPage } from '../../pages/MaintenanceRepair'
 import { useCanEdit } from './use-can-edit'
 
 const connection = { client: httpClient }

@@ -1,5 +1,5 @@
 import { EXPENSE_ROUTES } from '../../expense/expense-config'
-import { MyExpensePage } from '../../expense/my-expense-page'
+import { MyExpensePage } from '../../pages/ExpenseMy'
 import type { AppFeature } from '../app-feature'
 import { BudgetRoute, ExpenseProvider, PaymentRoute } from './expense-views'
 

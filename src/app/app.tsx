@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { AppShell } from './app-shell'
 import { APP_FEATURES } from './features'
-import { HomePage } from './home-page'
+import { HomePage } from '../pages/Home'
 
 const routes = APP_FEATURES.flatMap((feature) => feature.routes ?? [])
 const publicRoutes = APP_FEATURES.flatMap((feature) => feature.publicRoutes ?? [])

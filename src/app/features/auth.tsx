@@ -1,7 +1,7 @@
 import { ProtectedRoute } from '../../auth/protected-route'
+import { LoginPage } from '../../pages/Login'
 import type { AppFeature } from '../app-feature'
 import { AuthFeatureProvider } from './auth-provider'
-import { LoginPage } from './login-page'
 import { UserMenu } from './user-menu'
 
 export const authFeature: AppFeature = {

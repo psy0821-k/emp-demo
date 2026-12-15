@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
 import { DOCUMENT_ROUTE } from '../../document/document-config'
 import { DocumentClientContext } from '../../document/document-context'
-import { DocumentPage } from '../../document/document-page'
+import { DocumentPage } from '../../pages/Document'
 import { useCanEdit } from './use-can-edit'
 
 const connection = { client: httpClient }

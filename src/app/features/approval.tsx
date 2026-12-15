@@ -1,7 +1,7 @@
 import { APPROVAL_ROUTES } from '../../approval/approval-config'
-import { ApprovalDetailPage } from '../../approval/approval-detail-page'
-import { ApprovalInboxPage } from '../../approval/approval-inbox-page'
-import { ApprovalWritePage } from '../../approval/approval-write-page'
+import { ApprovalDetailPage } from '../../pages/ApprovalDetail'
+import { ApprovalInboxPage } from '../../pages/ApprovalInbox'
+import { ApprovalWritePage } from '../../pages/ApprovalWrite'
 import type { AppFeature } from '../app-feature'
 import { ApprovalProvider } from './approval-views'
 

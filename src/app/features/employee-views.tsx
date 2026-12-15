@@ -2,8 +2,8 @@ import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
 import { EMPLOYEE_ROUTE_PATTERNS } from '../../employee/employee-config'
 import { EmployeeClientContext } from '../../employee/employee-context'
-import { EmployeeDetailPage } from '../../employee/employee-detail-page'
-import { EmployeeListPage } from '../../employee/employee-list-page'
+import { EmployeeDetailPage } from '../../pages/EmployeeDetail'
+import { EmployeeListPage } from '../../pages/EmployeeList'
 import { useCanEdit } from './use-can-edit'
 
 const connection = { client: httpClient }

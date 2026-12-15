@@ -1,6 +1,6 @@
 import { Outlet, useLocation, useNavigate } from 'react-router'
 import { ErrorBoundary } from '../../error-pages/error-boundary'
-import { NotFoundPage } from '../../error-pages/not-found-page'
+import { NotFoundPage } from '../../pages/NotFound'
 
 export function NotFoundRoute() {
   const navigate = useNavigate()

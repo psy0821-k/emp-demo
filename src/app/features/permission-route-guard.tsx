@@ -1,5 +1,5 @@
 import { Outlet, useLocation } from 'react-router'
-import { ForbiddenPage } from '../../auth/forbidden-page'
+import { ForbiddenPage } from '../../pages/Fotbidden'
 import { PermissionRoute } from '../../auth/permission-route'
 import { isOpenPath } from './open-paths'
 import { resolveRouteAccess } from './permission-aliases'

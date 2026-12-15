@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
 import { SUPPLY_ROUTE } from '../../supply/supply-config'
 import { SupplyClientContext } from '../../supply/supply-context'
-import { SupplyPage } from '../../supply/supply-page'
+import { SupplyPage } from '../../pages/Supply'
 import { useCanEdit } from './use-can-edit'
 
 const connection = { client: httpClient }

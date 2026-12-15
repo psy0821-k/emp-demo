@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
-import { LedgerPage } from '../../payroll/ledger-page'
+import { LedgerPage } from '../../pages/Ledger'
 import { PAYROLL_ROUTES } from '../../payroll/payroll-config'
 import { PayrollClientContext } from '../../payroll/payroll-context'
-import { PayrollSettingsPage } from '../../payroll/payroll-settings-page'
+import { PayrollSettingsPage } from '../../pages/PayrollSettings'
 import { useCanEdit } from './use-can-edit'
 
 const connection = { client: httpClient }

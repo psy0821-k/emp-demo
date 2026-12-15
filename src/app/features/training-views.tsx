@@ -2,8 +2,8 @@ import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
 import { TRAINING_ROUTES } from '../../training/training-config'
 import { TrainingClientContext } from '../../training/training-context'
-import { TrainingPage } from '../../training/training-page'
-import { TrainingStatusPage } from '../../training/training-status-page'
+import { TrainingPage } from '../../pages/Traning'
+import { TrainingStatusPage } from '../../pages/TraningStatus'
 import { useCanEdit } from './use-can-edit'
 
 const connection = { client: httpClient }

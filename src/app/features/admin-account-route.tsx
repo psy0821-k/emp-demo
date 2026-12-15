@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { AccountListPage } from '../../admin-account/account-list-page'
+import { AccountListPage } from '../../pages/AdminAccountList'
 import { AdminAccountClientContext } from '../../admin-account/admin-account-context'
 import { httpClient } from '../../api/http-client-instance'
 import { useAuth } from '../../auth/use-auth'

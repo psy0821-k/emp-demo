@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
 import { BoardClientContext } from '../../board/board-context'
-import { BoardPage } from '../../board/board-page'
-import { PostDetailPage } from '../../board/post-detail-page'
+import { BoardPage } from '../../pages/Board'
+import { PostDetailPage } from '../../pages/BoardPostDetail'
 
 const connection = { client: httpClient }
 

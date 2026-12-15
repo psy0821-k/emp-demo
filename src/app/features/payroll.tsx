@@ -1,6 +1,6 @@
 import { PAYROLL_ROUTES } from '../../payroll/payroll-config'
-import { PayslipPage } from '../../payroll/payslip-page'
-import { VoucherPage } from '../../payroll/voucher-page'
+import { PayslipPage } from '../../pages/Payslip'
+import { VoucherPage } from '../../pages/Voucher'
 import type { AppFeature } from '../app-feature'
 import { LedgerRoute, PayrollProvider, PayrollSettingsRoute } from './payroll-views'
 

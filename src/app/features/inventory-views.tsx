@@ -2,8 +2,8 @@ import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
 import { INVENTORY_ROUTES } from '../../inventory/inventory-config'
 import { InventoryClientContext } from '../../inventory/inventory-context'
-import { ReorderPage } from '../../inventory/reorder-page'
-import { WarehousePage } from '../../inventory/warehouse-page'
+import { ReorderPage } from '../../pages/InventoryReorder'
+import { WarehousePage } from '../../pages/InventoryWarehouse'
 import { useCanEdit } from './use-can-edit'
 
 const connection = { client: httpClient }

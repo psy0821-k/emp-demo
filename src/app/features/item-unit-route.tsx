@@ -1,4 +1,4 @@
-import { UnitPage } from '../../item/unit-page'
+import { UnitPage } from '../../pages/ItemUnit'
 import { useCanEdit } from './use-can-edit'
 
 /** 단위 관리 화면 경로. 권한 모듈과 함께면 이 경로를 권한 페이지로 등록한다 */

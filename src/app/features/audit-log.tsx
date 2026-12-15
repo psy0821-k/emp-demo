@@ -1,5 +1,5 @@
 import { AUDIT_LOG_ROUTE } from '../../audit-log/audit-log-config'
-import { AuditLogPage } from '../../audit-log/audit-log-page'
+import { AuditLogPage } from '../../pages/AuditLog'
 import type { AppFeature } from '../app-feature'
 import { AuditLogProvider } from './audit-log-views'
 
