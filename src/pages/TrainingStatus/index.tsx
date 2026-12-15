@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../page-layout/status-badge'
+import { StatusBadge } from '../../components/StatusBadge'
 import { useTrainingText } from '../../training/training-text'
 import { useTrainingApi } from '../../hooks/useTraining'
 import { TRAINING_KEY } from '../../configs/query-keys'

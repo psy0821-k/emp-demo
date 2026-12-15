@@ -7,7 +7,7 @@ import { PRINT_CLASS, PRINT_STYLE } from '../../payroll/print-style'
 import { usePayrollApi } from '../../hooks/usePayroll'
 import { formatAmount } from '../../region/format-region'
 import { currentMonthKey as currentMonth } from '../../utils/date-key'
-import { TableHead } from '../../page-layout/table-head'
+import { TableHead } from '../../components/TableHead'
 import { PAYROLL_KEY } from '../../configs/query-keys'
 
 const COLUMNS = ['account', 'detail', 'debit', 'credit'] as const

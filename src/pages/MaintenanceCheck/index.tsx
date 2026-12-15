@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../page-layout/status-badge'
+import { StatusBadge } from '../../components/StatusBadge'
 import { useState } from 'react'
 import type { PlanValues } from '../../services/maintenance-api'
 import { useMaintenanceText } from '../../maintenance/maintenance-text'
 import { useMaintenanceAction, useMaintenanceApi, useMaintenanceOptions } from '../../hooks/useMaintenance'
-import { TableHead } from '../../page-layout/table-head'
+import { TableHead } from '../../components/TableHead'
 import { MAINTENANCE_KEY } from '../../configs/query-keys'
 
 const COLUMNS = ['asset', 'checkName', 'interval', 'nextDate', 'lastCheck'] as const

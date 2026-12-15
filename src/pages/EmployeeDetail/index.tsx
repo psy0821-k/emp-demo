@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../page-layout/status-badge'
+import { StatusBadge } from '../../components/StatusBadge'
 import { EMPLOYEE_ID_PARAM, employeeRoute } from '../../configs/employee-config'
 import { EmployeeCard } from '../../employee/employee-card'
 import { EmployeePhoto } from '../../employee/employee-photo'

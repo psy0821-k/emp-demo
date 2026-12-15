@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
 import type { FormEvent } from 'react'
-import { FormField } from '../ops-form/form-field'
+import { FormField } from '../components/FormField'
 import { useDepartmentText } from './department-text'
 import type { Department } from './department-types'
 import { validateDepartmentName } from './department-validation'

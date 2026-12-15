@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../page-layout/status-badge'
+import { StatusBadge } from '../../components/StatusBadge'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { ASSET_CATEGORIES, ASSET_STATUSES, EMPTY_ASSET } from '../../services/asset-api'
@@ -12,7 +12,7 @@ import { useAssetText } from '../../asset/asset-text'
 import { useAssetAction, useAssetApi, useAssetOptions } from '../../hooks/useAsset'
 import { useDebounce } from '../../hooks/useDebounce'
 import { STATUS_TONES } from '../../asset/asset-status-tones'
-import { TableHead } from '../../page-layout/table-head'
+import { TableHead } from '../../components/TableHead'
 import { ASSET_KEY } from '../../configs/query-keys'
 
 const COLUMNS = ['number', 'name', 'category', 'department', 'location', 'manager', 'status'] as const

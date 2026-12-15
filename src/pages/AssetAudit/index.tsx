@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { AUDIT_RESULTS } from '../../services/asset-api'
 import { useAssetText } from '../../asset/asset-text'
 import { useAssetAction, useAssetApi } from '../../hooks/useAsset'
-import { TableHead } from '../../page-layout/table-head'
+import { TableHead } from '../../components/TableHead'
 import { ASSET_KEY } from '../../configs/query-keys'
 
 const COLUMNS = ['number', 'name', 'location', 'result'] as const

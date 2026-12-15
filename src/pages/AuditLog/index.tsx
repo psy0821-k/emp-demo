@@ -9,7 +9,7 @@ import { AUDIT_LOG_PATH } from '../../configs/audit-log-config'
 import { useAuditLogConnection } from '../../contexts/AuditLogContext'
 import { useAuditLogText } from '../../audit-log/audit-log-text'
 import { useDebounce } from '../../hooks/useDebounce'
-import { TableHead } from '../../page-layout/table-head'
+import { TableHead } from '../../components/TableHead'
 
 const PAGE_SIZE = 20
 const COLUMNS = ['time', 'actor', 'action', 'target'] as const

@@ -6,7 +6,7 @@ import { useAttendanceText } from '../../attendance/attendance-text'
 import type { AttendanceRecord, CorrectionValues } from '../../attendance/attendance-types'
 import { RecordTable } from '../../attendance/record-table'
 import { useAttendanceAction, useAttendanceApi } from '../../hooks/useAttendance'
-import { TableHead } from '../../page-layout/table-head'
+import { TableHead } from '../../components/TableHead'
 import { ATTENDANCE_KEY } from '../../configs/query-keys'
 
 const COLUMNS = ['employee', 'workDays', 'lateCount', 'earlyCount', 'overtime', 'usedLeave'] as const

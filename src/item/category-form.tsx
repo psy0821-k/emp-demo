@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
 import type { FormEvent } from 'react'
-import { FormField } from '../ops-form/form-field'
+import { FormField } from '../components/FormField'
 import type { Category } from './category-types'
 import { useItemText } from './item-text'
 import { CATEGORY_NAME_MAX, validateName } from './name-validation'

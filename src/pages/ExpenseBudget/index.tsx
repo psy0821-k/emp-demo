@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../page-layout/status-badge'
+import { StatusBadge } from '../../components/StatusBadge'
 import { useState } from 'react'
 import { useExpenseText } from '../../expense/expense-text'
 import { useExpenseAction, useExpenseApi } from '../../hooks/useExpense'
 import { formatAmount } from '../../region/format-region'
-import { TableHead } from '../../page-layout/table-head'
+import { TableHead } from '../../components/TableHead'
 import { EXPENSE_KEY } from '../../configs/query-keys'
 
 const COLUMNS = ['category', 'budget', 'used', 'remaining'] as const

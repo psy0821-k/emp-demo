@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../page-layout/status-badge'
+import { StatusBadge } from '../../components/StatusBadge'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { BOARD_ROUTES } from '../../configs/board-config'
@@ -8,7 +8,7 @@ import { useBoardText } from '../../board/board-text'
 import { PostForm } from '../../board/post-form'
 import { useBoardAction, useBoardApi } from '../../hooks/useBoard'
 import { useLiveSearch } from '../../hooks/useLiveSearch'
-import { TableHead } from '../../page-layout/table-head'
+import { TableHead } from '../../components/TableHead'
 import { BOARD_KEY } from '../../configs/query-keys'
 
 const COLUMNS = ['title', 'author', 'date', 'comments'] as const

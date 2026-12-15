@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../page-layout/status-badge'
+import { StatusBadge } from '../../components/StatusBadge'
 import { AppointmentForm } from '../../appointment/appointment-form'
 import { useAppointmentText } from '../../appointment/appointment-text'
 import { useAppointmentAction, useAppointmentApi } from '../../hooks/useAppointment'
-import { TableHead } from '../../page-layout/table-head'
+import { TableHead } from '../../components/TableHead'
 import { APPOINTMENT_KEY } from '../../configs/query-keys'
 
 const COLUMNS = ['date', 'employee', 'before', 'after', 'reason', 'status'] as const

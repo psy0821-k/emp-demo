@@ -1,13 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../page-layout/status-badge'
+import { StatusBadge } from '../../components/StatusBadge'
 import { Link, useSearchParams } from 'react-router'
 import { APPROVAL_ROUTES, approvalDetailRoute } from '../../configs/approval-config'
 import { useApprovalText } from '../../approval/approval-text'
 import type { ApprovalBox } from '../../approval/approval-types'
 import { useApprovalApi } from '../../hooks/useApproval'
 import { FORM_KEYS, STATUS_KEYS, STATUS_TONES } from '../../approval/approval-labels'
-import { TableHead } from '../../page-layout/table-head'
+import { TableHead } from '../../components/TableHead'
 import { APPROVAL_KEY } from '../../configs/query-keys'
 
 const BOXES = [

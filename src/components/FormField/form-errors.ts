@@ -1,4 +1,4 @@
-import { ApiError, NetworkError } from '../api/api-error'
+import { ApiError, NetworkError } from '../../api/api-error'
 
 export interface FormErrors<Field extends string> {
   /** 입력칸별 오류 문구 */

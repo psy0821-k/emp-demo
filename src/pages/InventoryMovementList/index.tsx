@@ -1,6 +1,6 @@
 import { PageSizeSelect } from '../../list/page-size-select'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../page-layout/status-badge'
+import { StatusBadge } from '../../components/StatusBadge'
 import { Pagination } from '../../list/pagination'
 import { TotalCount } from '../../list/total-count'
 import { usePagination } from '../../hooks/usePagination'

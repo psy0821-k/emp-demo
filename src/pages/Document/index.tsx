@@ -8,7 +8,7 @@ import { DocumentDetail } from '../../document/document-detail'
 import { useDocumentText } from '../../document/document-text'
 import { FilePicker } from '../../document/file-picker'
 import { useDebounce } from '../../hooks/useDebounce'
-import { TableHead } from '../../page-layout/table-head'
+import { TableHead } from '../../components/TableHead'
 
 const KEY = ['documents'] as const
 const COLUMNS = ['title', 'category', 'file', 'version', 'updatedAt'] as const

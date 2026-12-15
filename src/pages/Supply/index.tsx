@@ -1,13 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../page-layout/status-badge'
+import { StatusBadge } from '../../components/StatusBadge'
 import { useMemo, useState } from 'react'
 import { createSupplyApi } from '../../services/supply-api'
 import type { SupplyValues } from '../../services/supply-api'
 import { useSupplyConnection } from '../../contexts/SupplyContext'
 import { useSupplyText } from '../../supply/supply-text'
 import { SupplyUsage } from '../../supply/supply-usage'
-import { TableHead } from '../../page-layout/table-head'
+import { TableHead } from '../../components/TableHead'
 
 const KEY = ['supplies'] as const
 const COLUMNS = ['requestedAt', 'department', 'item', 'quantity', 'requester', 'note', 'status'] as const

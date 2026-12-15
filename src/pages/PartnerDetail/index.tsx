@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../page-layout/status-badge'
+import { StatusBadge } from '../../components/StatusBadge'
 import { Link, useParams } from 'react-router'
 import { formatBusinessNumber } from '../../utils/business-number'
 import { ActiveAction } from '../../partner/active-action'

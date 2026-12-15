@@ -6,7 +6,7 @@ import type { CertificateRequest } from '../../services/certificate-api'
 import { useCertificateConnection } from '../../contexts/CertificateContext'
 import { CertificateSheet } from '../../certificate/certificate-sheet'
 import { useCertificateText } from '../../certificate/certificate-text'
-import { TableHead } from '../../page-layout/table-head'
+import { TableHead } from '../../components/TableHead'
 
 const KEY = ['certificates'] as const
 const COLUMNS = ['number', 'type', 'name', 'purpose', 'issuedAt'] as const

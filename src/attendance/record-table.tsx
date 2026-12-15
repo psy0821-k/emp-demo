@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 import { formatMinutes } from './attendance-format'
 import { useAttendanceText } from './attendance-text'
-import { StatusBadge } from '../page-layout/status-badge'
+import { StatusBadge } from '../components/StatusBadge'
 import type { AttendanceRecord } from './attendance-types'
 import { ShiftBadge } from './shift-badge'
-import { TableHead } from '../page-layout/table-head'
+import { TableHead } from '../components/TableHead'
 
 const COLUMNS = ['date', 'shift', 'clockInTime', 'clockOutTime', 'worked', 'overtime', 'remark'] as const
 

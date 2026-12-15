@@ -1,6 +1,6 @@
 import { httpClient } from '../../api/http-client-instance'
 import { HrDashboardPage } from '../HrDashboard'
-import { DashboardCards } from '../../home-cards/dashboard-cards'
+import { DashboardCards } from '../../components/DashboardCards'
 import { useCanSee } from '../../hooks/useCanSee'
 
 /** 홈 화면: 담은 기능의 할 일 카드. 볼 권한이 없는 카드와 현황은 숨긴다 */

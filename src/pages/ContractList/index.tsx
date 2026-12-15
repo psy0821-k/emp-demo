@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../page-layout/status-badge'
+import { StatusBadge } from '../../components/StatusBadge'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { CONTRACT_STATUSES, EMPTY_CONTRACT } from '../../services/contract-api'
@@ -9,7 +9,7 @@ import { ContractForm } from '../../contract/contract-form'
 import { useContractText } from '../../contract/contract-text'
 import { useContractAction, useContractApi } from '../../hooks/useContract'
 import { formatAmount } from '../../region/format-region'
-import { TableHead } from '../../page-layout/table-head'
+import { TableHead } from '../../components/TableHead'
 import { CONTRACT_KEY } from '../../configs/query-keys'
 
 const COLUMNS = ['title', 'partner', 'period', 'amount', 'status'] as const

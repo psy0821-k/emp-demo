@@ -6,7 +6,7 @@ import { useInventoryText } from '../../inventory/inventory-text'
 import type { ReorderSuggestion } from '../../inventory/inventory-types'
 import { useInventoryApi } from '../../hooks/useInventory'
 import { useStockAction } from '../../hooks/useStockAction'
-import { TableHead } from '../../page-layout/table-head'
+import { TableHead } from '../../components/TableHead'
 import { INVENTORY_KEY } from '../../configs/query-keys'
 
 const COLUMNS = ['itemName', 'safetyStock', 'reorderAvailable', 'reorderPending', 'reorderSuggested'] as const
