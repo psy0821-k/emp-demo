@@ -1,10 +1,10 @@
-import type { AppFeature } from '../app-feature'
-import { PermissionFeatureProvider } from './permission-feature-provider'
-import { PermissionPlaceholderPage } from './permission-placeholder-page'
-import { PermissionRouteGuard } from './permission-route-guard'
+import type { AppFeature } from '../../app-feature'
+import { PermissionFeatureProvider } from './provider'
+import { PermissionPlaceholderPage } from './placeholder-page'
+import { PermissionRouteGuard } from './route-guard'
 import { menuPathsOfOtherFeatures, routePathsOfOtherFeatures } from './other-feature-paths'
-import { ROUTED_PAGES, isMenuRoute } from './permission-routes'
-import { usePermissionMenu } from './permission-menu'
+import { ROUTED_PAGES, isMenuRoute } from './routes'
+import { usePermissionMenu } from './menu'
 
 export const permissionFeature: AppFeature = {
   name: '권한',

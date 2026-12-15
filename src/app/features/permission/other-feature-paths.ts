@@ -1,4 +1,4 @@
-import { APP_FEATURES } from '../features'
+import { APP_FEATURES } from '../../features'
 
 /** 권한 기능의 이름. 자기 자신이 등록한 경로는 "다른 기능의 경로"에서 뺀다 */
 const PERMISSION_FEATURE_NAME = '권한'

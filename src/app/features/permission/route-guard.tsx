@@ -1,8 +1,8 @@
 import { Outlet, useLocation } from 'react-router'
-import { ForbiddenPage } from '../../pages/Forbidden'
-import { PermissionRoute } from '../../auth/permission-route'
+import { ForbiddenPage } from '../../../pages/Forbidden'
+import { PermissionRoute } from '../../../auth/permission-route'
 import { isOpenPath } from './open-paths'
-import { resolveRouteAccess } from './permission-aliases'
+import { resolveRouteAccess } from './aliases'
 
 /**
  * 권한 페이지로 등록한 경로는 조회 권한을, 하위 경로는 기능이 선언한 별칭(pageAliases)의 권한을 확인해 열고,

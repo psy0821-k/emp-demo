@@ -1,5 +1,5 @@
-import type { AppFeature } from '../app-feature'
-import { FeedbackProvider } from './feedback-provider'
+import type { AppFeature } from '../../app-feature'
+import { FeedbackProvider } from './provider'
 
 /** 어느 화면에서나 toast, confirm 함수를 부를 수 있게 한다 */
 export const feedbackFeature: AppFeature = {
