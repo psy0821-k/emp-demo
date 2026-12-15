@@ -1,9 +1,9 @@
 import type { HttpClient } from '../api/types'
-import { approvalPath } from './approval-config'
-import type { ApprovalConnection } from './approval-config'
-import { toApprovalBody } from './approval-logic'
-import { approvalPageSchema, approvalSchema, approverListSchema } from './approval-types'
-import type { ApprovalBox, ApprovalValues } from './approval-types'
+import { approvalPath } from '../approval/approval-config'
+import type { ApprovalConnection } from '../contexts/ApprovalContext'
+import { toApprovalBody } from '../approval/approval-logic'
+import { approvalPageSchema, approvalSchema, approverListSchema } from '../approval/approval-types'
+import type { ApprovalBox, ApprovalValues } from '../approval/approval-types'
 
 /** 결재. 응답은 검증하고 모양이 다르면 실패한다 */
 export function createApprovalApi(client: HttpClient, connection: Pick<ApprovalConnection, 'paths'> = {}) {

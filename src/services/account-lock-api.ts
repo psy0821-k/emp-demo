@@ -1,7 +1,7 @@
 import type { HttpClient } from '../api/types'
-import { adminAccountPath } from './admin-account-config'
-import type { AdminAccountApiOptions } from './admin-account-config'
-import { accountSchema, assertValidAccountId } from './admin-account-types'
+import { adminAccountPath } from '../admin-account/admin-account-config'
+import type { AdminAccountApiOptions } from '../admin-account/admin-account-config'
+import { accountSchema, assertValidAccountId } from '../admin-account/admin-account-types'
 
 /** 계정 잠금과 해제 */
 export function createAccountLockApi(client: HttpClient, options: AdminAccountApiOptions = {}) {

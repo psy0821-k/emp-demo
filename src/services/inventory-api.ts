@@ -1,8 +1,8 @@
 import { z } from 'zod'
 import type { HttpClient, QueryParams } from '../api/types'
-import { inventoryPath } from './inventory-config'
-import type { InventoryConnection } from './inventory-config'
-import { toReceiveBody } from './inventory-logic'
+import { inventoryPath } from '../inventory/inventory-config'
+import type { InventoryConnection } from '../contexts/InventoryContext'
+import { toReceiveBody } from '../inventory/inventory-logic'
 import {
   itemOptionPageSchema,
   movementPageSchema,
@@ -12,7 +12,7 @@ import {
   salesPageSchema,
   stockPageSchema,
   warehouseSchema,
-} from './inventory-types'
+} from '../inventory/inventory-types'
 import type {
   CountValues,
   ItemOption,
@@ -22,7 +22,7 @@ import type {
   SalesFilter,
   SalesOrderValues,
   TransferValues,
-} from './inventory-types'
+} from '../inventory/inventory-types'
 
 /** 재고 조회, 창고 관리, 입고 등록. 응답은 검증하고 모양이 다르면 실패한다 */
 export function createInventoryApi(client: HttpClient, connection: Pick<InventoryConnection, 'paths'> = {}) {

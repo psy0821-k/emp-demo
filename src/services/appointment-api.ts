@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import type { HttpClient } from '../api/types'
-import { APPOINTMENT_PATH } from './appointment-config'
-import type { AppointmentConnection } from './appointment-config'
+import { APPOINTMENT_PATH } from '../appointment/appointment-config'
+import type { AppointmentConnection } from '../contexts/AppointmentContext'
 import { isSafeId } from '../api/safe-id'
 
 const placementSchema = z.object({ departmentName: z.string(), position: z.string() })

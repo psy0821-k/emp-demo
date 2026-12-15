@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { HttpClient } from '../api/types'
-import { CONTRACT_PATH } from './contract-config'
+import { CONTRACT_PATH } from '../contract/contract-config'
 import { segment } from '../api/safe-id'
 
 export const CONTRACT_STATUSES = ['upcoming', 'active', 'expiring', 'expired', 'terminated'] as const

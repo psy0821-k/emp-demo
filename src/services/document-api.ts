@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { HttpClient } from '../api/types'
-import { DOCUMENT_PATH } from './document-config'
+import { DOCUMENT_PATH } from '../document/document-config'
 import { segment } from '../api/safe-id'
 
 const versionSchema = z.object({

@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import type { HttpClient } from '../api/types'
-import { SUPPLY_PATH } from './supply-config'
+import { SUPPLY_PATH } from '../supply/supply-config'
 import { segment } from '../api/safe-id'
 
 const optionsSchema = z.object({

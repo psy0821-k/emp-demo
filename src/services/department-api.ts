@@ -1,8 +1,8 @@
 import type { HttpClient } from '../api/types'
-import { departmentPath } from './department-config'
-import type { DepartmentApiOptions } from './department-config'
-import { departmentListSchema, departmentSchema } from './department-types'
-import type { CreateDepartmentInput, UpdateDepartmentInput } from './department-types'
+import { departmentPath } from '../department/department-config'
+import type { DepartmentApiOptions } from '../department/department-config'
+import { departmentListSchema, departmentSchema } from '../department/department-types'
+import type { CreateDepartmentInput, UpdateDepartmentInput } from '../department/department-types'
 
 /** 부서 조회, 등록, 수정. 응답은 검증하고 모양이 다르면 실패한다 */
 export function createDepartmentApi(client: HttpClient, options: DepartmentApiOptions = {}) {

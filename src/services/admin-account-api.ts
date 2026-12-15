@@ -1,8 +1,8 @@
 import type { HttpClient } from '../api/types'
-import { adminAccountPath } from './admin-account-config'
-import type { AdminAccountApiOptions } from './admin-account-config'
-import { accountPageSchema, accountSchema, assertValidAccountId, roleListSchema } from './admin-account-types'
-import type { AccountInput } from './admin-account-types'
+import { adminAccountPath } from '../admin-account/admin-account-config'
+import type { AdminAccountApiOptions } from '../admin-account/admin-account-config'
+import { accountPageSchema, accountSchema, assertValidAccountId, roleListSchema } from '../admin-account/admin-account-types'
+import type { AccountInput } from '../admin-account/admin-account-types'
 
 const SEARCH_MAX_LENGTH = 100
 

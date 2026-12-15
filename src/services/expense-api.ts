@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import type { HttpClient } from '../api/types'
-import { EXPENSE_PATH } from './expense-config'
-import type { ExpenseConnection } from './expense-config'
+import { EXPENSE_PATH } from '../expense/expense-config'
+import type { ExpenseConnection } from '../contexts/ExpenseContext'
 import { isSafeId } from '../api/safe-id'
 
 const expenseSchema = z.object({

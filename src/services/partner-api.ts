@@ -1,11 +1,11 @@
 import { z } from 'zod'
 import type { HttpClient, QueryParams } from '../api/types'
-import { partnerPath } from './partner-config'
-import type { PartnerApiOptions } from './partner-config'
-import { PARTNER_FIELDS } from './partner-fields'
-import { toRequestBody } from './partner-schema'
-import { partnerPageSchema, partnerSchema } from './partner-types'
-import type { PartnerValues } from './partner-types'
+import { partnerPath } from '../partner/partner-config'
+import type { PartnerApiOptions } from '../partner/partner-config'
+import { PARTNER_FIELDS } from '../partner/partner-fields'
+import { toRequestBody } from '../partner/partner-schema'
+import { partnerPageSchema, partnerSchema } from '../partner/partner-types'
+import type { PartnerValues } from '../partner/partner-types'
 
 const businessStatusSchema = z.object({
   status: z.enum(['active', 'suspended', 'closed', 'unknown']),
