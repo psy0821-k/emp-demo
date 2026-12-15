@@ -1,4 +1,4 @@
-import { DEFAULT_TOAST_DURATION_MS, MAX_VISIBLE_TOASTS } from '../configs/limits'
+import { DEFAULT_TOAST_DURATION_MS, MAX_VISIBLE_TOASTS } from '../../configs/limits'
 export type ToastKind = 'success' | 'error' | 'info' | 'warning'
 
 export interface ToastOptions {

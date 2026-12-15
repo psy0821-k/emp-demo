@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import type { CSSProperties } from 'react'
-import { Modal } from '../feedback/modal'
+import { Modal } from '../components/Feedback'
 import { exceedsLimit } from './bulk-result'
 import { useBulkText } from './bulk-text'
 import type { BulkAction, BulkRunResult } from './bulk-types'

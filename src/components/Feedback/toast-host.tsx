@@ -4,7 +4,7 @@ import { useFeedbackText } from './feedback-text'
 import { toastStore } from './toast'
 import { visibleToasts } from './toast-store'
 import type { ToastItem, ToastKind } from './toast-store'
-import { HIDDEN_STYLE } from '../utils/hidden-style'
+import { HIDDEN_STYLE } from '../../utils/hidden-style'
 
 const KIND_ICONS: Record<ToastKind, string> = {
   success: '✓',
