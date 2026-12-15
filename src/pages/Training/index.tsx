@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../components/StatusBadge'
+import { StatusBadge } from '../../components/Badge'
 import { EnrollmentList } from '../../training/enrollment-list'
 import type { CourseValues } from '../../services/training-api'
 import { useTrainingText } from '../../training/training-text'

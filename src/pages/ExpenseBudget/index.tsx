@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../components/StatusBadge'
+import { StatusBadge } from '../../components/Badge'
 import { useState } from 'react'
 import { useExpenseText } from '../../expense/expense-text'
 import { useExpenseAction, useExpenseApi } from '../../hooks/useExpense'

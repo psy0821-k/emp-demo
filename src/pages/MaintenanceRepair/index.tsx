@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../components/StatusBadge'
+import { StatusBadge } from '../../components/Badge'
 import { useState } from 'react'
 import { useMaintenanceText } from '../../maintenance/maintenance-text'
 import { RepairActions } from '../../maintenance/repair-actions'

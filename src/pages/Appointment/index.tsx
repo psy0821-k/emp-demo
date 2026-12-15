@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../components/StatusBadge'
+import { StatusBadge } from '../../components/Badge'
 import { AppointmentForm } from '../../appointment/appointment-form'
 import { useAppointmentText } from '../../appointment/appointment-text'
 import { useAppointmentAction, useAppointmentApi } from '../../hooks/useAppointment'

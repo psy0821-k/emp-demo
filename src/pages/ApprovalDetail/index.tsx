@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../components/StatusBadge'
+import { StatusBadge } from '../../components/Badge'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { APPROVAL_ROUTES } from '../../configs/approval-config'

@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../components/StatusBadge'
+import { StatusBadge } from '../../components/Badge'
 import { PageSizeSelect } from '../../list/page-size-select'
 import { Pagination } from '../../list/pagination'
 import { TotalCount } from '../../list/total-count'

@@ -1,8 +1,9 @@
 import type { CSSProperties } from 'react'
 import { computeTrend, formatTrendPercent, trendTone } from './trend'
 import type { GoodDirection, TrendDirection, TrendTone } from './trend'
-import { useWidgetLocale, useWidgetText } from './widget-text'
-import type { WidgetTextKey } from './widget-text-keys'
+import { useLocale } from '../../hooks/useLocale'
+import { useBadgeText } from './badge-text'
+import type { BadgeTextKey } from './badge-text-keys'
 
 interface TrendBadgeProps {
   current: number
@@ -19,7 +20,7 @@ const TONE_COLORS: Record<TrendTone, string> = {
 
 const SYMBOLS: Record<TrendDirection, string> = { up: '▲', down: '▼', flat: '–' }
 
-const LABEL_KEYS: Record<TrendDirection, WidgetTextKey> = {
+const LABEL_KEYS: Record<TrendDirection, BadgeTextKey> = {
   up: 'increase',
   down: 'decrease',
   flat: 'unchanged',
@@ -30,8 +31,8 @@ const LABEL_KEYS: Record<TrendDirection, WidgetTextKey> = {
  * 색만으로 구분하지 않고 기호와 글자를 함께 보인다. 값이 비정상이면 아무것도 그리지 않는다.
  */
 export function TrendBadge({ current, previous, goodDirection = 'up' }: TrendBadgeProps) {
-  const text = useWidgetText()
-  const locale = useWidgetLocale()
+  const text = useBadgeText()
+  const locale = useLocale()
   const trend = computeTrend(current, previous)
   if (trend === undefined) return null
 

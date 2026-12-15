@@ -1,8 +1,9 @@
 import { useId } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { formatStatValue } from './stat-format'
-import { useWidgetLocale, useWidgetText } from './widget-text'
-import { HIDDEN_STYLE } from '../utils/hidden-style'
+import { useLocale } from '../../hooks/useLocale'
+import { HIDDEN_STYLE } from '../../utils/hidden-style'
+import { useCommonText } from './common-text'
 
 interface StatCardProps {
   title: string
@@ -37,8 +38,8 @@ const SKELETON_STYLE: CSSProperties = {
  */
 export function StatCard({ title, value, unit, compact, status = 'ready', errorMessage, onRetry, children }: StatCardProps) {
   const titleId = useId()
-  const text = useWidgetText()
-  const locale = useWidgetLocale()
+  const text = useCommonText()
+  const locale = useLocale()
   const formatted = formatStatValue(value, { locale, compact })
 
   return (

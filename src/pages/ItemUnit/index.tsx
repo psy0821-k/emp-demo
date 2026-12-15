@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../components/StatusBadge'
+import { StatusBadge } from '../../components/Badge'
 import { useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { ActiveToggle } from '../../item/active-toggle'

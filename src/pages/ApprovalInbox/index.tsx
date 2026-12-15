@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../components/StatusBadge'
+import { StatusBadge } from '../../components/Badge'
 import { Link, useSearchParams } from 'react-router'
 import { APPROVAL_ROUTES, approvalDetailRoute } from '../../configs/approval-config'
 import { useApprovalText } from '../../approval/approval-text'

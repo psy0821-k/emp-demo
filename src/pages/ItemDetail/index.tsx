@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../components/StatusBadge'
+import { StatusBadge } from '../../components/Badge'
 import { Link, useParams } from 'react-router'
 import { ActiveAction } from '../../item/active-action'
 import { ITEM_ID_PARAM, itemRoute } from '../../configs/item-config'

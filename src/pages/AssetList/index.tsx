@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../components/StatusBadge'
+import { StatusBadge } from '../../components/Badge'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { ASSET_CATEGORIES, ASSET_STATUSES, EMPTY_ASSET } from '../../services/asset-api'

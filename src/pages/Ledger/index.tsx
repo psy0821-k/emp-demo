@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { PageHeader } from '../Header'
-import { StatusBadge } from '../../components/StatusBadge'
+import { StatusBadge } from '../../components/Badge'
 import { LineEditForm } from '../../payroll/line-edit-form'
 import { usePayrollText } from '../../payroll/payroll-text'
 import { usePayrollAction, usePayrollApi } from '../../hooks/usePayroll'
