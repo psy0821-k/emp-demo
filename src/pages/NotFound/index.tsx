@@ -1,4 +1,4 @@
-import { ErrorScreen, NavigationButtons } from '../../error-pages/error-screen'
+import { ErrorScreen, NavigationButtons } from '../../components/ErrorPages'
 import { useErrorText } from '../../locales/error-text'
 
 interface NotFoundPageProps {

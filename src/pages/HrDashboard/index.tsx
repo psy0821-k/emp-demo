@@ -1,9 +1,7 @@
 import { useHrDashboard } from '../../hooks/useHrDashboard'
 import { TrendBadge } from '../../components/Badge'
 import { CardGrid, StatCard } from '../../components/Common'
-import { BarChart } from '../../charts/bar-chart'
-import { LineChart } from '../../charts/line-chart'
-import { ChartDataTable } from '../../charts/chart-data-table'
+import { BarChart, LineChart, ChartDataTable } from '../../components/Charts'
 import type { HrDashboard } from '../../types/hr-dashboard-types'
 
 /** 부서별 막대 차트 데이터 */

@@ -1,4 +1,4 @@
-import { SelectField } from '../../form/select-field'
+import { SelectField } from '../Form/select-field'
 import { useEmployeeText } from '../../locales/employee-text'
 import type { EmployeeDepartmentFieldProps } from './employee-department-field-props'
 

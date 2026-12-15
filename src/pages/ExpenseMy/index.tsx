@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { ExpenseTable } from '../../components/Expense'
 import { useExpenseText } from '../../locales/expense-text'
 import { useExpenseApi } from '../../hooks/useExpense'
-import { formatAmount } from '../../region/format-region'
+import { formatAmount } from '../../utils/format-region'
 import { currentMonthKey as currentMonth } from '../../utils/date-key'
 import { EXPENSE_KEY } from '../../configs/query-keys'
 

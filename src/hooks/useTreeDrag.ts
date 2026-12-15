@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
 import type { CSSProperties, DragEvent, HTMLAttributes, KeyboardEvent } from 'react'
-import { buildTree } from '../tree/tree-build'
-import { computeDrop, keyboardMove } from '../tree/tree-move'
-import type { DropZone, KeyboardDirection } from '../tree/tree-move'
+import { buildTree } from '../utils/tree-build'
+import { computeDrop, keyboardMove } from '../utils/tree-move'
+import type { DropZone, KeyboardDirection } from '../utils/tree-move'
 import type { TreeItem, TreeMove } from '../types/tree-types'
 import { useTreeText } from '../locales/tree-text'
 

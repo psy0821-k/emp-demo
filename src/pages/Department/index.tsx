@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 import { toFormErrors } from '../../components/FormField/form-errors'
 import { PageHeader } from '../Header'
-import { TreeView } from '../../tree/tree-view'
+import { TreeView } from '../../components/Tree'
 import {
   DepartmentActiveControl,
   DepartmentForm,

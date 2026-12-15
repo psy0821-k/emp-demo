@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { getServerError, splitServerError } from '../form/server-error'
+import { getServerError, splitServerError } from '../utils/server-error'
 
 /** 두 폼 방식이 함께 쓰는 제출 상태: 중복 제출 방지, 폼 상단 문구, 서버 오류 분리 */
 export function useSubmitState(fieldNames: string[]) {

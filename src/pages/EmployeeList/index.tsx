@@ -1,9 +1,7 @@
 import { Link } from 'react-router'
 import { PageHeader } from '../Header'
 import { StatusBadge } from '../../components/Badge'
-import { PageSizeSelect } from '../../list/page-size-select'
-import { Pagination } from '../../list/pagination'
-import { TotalCount } from '../../list/total-count'
+import { PageSizeSelect, Pagination, TotalCount } from '../../components/List'
 import { usePagination } from '../../hooks/usePagination'
 import {
   useEmployeeConditions,

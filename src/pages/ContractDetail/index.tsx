@@ -6,7 +6,7 @@ import { ContractAttachment, ContractForm } from '../../components/Contract'
 import { CONTRACT_ROUTES } from '../../configs/contract-config'
 import { useContractText } from '../../locales/contract-text'
 import { useContractAction, useContractApi } from '../../hooks/useContract'
-import { formatAmount } from '../../region/format-region'
+import { formatAmount } from '../../utils/format-region'
 import { CONTRACT_KEY } from '../../configs/query-keys'
 
 /** 계약 한 건: 정보, 첨부, 갱신, 해지. 변경은 canEdit이고 해지한 계약은 보기만 한다 */

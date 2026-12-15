@@ -1,6 +1,6 @@
 import type { QueryParams } from '../../types/api-types'
-import { collectPages } from '../../excel/export-pages'
-import { ExcelDownload } from '../../excel/excel-download'
+import { collectPages } from '../../utils/export-pages'
+import { ExcelDownload } from '../Excel/excel-download'
 import { useInventoryText } from '../../locales/inventory-text'
 import { useInventoryApi } from '../../hooks/useInventory'
 

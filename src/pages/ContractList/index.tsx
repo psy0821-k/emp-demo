@@ -8,7 +8,7 @@ import { CONTRACT_ROUTES } from '../../configs/contract-config'
 import { ContractForm } from '../../components/Contract'
 import { useContractText } from '../../locales/contract-text'
 import { useContractAction, useContractApi } from '../../hooks/useContract'
-import { formatAmount } from '../../region/format-region'
+import { formatAmount } from '../../utils/format-region'
 import { TableHead } from '../../components/TableHead'
 import { CONTRACT_KEY } from '../../configs/query-keys'
 

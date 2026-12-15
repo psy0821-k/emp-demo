@@ -1,7 +1,7 @@
 import { useCallback, useReducer, useRef } from 'react'
-import { failAll, summarizeResult } from '../bulk/bulk-result'
-import { bulkRunReducer } from '../bulk/bulk-run-state'
-import type { BulkRunState } from '../bulk/bulk-run-state'
+import { failAll, summarizeResult } from '../utils/bulk-result'
+import { bulkRunReducer } from '../utils/bulk-run-state'
+import type { BulkRunState } from '../utils/bulk-run-state'
 import type { BulkAction, BulkRunResult } from '../types/bulk-types'
 
 interface BulkRun {

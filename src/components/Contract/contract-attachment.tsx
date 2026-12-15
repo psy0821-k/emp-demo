@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useContractText } from '../../locales/contract-text'
 import { useContractApi } from '../../hooks/useContract'
-import { readAsDataUrl } from '../../form/read-as-data-url'
+import { readAsDataUrl } from '../../utils/read-as-data-url'
 
 const MAX_FILE_BYTES = 1024 * 1024
 const ACCEPTED_FILES = '.pdf,.doc,.docx,.hwp,.hwpx,.png,.jpg,.jpeg'

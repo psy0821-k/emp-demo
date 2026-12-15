@@ -4,7 +4,7 @@ import { StatusBadge } from '../../components/Badge'
 import { useState } from 'react'
 import { useExpenseText } from '../../locales/expense-text'
 import { useExpenseAction, useExpenseApi } from '../../hooks/useExpense'
-import { formatAmount } from '../../region/format-region'
+import { formatAmount } from '../../utils/format-region'
 import { TableHead } from '../../components/TableHead'
 import { EXPENSE_KEY } from '../../configs/query-keys'
 

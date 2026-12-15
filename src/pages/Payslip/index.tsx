@@ -6,7 +6,7 @@ import { DEDUCTION_KEYS } from '../../types/payroll-types'
 import type { Payslip } from '../../types/payroll-types'
 import { PRINT_CLASS, PRINT_STYLE } from '../../components/Payroll'
 import { usePayrollApi } from '../../hooks/usePayroll'
-import { formatAmount } from '../../region/format-region'
+import { formatAmount } from '../../utils/format-region'
 import { PAYROLL_KEY } from '../../configs/query-keys'
 
 const EARNINGS = ['base', 'fixedOvertimePay', 'overtimePay', 'allowance'] as const

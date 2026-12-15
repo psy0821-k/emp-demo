@@ -1,6 +1,6 @@
-import { ErrorScreen } from '../../error-pages/error-screen'
+import { ErrorScreen } from '../../components/ErrorPages'
 import { useErrorLocale, useErrorText } from '../../locales/error-text'
-import { formatMaintenanceEnd } from '../../error-pages/maintenance-format'
+import { formatMaintenanceEnd } from '../../utils/maintenance-format'
 
 interface MaintenancePageProps {
   /** 예상 종료 시각. 없거나 무효하면 보이지 않는다 */

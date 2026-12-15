@@ -3,7 +3,7 @@ import { useResetCount } from './useResetCount'
 import { useUrlConditions } from './useUrlConditions'
 import type { HistoryMode } from './useUrlConditions'
 import { MATCH_MODES } from '../configs/match-modes'
-import { readSearchCondition, toSearchChanges } from '../list/search-query'
+import { readSearchCondition, toSearchChanges } from '../utils/search-query'
 import type { SearchCondition } from '../types/search-types'
 
 function isSameCondition(left: SearchCondition, right: SearchCondition): boolean {

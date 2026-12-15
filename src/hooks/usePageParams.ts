@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router'
-import { changePageParams, readPage, readSize } from '../list/page-params'
-import type { PageChanges } from '../list/page-params'
+import { changePageParams, readPage, readSize } from '../utils/page-params'
+import type { PageChanges } from '../utils/page-params'
 import type { PageSizeConfig } from '../configs/page-size-config'
 
 /**

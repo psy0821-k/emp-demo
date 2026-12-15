@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router'
-import { changeConditions } from '../list/conditions'
-import type { ConditionUpdate } from '../list/conditions'
+import { changeConditions } from '../utils/conditions'
+import type { ConditionUpdate } from '../utils/conditions'
 
 /** push는 새 방문 기록을 만들고, replace는 현재 기록을 바꾼다 */
 export type HistoryMode = 'push' | 'replace'

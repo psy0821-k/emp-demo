@@ -2,7 +2,7 @@ import { Suspense, lazy } from 'react'
 import type { ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router'
 import { getReturnPath } from '../../auth/return-path'
-import { LoginForm } from '../../auth/login-form'
+import { LoginForm } from '../../components/Auth'
 import { useAuth } from '../../hooks/useAuth'
 import S from './style.module.css'
 

@@ -45,15 +45,15 @@ bun run format               # Prettier로 서식 정리
 - `src/types/xxx-types.ts`: 모듈이 함께 쓰는 타입 파일. 응답 검증용 zod 스키마와 거기서 뽑은 타입, 관련 상수가 같이 있다. 하위 폴더 없이 두고 이름은 `<모듈>-types.ts`다. Context의 타입은 `contexts/XxxContext/types.ts`에 둔다.
 - `src/locales/xxx-text.ts`, `xxx-text-keys.ts`: 모듈의 화면 문구(한국어 값과 키 타입). 하위 폴더 없이 둔다. `components/<이름>/`의 문구는 그 컴포넌트 폴더에 둔다.
 - `src/utils/xxx.ts`: 화면과 무관한 순수 함수(날짜 키, 사업자번호, 숫자 추출, 반응형 기준 등). 하위 폴더 없이 두고 파일 이름은 kebab-case다.
-- `src/components/<이름>/`: 화면을 구성하는 컴포넌트. 폴더 이름은 PascalCase이고, 그 컴포넌트만 쓰는 보조 함수는 같은 폴더에 둔다. 폴더마다 `index.ts`가 있고, 화면과 hook은 파일이 아니라 `components/<이름>`에서 꺼내 쓴다. `components/` 안의 다른 폴더 파일은 순환을 피하려고 파일 경로로 가져온다. 공용 묶음(`Badge`, `Common`, `Feedback`, `FormField`, `TableHead`, `AddressSearchButton`, `DashboardCards`)과 도메인 묶음(`Employee`, `Item`, `Partner`, `Inventory`, `Payroll` 등 업무별 폼·표·액션)이 있다. 도메인 묶음의 설정, 타입, 문구는 `configs`, `types`, `locales`에 둔다. 자체 상태나 문구를 가진 공용 묶음(`form`, `list`, `tree`, `charts`, `excel` 등)은 `src/<이름>/` 그대로 둔다.
+- `src/components/<이름>/`: 화면을 구성하는 컴포넌트. 폴더 이름은 PascalCase이고, 그 컴포넌트만 쓰는 보조 함수는 같은 폴더에 둔다. 폴더마다 `index.ts`가 있고, 화면과 hook은 파일이 아니라 `components/<이름>`에서 꺼내 쓴다. `components/` 안의 다른 폴더 파일은 순환을 피하려고 파일 경로로 가져온다. 공용 묶음(`Badge`, `Common`, `Feedback`, `Form`, `List`, `Tree`, `Charts`, `Excel`, `DateRange`, `Region`, `Bulk`, `Search`, `GlobalSearch`, `ErrorPages`, `Auth` 등)과 도메인 묶음(`Employee`, `Item`, `Partner`, `Inventory`, `Payroll` 등 업무별 폼·표·액션)이 있다. 컴포넌트가 아닌 순수 함수는 `utils`, 상수는 `configs`, 타입은 `types`, 문구는 `locales`에 둔다.
 - `src/styles/`: 전역 스타일. `main.css`가 진입점이며 `theme`(`--emp-*` 토큰) → `base`(요소 기본) → `ui`(`layout`, `components`) 레이어 순서로 불러온다. 한 화면에서만 쓰는 스타일은 `pages/<화면>/style.module.css`(CSS Module)에 둔다.
-- `src/<공용 모듈>/`: `api`, `auth`, `form`, `list`, `tree`, `charts`, `excel`, `search`, `bulk` 같은 공용 묶음. `src/app/`을 import하지 않는다. 도메인 컴포넌트는 이 모듈을 가져다 쓴다.
+- `src/api/`, `src/auth/`: 통신과 인증 기반 코드(HTTP 클라이언트, 토큰, 권한 판단). `@security` 파일이 여기 있다. 컴포넌트는 `components/`를 가져다 쓰고 `src/app/`은 import하지 않는다.
 - `src/app/features/`: 화면과 컴포넌트를 앱에 연결한다. `<기능>.tsx`는 `AppFeature`(`app/app-feature.ts`)를 정의하고, `<기능>-views.tsx`는 Provider와 권한을 주입한 화면을 만든다.
 - `src/app/features.ts`의 `APP_FEATURES`가 등록 목록이다. `app/app.tsx`가 여기서 라우트, 메뉴, 가드, Provider를 모은다. 순서가 의미를 가진다(선행 기능이 앞, 먼저 등록한 Provider가 바깥).
 
 모듈은 API 클라이언트를 직접 import하지 않고 `contexts/XxxContext/context.ts`의 `XxxClientContext`로 `{ client, ...경로 }`를 받는다. 서버 경로는 이 값으로, 화면 주소는 `configs/<모듈>-config.ts`의 `*_ROUTE_PATTERNS`로 바꾼다.
 
-모듈 안의 흐름은 `services/xxx-api.ts`(응답을 zod로 검증) → `hooks/useXxx.ts`(TanStack Query) → 페이지 컴포넌트다. 화면 문구는 JSX에 직접 쓰지 않고 `locales/xxx-text-keys.ts`(타입)와 `locales/xxx-text.ts`(한국어 값)에 둔다. 목록의 검색·필터·페이지·정렬 상태는 URL에 둔다(`list/conditions.ts`, `list/sort-params.ts`).
+모듈 안의 흐름은 `services/xxx-api.ts`(응답을 zod로 검증) → `hooks/useXxx.ts`(TanStack Query) → 페이지 컴포넌트다. 화면 문구는 JSX에 직접 쓰지 않고 `locales/xxx-text-keys.ts`(타입)와 `locales/xxx-text.ts`(한국어 값)에 둔다. 목록의 검색·필터·페이지·정렬 상태는 URL에 둔다(`utils/conditions.ts`, `utils/sort-params.ts`).
 
 ### 권한
 
@@ -65,7 +65,7 @@ bun run format               # Prettier로 서식 정리
 
 `auth/auth-instance.ts`의 `authSession.client`가 액세스 토큰(`Authorization`)과 갱신을 처리한다. `api/http-client-instance.ts`의 `httpClient`는 이 클라이언트를 그대로 내보내며 기능 화면들이 쓴다.
 
-`@security` 표시가 있는 파일(`api/safe-id.ts`, `auth/secure-url.ts`, `auth/token-store.ts`, `auth/return-path.ts`, `list/sort-params.ts`)이 보안 규칙의 단일 지점이다. 액세스 토큰은 메모리에만 둔다.
+`@security` 표시가 있는 파일(`api/safe-id.ts`, `auth/secure-url.ts`, `auth/token-store.ts`, `auth/return-path.ts`, `utils/sort-params.ts`)이 보안 규칙의 단일 지점이다. 액세스 토큰은 메모리에만 둔다.
 
 ### 목 서버
 

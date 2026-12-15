@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { getServerError } from '../form/server-error'
+import { getServerError } from '../utils/server-error'
 import { useAuth } from './useAuth'
 
 /** 로그아웃 버튼에 쓰는 상태. 서버 요청이 실패하면 error에 문구를 담는다 */
