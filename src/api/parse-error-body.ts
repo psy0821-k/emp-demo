@@ -1,5 +1,5 @@
 import { getStatusMessage } from './status-message'
-import type { ParsedApiError } from './types'
+import type { ParsedApiError } from '../types/api-types'
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)

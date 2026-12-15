@@ -1,8 +1,8 @@
-import type { HttpClient } from '../api/types'
+import type { HttpClient } from '../types/api-types'
 import { ATTENDANCE_PATH } from '../configs/attendance-config'
 import type { AttendanceConnection } from '../contexts/AttendanceContext'
-import { myAttendanceSchema, settingsSchema, teamSchema, weekScheduleSchema } from '../attendance/attendance-types'
-import type { AttendanceSettings, CorrectionValues, ShiftCode } from '../attendance/attendance-types'
+import { myAttendanceSchema, settingsSchema, teamSchema, weekScheduleSchema } from '../types/attendance-types'
+import type { AttendanceSettings, CorrectionValues, ShiftCode } from '../types/attendance-types'
 import { isSafeId } from '../api/safe-id'
 
 /** 근태. 시각은 서버가 정하고, 응답은 검증해 모양이 다르면 실패한다 */

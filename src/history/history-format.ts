@@ -1,4 +1,4 @@
-import type { HistoryValue } from './history-types'
+import type { HistoryValue } from '../types/history-types'
 
 /** 이력 시각을 이 기기의 시간대 `YYYY-MM-DD HH:mm`로 보인다. 읽을 수 없으면 받은 글자 그대로다 */
 export function formatHistoryTime(at: string): string {

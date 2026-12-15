@@ -6,7 +6,7 @@ import { TotalCount } from '../../list/total-count'
 import { usePagination } from '../../hooks/usePagination'
 import { MOVEMENT_TEXT } from '../../inventory/condition-text'
 import { useInventoryText } from '../../inventory/inventory-text'
-import type { Movement } from '../../inventory/inventory-types'
+import type { Movement } from '../../types/inventory-types'
 import { useInventoryApi } from '../../hooks/useInventory'
 import { INVENTORY_KEY } from '../../configs/query-keys'
 

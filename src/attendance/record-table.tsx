@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { formatMinutes } from './attendance-format'
 import { useAttendanceText } from './attendance-text'
 import { StatusBadge } from '../components/Badge'
-import type { AttendanceRecord } from './attendance-types'
+import type { AttendanceRecord } from '../types/attendance-types'
 import { ShiftBadge } from './shift-badge'
 import { TableHead } from '../components/TableHead'
 

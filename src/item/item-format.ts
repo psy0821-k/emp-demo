@@ -1,7 +1,7 @@
 import type { ItemField } from './item-fields'
 import type { ItemText } from './item-text-keys'
-import { displayText, readText } from './item-types'
-import type { Item } from './item-types'
+import { displayText, readText } from '../types/item-types'
+import type { Item } from '../types/item-types'
 
 /** 단가를 천 단위 쉼표로 보인다. 숫자가 아니면 빈 글자다 */
 export function formatPrice(value: string): string {

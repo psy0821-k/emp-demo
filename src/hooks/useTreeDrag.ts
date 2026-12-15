@@ -3,7 +3,7 @@ import type { CSSProperties, DragEvent, HTMLAttributes, KeyboardEvent } from 're
 import { buildTree } from '../tree/tree-build'
 import { computeDrop, keyboardMove } from '../tree/tree-move'
 import type { DropZone, KeyboardDirection } from '../tree/tree-move'
-import type { TreeItem, TreeMove } from '../tree/tree-types'
+import type { TreeItem, TreeMove } from '../types/tree-types'
 import { useTreeText } from '../tree/tree-text'
 
 interface UseTreeDragOptions {

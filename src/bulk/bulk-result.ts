@@ -1,4 +1,4 @@
-import type { BulkRunResult } from './bulk-types'
+import type { BulkRunResult } from '../types/bulk-types'
 
 function unique(ids: readonly string[]): string[] {
   return [...new Set(ids)]

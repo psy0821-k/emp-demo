@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { HttpClient } from '../api/types'
+import type { HttpClient } from '../types/api-types'
 import { ASSET_AUDIT_PATH, ASSET_PATH } from '../configs/asset-config'
 import { segment } from '../api/safe-id'
 

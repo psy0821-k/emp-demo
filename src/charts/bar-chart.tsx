@@ -1,6 +1,6 @@
 import { CartesianFrame } from './cartesian-frame'
 import { prepareCartesianData } from './chart-data'
-import type { CartesianChartData, ValueFormat } from './chart-types'
+import type { CartesianChartData, ValueFormat } from '../types/chart-types'
 
 interface BarChartProps {
   /** 차트 이름(화면 낭독기용). 값은 표로 보기(`ChartDataTable`)에서 볼 수 있다 */

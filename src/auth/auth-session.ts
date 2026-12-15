@@ -1,5 +1,5 @@
 import { createHttpClient } from '../api/http-client'
-import type { HttpClientConfig } from '../api/types'
+import type { HttpClientConfig } from '../types/api-types'
 import { toLoginError } from './login-error'
 import { assertSecureUrl } from './secure-url'
 import type { AuthAction, AuthSession, AuthState, AuthStrategyFactory, AuthUser } from '../contexts/AuthContext'

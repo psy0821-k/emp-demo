@@ -1,10 +1,10 @@
-import type { QueryParams } from '../api/types'
+import type { QueryParams } from '../types/api-types'
 import { collectPages } from '../csv-export/export-pages'
 import { ExcelDownload } from '../excel/excel-download'
 import { formatBusinessNumber } from '../utils/business-number'
 import { PARTNER_FIELDS } from './partner-fields'
 import { usePartnerText } from './partner-text'
-import { readText } from './partner-types'
+import { readText } from '../types/partner-types'
 import { usePartnerApi } from '../hooks/usePartners'
 
 /** 거래처 목록의 엑셀 내려받기. 지금 조건의 결과를 담는다 */

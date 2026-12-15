@@ -1,10 +1,10 @@
-import type { HttpClient, QueryParams } from '../api/types'
+import type { HttpClient, QueryParams } from '../types/api-types'
 import { employeePath } from '../configs/employee-config'
 import type { EmployeeApiOptions } from '../configs/employee-config'
 import { EMPLOYEE_FIELDS } from '../employee/employee-fields'
 import { trimValues } from '../employee/employee-schema'
-import { employeePageSchema, employeeSchema } from '../employee/employee-types'
-import type { EmployeeValues } from '../employee/employee-types'
+import { employeePageSchema, employeeSchema } from '../types/employee-types'
+import type { EmployeeValues } from '../types/employee-types'
 
 /** 직원 조회, 등록, 수정. 응답은 검증하고 모양이 다르면 실패한다 */
 export function createEmployeeApi(client: HttpClient, options: EmployeeApiOptions = {}) {

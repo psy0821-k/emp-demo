@@ -1,5 +1,5 @@
 import { readCsvTable } from '../csv-import/csv-table'
-import type { RowError } from '../csv-import/import-types'
+import type { RowError } from '../types/import-types'
 
 import { IMPORT_MAX_ROWS } from '../configs/limits'
 export type RowResult<TValue> = { ok: true; value: TValue } | { ok: false; message: string }

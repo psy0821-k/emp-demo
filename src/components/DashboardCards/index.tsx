@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
 import { z } from 'zod'
-import type { HttpClient } from '../../api/types'
+import type { HttpClient } from '../../types/api-types'
 import { useHomeCardsText } from './home-cards-text'
 
 /** 서버 경로. 서버가 다르면 여기서 바꾼다 */

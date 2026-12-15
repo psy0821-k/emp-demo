@@ -1,5 +1,5 @@
 import { ApiError } from '../api/api-error'
-import type { HttpClient } from '../api/types'
+import type { HttpClient } from '../types/api-types'
 import type { AuthUser } from '../contexts/AuthContext'
 
 export function isUnauthorized(error: unknown): boolean {

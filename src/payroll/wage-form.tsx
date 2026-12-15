@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { usePayrollText } from './payroll-text'
-import { WAGE_TYPES } from './payroll-types'
-import type { Wage, WageType } from './payroll-types'
+import { WAGE_TYPES } from '../types/payroll-types'
+import type { Wage, WageType } from '../types/payroll-types'
 
 const WAGE_KEYS = { standard: 'wageStandard', inclusive: 'wageInclusive' } as const
 

@@ -1,4 +1,4 @@
-import type { QueryParams } from '../api/types'
+import type { QueryParams } from '../types/api-types'
 import { ITEM_TYPE_OPTIONS } from './item-fields'
 import type { ItemTextKey } from './item-text-keys'
 

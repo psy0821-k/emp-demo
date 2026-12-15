@@ -1,5 +1,5 @@
 import type { InventoryTextKey } from './inventory-text-keys'
-import type { MovementType, StorageCondition } from './inventory-types'
+import type { MovementType, StorageCondition } from '../types/inventory-types'
 
 export const CONDITION_TEXT: Record<StorageCondition, InventoryTextKey> = {
   ambient: 'conditionAmbient',

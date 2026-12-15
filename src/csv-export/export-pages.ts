@@ -1,4 +1,4 @@
-import type { QueryParams } from '../api/types'
+import type { QueryParams } from '../types/api-types'
 
 import { EXPORT_MAX_ROWS, EXPORT_PAGE_SIZE } from '../configs/limits'
 export interface ExportResult<TItem> {

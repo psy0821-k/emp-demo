@@ -1,7 +1,7 @@
 import { toChartNumber } from './chart-data'
 import { formatChartValue, formatRatio } from './chart-format'
 import { useChartText } from './chart-text'
-import type { CartesianChartData, DonutSlice, ValueFormat } from './chart-types'
+import type { CartesianChartData, DonutSlice, ValueFormat } from '../types/chart-types'
 
 interface BaseProps {
   /** 표의 제목(화면 낭독기가 읽는다) */

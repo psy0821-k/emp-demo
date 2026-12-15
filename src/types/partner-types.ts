@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { PartnerField } from './partner-fields'
+import type { PartnerField } from '../partner/partner-fields'
 
 /**
  * 서버가 주는 거래처 한 곳. 서버가 정하는 값(코드, 사용 여부)은 검증하고,

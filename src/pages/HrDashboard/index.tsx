@@ -4,7 +4,7 @@ import { CardGrid, StatCard } from '../../components/Common'
 import { BarChart } from '../../charts/bar-chart'
 import { LineChart } from '../../charts/line-chart'
 import { ChartDataTable } from '../../charts/chart-data-table'
-import type { HrDashboard } from '../../dashboard/hr-dashboard-types'
+import type { HrDashboard } from '../../types/hr-dashboard-types'
 
 /** 부서별 막대 차트 데이터 */
 function departmentData(data: HrDashboard) {

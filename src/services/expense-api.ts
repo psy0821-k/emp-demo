@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { HttpClient } from '../api/types'
+import type { HttpClient } from '../types/api-types'
 import { EXPENSE_PATH } from '../configs/expense-config'
 import type { ExpenseConnection } from '../contexts/ExpenseContext'
 import { isSafeId } from '../api/safe-id'

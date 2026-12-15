@@ -1,5 +1,5 @@
 import { apiText } from './api-text'
-import type { ParsedApiError } from './types'
+import type { ParsedApiError } from '../types/api-types'
 
 /** 서버가 2xx가 아닌 상태 코드로 응답했을 때 던지는 에러 */
 export class ApiError extends Error {

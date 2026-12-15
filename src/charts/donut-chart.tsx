@@ -3,7 +3,7 @@ import { ChartLegend } from './chart-legend'
 import { prepareDonutSlices } from './chart-data'
 import { formatChartValue, formatRatio } from './chart-format'
 import { useChartText } from './chart-text'
-import type { DonutSlice, ValueFormat } from './chart-types'
+import type { DonutSlice, ValueFormat } from '../types/chart-types'
 
 interface DonutChartProps {
   /** 차트 이름(화면 낭독기용). 값은 표로 보기(`ChartDataTable`)에서 볼 수 있다 */

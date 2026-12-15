@@ -1,4 +1,4 @@
-import type { HttpClient } from '../../api/types'
+import type { HttpClient } from '../../types/api-types'
 import type { APPROVAL_PATHS } from '../../configs/approval-config'
 
 export interface ApprovalConnection {

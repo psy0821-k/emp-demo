@@ -1,4 +1,4 @@
-import type { HttpClient } from '../api/types'
+import type { HttpClient } from '../types/api-types'
 import { fetchCurrentUser, isUnauthorized } from './fetch-current-user'
 import { createRefresher } from './refresh-token'
 import { createTokenStore } from './token-store'

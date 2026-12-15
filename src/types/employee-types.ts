@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { EmployeeField } from './employee-fields'
+import type { EmployeeField } from '../employee/employee-fields'
 
 /** 서버가 정하는 재직 상태. 목록에서 거를 때도 이 값을 쓴다 */
 export const EMPLOYEE_STATUSES = ['active', 'left'] as const

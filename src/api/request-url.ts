@@ -1,4 +1,4 @@
-import type { QueryParams } from './types'
+import type { QueryParams } from '../types/api-types'
 
 /** '.'과 '..' 조각 */
 const DOT_SEGMENT = /^\.{1,2}$/

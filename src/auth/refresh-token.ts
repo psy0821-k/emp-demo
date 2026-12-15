@@ -1,5 +1,5 @@
 import { ApiError } from '../api/api-error'
-import type { HttpClient } from '../api/types'
+import type { HttpClient } from '../types/api-types'
 import type { TokenStore } from './token-store'
 
 /** stale: 갱신하는 동안 로그인하거나 로그아웃해서 결과를 버렸다 */

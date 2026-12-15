@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { findReceiveError } from '../../inventory/inventory-logic'
 import { useInventoryText } from '../../inventory/inventory-text'
-import type { ReceiveValues } from '../../inventory/inventory-types'
+import type { ReceiveValues } from '../../types/inventory-types'
 import { useInventoryApi } from '../../hooks/useInventory'
 import { INVENTORY_KEY } from '../../configs/query-keys'
 

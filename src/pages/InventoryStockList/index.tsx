@@ -12,7 +12,7 @@ import { daysUntil, expiryStatus, isBelowSafety, todayText } from '../../invento
 import { useInventoryText } from '../../inventory/inventory-text'
 import { StockExcel } from '../../inventory/stock-excel'
 import { StockFilterForm } from '../../inventory/stock-filter-form'
-import type { Stock } from '../../inventory/inventory-types'
+import type { Stock } from '../../types/inventory-types'
 import { useInventoryApi } from '../../hooks/useInventory'
 import { INVENTORY_KEY } from '../../configs/query-keys'
 

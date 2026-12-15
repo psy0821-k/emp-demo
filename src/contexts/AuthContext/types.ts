@@ -1,4 +1,4 @@
-import type { HttpClient, HttpClientConfig } from '../../api/types'
+import type { HttpClient, HttpClientConfig } from '../../types/api-types'
 
 type Flag = 0 | 1
 

@@ -1,4 +1,4 @@
-import type { Employee } from './employee-types'
+import type { Employee } from '../types/employee-types'
 
 interface EmployeePhotoProps {
   employee: Employee

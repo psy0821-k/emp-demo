@@ -1,4 +1,4 @@
-import type { TreeItem, TreeModel, TreeNodeData, TreeRow } from './tree-types'
+import type { TreeItem, TreeModel, TreeNodeData, TreeRow } from '../types/tree-types'
 
 /**
  * 평평한 목록을 트리로 만든다. 중복 id는 먼저 나온 것만 쓰고, 부모를 찾을 수 없거나 자기 자신이 부모인 노드는

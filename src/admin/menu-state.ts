@@ -1,4 +1,4 @@
-import type { MenuItem } from './admin-types'
+import type { MenuItem } from '../types/admin-types'
 
 /** 항목을 보여도 되는지 판단하는 함수. 권한 모듈의 확인 함수를 감싸 넘긴다 */
 export type MenuVisibility = (item: MenuItem) => boolean

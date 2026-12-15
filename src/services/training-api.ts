@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { HttpClient } from '../api/types'
+import type { HttpClient } from '../types/api-types'
 import { TRAINING_PATH } from '../configs/training-config'
 import { segment } from '../api/safe-id'
 

@@ -3,7 +3,7 @@ import type { PageId } from '../configs/permission-pages'
 import { PermissionContext } from '../contexts/PermissionContext'
 import { selectPermissionState, verifyAccess } from '../auth/permission-store'
 import type { PermissionState } from '../auth/permission-store'
-import type { CrudAction } from '../auth/permission-types'
+import type { CrudAction } from '../types/permission-types'
 import { can } from '../auth/permissions'
 import { useAuth } from './useAuth'
 

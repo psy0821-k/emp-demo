@@ -5,7 +5,7 @@ import { formatChartValue } from './chart-format'
 import { mapToRange, niceScale } from './chart-scale'
 import { ChartTooltip } from './chart-tooltip'
 import { useChartText } from './chart-text'
-import type { PreparedCartesian, ValueFormat } from './chart-types'
+import type { PreparedCartesian, ValueFormat } from '../types/chart-types'
 
 const WIDTH = 640
 const MARGIN = { top: 16, right: 16, bottom: 32, left: 56 }

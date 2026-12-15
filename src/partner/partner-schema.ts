@@ -2,8 +2,8 @@ import { z } from 'zod'
 import { isValidBusinessNumber, normalizeBusinessNumber } from '../utils/business-number'
 import { CUSTOMER_KEY, SUPPLIER_KEY } from './partner-fields'
 import type { PartnerField } from './partner-fields'
-import type { Partner, PartnerValues } from './partner-types'
-import { isChecked, readText } from './partner-types'
+import type { Partner, PartnerValues } from '../types/partner-types'
+import { isChecked, readText } from '../types/partner-types'
 import type { PartnerText } from './partner-text-keys'
 
 const DEFAULT_MAX_LENGTH = 100

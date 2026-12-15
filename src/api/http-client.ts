@@ -1,6 +1,6 @@
 import { createClient } from './create-client'
 import type { Transport } from './create-client'
-import type { HttpClient, HttpClientConfig } from './types'
+import type { HttpClient, HttpClientConfig } from '../types/api-types'
 
 const sendWithFetch: Transport = async ({ url, method, headers, body, credentials, signal }) => {
   const response = await fetch(url, {

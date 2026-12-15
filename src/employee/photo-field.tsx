@@ -1,4 +1,4 @@
-import type { Employee } from './employee-types'
+import type { Employee } from '../types/employee-types'
 import type { PhotoDraft } from '../hooks/usePhotoDraft'
 
 interface PhotoFieldProps {

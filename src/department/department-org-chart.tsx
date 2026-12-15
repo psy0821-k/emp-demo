@@ -1,4 +1,4 @@
-import type { Department } from './department-types'
+import type { Department } from '../types/department-types'
 
 interface DepartmentOrgChartProps {
   departments: readonly Department[]

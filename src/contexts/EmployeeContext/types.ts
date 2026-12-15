@@ -1,4 +1,4 @@
-import type { HttpClient } from '../../api/types'
+import type { HttpClient } from '../../types/api-types'
 import type { EmployeeApiOptions } from '../../configs/employee-config'
 
 /** 직원 화면이 쓰는 서버 연결 */

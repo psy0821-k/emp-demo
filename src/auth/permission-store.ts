@@ -3,7 +3,7 @@ import type { AuthSession } from '../contexts/AuthContext'
 import { toPermissionErrorKind } from './permission-error'
 import type { PermissionErrorKind } from './permission-error'
 import { parsePermissions } from './permission-format'
-import type { PagePermissions } from './permission-types'
+import type { PagePermissions } from '../types/permission-types'
 import type { AuthUser } from '../contexts/AuthContext'
 
 import { DEFAULT_PERMISSION_TIMEOUT_MS } from '../configs/limits'

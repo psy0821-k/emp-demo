@@ -1,4 +1,4 @@
-import type { BulkRunResult } from './bulk-types'
+import type { BulkRunResult } from '../types/bulk-types'
 
 export type BulkRunState =
   | { phase: 'idle' }

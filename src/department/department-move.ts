@@ -1,5 +1,5 @@
 import type { HTMLAttributes, KeyboardEvent } from 'react'
-import type { TreeItem } from '../tree/tree-types'
+import type { TreeItem } from '../types/tree-types'
 
 export interface DepartmentDrag {
   rowProps: ((item: TreeItem) => HTMLAttributes<HTMLDivElement>) | undefined

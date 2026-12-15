@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { EXPENSE_CATEGORIES, RECEIPT_MAX_BYTES, RECEIPT_TYPES } from '../configs/approval-config'
 import { useApprovalText } from './approval-text'
-import type { ApprovalValues } from './approval-types'
-import { LEAVE_TYPES } from './approval-types'
+import type { ApprovalValues } from '../types/approval-types'
+import { LEAVE_TYPES } from '../types/approval-types'
 import { LEAVE_KEYS } from './approval-labels'
 
 interface FieldsProps {

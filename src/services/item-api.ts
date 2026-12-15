@@ -1,10 +1,10 @@
-import type { HttpClient, QueryParams } from '../api/types'
+import type { HttpClient, QueryParams } from '../types/api-types'
 import { itemPath } from '../configs/item-config'
 import type { ItemApiOptions } from '../configs/item-config'
 import { ITEM_FIELDS } from '../item/item-fields'
 import { toRequestBody } from '../item/item-schema'
-import { itemPageSchema, itemSchema } from '../item/item-types'
-import type { ItemValues } from '../item/item-types'
+import { itemPageSchema, itemSchema } from '../types/item-types'
+import type { ItemValues } from '../types/item-types'
 
 /** 품목 조회, 등록, 수정, 사용 여부 변경. 응답은 검증하고 모양이 다르면 실패한다 */
 export function createItemApi(client: HttpClient, options: ItemApiOptions = {}) {

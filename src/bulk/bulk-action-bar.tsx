@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 import { Modal } from '../components/Feedback'
 import { exceedsLimit } from './bulk-result'
 import { useBulkText } from './bulk-text'
-import type { BulkAction, BulkRunResult } from './bulk-types'
+import type { BulkAction, BulkRunResult } from '../types/bulk-types'
 import { useBulkRun } from '../hooks/useBulkRun'
 
 interface BulkActionBarProps {

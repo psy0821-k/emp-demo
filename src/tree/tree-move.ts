@@ -1,5 +1,5 @@
 import { descendantIds, siblingIds } from './tree-build'
-import type { TreeModel, TreeMove } from './tree-types'
+import type { TreeModel, TreeMove } from '../types/tree-types'
 
 export type MoveError = 'unknown' | 'disabled' | 'cycle' | 'unchanged'
 export type MoveResult = { ok: true; move: TreeMove } | { ok: false; reason: MoveError }

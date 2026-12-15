@@ -1,5 +1,5 @@
-import type { QueryParams } from '../api/types'
-import type { TreeItem } from '../tree/tree-types'
+import type { QueryParams } from '../types/api-types'
+import type { TreeItem } from '../types/tree-types'
 import type { DepartmentSummary } from '../hooks/useDepartmentList'
 import { isSafeId } from '../api/safe-id'
 

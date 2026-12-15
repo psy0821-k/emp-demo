@@ -11,8 +11,8 @@ import { PARTNER_FIELDS } from '../../partner/partner-fields'
 import type { PartnerField } from '../../partner/partner-fields'
 import { usePartnerText } from '../../partner/partner-text'
 import type { PartnerText } from '../../partner/partner-text-keys'
-import { readText } from '../../partner/partner-types'
-import type { Partner } from '../../partner/partner-types'
+import { readText } from '../../types/partner-types'
+import type { Partner } from '../../types/partner-types'
 import { usePartner } from '../../hooks/usePartners'
 
 /** 상세에 보일 값. 체크 항목은 예, 아니오이고 사업자등록번호는 하이픈을 넣어 보인다 */

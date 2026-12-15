@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useAdminText } from './admin-text'
-import type { AdminUser } from './admin-types'
+import type { AdminUser } from '../types/admin-types'
 
 interface AdminHeaderProps {
   /** 왼쪽에 보일 제품 이름이나 로고 */

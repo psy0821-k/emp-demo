@@ -1,7 +1,7 @@
-import type { HttpClient } from '../api/types'
+import type { HttpClient } from '../types/api-types'
 import { adminAccountPath } from '../configs/admin-account-config'
 import type { AdminAccountApiOptions } from '../configs/admin-account-config'
-import { assertValidAccountId, loginHistoryPageSchema } from '../admin-account/admin-account-types'
+import { assertValidAccountId, loginHistoryPageSchema } from '../types/admin-account-types'
 
 /** 로그인 이력 조회. 응답은 검증하고 모양이 다르면 실패한다 */
 export function createLoginHistoryApi(client: HttpClient, options: AdminAccountApiOptions = {}) {

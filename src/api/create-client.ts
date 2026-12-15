@@ -5,7 +5,7 @@ import { serializeBody } from './request-body'
 import { createRequestSignal, resolveTimeoutMs } from './request-signal'
 import { buildUrl } from './request-url'
 import { getStatusMessage } from './status-message'
-import type { HttpClient, HttpClientConfig, HttpMethod, ParsedApiError, RequestOptions } from './types'
+import type { HttpClient, HttpClientConfig, HttpMethod, ParsedApiError, RequestOptions } from '../types/api-types'
 
 /** 전송 계층에 넘기는, 조립이 끝난 요청 */
 export interface TransportRequest {

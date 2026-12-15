@@ -1,7 +1,7 @@
-import type { HttpClient } from '../api/types'
+import type { HttpClient } from '../types/api-types'
 import { DEFAULT_CATEGORIES_PATH, itemPath } from '../configs/item-config'
-import { categoryListSchema, categorySchema } from '../item/category-types'
-import type { CreateCategoryInput, UpdateCategoryInput } from '../item/category-types'
+import { categoryListSchema, categorySchema } from '../types/category-types'
+import type { CreateCategoryInput, UpdateCategoryInput } from '../types/category-types'
 
 /** 분류 조회, 등록, 수정. 응답은 검증하고 모양이 다르면 실패한다. 지우지 않고 사용 여부로 폐지한다 */
 export function createCategoryApi(client: HttpClient, categoriesPath: string = DEFAULT_CATEGORIES_PATH) {

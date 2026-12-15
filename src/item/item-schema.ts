@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import type { ItemField } from './item-fields'
-import type { Item, ItemValues } from './item-types'
-import { readText } from './item-types'
+import type { Item, ItemValues } from '../types/item-types'
+import { readText } from '../types/item-types'
 import type { ItemText } from './item-text-keys'
 
 const DEFAULT_MAX_LENGTH = 100

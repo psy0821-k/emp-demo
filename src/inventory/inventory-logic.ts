@@ -9,7 +9,7 @@ import type {
   SalesOrderValues,
   Stock,
   TransferValues,
-} from './inventory-types'
+} from '../types/inventory-types'
 import { isSafeId } from '../api/safe-id'
 
 export type ExpiryStatus = 'expired' | 'soon' | 'ok' | 'unknown'

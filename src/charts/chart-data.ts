@@ -1,5 +1,5 @@
 import { paletteColor, sanitizeColor } from './chart-palette'
-import type { CartesianChartData, DonutSlice, PreparedCartesian, PreparedDonut } from './chart-types'
+import type { CartesianChartData, DonutSlice, PreparedCartesian, PreparedDonut } from '../types/chart-types'
 
 import { MAX_CATEGORIES, MAX_SERIES, MAX_SLICES } from '../configs/chart-config'
 /** 이 크기를 넘는 값은 눈금 계산이 깨지므로 빈 값으로 본다 */

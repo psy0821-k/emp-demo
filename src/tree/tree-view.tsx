@@ -3,7 +3,7 @@ import type { HTMLAttributes, KeyboardEvent, ReactNode } from 'react'
 import { buildTree, visibleRows } from './tree-build'
 import { initialExpanded, toggleExpanded } from './tree-expansion'
 import type { InitialExpansion } from './tree-expansion'
-import type { TreeItem, TreeRow } from './tree-types'
+import type { TreeItem, TreeRow } from '../types/tree-types'
 import { HIDDEN_STYLE } from '../utils/hidden-style'
 
 interface TreeViewProps {

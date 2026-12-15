@@ -1,4 +1,4 @@
-import type { TreeModel } from './tree-types'
+import type { TreeModel } from '../types/tree-types'
 
 export type InitialExpansion = 'all' | 'none' | readonly string[]
 

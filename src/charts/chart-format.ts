@@ -1,4 +1,4 @@
-import type { ValueFormat } from './chart-types'
+import type { ValueFormat } from '../types/chart-types'
 
 const defaultFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 })
 

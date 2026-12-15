@@ -1,4 +1,4 @@
-import type { Item } from './item-types'
+import type { Item } from '../types/item-types'
 import type { ImageDraft } from '../hooks/useImageDraft'
 
 interface ImageFieldProps {

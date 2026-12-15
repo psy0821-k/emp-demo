@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { HttpClient } from '../api/types'
+import type { HttpClient } from '../types/api-types'
 import { CERTIFICATE_PATH } from '../configs/certificate-config'
 import type { CertificateConnection } from '../contexts/CertificateContext'
 

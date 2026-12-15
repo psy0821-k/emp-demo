@@ -1,5 +1,5 @@
 import type { AdminAccountTextKey } from './admin-account-text-keys'
-import type { Account, AccountInput } from './admin-account-types'
+import type { Account, AccountInput } from '../types/admin-account-types'
 
 export const NAME_MAX_LENGTH = 50
 export const EMAIL_MAX_LENGTH = 254

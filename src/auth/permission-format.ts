@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { PagePermissions } from './permission-types'
+import type { PagePermissions } from '../types/permission-types'
 
 const flagSchema = z.union([z.literal(0), z.literal(1)]).transform((flag) => flag === 1)
 

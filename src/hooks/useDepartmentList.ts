@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { z } from 'zod'
-import type { HttpClient } from '../api/types'
+import type { HttpClient } from '../types/api-types'
 import { DEFAULT_DEPARTMENTS_PATH } from '../configs/employee-config'
 import { useEmployeeConnection } from '../contexts/EmployeeContext'
 import { DEPARTMENT_LIST_KEY } from '../configs/query-keys'

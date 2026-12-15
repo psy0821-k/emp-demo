@@ -1,6 +1,6 @@
-import type { QueryParams } from '../api/types'
+import type { QueryParams } from '../types/api-types'
 import type { EmployeeTextKey } from './employee-text-keys'
-import type { EmployeeStatus } from './employee-types'
+import type { EmployeeStatus } from '../types/employee-types'
 
 /** 목록의 재직 상태 선택. `all`은 재직과 퇴사를 함께 본다 */
 export const STATUS_FILTERS = ['active', 'left', 'all'] as const
