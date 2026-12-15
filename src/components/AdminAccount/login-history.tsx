@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { StatusBadge } from '../Badge'
 import { DEFAULT_PAGE_SIZE } from '../../configs/admin-account-config'
 import { useAdminAccountText } from '../../locales/admin-account-text'
-import { formatDateTime } from './format-date-time'
+import { formatDateTime } from '../../utils/format-date-time'
 import { Pager } from './pager'
 import { useLoginHistory } from '../../hooks/useLoginHistory'
 

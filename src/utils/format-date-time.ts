@@ -1,4 +1,4 @@
-import { formatTime } from '../../utils/format-region'
+import { formatTime } from './format-region'
 
 /** 시각 글자를 `Intl`로 보여 준다. 잘못된 값은 빈 글자 */
 export function formatDateTime(value: string, locale?: string): string {
