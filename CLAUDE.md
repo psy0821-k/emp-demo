@@ -41,7 +41,7 @@ bun run format               # Prettier로 서식 정리
 - `src/hooks/useXxx.ts`: 커스텀 hook. 하위 폴더 없이 두며 파일 이름은 camelCase다.
 - `src/services/xxx-api.ts`: 서버 요청과 응답 검증(zod). `src/contexts/XxxContext/context.ts`: 모듈에 client와 경로를 주입하는 Context. 둘 다 하위 폴더 없이 둔다. 공통 통신 코드는 `src/api/`에 있다.
 - `src/layouts/<이름>/index.tsx`: 화면 틀.
-- `src/configs/`: 설정과 상수. `query-keys.ts`는 TanStack Query 키로, hook끼리 서로 import하지 않도록 한곳에 둔다. `<모듈>-config.ts`는 모듈별 서버 경로, 화면 주소, 한도 값이다.
+- `src/configs/`: 설정과 상수. `query-keys.ts`는 TanStack Query 키로, hook끼리 서로 import하지 않도록 한곳에 둔다. `<모듈>-config.ts`는 모듈별 서버 경로, 화면 주소, 한도 값이다. 그 밖에 `search-param-keys.ts`(URL 검색 문자열 이름), `storage-keys.ts`(저장소 키), `limits.ts`(시간과 개수 한도), `chart-config.ts`, `routes.ts`, `menu-sections.ts`를 둔다. 화면 문구와 도메인 목록 상수(상태, 필드 목록)는 두지 않는다.
 - `src/utils/xxx.ts`: 화면과 무관한 순수 함수(날짜 키, 사업자번호, 숫자 추출, 반응형 기준 등). 하위 폴더 없이 두고 파일 이름은 kebab-case다.
 - `src/styles/`: 전역 스타일. `main.css`가 진입점이며 `theme`(`--emp-*` 토큰) → `base`(요소 기본) → `ui`(`layout`, `components`) 레이어 순서로 불러온다. 한 화면에서만 쓰는 스타일은 `pages/<화면>/style.module.css`(CSS Module)에 둔다.
 - `src/<모듈>/`: 화면을 구성하는 컴포넌트, API, 스키마, 문구. `src/app/`을 import하지 않는다. 다른 모듈은 `api`, `form`, `list`, `list-query`, `tree`, `excel` 같은 공용 모듈을 가져다 쓴다.

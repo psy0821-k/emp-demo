@@ -1,10 +1,4 @@
-export const SEARCH_KEY = 'q'
-export const MATCH_KEY = 'match'
-export const PAGE_KEY = 'page'
-
-/** 검색과 목록이 쓰는 이름. 필터 키로는 쓸 수 없다 */
-export const RESERVED_KEYS: readonly string[] = [SEARCH_KEY, MATCH_KEY, PAGE_KEY, 'size']
-
+import { MATCH_KEY, PAGE_KEY, SEARCH_KEY } from '../configs/search-param-keys'
 /** 바꿀 조건. undefined, 빈 문자열, 빈 배열은 URL에서 지운다 */
 export type ConditionChanges = Record<string, string | readonly string[] | undefined>
 

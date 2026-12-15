@@ -1,10 +1,7 @@
 import { z } from 'zod'
 import { ApiError } from '../api/api-error'
 
-/** 한 번에 등록할 수 있는 최대 행 수와 파일 크기. 서버도 같은 한계로 막아야 한다 */
-export const IMPORT_MAX_ROWS = 1000
-export const IMPORT_MAX_BYTES = 2 * 1024 * 1024
-
+import { IMPORT_MAX_ROWS } from '../configs/limits'
 /** 확인이 필요한 행 하나. `row`는 머리글 다음 줄부터 세는 행 번호다 */
 export interface RowError {
   row: number
@@ -21,9 +18,6 @@ export interface ImportParse<Row> {
   /** 머리글이 다르거나 행이 없는 등 파일 전체의 문제. 있으면 행 오류는 비어 있다 */
   fileError?: string | undefined
 }
-
-/** 오류 문구가 너무 많아 화면이 길어지지 않게 하는 한계 */
-export const MAX_SHOWN_ERRORS = 50
 
 const rowErrorsSchema = z.object({
   rowErrors: z.array(z.object({ row: z.number().int().positive(), message: z.string() })).max(IMPORT_MAX_ROWS),

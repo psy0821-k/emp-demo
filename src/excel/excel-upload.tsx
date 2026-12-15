@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { IMPORT_MAX_BYTES, MAX_SHOWN_ERRORS } from '../csv-import/import-types'
 import { downloadXlsx } from './download-xlsx'
 import { useExcelText } from './excel-text'
 import { parseSheet } from './parse-sheet'
 import type { RowResult, SheetParse } from './parse-sheet'
 import { readXlsx } from './xlsx'
 
+import { IMPORT_MAX_BYTES, MAX_SHOWN_ERRORS } from '../configs/limits'
 interface ExcelUploadProps<TValue> {
   /** 양식 파일의 이름 */
   name: string

@@ -3,8 +3,7 @@ import type { RegionSettings } from './region-settings'
 import { REGIONS } from './regions'
 import type { RegionId } from './regions'
 
-export const REGION_STORAGE_KEY = 'emp-region'
-
+import { REGION_STORAGE_KEY } from '../configs/storage-keys'
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/
 
 function isRegionId(value: string | null): value is RegionId {

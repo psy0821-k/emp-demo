@@ -1,7 +1,5 @@
 import type { PageSizeConfig } from '../configs/page-size-config'
-
-export const PAGE_KEY = 'page'
-export const SIZE_KEY = 'size'
+import { PAGE_KEY, SIZE_KEY } from '../configs/search-param-keys'
 
 /** 번호 목록에서 줄인 자리. 앞뒤를 구분해 key로 쓴다 */
 export type PageItem = number | 'gap-start' | 'gap-end'

@@ -1,11 +1,7 @@
 import { paletteColor, sanitizeColor } from './chart-palette'
 import type { CartesianChartData, DonutSlice, PreparedCartesian, PreparedDonut } from './chart-types'
 
-/** 한 차트에 그릴 수 있는 상한. 넘으면 앞부분만 그리고 전체는 표로 보기에서 본다 */
-export const MAX_CATEGORIES = 200
-export const MAX_SERIES = 12
-export const MAX_SLICES = 12
-
+import { MAX_CATEGORIES, MAX_SERIES, MAX_SLICES } from '../configs/chart-config'
 /** 이 크기를 넘는 값은 눈금 계산이 깨지므로 빈 값으로 본다 */
 const MAX_ABS_VALUE = 1e15
 

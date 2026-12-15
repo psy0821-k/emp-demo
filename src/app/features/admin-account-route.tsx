@@ -5,8 +5,7 @@ import { httpClient } from '../../api/http-client-instance'
 import { useAuth } from '../../hooks/useAuth'
 import { useCanEdit } from '../../hooks/useCanEdit'
 
-export const ADMIN_ACCOUNTS_ROUTE = '/admin-accounts'
-
+import { ADMIN_ACCOUNTS_ROUTE } from '../../configs/routes'
 const connection = { client: httpClient }
 
 export function AdminAccountProvider({ children }: { children: ReactNode }) {

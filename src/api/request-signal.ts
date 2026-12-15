@@ -1,7 +1,6 @@
 import { isAbortError, NetworkError, TimeoutError } from './api-error'
 
-export const DEFAULT_TIMEOUT_MS = 30_000
-
+import { DEFAULT_TIMEOUT_MS } from '../configs/limits'
 /**
  * 요청의 시간 제한(ms). 0이면 제한하지 않는다.
  * 요청 옵션, 클라이언트 설정 순으로 우선하고, 둘 다 없으면 업로드는 제한하지 않는다.

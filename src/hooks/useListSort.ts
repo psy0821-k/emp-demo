@@ -1,8 +1,8 @@
 import { useSearchParams } from 'react-router'
-import { PAGE_KEY } from '../list/page-params'
-import { DIR_KEY, readSort, SORT_KEY } from '../list-sort/sort-params'
+import { readSort } from '../list-sort/sort-params'
 import type { SortState } from '../list-sort/sort-params'
 
+import { DIR_KEY, PAGE_KEY, SORT_KEY } from '../configs/search-param-keys'
 /** 목록의 정렬 상태. 주소에 담기며 바꾸면 1페이지로 돌아간다. 허용하지 않은 열은 정렬 없음으로 본다 */
 export function useListSort(allowedKeys: readonly string[]) {
   const [params, setParams] = useSearchParams()

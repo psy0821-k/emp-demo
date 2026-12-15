@@ -6,8 +6,7 @@ import { parsePermissions } from './permission-format'
 import type { PagePermissions } from './permission-types'
 import type { AuthUser } from '../contexts/AuthContext'
 
-export const DEFAULT_PERMISSION_TIMEOUT_MS = 10_000
-
+import { DEFAULT_PERMISSION_TIMEOUT_MS } from '../configs/limits'
 /** 사용자의 권한을 가져온다. 결과는 서버 응답 형태(1, 0)여야 한다. signal은 요청에 넘겨 취소에 쓴다 */
 export type PermissionLoader = (user: AuthUser, request: { signal: AbortSignal }) => unknown
 

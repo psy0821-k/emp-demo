@@ -1,9 +1,9 @@
 import type { QueryParams } from '../api/types'
-import { MATCH_KEY, SEARCH_KEY } from '../list-query/conditions'
 import type { ConditionChanges } from '../list-query/conditions'
 import { MATCH_MODES } from './match-modes'
 import type { MatchMode, MatchModes, SearchCondition } from './search-types'
 
+import { MATCH_KEY, SEARCH_KEY } from '../configs/search-param-keys'
 /** URL의 일치 조건. 사용할 수 없는 값이면 기본값을 쓴다 */
 function readMatch(params: URLSearchParams, modes: MatchModes): MatchMode {
   return modes.find((mode) => mode === params.get(MATCH_KEY)) ?? modes[0]

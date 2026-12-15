@@ -4,9 +4,7 @@ import { DepartmentClientContext } from '../../contexts/DepartmentContext'
 import { DepartmentPage } from '../../pages/Department'
 import { useCanEdit } from '../../hooks/useCanEdit'
 
-/** 부서 화면 경로. 권한 모듈과 함께면 이 경로를 권한 페이지로 등록한다 */
-export const DEPARTMENTS_ROUTE = '/departments'
-
+import { DEPARTMENTS_ROUTE } from '../../configs/routes'
 const connection = { client: httpClient }
 
 export function DepartmentProvider({ children }: { children: ReactNode }) {

@@ -1,3 +1,4 @@
+import { DEFAULT_TOAST_DURATION_MS, MAX_VISIBLE_TOASTS } from '../configs/limits'
 export type ToastKind = 'success' | 'error' | 'info' | 'warning'
 
 export interface ToastOptions {
@@ -11,11 +12,6 @@ export interface ToastItem {
   message: string
   durationMs: number
 }
-
-/** 동시에 보이는 토스트의 최대 개수. 넘치면 대기했다가 자리가 나면 올라온다 */
-export const MAX_VISIBLE_TOASTS = 3
-
-export const DEFAULT_TOAST_DURATION_MS = 4000
 
 /** 종류와 지정값으로 표시 시간을 정한다. 잘못된 값은 종류별 기본값을 쓴다 */
 export function resolveToastDuration(kind: ToastKind, durationMs?: number): number {

@@ -1,9 +1,6 @@
 import type { QueryParams } from '../api/types'
 
-/** 한 번에 받는 쪽 크기와 전체 상한. 대량 데이터는 서버가 파일을 만들어 주는 방식으로 바꾼다 */
-export const EXPORT_PAGE_SIZE = 500
-export const EXPORT_MAX_ROWS = 5000
-
+import { EXPORT_MAX_ROWS, EXPORT_PAGE_SIZE } from '../configs/limits'
 export interface ExportResult<TItem> {
   items: TItem[]
   /** 조건에 맞는 전체 건수. 상한보다 크면 잘린 것이다 */

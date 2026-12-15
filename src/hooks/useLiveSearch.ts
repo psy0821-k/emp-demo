@@ -1,8 +1,8 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 import { useResetCount } from '../list-query/reset-signal'
-import { DEFAULT_DELAY_MS } from './useDebounce'
 import type { HistoryMode } from './useUrlConditions'
 
+import { DEFAULT_DELAY_MS } from '../configs/limits'
 /**
  * 입력이 멈추면 검색하는 검색창의 상태. `applied`는 지금 검색에 쓰이는 검색어다.
  * 자동 검색은 `replace`, Enter나 버튼은 `push`로 알린다.

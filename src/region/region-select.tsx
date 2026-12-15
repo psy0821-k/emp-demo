@@ -1,7 +1,8 @@
-import { currentRegion, REGION_STORAGE_KEY, selectableRegions } from './format-region'
+import { currentRegion, selectableRegions } from './format-region'
 import { REGION_SETTINGS } from './region-settings'
 import { REGIONS } from './regions'
 
+import { REGION_STORAGE_KEY } from '../configs/storage-keys'
 /** 시각을 볼 나라를 고른다. 고른 값은 브라우저에 저장하고 화면을 다시 불러온다 */
 export function RegionSelect() {
   const change = (value: string) => {

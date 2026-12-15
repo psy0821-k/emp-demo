@@ -1,5 +1,4 @@
 import type { FormEvent } from 'react'
-import { SEARCH_KEY } from '../list-query/conditions'
 import { useLiveSearch } from '../hooks/useLiveSearch'
 import { useUrlConditions } from '../hooks/useUrlConditions'
 import type { HistoryMode } from '../hooks/useUrlConditions'
@@ -7,6 +6,7 @@ import { usePartnerConditions } from './partner-conditions'
 import { TYPE_FILTERS, TYPE_TEXT } from './partner-status'
 import { usePartnerText } from './partner-text'
 
+import { SEARCH_KEY } from '../configs/search-param-keys'
 interface SearchInputProps {
   applied: string
   onSearch: (keyword: string, history: HistoryMode) => void

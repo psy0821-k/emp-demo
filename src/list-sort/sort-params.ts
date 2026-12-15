@@ -1,7 +1,5 @@
+import { DIR_KEY, SORT_KEY } from '../configs/search-param-keys'
 // @security: 주소의 정렬 값은 허용한 열 이름만 받는다
-export const SORT_KEY = 'sort'
-export const DIR_KEY = 'dir'
-
 export type SortDirection = 'asc' | 'desc'
 
 export interface SortState {
