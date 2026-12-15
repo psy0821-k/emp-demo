@@ -42,8 +42,6 @@ export interface AppFeature {
   useMenuFilter?: (() => (path: string) => boolean) | undefined
   /** 권한 페이지로 등록하지 않은 하위 경로가 따를 권한 페이지. 권한 기능이 가드에서 읽는다 */
   pageAliases?: PageAlias[] | undefined
-  /** 권한 확인 없이 로그인한 모두에게 여는 경로(예: 예시 화면). 권한 기능이 홈, 없는 화면과 함께 연다 */
-  openPaths?: string[] | undefined
   /** 헤더 오른쪽에 놓을 것(예: 사용자 이름과 로그아웃) */
   HeaderActions?: ComponentType | undefined
   menu?: AppMenuItem[] | undefined

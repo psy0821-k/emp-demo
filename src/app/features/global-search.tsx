@@ -9,5 +9,4 @@ export const globalSearchFeature: AppFeature = {
   Provider: GlobalSearchProvider,
   HeaderActions: SearchBox,
   routes: [{ path: SEARCH_ROUTE, element: <GlobalSearchRoute /> }],
-  openPaths: [SEARCH_ROUTE],
 }

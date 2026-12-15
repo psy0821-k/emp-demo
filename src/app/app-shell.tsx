@@ -6,9 +6,14 @@ import { toMenuItems } from './app-menu-items'
 import { APP_FEATURES } from './features'
 import { HeaderActions } from './header-actions'
 import { findSectionId, toSectionMenu } from './menu-sections'
-import { useMenuFilter } from './use-menu-filter'
 
 const HOME_MENU: AppMenuItem = { path: '/', label: '홈' }
+
+const allowAll = () => true
+const useAllowAll = () => allowAll
+
+/** 메뉴 항목을 보일지 판단하는 hook. 연결한 기능이 없으면 모두 보인다 */
+const useMenuFilter = APP_FEATURES.find((feature) => feature.useMenuFilter !== undefined)?.useMenuFilter ?? useAllowAll
 
 const MENU = [HOME_MENU, ...APP_FEATURES.flatMap((feature) => feature.menu ?? [])]
 

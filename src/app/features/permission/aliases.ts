@@ -2,7 +2,7 @@ import { matchPath } from 'react-router'
 import { PERMISSION_PAGES } from '../../../configs/permission-pages'
 import type { PageAction } from '../../app-feature'
 import { APP_FEATURES } from '../../features'
-import { findPermissionPage } from './routes'
+import { findPermissionPage } from '../../../utils/permission-routes'
 
 /** 경로를 열 때 확인할 권한 페이지와 동작 */
 export interface RouteAccess {

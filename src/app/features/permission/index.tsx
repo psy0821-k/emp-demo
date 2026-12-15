@@ -3,8 +3,8 @@ import { PermissionFeatureProvider } from './provider'
 import { PermissionPlaceholderPage } from './placeholder-page'
 import { PermissionRouteGuard } from './route-guard'
 import { menuPathsOfOtherFeatures, routePathsOfOtherFeatures } from './other-feature-paths'
-import { ROUTED_PAGES, isMenuRoute } from './routes'
-import { usePermissionMenu } from './menu'
+import { ROUTED_PAGES, isMenuRoute } from '../../../utils/permission-routes'
+import { usePermissionMenu } from '../../../hooks/usePermissionMenu'
 
 export const permissionFeature: AppFeature = {
   name: '권한',

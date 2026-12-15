@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { AppShell } from './app-shell'
 import { APP_FEATURES } from './features'
-import { HomeRoute } from './home-route'
+import { HomePage } from '../pages/Home'
 
 const routes = APP_FEATURES.flatMap((feature) => feature.routes ?? [])
 const publicRoutes = APP_FEATURES.flatMap((feature) => feature.publicRoutes ?? [])
@@ -20,7 +20,7 @@ export function App() {
         <Route element={Guard ? <Guard /> : undefined}>
           <Route element={<AppShell />}>
             <Route element={ErrorLayout ? <ErrorLayout /> : undefined}>
-              <Route index element={<HomeRoute />} />
+              <Route index element={<HomePage />} />
               <Route element={RouteGuard ? <RouteGuard /> : undefined}>
                 {routes.map(({ path, element }) => (
                   <Route key={path} path={path} element={element} />
