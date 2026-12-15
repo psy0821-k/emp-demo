@@ -3,16 +3,18 @@ import { Link, useParams } from 'react-router'
 import { PageHeader } from '../Header'
 import { StatusBadge } from '../../components/Badge'
 import { EMPLOYEE_ID_PARAM, employeeRoute } from '../../configs/employee-config'
-import { EmployeeCard } from '../../employee/employee-card'
-import { EmployeePhoto } from '../../employee/employee-photo'
-import { EmployeeChangeHistory } from '../../employee/employee-change-history'
-import { EmployeeHistory } from '../../employee/employee-history'
-import { EMPLOYEE_FIELDS } from '../../employee/employee-fields'
-import { statusTextKey } from '../../employee/employee-status'
+import {
+  EmployeeCard,
+  EmployeePhoto,
+  EmployeeChangeHistory,
+  EmployeeHistory,
+  EMPLOYEE_FIELDS,
+  statusTextKey,
+  LeaveAction,
+  RehireAction,
+} from '../../components/Employee'
 import { useEmployeeText } from '../../locales/employee-text'
 import { displayText } from '../../types/employee-types'
-import { LeaveAction } from '../../employee/leave-action'
-import { RehireAction } from '../../employee/rehire-action'
 import { useEmployee } from '../../hooks/useEmployees'
 
 interface EmployeeDetailPageProps {

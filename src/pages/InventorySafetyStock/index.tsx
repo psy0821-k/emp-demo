@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
 import { useState } from 'react'
-import { parseSafetyStock } from '../../inventory/inventory-logic'
+import { parseSafetyStock } from '../../components/Inventory'
 import { useInventoryText } from '../../locales/inventory-text'
 import { useInventoryApi } from '../../hooks/useInventory'
 import { useStockAction } from '../../hooks/useStockAction'

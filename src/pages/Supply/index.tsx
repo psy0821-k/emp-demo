@@ -6,7 +6,7 @@ import { createSupplyApi } from '../../services/supply-api'
 import type { SupplyValues } from '../../services/supply-api'
 import { useSupplyConnection } from '../../contexts/SupplyContext'
 import { useSupplyText } from '../../locales/supply-text'
-import { SupplyUsage } from '../../supply/supply-usage'
+import { SupplyUsage } from '../../components/Supply'
 import { TableHead } from '../../components/TableHead'
 
 const KEY = ['supplies'] as const

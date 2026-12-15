@@ -1,11 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { PageHeader } from '../Header'
-import { addDays, currentWeekStart } from '../../attendance/attendance-format'
+import { addDays, currentWeekStart, ShiftBadge, SHIFT_KEYS } from '../../components/Attendance'
 import { useAttendanceText } from '../../locales/attendance-text'
 import { SHIFT_CODES } from '../../types/attendance-types'
-import { ShiftBadge } from '../../attendance/shift-badge'
-import { SHIFT_KEYS } from '../../attendance/shift-keys'
 import { useAttendanceAction, useAttendanceApi } from '../../hooks/useAttendance'
 import { ATTENDANCE_KEY } from '../../configs/query-keys'
 

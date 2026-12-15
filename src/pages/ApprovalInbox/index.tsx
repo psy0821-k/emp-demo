@@ -6,7 +6,7 @@ import { APPROVAL_ROUTES, approvalDetailRoute } from '../../configs/approval-con
 import { useApprovalText } from '../../locales/approval-text'
 import type { ApprovalBox } from '../../types/approval-types'
 import { useApprovalApi } from '../../hooks/useApproval'
-import { FORM_KEYS, STATUS_KEYS, STATUS_TONES } from '../../approval/approval-labels'
+import { FORM_KEYS, STATUS_KEYS, STATUS_TONES } from '../../components/Approval'
 import { TableHead } from '../../components/TableHead'
 import { APPROVAL_KEY } from '../../configs/query-keys'
 

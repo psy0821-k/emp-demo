@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
 import { useState } from 'react'
-import { findOrderError } from '../../inventory/inventory-logic'
+import { findOrderError } from '../../components/Inventory'
 import { useInventoryText } from '../../locales/inventory-text'
 import type { ReorderSuggestion } from '../../types/inventory-types'
 import { useInventoryApi } from '../../hooks/useInventory'

@@ -4,7 +4,7 @@ import { PageHeader } from '../Header'
 import { CERTIFICATE_TYPES, createCertificateApi } from '../../services/certificate-api'
 import type { CertificateRequest } from '../../services/certificate-api'
 import { useCertificateConnection } from '../../contexts/CertificateContext'
-import { CertificateSheet } from '../../certificate/certificate-sheet'
+import { CertificateSheet } from '../../components/Certificate'
 import { useCertificateText } from '../../locales/certificate-text'
 import { TableHead } from '../../components/TableHead'
 

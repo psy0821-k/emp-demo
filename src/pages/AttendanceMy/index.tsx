@@ -1,10 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { PageHeader } from '../Header'
-import { currentMonth } from '../../attendance/attendance-format'
+import { currentMonth, RecordTable, ShiftBadge } from '../../components/Attendance'
 import { useAttendanceText } from '../../locales/attendance-text'
-import { RecordTable } from '../../attendance/record-table'
-import { ShiftBadge } from '../../attendance/shift-badge'
 import { useAttendanceAction, useAttendanceApi } from '../../hooks/useAttendance'
 import { ATTENDANCE_KEY } from '../../configs/query-keys'
 

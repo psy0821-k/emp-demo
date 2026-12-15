@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { BOARD_ROUTES } from '../../configs/board-config'
 import { useBoardText } from '../../locales/board-text'
-import { PostForm } from '../../board/post-form'
+import { PostForm } from '../../components/Board'
 import { useBoardAction, useBoardApi } from '../../hooks/useBoard'
 import { BOARD_KEY } from '../../configs/query-keys'
 

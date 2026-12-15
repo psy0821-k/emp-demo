@@ -1,7 +1,7 @@
 import { Link, useNavigate, useParams } from 'react-router'
 import { PageHeader } from '../Header'
 import { PARTNER_ID_PARAM, partnerRoute } from '../../configs/partner-config'
-import { PartnerForm } from '../../partner/partner-form'
+import { PartnerForm } from '../../components/Partner'
 import { usePartnerText } from '../../locales/partner-text'
 import { usePartner } from '../../hooks/usePartners'
 

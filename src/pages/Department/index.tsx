@@ -3,14 +3,16 @@ import { useMemo, useState } from 'react'
 import { toFormErrors } from '../../components/FormField/form-errors'
 import { PageHeader } from '../Header'
 import { TreeView } from '../../tree/tree-view'
-import { DepartmentActiveControl } from '../../department/department-active-control'
-import { DepartmentForm } from '../../department/department-form'
-import type { DepartmentFormValues } from '../../department/department-form'
-import { DepartmentMembers } from '../../department/department-members'
-import { useDepartmentMove } from '../../department/department-move'
-import { DepartmentOrgChart } from '../../department/department-org-chart'
+import {
+  DepartmentActiveControl,
+  DepartmentForm,
+  DepartmentMembers,
+  useDepartmentMove,
+  DepartmentOrgChart,
+  toTreeItems,
+} from '../../components/Department'
+import type { DepartmentFormValues } from '../../components/Department'
 import { useDepartmentText } from '../../locales/department-text'
-import { toTreeItems } from '../../department/department-tree-items'
 import { useDepartmentApi, useDepartments } from '../../hooks/useDepartments'
 import { DEPARTMENTS_KEY } from '../../configs/query-keys'
 

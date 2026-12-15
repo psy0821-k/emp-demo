@@ -9,7 +9,7 @@ import type { Approval } from '../../types/approval-types'
 import { useApprovalApi } from '../../hooks/useApproval'
 import { formatAmount } from '../../region/format-region'
 import { isSafeId } from '../../api/safe-id'
-import { FORM_KEYS, STATUS_KEYS, STATUS_TONES, LEAVE_KEYS } from '../../approval/approval-labels'
+import { FORM_KEYS, STATUS_KEYS, STATUS_TONES, LEAVE_KEYS } from '../../components/Approval'
 import { APPROVAL_KEY } from '../../configs/query-keys'
 
 const STEP_TONES = { waiting: 'warn', approved: 'ok', rejected: 'danger' } as const

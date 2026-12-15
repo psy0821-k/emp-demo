@@ -2,7 +2,7 @@ import { z } from 'zod'
 import type { HttpClient, QueryParams } from '../types/api-types'
 import { inventoryPath } from '../configs/inventory-config'
 import type { InventoryConnection } from '../contexts/InventoryContext'
-import { toReceiveBody } from '../inventory/inventory-logic'
+import { toReceiveBody } from '../components/Inventory'
 import {
   itemOptionPageSchema,
   movementPageSchema,

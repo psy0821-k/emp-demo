@@ -9,15 +9,21 @@ import { SortableHeader } from '../../list/sortable-header'
 import { toSortQuery } from '../../list/sort-params'
 import { useListSort } from '../../hooks/useListSort'
 import { formatBusinessNumber } from '../../utils/business-number'
-import { usePartnerConditions } from '../../partner/partner-conditions'
+import {
+  usePartnerConditions,
+  PartnerExcel,
+  PartnerExport,
+  PartnerImport,
+  PARTNER_CODE_SORT_KEY,
+  PARTNER_FIELDS,
+  PartnerSearchForm,
+  ACTIVE_FILTERS,
+  ACTIVE_TEXT,
+  activeQuery,
+  typeQuery,
+} from '../../components/Partner'
+import type { PartnerField } from '../../components/Partner'
 import { partnerRoute } from '../../configs/partner-config'
-import { PartnerExcel } from '../../partner/partner-excel'
-import { PartnerExport } from '../../partner/partner-export'
-import { PartnerImport } from '../../partner/partner-import'
-import { PARTNER_CODE_SORT_KEY, PARTNER_FIELDS } from '../../partner/partner-fields'
-import type { PartnerField } from '../../partner/partner-fields'
-import { PartnerSearchForm } from '../../partner/partner-search-form'
-import { ACTIVE_FILTERS, ACTIVE_TEXT, activeQuery, typeQuery } from '../../partner/partner-status'
 import { usePartnerText } from '../../locales/partner-text'
 import type { PartnerText } from '../../locales/partner-text-keys'
 import { readText } from '../../types/partner-types'

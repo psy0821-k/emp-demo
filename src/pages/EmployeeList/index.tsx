@@ -5,14 +5,18 @@ import { PageSizeSelect } from '../../list/page-size-select'
 import { Pagination } from '../../list/pagination'
 import { TotalCount } from '../../list/total-count'
 import { usePagination } from '../../hooks/usePagination'
-import { useEmployeeConditions } from '../../employee/employee-conditions'
+import {
+  useEmployeeConditions,
+  DepartmentFilterPanel,
+  EmployeeExcel,
+  EMPLOYEE_FIELDS,
+  EmployeeSearchForm,
+  STATUS_FILTERS,
+  statusQuery,
+  statusTextKey,
+} from '../../components/Employee'
+import type { StatusFilter } from '../../components/Employee'
 import { employeeRoute } from '../../configs/employee-config'
-import { DepartmentFilterPanel } from '../../employee/employee-department-filter'
-import { EmployeeExcel } from '../../employee/employee-excel'
-import { EMPLOYEE_FIELDS } from '../../employee/employee-fields'
-import { EmployeeSearchForm } from '../../employee/employee-search-form'
-import { STATUS_FILTERS, statusQuery, statusTextKey } from '../../employee/employee-status'
-import type { StatusFilter } from '../../employee/employee-status'
 import { useEmployeeText } from '../../locales/employee-text'
 import type { EmployeeTextKey } from '../../locales/employee-text-keys'
 import { displayText } from '../../types/employee-types'
