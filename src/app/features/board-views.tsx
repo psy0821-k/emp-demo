@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
-import { BoardClientContext } from '../../board/board-context'
+import { BoardClientContext } from '../../contexts/BoardContext'
 import { BoardPage } from '../../pages/Board'
 import { PostDetailPage } from '../../pages/BoardPostDetail'
 

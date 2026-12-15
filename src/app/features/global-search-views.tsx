@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
-import { SearchClientContext } from '../../global-search/global-search-context'
+import { SearchClientContext } from '../../contexts/GlobalSearchContext'
 import { SearchPage } from '../../pages/GlobalSearch'
 import { useCanSee } from '../../hooks/useCanSee'
 

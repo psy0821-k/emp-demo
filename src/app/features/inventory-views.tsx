@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
 import { INVENTORY_ROUTES } from '../../inventory/inventory-config'
-import { InventoryClientContext } from '../../inventory/inventory-context'
+import { InventoryClientContext } from '../../contexts/InventoryContext'
 import { ReorderPage } from '../../pages/InventoryReorder'
 import { WarehousePage } from '../../pages/InventoryWarehouse'
 import { useCanEdit } from '../../hooks/useCanEdit'

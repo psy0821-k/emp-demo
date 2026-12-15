@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
 import { APPOINTMENT_ROUTE } from '../../appointment/appointment-config'
-import { AppointmentClientContext } from '../../appointment/appointment-context'
+import { AppointmentClientContext } from '../../contexts/AppointmentContext'
 import { AppointmentPage } from '../../pages/Appointment'
 import { useCanEdit } from '../../hooks/useCanEdit'
 

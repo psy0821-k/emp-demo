@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
-import { AuditLogClientContext } from '../../audit-log/audit-log-context'
+import { AuditLogClientContext } from '../../contexts/AuditLogContext'
 
 const connection = { client: httpClient }
 

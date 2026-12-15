@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
 import { CONTRACT_ROUTES } from '../../contract/contract-config'
-import { ContractClientContext } from '../../contract/contract-context'
+import { ContractClientContext } from '../../contexts/ContractContext'
 import { ContractPage } from '../../pages/ContractList'
 import { ContractDetailPage } from '../../pages/ContractDetail'
 import { useCanEdit } from '../../hooks/useCanEdit'

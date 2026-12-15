@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
 import { EMPLOYEE_ROUTE_PATTERNS } from '../../employee/employee-config'
-import { EmployeeClientContext } from '../../employee/employee-context'
+import { EmployeeClientContext } from '../../contexts/EmployeeContext'
 import { EmployeeDetailPage } from '../../pages/EmployeeDetail'
 import { EmployeeListPage } from '../../pages/EmployeeList'
 import { useCanEdit } from '../../hooks/useCanEdit'

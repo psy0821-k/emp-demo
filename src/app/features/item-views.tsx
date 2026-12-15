@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
 import { ITEM_ROUTE_PATTERNS } from '../../item/item-config'
-import { ItemClientContext } from '../../item/item-context'
+import { ItemClientContext } from '../../contexts/ItemContext'
 import { ItemDetailPage } from '../../pages/ItemDetail'
 import { ItemListPage } from '../../pages/ItemList'
 import { useCanEdit } from '../../hooks/useCanEdit'

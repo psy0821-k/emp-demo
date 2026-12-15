@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
-import { CertificateClientContext } from '../../certificate/certificate-context'
+import { CertificateClientContext } from '../../contexts/CertificateContext'
 
 const connection = { client: httpClient }
 

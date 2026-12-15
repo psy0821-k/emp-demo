@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
-import { ApprovalClientContext } from '../../approval/approval-context'
+import { ApprovalClientContext } from '../../contexts/ApprovalContext'
 
 const connection = { client: httpClient }
 

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
 import { LedgerPage } from '../../pages/Ledger'
 import { PAYROLL_ROUTES } from '../../payroll/payroll-config'
-import { PayrollClientContext } from '../../payroll/payroll-context'
+import { PayrollClientContext } from '../../contexts/PayrollContext'
 import { PayrollSettingsPage } from '../../pages/PayrollSettings'
 import { useCanEdit } from '../../hooks/useCanEdit'
 

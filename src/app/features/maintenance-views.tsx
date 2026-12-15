@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { httpClient } from '../../api/http-client-instance'
 import { CheckPage } from '../../pages/MaintenanceCheck'
 import { MAINTENANCE_ROUTES } from '../../maintenance/maintenance-config'
-import { MaintenanceClientContext } from '../../maintenance/maintenance-context'
+import { MaintenanceClientContext } from '../../contexts/MaintenanceContext'
 import { RepairPage } from '../../pages/MaintenanceRepair'
 import { useCanEdit } from '../../hooks/useCanEdit'
 

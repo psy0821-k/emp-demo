@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { AccountListPage } from '../../pages/AdminAccountList'
-import { AdminAccountClientContext } from '../../admin-account/admin-account-context'
+import { AdminAccountClientContext } from '../../contexts/AdminAccountContext'
 import { httpClient } from '../../api/http-client-instance'
 import { useAuth } from '../../hooks/useAuth'
 import { useCanEdit } from '../../hooks/useCanEdit'
