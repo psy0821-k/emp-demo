@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { StatusBadge } from '../components/Badge'
 import type { Expense } from '../services/expense-api'
-import { useExpenseText } from './expense-text'
+import { useExpenseText } from '../locales/expense-text'
 import { formatAmount } from '../region/format-region'
 
 interface ExpenseTableProps {

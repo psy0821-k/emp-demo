@@ -1,5 +1,5 @@
 import type { QueryParams } from '../types/api-types'
-import type { PartnerTextKey } from './partner-text-keys'
+import type { PartnerTextKey } from '../locales/partner-text-keys'
 
 /** 목록의 사용 여부 선택. `all`은 사용 중과 폐지를 함께 본다 */
 export const ACTIVE_FILTERS = ['active', 'inactive', 'all'] as const

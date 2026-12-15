@@ -1,5 +1,5 @@
-import { apiText } from './api-text'
-import type { ApiTextKey } from './api-text-keys'
+import { apiText } from '../locales/api-text'
+import type { ApiTextKey } from '../locales/api-text-keys'
 
 const STATUS_KEYS: Record<number, ApiTextKey> = {
   400: 'badRequest',

@@ -10,7 +10,7 @@ import { useCategoryMove } from '../../item/category-move'
 import { toCategoryTreeItems } from '../../item/category-tree-items'
 import { DEFAULT_CATEGORIES_PATH, itemPath } from '../../configs/item-config'
 import { useItemConnection } from '../../contexts/ItemContext'
-import { useItemText } from '../../item/item-text'
+import { useItemText } from '../../locales/item-text'
 import { useCategories, useCategoryApi } from '../../hooks/useCategories'
 import { ITEMS_KEY } from '../../configs/query-keys'
 

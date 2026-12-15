@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import type { ContractValues } from '../services/contract-api'
-import { useContractText } from './contract-text'
+import { useContractText } from '../locales/contract-text'
 import { useContractApi } from '../hooks/useContract'
 import { CONTRACT_KEY } from '../configs/query-keys'
 

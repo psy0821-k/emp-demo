@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { PostValues } from '../services/board-api'
-import { useBoardText } from './board-text'
+import { useBoardText } from '../locales/board-text'
 
 interface PostFormProps {
   heading: string

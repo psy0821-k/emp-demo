@@ -1,4 +1,4 @@
-import { useAdminAccountText } from './admin-account-text'
+import { useAdminAccountText } from '../locales/admin-account-text'
 import { LoginHistory } from './login-history'
 
 /** 행의 로그인 이력 보기 버튼. 열려 있는지를 `aria-expanded`로 알린다 */

@@ -4,7 +4,7 @@ import { ChartLegend } from './chart-legend'
 import { formatChartValue } from './chart-format'
 import { mapToRange, niceScale } from './chart-scale'
 import { ChartTooltip } from './chart-tooltip'
-import { useChartText } from './chart-text'
+import { useChartText } from '../locales/chart-text'
 import type { PreparedCartesian, ValueFormat } from '../types/chart-types'
 
 const WIDTH = 640

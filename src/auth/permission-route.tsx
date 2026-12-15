@@ -4,7 +4,7 @@ import { Outlet, useLocation } from 'react-router'
 import { ForbiddenPage } from '../pages/Forbidden'
 import type { PageId } from '../configs/permission-pages'
 import type { CrudAction } from '../types/permission-types'
-import { usePermissionText } from './permission-text'
+import { usePermissionText } from '../locales/permission-text'
 import { usePermission } from '../hooks/usePermission'
 
 interface PermissionRouteProps {

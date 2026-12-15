@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { usePayrollText } from './payroll-text'
+import { usePayrollText } from '../locales/payroll-text'
 import { WAGE_TYPES } from '../types/payroll-types'
 import type { Wage, WageType } from '../types/payroll-types'
 

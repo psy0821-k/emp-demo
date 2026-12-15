@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { useLiveSearch } from '../hooks/useLiveSearch'
 import { useUrlConditions } from '../hooks/useUrlConditions'
-import { useInventoryText } from './inventory-text'
+import { useInventoryText } from '../locales/inventory-text'
 
 type TextFilterKey = 'item' | 'lot' | 'warehouse'
 type FlagFilterKey = 'expiring' | 'shortage'

@@ -7,7 +7,7 @@ import { getTotalPages } from '../../list/page-params'
 import { Pagination } from '../../list/pagination'
 import { AUDIT_LOG_PATH } from '../../configs/audit-log-config'
 import { useAuditLogConnection } from '../../contexts/AuditLogContext'
-import { useAuditLogText } from '../../audit-log/audit-log-text'
+import { useAuditLogText } from '../../locales/audit-log-text'
 import { useDebounce } from '../../hooks/useDebounce'
 import { TableHead } from '../../components/TableHead'
 

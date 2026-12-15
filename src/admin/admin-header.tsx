@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { useAdminText } from './admin-text'
+import { useAdminText } from '../locales/admin-text'
 import type { AdminUser } from '../types/admin-types'
 
 interface AdminHeaderProps {

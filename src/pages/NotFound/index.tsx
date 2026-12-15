@@ -1,5 +1,5 @@
 import { ErrorScreen, NavigationButtons } from '../../error-pages/error-screen'
-import { useErrorText } from '../../error-pages/error-text'
+import { useErrorText } from '../../locales/error-text'
 
 interface NotFoundPageProps {
   onGoHome?: (() => void) | undefined

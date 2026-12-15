@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { createBoardApi } from '../services/board-api'
 import { useBoardConnection } from '../contexts/BoardContext'
-import { useBoardText } from '../board/board-text'
+import { useBoardText } from '../locales/board-text'
 import { useMessageAction } from './useMessageAction'
 
 /** 게시판 API. 연결이 바뀔 때만 다시 만든다 */

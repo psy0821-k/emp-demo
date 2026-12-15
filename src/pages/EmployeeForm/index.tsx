@@ -2,7 +2,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { EMPLOYEE_ID_PARAM, employeeRoute } from '../../configs/employee-config'
 import { EmployeeForm } from '../../employee/employee-form'
 import { PageHeader } from '../Header'
-import { useEmployeeText } from '../../employee/employee-text'
+import { useEmployeeText } from '../../locales/employee-text'
 import { useEmployee } from '../../hooks/useEmployees'
 
 /** 직원 등록 화면. 저장하면 만든 직원의 상세로 간다 */

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { useAdminText } from './admin-text'
+import { useAdminText } from '../locales/admin-text'
 import type { MenuItem } from '../types/admin-types'
 import { isSafeHref } from './menu-href'
 import { containsMenuId, getActiveMenuId, getVisibleMenu } from './menu-state'

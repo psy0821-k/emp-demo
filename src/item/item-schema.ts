@@ -2,7 +2,7 @@ import { z } from 'zod'
 import type { ItemField } from './item-fields'
 import type { Item, ItemValues } from '../types/item-types'
 import { readText } from '../types/item-types'
-import type { ItemText } from './item-text-keys'
+import type { ItemText } from '../locales/item-text-keys'
 
 const DEFAULT_MAX_LENGTH = 100
 /** 단가의 최대 자릿수. 소수 단가가 필요하면 이 패턴과 서버 계약을 함께 바꾼다 */

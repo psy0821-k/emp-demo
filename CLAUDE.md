@@ -43,6 +43,7 @@ bun run format               # Prettier로 서식 정리
 - `src/layouts/<이름>/index.tsx`: 화면 틀.
 - `src/configs/`: 설정과 상수. `query-keys.ts`는 TanStack Query 키로, hook끼리 서로 import하지 않도록 한곳에 둔다. `<모듈>-config.ts`는 모듈별 서버 경로, 화면 주소, 한도 값이다. 그 밖에 `search-param-keys.ts`(URL 검색 문자열 이름), `storage-keys.ts`(저장소 키), `limits.ts`(시간과 개수 한도), `chart-config.ts`, `routes.ts`, `menu-sections.ts`를 둔다. 화면 문구와 도메인 목록 상수(상태, 필드 목록)는 두지 않는다.
 - `src/types/xxx-types.ts`: 모듈이 함께 쓰는 타입 파일. 응답 검증용 zod 스키마와 거기서 뽑은 타입, 관련 상수가 같이 있다. 하위 폴더 없이 두고 이름은 `<모듈>-types.ts`다. Context의 타입은 `contexts/XxxContext/types.ts`에 둔다.
+- `src/locales/xxx-text.ts`, `xxx-text-keys.ts`: 모듈의 화면 문구(한국어 값과 키 타입). 하위 폴더 없이 둔다. `components/<이름>/`의 문구는 그 컴포넌트 폴더에 둔다.
 - `src/utils/xxx.ts`: 화면과 무관한 순수 함수(날짜 키, 사업자번호, 숫자 추출, 반응형 기준 등). 하위 폴더 없이 두고 파일 이름은 kebab-case다.
 - `src/components/<이름>/`: 여러 화면이 가져다 쓰는 컴포넌트. 폴더 이름은 PascalCase이고, 그 컴포넌트만 쓰는 보조 함수와 문구는 같은 폴더에 둔다. 비슷한 컴포넌트는 한 폴더로 묶고 `index.ts`에서 내보내 필요한 것만 꺼내 쓴다(`Badge`: StatusBadge, TrendBadge / `Common`: StatCard, CardGrid, Sparkline / `Feedback`: Modal, ConfirmHost, ToastHost). 자체 상태나 문구를 가진 공용 묶음(`form`, `list` 등)은 `src/<모듈>/` 그대로 둔다.
 - `src/styles/`: 전역 스타일. `main.css`가 진입점이며 `theme`(`--emp-*` 토큰) → `base`(요소 기본) → `ui`(`layout`, `components`) 레이어 순서로 불러온다. 한 화면에서만 쓰는 스타일은 `pages/<화면>/style.module.css`(CSS Module)에 둔다.
@@ -52,7 +53,7 @@ bun run format               # Prettier로 서식 정리
 
 모듈은 API 클라이언트를 직접 import하지 않고 `contexts/XxxContext/context.ts`의 `XxxClientContext`로 `{ client, ...경로 }`를 받는다. 서버 경로는 이 값으로, 화면 주소는 `configs/<모듈>-config.ts`의 `*_ROUTE_PATTERNS`로 바꾼다.
 
-모듈 안의 흐름은 `services/xxx-api.ts`(응답을 zod로 검증) → `hooks/useXxx.ts`(TanStack Query) → 페이지 컴포넌트다. 화면 문구는 JSX에 직접 쓰지 않고 `xxx-text-keys.ts`(타입)와 `xxx-text.ts`(한국어 값)에 둔다. 목록의 검색·필터·페이지·정렬 상태는 URL에 둔다(`list/conditions.ts`, `list/sort-params.ts`).
+모듈 안의 흐름은 `services/xxx-api.ts`(응답을 zod로 검증) → `hooks/useXxx.ts`(TanStack Query) → 페이지 컴포넌트다. 화면 문구는 JSX에 직접 쓰지 않고 `locales/xxx-text-keys.ts`(타입)와 `locales/xxx-text.ts`(한국어 값)에 둔다. 목록의 검색·필터·페이지·정렬 상태는 URL에 둔다(`list/conditions.ts`, `list/sort-params.ts`).
 
 ### 권한
 

@@ -5,7 +5,7 @@ import { CERTIFICATE_TYPES, createCertificateApi } from '../../services/certific
 import type { CertificateRequest } from '../../services/certificate-api'
 import { useCertificateConnection } from '../../contexts/CertificateContext'
 import { CertificateSheet } from '../../certificate/certificate-sheet'
-import { useCertificateText } from '../../certificate/certificate-text'
+import { useCertificateText } from '../../locales/certificate-text'
 import { TableHead } from '../../components/TableHead'
 
 const KEY = ['certificates'] as const

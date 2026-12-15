@@ -1,4 +1,4 @@
-import type { DepartmentTextKey } from './department-text-keys'
+import type { DepartmentTextKey } from '../locales/department-text-keys'
 
 export const NAME_MAX_LENGTH = 30
 

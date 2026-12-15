@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import type { Course, EnrollmentAction } from '../services/training-api'
-import { useTrainingText } from './training-text'
+import { useTrainingText } from '../locales/training-text'
 import { useTrainingApi } from '../hooks/useTraining'
 import { TRAINING_KEY } from '../configs/query-keys'
 

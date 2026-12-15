@@ -1,5 +1,5 @@
 import { SelectField } from '../form/select-field'
-import { useEmployeeText } from './employee-text'
+import { useEmployeeText } from '../locales/employee-text'
 import type { EmployeeDepartmentFieldProps } from './employee-department-field-props'
 
 /** 소속 부서 입력칸(선택 팝업을 쓰지 않는 경우): 부서 목록에서 고르는 선택 상자 */

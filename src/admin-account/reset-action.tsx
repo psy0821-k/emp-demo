@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useAdminAccountConnection } from '../contexts/AdminAccountContext'
-import { useAdminAccountText } from './admin-account-text'
+import { useAdminAccountText } from '../locales/admin-account-text'
 import type { AccountActionProps } from '../types/admin-account-types'
 import { ConfirmAction } from './confirm-action'
 import { createPasswordResetApi } from '../services/password-reset-api'

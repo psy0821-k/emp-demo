@@ -5,7 +5,7 @@ import { useMemo, useState } from 'react'
 import { createSupplyApi } from '../../services/supply-api'
 import type { SupplyValues } from '../../services/supply-api'
 import { useSupplyConnection } from '../../contexts/SupplyContext'
-import { useSupplyText } from '../../supply/supply-text'
+import { useSupplyText } from '../../locales/supply-text'
 import { SupplyUsage } from '../../supply/supply-usage'
 import { TableHead } from '../../components/TableHead'
 

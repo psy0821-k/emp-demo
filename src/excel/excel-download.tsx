@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { downloadXlsx } from './download-xlsx'
-import { useExcelText } from './excel-text'
+import { useExcelText } from '../locales/excel-text'
 
 export interface ExcelSheet {
   headers: string[]

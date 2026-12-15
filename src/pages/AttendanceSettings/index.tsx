@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { PageHeader } from '../Header'
-import { useAttendanceText } from '../../attendance/attendance-text'
+import { useAttendanceText } from '../../locales/attendance-text'
 import { ShiftBadge } from '../../attendance/shift-badge'
 import { WORK_SHIFTS } from '../../types/attendance-types'
 import type { AttendanceSettings } from '../../types/attendance-types'

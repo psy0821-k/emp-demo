@@ -1,5 +1,5 @@
 import { getPageItems } from './page-params'
-import { usePaginationText } from './pagination-text'
+import { usePaginationText } from '../locales/pagination-text'
 
 interface PaginationProps {
   page: number

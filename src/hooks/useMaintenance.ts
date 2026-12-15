@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
 import { createMaintenanceApi } from '../services/maintenance-api'
 import { useMaintenanceConnection } from '../contexts/MaintenanceContext'
-import { useMaintenanceText } from '../maintenance/maintenance-text'
+import { useMaintenanceText } from '../locales/maintenance-text'
 import { useMessageAction } from './useMessageAction'
 import { MAINTENANCE_KEY } from '../configs/query-keys'
 

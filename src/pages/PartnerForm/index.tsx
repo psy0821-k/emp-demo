@@ -2,7 +2,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { PageHeader } from '../Header'
 import { PARTNER_ID_PARAM, partnerRoute } from '../../configs/partner-config'
 import { PartnerForm } from '../../partner/partner-form'
-import { usePartnerText } from '../../partner/partner-text'
+import { usePartnerText } from '../../locales/partner-text'
 import { usePartner } from '../../hooks/usePartners'
 
 /** 거래처 등록 화면. 저장하면 만든 거래처의 상세로 간다 */

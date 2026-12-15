@@ -2,7 +2,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { PageHeader } from '../Header'
 import { ITEM_ID_PARAM, itemRoute } from '../../configs/item-config'
 import { ItemForm } from '../../item/item-form'
-import { useItemText } from '../../item/item-text'
+import { useItemText } from '../../locales/item-text'
 import { useItem } from '../../hooks/useItems'
 
 /** 품목 등록 화면. 저장하면 만든 품목의 상세로 간다 */

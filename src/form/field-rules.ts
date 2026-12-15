@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import { formText } from './form-text'
-import type { FormTextKey } from './form-text-keys'
+import { formText } from '../locales/form-text'
+import type { FormTextKey } from '../locales/form-text-keys'
 
 interface Rules {
   label: string

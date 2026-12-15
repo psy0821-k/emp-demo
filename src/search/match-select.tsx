@@ -1,5 +1,5 @@
 import { MATCH_MODES } from './match-modes'
-import { useSearchText } from './search-text'
+import { useSearchText } from '../locales/search-text'
 import type { MatchMode } from '../types/search-types'
 
 interface MatchSelectProps {

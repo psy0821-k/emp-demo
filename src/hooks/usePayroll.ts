@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { createPayrollApi } from '../services/payroll-api'
 import { usePayrollConnection } from '../contexts/PayrollContext'
-import { usePayrollText } from '../payroll/payroll-text'
+import { usePayrollText } from '../locales/payroll-text'
 import { useMessageAction } from './useMessageAction'
 import { PAYROLL_KEY } from '../configs/query-keys'
 

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ChartLegend } from './chart-legend'
 import { prepareDonutSlices } from './chart-data'
 import { formatChartValue, formatRatio } from './chart-format'
-import { useChartText } from './chart-text'
+import { useChartText } from '../locales/chart-text'
 import type { DonutSlice, ValueFormat } from '../types/chart-types'
 
 interface DonutChartProps {

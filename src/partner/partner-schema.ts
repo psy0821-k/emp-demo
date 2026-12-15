@@ -4,7 +4,7 @@ import { CUSTOMER_KEY, SUPPLIER_KEY } from './partner-fields'
 import type { PartnerField } from './partner-fields'
 import type { Partner, PartnerValues } from '../types/partner-types'
 import { isChecked, readText } from '../types/partner-types'
-import type { PartnerText } from './partner-text-keys'
+import type { PartnerText } from '../locales/partner-text-keys'
 
 const DEFAULT_MAX_LENGTH = 100
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/

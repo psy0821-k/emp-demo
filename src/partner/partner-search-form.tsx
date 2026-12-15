@@ -4,7 +4,7 @@ import { useUrlConditions } from '../hooks/useUrlConditions'
 import type { HistoryMode } from '../hooks/useUrlConditions'
 import { usePartnerConditions } from './partner-conditions'
 import { TYPE_FILTERS, TYPE_TEXT } from './partner-status'
-import { usePartnerText } from './partner-text'
+import { usePartnerText } from '../locales/partner-text'
 
 import { SEARCH_KEY } from '../configs/search-param-keys'
 interface SearchInputProps {

@@ -1,5 +1,5 @@
 import { ErrorScreen } from '../../error-pages/error-screen'
-import { useErrorLocale, useErrorText } from '../../error-pages/error-text'
+import { useErrorLocale, useErrorText } from '../../locales/error-text'
 import { formatMaintenanceEnd } from '../../error-pages/maintenance-format'
 
 interface MaintenancePageProps {

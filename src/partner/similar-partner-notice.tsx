@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { partnerRoute } from '../configs/partner-config'
-import { usePartnerText } from './partner-text'
+import { usePartnerText } from '../locales/partner-text'
 import type { Partner } from '../types/partner-types'
 import { readText } from '../types/partner-types'
 

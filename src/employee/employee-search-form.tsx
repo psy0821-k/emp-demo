@@ -2,7 +2,7 @@ import type { FormEvent } from 'react'
 import { useLiveSearch } from '../hooks/useLiveSearch'
 import { useUrlConditions } from '../hooks/useUrlConditions'
 import type { HistoryMode } from '../hooks/useUrlConditions'
-import { useEmployeeText } from './employee-text'
+import { useEmployeeText } from '../locales/employee-text'
 
 import { SEARCH_KEY } from '../configs/search-param-keys'
 interface SearchInputProps {

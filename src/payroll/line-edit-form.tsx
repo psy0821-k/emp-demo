@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { usePayrollText } from './payroll-text'
+import { usePayrollText } from '../locales/payroll-text'
 import { DEDUCTION_KEYS } from '../types/payroll-types'
 import type { PayEdit, PayLine } from '../types/payroll-types'
 

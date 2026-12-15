@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import type { CSSProperties } from 'react'
 import { Modal } from '../components/Feedback'
 import { exceedsLimit } from './bulk-result'
-import { useBulkText } from './bulk-text'
+import { useBulkText } from '../locales/bulk-text'
 import type { BulkAction, BulkRunResult } from '../types/bulk-types'
 import { useBulkRun } from '../hooks/useBulkRun'
 

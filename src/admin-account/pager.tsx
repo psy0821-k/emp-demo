@@ -1,4 +1,4 @@
-import { useAdminAccountText } from './admin-account-text'
+import { useAdminAccountText } from '../locales/admin-account-text'
 import { totalPages } from './pagination'
 
 interface PagerProps {

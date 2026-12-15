@@ -1,7 +1,7 @@
 import { Component } from 'react'
 import type { ErrorInfo, ReactNode } from 'react'
 import { ErrorScreen, NavigationButtons } from './error-screen'
-import { useErrorText } from './error-text'
+import { useErrorText } from '../locales/error-text'
 import { haveResetKeysChanged } from './reset-keys'
 
 interface ErrorBoundaryProps {

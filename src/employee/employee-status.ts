@@ -1,5 +1,5 @@
 import type { QueryParams } from '../types/api-types'
-import type { EmployeeTextKey } from './employee-text-keys'
+import type { EmployeeTextKey } from '../locales/employee-text-keys'
 import type { EmployeeStatus } from '../types/employee-types'
 
 /** 목록의 재직 상태 선택. `all`은 재직과 퇴사를 함께 본다 */

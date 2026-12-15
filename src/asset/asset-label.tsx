@@ -1,5 +1,5 @@
 import type { Asset } from '../services/asset-api'
-import { useAssetText } from './asset-text'
+import { useAssetText } from '../locales/asset-text'
 import { createPrintStyle } from '../utils/print-style'
 
 const PRINT_CLASS = 'asset-label-print'

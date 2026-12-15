@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { PageHeader } from '../Header'
-import { usePayrollText } from '../../payroll/payroll-text'
+import { usePayrollText } from '../../locales/payroll-text'
 import { RATE_KEYS } from '../../types/payroll-types'
 import type { Rates } from '../../types/payroll-types'
 import { usePayrollAction, usePayrollApi } from '../../hooks/usePayroll'

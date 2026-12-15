@@ -9,7 +9,7 @@ import { ITEM_FIELDS } from '../../item/item-fields'
 import { ItemHistory } from '../../item/item-history'
 import { ItemImage } from '../../item/item-image'
 import { ItemPartnerPrices } from '../../item/item-partner-prices'
-import { useItemText } from '../../item/item-text'
+import { useItemText } from '../../locales/item-text'
 import { useItem } from '../../hooks/useItems'
 
 interface ItemDetailPageProps {

@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { createContractApi } from '../services/contract-api'
 import { useContractConnection } from '../contexts/ContractContext'
-import { useContractText } from '../contract/contract-text'
+import { useContractText } from '../locales/contract-text'
 import { useMessageAction } from './useMessageAction'
 
 /** 계약 관리 API. 연결이 바뀔 때만 다시 만든다 */

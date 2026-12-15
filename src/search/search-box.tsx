@@ -1,5 +1,5 @@
 import { MatchSelect } from './match-select'
-import { useSearchText } from './search-text'
+import { useSearchText } from '../locales/search-text'
 import { useSearchDraft } from '../hooks/useSearchDraft'
 
 interface SearchBoxProps {

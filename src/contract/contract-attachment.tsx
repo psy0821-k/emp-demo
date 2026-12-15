@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useContractText } from './contract-text'
+import { useContractText } from '../locales/contract-text'
 import { useContractApi } from '../hooks/useContract'
 import { readAsDataUrl } from '../form/read-as-data-url'
 

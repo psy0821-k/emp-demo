@@ -3,7 +3,7 @@ import { isValidDate } from './employee-dates'
 import type { EmployeeField } from './employee-fields'
 import type { Employee, EmployeeValues } from '../types/employee-types'
 import { readText } from '../types/employee-types'
-import type { EmployeeText } from './employee-text-keys'
+import type { EmployeeText } from '../locales/employee-text-keys'
 
 const DEFAULT_MAX_LENGTH = 100
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/

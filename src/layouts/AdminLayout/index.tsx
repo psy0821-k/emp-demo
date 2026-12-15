@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { useAdminText } from '../../admin/admin-text'
+import { useAdminText } from '../../locales/admin-text'
 
 /** 본문 바로가기 링크가 가리키는 본문 영역의 id */
 const MAIN_ID = 'admin-main'

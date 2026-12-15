@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { createTrainingApi } from '../services/training-api'
 import { useTrainingConnection } from '../contexts/TrainingContext'
-import { useTrainingText } from '../training/training-text'
+import { useTrainingText } from '../locales/training-text'
 import { useMessageAction } from './useMessageAction'
 
 /** 교육 API. 연결이 바뀔 때만 다시 만든다 */

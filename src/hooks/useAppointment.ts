@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { createAppointmentApi } from '../services/appointment-api'
 import { useAppointmentConnection } from '../contexts/AppointmentContext'
-import { useAppointmentText } from '../appointment/appointment-text'
+import { useAppointmentText } from '../locales/appointment-text'
 import { useMessageAction } from './useMessageAction'
 
 /** 발령 API. 연결이 바뀔 때만 다시 만든다 */

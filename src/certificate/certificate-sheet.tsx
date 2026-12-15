@@ -1,5 +1,5 @@
 import type { Certificate } from '../services/certificate-api'
-import { useCertificateText } from './certificate-text'
+import { useCertificateText } from '../locales/certificate-text'
 
 const PRINT_CLASS = 'certificate-print'
 /** 인쇄할 때는 증명서만 남긴다 */

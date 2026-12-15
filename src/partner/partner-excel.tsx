@@ -3,7 +3,7 @@ import { collectPages } from '../excel/export-pages'
 import { ExcelDownload } from '../excel/excel-download'
 import { formatBusinessNumber } from '../utils/business-number'
 import { PARTNER_FIELDS } from './partner-fields'
-import { usePartnerText } from './partner-text'
+import { usePartnerText } from '../locales/partner-text'
 import { readText } from '../types/partner-types'
 import { usePartnerApi } from '../hooks/usePartners'
 

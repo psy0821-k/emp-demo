@@ -1,4 +1,4 @@
-import { useAttendanceText } from './attendance-text'
+import { useAttendanceText } from '../locales/attendance-text'
 import type { ShiftCode } from '../types/attendance-types'
 import { SHIFT_KEYS } from './shift-keys'
 

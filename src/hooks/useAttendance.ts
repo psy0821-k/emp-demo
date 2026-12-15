@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { createAttendanceApi } from '../services/attendance-api'
 import { useAttendanceConnection } from '../contexts/AttendanceContext'
-import { useAttendanceText } from '../attendance/attendance-text'
+import { useAttendanceText } from '../locales/attendance-text'
 import { useMessageAction } from './useMessageAction'
 import { ATTENDANCE_KEY } from '../configs/query-keys'
 

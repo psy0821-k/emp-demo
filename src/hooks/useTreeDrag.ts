@@ -4,7 +4,7 @@ import { buildTree } from '../tree/tree-build'
 import { computeDrop, keyboardMove } from '../tree/tree-move'
 import type { DropZone, KeyboardDirection } from '../tree/tree-move'
 import type { TreeItem, TreeMove } from '../types/tree-types'
-import { useTreeText } from '../tree/tree-text'
+import { useTreeText } from '../locales/tree-text'
 
 interface UseTreeDragOptions {
   items: readonly TreeItem[]

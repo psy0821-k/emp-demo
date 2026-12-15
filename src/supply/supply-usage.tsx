@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import type { createSupplyApi } from '../services/supply-api'
-import { useSupplyText } from './supply-text'
+import { useSupplyText } from '../locales/supply-text'
 
 const currentMonth = () => new Date().toLocaleDateString('sv-SE').slice(0, 7)
 

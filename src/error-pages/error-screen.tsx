@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { useErrorText } from './error-text'
+import { useErrorText } from '../locales/error-text'
 
 interface ErrorScreenProps {
   /** 제목 위에 보일 코드(예: '404') */

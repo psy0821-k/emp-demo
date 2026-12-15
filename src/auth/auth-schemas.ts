@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { authText } from './auth-text'
+import { authText } from '../locales/auth-text'
 
 export const PASSWORD_MAX_LENGTH = 128
 /** 이메일 주소의 최대 길이 */

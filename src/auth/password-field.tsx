@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { TextField } from '../form/text-field'
 import type { TextFieldProps } from '../form/text-field'
-import { useAuthText } from './auth-text'
+import { useAuthText } from '../locales/auth-text'
 
 /** 보기 전환 버튼이 있는 비밀번호 입력칸 */
 export function PasswordField(props: Omit<TextFieldProps, 'type' | 'suffix'>) {

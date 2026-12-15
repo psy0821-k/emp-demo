@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { createExpenseApi } from '../services/expense-api'
 import { useExpenseConnection } from '../contexts/ExpenseContext'
-import { useExpenseText } from '../expense/expense-text'
+import { useExpenseText } from '../locales/expense-text'
 import { useMessageAction } from './useMessageAction'
 import { EXPENSE_KEY } from '../configs/query-keys'
 

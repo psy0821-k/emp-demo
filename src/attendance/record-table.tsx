@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { formatMinutes } from './attendance-format'
-import { useAttendanceText } from './attendance-text'
+import { useAttendanceText } from '../locales/attendance-text'
 import { StatusBadge } from '../components/Badge'
 import type { AttendanceRecord } from '../types/attendance-types'
 import { ShiftBadge } from './shift-badge'

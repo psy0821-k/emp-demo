@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { PageHeader } from '../Header'
-import { usePayrollText } from '../../payroll/payroll-text'
+import { usePayrollText } from '../../locales/payroll-text'
 import { DEDUCTION_KEYS } from '../../types/payroll-types'
 import type { Payslip } from '../../types/payroll-types'
 import { PRINT_CLASS, PRINT_STYLE } from '../../payroll/print-style'

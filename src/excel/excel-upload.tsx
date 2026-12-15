@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { downloadXlsx } from './download-xlsx'
-import { useExcelText } from './excel-text'
+import { useExcelText } from '../locales/excel-text'
 import { parseSheet } from './parse-sheet'
 import type { RowResult, SheetParse } from './parse-sheet'
 import { readXlsx } from './xlsx'

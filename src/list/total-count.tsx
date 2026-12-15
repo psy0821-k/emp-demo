@@ -1,4 +1,4 @@
-import { usePaginationText } from './pagination-text'
+import { usePaginationText } from '../locales/pagination-text'
 
 /** 조건에 맞는 전체 개수 */
 export function TotalCount({ totalCount }: { totalCount: number | undefined }) {

@@ -5,7 +5,7 @@ import type { HistoryMode } from '../hooks/useUrlConditions'
 import { useItemConditions } from './item-conditions'
 import { ITEM_TYPE_OPTIONS } from './item-fields'
 import { TYPE_FILTERS } from './item-status'
-import { useItemText } from './item-text'
+import { useItemText } from '../locales/item-text'
 
 import { SEARCH_KEY } from '../configs/search-param-keys'
 interface SearchInputProps {

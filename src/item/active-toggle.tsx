@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { useItemText } from './item-text'
-import type { ItemTextKey } from './item-text-keys'
+import { useItemText } from '../locales/item-text'
+import type { ItemTextKey } from '../locales/item-text-keys'
 import { ITEMS_KEY } from '../configs/query-keys'
 
 interface ActiveToggleProps {

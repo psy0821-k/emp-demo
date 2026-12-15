@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
 import { createAssetApi } from '../services/asset-api'
 import { useAssetConnection } from '../contexts/AssetContext'
-import { useAssetText } from '../asset/asset-text'
+import { useAssetText } from '../locales/asset-text'
 import { useMessageAction } from './useMessageAction'
 import { ASSET_KEY } from '../configs/query-keys'
 

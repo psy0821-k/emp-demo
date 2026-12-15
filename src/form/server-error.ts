@@ -1,4 +1,4 @@
-import { formText } from './form-text'
+import { formText } from '../locales/form-text'
 
 /** 서버가 돌려준 오류. api 모듈의 ParsedApiError와 같은 모양이다 */
 export interface ServerError {

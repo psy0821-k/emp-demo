@@ -1,4 +1,4 @@
-import { useFormText } from './form-text'
+import { useFormText } from '../locales/form-text'
 
 interface SubmitButtonProps {
   isPending: boolean

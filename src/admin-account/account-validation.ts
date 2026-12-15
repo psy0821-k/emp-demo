@@ -1,4 +1,4 @@
-import type { AdminAccountTextKey } from './admin-account-text-keys'
+import type { AdminAccountTextKey } from '../locales/admin-account-text-keys'
 import type { Account, AccountInput } from '../types/admin-account-types'
 
 export const NAME_MAX_LENGTH = 50

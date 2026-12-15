@@ -4,7 +4,7 @@ import { Link, useSearchParams } from 'react-router'
 import { z } from 'zod'
 import { SEARCH_PATH } from '../../configs/global-search-config'
 import { useSearchConnection } from '../../contexts/GlobalSearchContext'
-import { useGlobalSearchText } from '../../global-search/global-search-text'
+import { useGlobalSearchText } from '../../locales/global-search-text'
 
 const TYPES = ['employee', 'patient', 'partner', 'item', 'asset', 'document'] as const
 

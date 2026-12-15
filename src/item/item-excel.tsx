@@ -3,7 +3,7 @@ import { collectPages } from '../excel/export-pages'
 import { ExcelDownload } from '../excel/excel-download'
 import { ITEM_FIELDS } from './item-fields'
 import { fieldText } from './item-format'
-import { useItemText } from './item-text'
+import { useItemText } from '../locales/item-text'
 import { useItemApi } from '../hooks/useItems'
 
 /** 품목 목록의 엑셀 내려받기. 지금 조건의 결과를 담는다 */

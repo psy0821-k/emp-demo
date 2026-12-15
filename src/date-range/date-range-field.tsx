@@ -1,8 +1,8 @@
 import { useId } from 'react'
 import { validateDateRange } from './date-range'
 import type { DateRangeError, DateRangeValue } from './date-range'
-import { useDateRangeText } from './date-range-text'
-import type { DateRangeTextKey } from './date-range-text-keys'
+import { useDateRangeText } from '../locales/date-range-text'
+import type { DateRangeTextKey } from '../locales/date-range-text-keys'
 
 interface DateRangeFieldProps {
   value: DateRangeValue

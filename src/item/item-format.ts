@@ -1,5 +1,5 @@
 import type { ItemField } from './item-fields'
-import type { ItemText } from './item-text-keys'
+import type { ItemText } from '../locales/item-text-keys'
 import { displayText, readText } from '../types/item-types'
 import type { Item } from '../types/item-types'
 

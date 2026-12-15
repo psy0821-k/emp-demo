@@ -1,4 +1,4 @@
-import type { ItemTextKey } from './item-text-keys'
+import type { ItemTextKey } from '../locales/item-text-keys'
 
 /** 분류 이름의 글자 수 한계 */
 export const CATEGORY_NAME_MAX = 30

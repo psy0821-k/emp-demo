@@ -1,5 +1,5 @@
 import { expiryStatus, findFirstExpiring, todayText } from './inventory-logic'
-import { useInventoryText } from './inventory-text'
+import { useInventoryText } from '../locales/inventory-text'
 import type { StockChoice } from '../hooks/useStockChoice'
 
 /** 품목과 재고(제조번호, 위치)를 고른다. 먼저 만료되는 재고를 표시해 선입선출을 안내한다(강제하지 않는다) */

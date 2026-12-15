@@ -1,5 +1,5 @@
 import { ErrorScreen, NavigationButtons } from './error-screen'
-import { useErrorText } from './error-text'
+import { useErrorText } from '../locales/error-text'
 
 interface ForbiddenErrorPageProps {
   onGoHome?: (() => void) | undefined
