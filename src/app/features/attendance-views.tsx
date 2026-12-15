@@ -1,17 +1,8 @@
-import type { ReactNode } from 'react'
-import { httpClient } from '../../api/http-client-instance'
 import { AttendanceSettingsPage } from '../../pages/AttendanceSettings'
 import { ATTENDANCE_ROUTES } from '../../configs/attendance-config'
-import { AttendanceClientContext } from '../../contexts/AttendanceContext'
 import { SchedulePage } from '../../pages/AttendanceSchedule'
 import { TeamAttendancePage } from '../../pages/AttendanceTeam'
 import { useCanEdit } from '../../hooks/useCanEdit'
-
-const connection = { client: httpClient }
-
-export function AttendanceProvider({ children }: { children: ReactNode }) {
-  return <AttendanceClientContext.Provider value={connection}>{children}</AttendanceClientContext.Provider>
-}
 
 // 수정 버튼은 해당 권한 페이지의 수정 권한이 있을 때만 보인다(서버가 최종으로 검증한다)
 export function ScheduleRoute() {

@@ -1,16 +1,7 @@
-import type { ReactNode } from 'react'
-import { httpClient } from '../../api/http-client-instance'
 import { TRAINING_ROUTES } from '../../configs/training-config'
-import { TrainingClientContext } from '../../contexts/TrainingContext'
 import { TrainingPage } from '../../pages/Training'
 import { TrainingStatusPage } from '../../pages/TrainingStatus'
 import { useCanEdit } from '../../hooks/useCanEdit'
-
-const connection = { client: httpClient }
-
-export function TrainingProvider({ children }: { children: ReactNode }) {
-  return <TrainingClientContext.Provider value={connection}>{children}</TrainingClientContext.Provider>
-}
 
 // 변경 버튼은 수정 권한이 있을 때만 보인다(서버가 최종으로 검증한다)
 export function TrainingRoute() {

@@ -3,8 +3,7 @@ import { ApprovalDetailPage } from '../../pages/ApprovalDetail'
 import { ApprovalInboxPage } from '../../pages/ApprovalInbox'
 import { ApprovalWritePage } from '../../pages/ApprovalWrite'
 import type { AppFeature } from '../app-feature'
-import { ApprovalProvider } from './approval-views'
-
+import { ApprovalProvider } from '../../contexts/ApprovalContext/provider'
 /** 결재 화면. 권한 모듈과 함께면 결재함 주소를 권한 페이지로 등록해야 열린다. 작성과 상세는 결재함 권한을 따른다 */
 export const approvalFeature: AppFeature = {
   name: '결재',

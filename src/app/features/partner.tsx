@@ -1,8 +1,8 @@
 import { PARTNER_ROUTE_PATTERNS } from '../../configs/partner-config'
 import { PartnerCreatePage, PartnerEditPage } from '../../pages/PartnerForm'
 import type { AppFeature } from '../app-feature'
-import { PartnerDetailRoute, PartnerListRoute, PartnerProvider } from './partner-views'
-
+import { PartnerProvider } from '../../contexts/PartnerContext/provider'
+import { PartnerDetailRoute, PartnerListRoute } from './partner-views'
 const LIST_ROUTE = PARTNER_ROUTE_PATTERNS.list
 
 /**

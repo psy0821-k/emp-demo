@@ -1,17 +1,9 @@
-import type { ReactNode } from 'react'
-import { httpClient } from '../../api/http-client-instance'
 import { EMPLOYEE_ROUTE_PATTERNS } from '../../configs/employee-config'
-import { EmployeeClientContext } from '../../contexts/EmployeeContext'
 import { EmployeeDetailPage } from '../../pages/EmployeeDetail'
 import { EmployeeListPage } from '../../pages/EmployeeList'
 import { useCanEdit } from '../../hooks/useCanEdit'
 
-const connection = { client: httpClient }
 const LIST_ROUTE = EMPLOYEE_ROUTE_PATTERNS.list
-
-export function EmployeeProvider({ children }: { children: ReactNode }) {
-  return <EmployeeClientContext.Provider value={connection}>{children}</EmployeeClientContext.Provider>
-}
 
 /** 등록 버튼은 목록 권한 페이지의 등록 권한이 있을 때만 보인다(서버가 최종으로 검증한다) */
 export function EmployeeListRoute() {

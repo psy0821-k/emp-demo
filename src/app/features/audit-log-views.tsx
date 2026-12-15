@@ -1,9 +1,0 @@
-import type { ReactNode } from 'react'
-import { httpClient } from '../../api/http-client-instance'
-import { AuditLogClientContext } from '../../contexts/AuditLogContext'
-
-const connection = { client: httpClient }
-
-export function AuditLogProvider({ children }: { children: ReactNode }) {
-  return <AuditLogClientContext.Provider value={connection}>{children}</AuditLogClientContext.Provider>
-}

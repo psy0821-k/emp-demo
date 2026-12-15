@@ -8,8 +8,8 @@ import { StockCountPage } from '../../pages/InventoryStockCount'
 import { SafetyStockPage } from '../../pages/InventorySafetyStock'
 import { MovementListPage } from '../../pages/InventoryMovementList'
 import type { AppFeature } from '../app-feature'
-import { InventoryProvider, ReorderRoute, WarehouseRoute } from './inventory-views'
-
+import { InventoryProvider } from '../../contexts/InventoryContext/provider'
+import { ReorderRoute, WarehouseRoute } from './inventory-views'
 /** 재고 화면. 권한 모듈과 함께면 아래 주소를 권한 페이지로 등록해야 열린다 */
 export const inventoryFeature: AppFeature = {
   name: '재고',

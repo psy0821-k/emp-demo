@@ -1,17 +1,9 @@
-import type { ReactNode } from 'react'
-import { httpClient } from '../../api/http-client-instance'
 import { PARTNER_ROUTE_PATTERNS } from '../../configs/partner-config'
-import { PartnerClientContext } from '../../contexts/PartnerContext'
 import { PartnerDetailPage } from '../../pages/PartnerDetail'
 import { PartnerListPage } from '../../pages/PartnerList'
 import { useCanEdit } from '../../hooks/useCanEdit'
 
-const connection = { client: httpClient }
 const LIST_ROUTE = PARTNER_ROUTE_PATTERNS.list
-
-export function PartnerProvider({ children }: { children: ReactNode }) {
-  return <PartnerClientContext.Provider value={connection}>{children}</PartnerClientContext.Provider>
-}
 
 /** 등록 버튼은 목록 권한 페이지의 등록 권한이 있을 때만 보인다(서버가 최종으로 검증한다) */
 export function PartnerListRoute() {

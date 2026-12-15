@@ -1,8 +1,7 @@
 import { CERTIFICATE_ROUTE } from '../../configs/certificate-config'
 import { CertificatePage } from '../../pages/Certificate'
 import type { AppFeature } from '../app-feature'
-import { CertificateProvider } from './certificate-views'
-
+import { CertificateProvider } from '../../contexts/CertificateContext/provider'
 /** 증명서 발급 화면. 권한 모듈과 함께면 이 주소를 권한 페이지로 등록해야 열린다 */
 export const certificateFeature: AppFeature = {
   name: '증명서 발급',

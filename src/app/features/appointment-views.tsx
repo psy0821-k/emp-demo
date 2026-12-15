@@ -1,15 +1,6 @@
-import type { ReactNode } from 'react'
-import { httpClient } from '../../api/http-client-instance'
 import { APPOINTMENT_ROUTE } from '../../configs/appointment-config'
-import { AppointmentClientContext } from '../../contexts/AppointmentContext'
 import { AppointmentPage } from '../../pages/Appointment'
 import { useCanEdit } from '../../hooks/useCanEdit'
-
-const connection = { client: httpClient }
-
-export function AppointmentProvider({ children }: { children: ReactNode }) {
-  return <AppointmentClientContext.Provider value={connection}>{children}</AppointmentClientContext.Provider>
-}
 
 // 등록과 취소는 수정 권한이 있을 때만 보인다(서버가 최종으로 검증한다)
 export function AppointmentRoute() {
