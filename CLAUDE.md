@@ -47,10 +47,10 @@ bun run format               # Prettier로 서식 정리
 - `src/utils/xxx.ts`: 화면과 무관한 순수 함수(날짜 키, 사업자번호, 숫자 추출, 반응형 기준, 도메인 입력 검증·요청 본문 변환 등). `services`, `hooks`, `types`가 쓰는 로직은 `components/`에 두지 않고 여기에 둔다. 하위 폴더 없이 두고 파일 이름은 kebab-case다.
 - `src/components/<이름>/`: 화면을 구성하는 컴포넌트. 폴더 이름은 PascalCase이고, 그 컴포넌트만 쓰는 보조 함수는 같은 폴더에 둔다. 폴더마다 `index.ts`가 있고(`AddressSearchButton`, `FormField`, `TableHead`, `DashboardCards`는 구현이 `index.tsx`에 있다), 화면과 hook은 파일이 아니라 `components/<이름>`에서 꺼내 쓴다. `components/` 안의 다른 폴더 파일은 순환을 피하려고 파일 경로로 가져온다. 공용 묶음(`Badge`, `Common`, `Feedback`, `Form`, `List`, `Tree`, `Charts`, `Excel`, `DateRange`, `Region`, `Bulk`, `Search`, `GlobalSearch`, `ErrorPages`, `Auth` 등)과 도메인 묶음(`Employee`, `Item`, `Partner`, `Inventory`, `Payroll` 등 업무별 폼·표·액션)이 있다. 컴포넌트가 아닌 순수 함수는 `utils`, 상수는 `configs`, 타입은 `types`, 문구는 `locales`에 둔다.
 - `src/styles/`: 전역 스타일. `main.css`가 진입점이며 `theme`(`--emp-*` 토큰) → `base`(요소 기본) → `ui`(`layout`, `components`) 레이어 순서로 불러온다. 한 화면에서만 쓰는 스타일은 `pages/<화면>/style.module.css`(CSS Module)에 둔다.
-- 의존은 `app → pages → components → hooks → services → types, utils, configs` 방향으로만 흐른다. 오른쪽이 왼쪽을 import하지 않는다. `APP_FEATURES`를 읽는 hook은 `hooks/`가 아니라 `app/`에 둔다.
-- `src/api/`, `src/auth/`: 통신과 인증 기반 코드(HTTP 클라이언트, 토큰, 권한 판단). `@security` 파일이 여기 있다. 컴포넌트는 `components/`를 가져다 쓰고 `src/app/`은 import하지 않는다.
-- `src/app/features/`: 화면과 컴포넌트를 앱에 연결한다. `<기능>.tsx`는 `AppFeature`(`app/app-feature.ts`)를 정의하고, `<기능>-routes.tsx`는 권한을 주입한 화면(Route 컴포넌트)을 만든다. 모듈에 API 클라이언트를 넣는 Provider는 `contexts/XxxContext/provider.tsx`에서 `createClientProvider`로 만든다. 권한은 `features/permission/`, 요청 설정은 `features/api/`, 알림·확인 창은 `features/feedback/`에 모아 둔다.
-- `src/app/features.ts`의 `APP_FEATURES`가 등록 목록이다. `app/app.tsx`가 여기서 라우트, 메뉴, 가드, Provider를 모은다. 순서가 의미를 가진다(선행 기능이 앞, 먼저 등록한 Provider가 바깥).
+- 의존은 `app → features → pages → components → hooks → services → types, utils, configs` 방향으로만 흐른다. 오른쪽이 왼쪽을 import하지 않는다. 기능 등록 목록(`APP_FEATURES`)은 `app`과 `features`만 읽고, hook은 읽지 않는다. 권한 없이 여는 경로는 `configs/open-paths.ts`에 둔다.
+- `src/api/`, `src/auth/`: 통신과 인증 기반 코드(HTTP 클라이언트, 토큰, 권한 판단). `@security` 파일이 여기 있다. 컴포넌트는 `components/`를 가져다 쓰고 `src/features/`, `src/app/`은 import하지 않는다.
+- `src/features/`: 화면과 컴포넌트를 앱에 연결한다. `<기능>.tsx`는 `AppFeature`(`features/feature-types.ts`)를 정의하고, `<기능>-routes.tsx`는 권한을 주입한 화면(Route 컴포넌트)을 만든다. 모듈에 API 클라이언트를 넣는 Provider는 `contexts/XxxContext/provider.tsx`에서 `createClientProvider`로 만든다. 권한 기능의 가드와 별칭은 `features/permission/`에 모아 둔다. 로그인 사용자 메뉴, 알림·확인 창 같은 화면 부품은 `components/`에 있고 `features/`는 연결 선언만 한다.
+- `src/features/index.ts`의 `APP_FEATURES`가 등록 목록이다. `src/app/`은 앱 틀(`app.tsx`, `app-shell.tsx`, 헤더, 메뉴)이며 여기서 라우트, 메뉴, 가드, Provider를 모은다. 순서가 의미를 가진다(선행 기능이 앞, 먼저 등록한 Provider가 바깥).
 
 모듈은 API 클라이언트를 직접 import하지 않고 `contexts/XxxContext/context.ts`의 `XxxClientContext`로 `{ client, ...경로 }`를 받는다. 서버 경로는 이 값으로, 화면 주소는 `configs/<모듈>-config.ts`의 `*_ROUTE_PATTERNS`로 바꾼다.
 

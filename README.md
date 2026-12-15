@@ -57,8 +57,8 @@ bun run dev
 
 ## 구조
 
-- `src/app/`: 관리자 틀과 기능 등록(`features.ts`)
-- `src/app/features/`: 기능별 연결
+- `src/app/`: 관리자 틀(라우트, 사이드바, 헤더)
+- `src/features/`: 기능별 연결과 등록 목록(`index.ts`)
 - `src/app/styles.css`: 색과 간격 변수(`--emp-*`)와 기본 스타일
 - `src/mocks/`: 개발용 가짜 서버. 배포 빌드에는 들어가지 않는다
 - `.env`: API 기본 주소. 비밀 값은 넣지 않는다

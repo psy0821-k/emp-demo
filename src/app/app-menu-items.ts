@@ -1,4 +1,4 @@
-import type { AppMenuItem } from './app-feature'
+import type { AppMenuItem } from '../features/feature-types'
 
 /** 관리자 화면 틀의 메뉴 항목 모양(`{ id, label, href }`)이며 하위 메뉴가 없다 */
 export interface ShellMenuItem {

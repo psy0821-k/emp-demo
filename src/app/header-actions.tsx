@@ -1,4 +1,4 @@
-import { APP_FEATURES } from './features'
+import { APP_FEATURES } from '../features'
 
 const ACTIONS = APP_FEATURES.flatMap(({ name, HeaderActions }) => (HeaderActions ? [{ name, Action: HeaderActions }] : []))
 

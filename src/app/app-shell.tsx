@@ -1,9 +1,9 @@
 import { Link, Outlet, useLocation } from 'react-router'
 import { AdminHeader, SidebarMenu } from '../components/Admin'
 import { AdminLayout } from '../layouts/AdminLayout'
-import type { AppMenuItem } from './app-feature'
+import type { AppMenuItem } from '../features/feature-types'
 import { toMenuItems } from './app-menu-items'
-import { APP_FEATURES } from './features'
+import { APP_FEATURES } from '../features'
 import { HeaderActions } from './header-actions'
 import { findSectionId, toSectionMenu } from './menu-sections'
 
