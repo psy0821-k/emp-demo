@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useState } from 'react'
-import { useResetCount } from '../list-query/reset-signal'
+import { useResetCount } from './useResetCount'
 import type { HistoryMode } from './useUrlConditions'
 
 import { DEFAULT_DELAY_MS } from '../configs/limits'

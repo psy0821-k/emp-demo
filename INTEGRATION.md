@@ -108,7 +108,7 @@
 - `src/auth/secure-url.ts`: 인증 요청의 HTTPS 강제
 - `src/auth/token-store.ts`: 액세스 토큰 보관 위치(메모리)
 - `src/auth/return-path.ts`: 로그인 후 복귀 경로(외부 주소로 이동하는 것 차단)
-- `src/list-sort/sort-params.ts`: 주소의 정렬 값은 허용한 열 이름만 받는다
+- `src/list/sort-params.ts`: 주소의 정렬 값은 허용한 열 이름만 받는다
 
 취약점 공지가 나오면:
 

@@ -46,13 +46,13 @@ bun run format               # Prettier로 서식 정리
 - `src/utils/xxx.ts`: 화면과 무관한 순수 함수(날짜 키, 사업자번호, 숫자 추출, 반응형 기준 등). 하위 폴더 없이 두고 파일 이름은 kebab-case다.
 - `src/components/<이름>/`: 여러 화면이 가져다 쓰는 컴포넌트. 폴더 이름은 PascalCase이고, 그 컴포넌트만 쓰는 보조 함수와 문구는 같은 폴더에 둔다. 비슷한 컴포넌트는 한 폴더로 묶고 `index.ts`에서 내보내 필요한 것만 꺼내 쓴다(`Badge`: StatusBadge, TrendBadge / `Common`: StatCard, CardGrid, Sparkline / `Feedback`: Modal, ConfirmHost, ToastHost). 자체 상태나 문구를 가진 공용 묶음(`form`, `list` 등)은 `src/<모듈>/` 그대로 둔다.
 - `src/styles/`: 전역 스타일. `main.css`가 진입점이며 `theme`(`--emp-*` 토큰) → `base`(요소 기본) → `ui`(`layout`, `components`) 레이어 순서로 불러온다. 한 화면에서만 쓰는 스타일은 `pages/<화면>/style.module.css`(CSS Module)에 둔다.
-- `src/<모듈>/`: 화면을 구성하는 컴포넌트, API, 스키마, 문구. `src/app/`을 import하지 않는다. 다른 모듈은 `api`, `form`, `list`, `list-query`, `tree`, `excel` 같은 공용 모듈을 가져다 쓴다.
+- `src/<모듈>/`: 화면을 구성하는 컴포넌트, API, 스키마, 문구. `src/app/`을 import하지 않는다. 다른 모듈은 `api`, `form`, `list`, `tree`, `excel` 같은 공용 모듈을 가져다 쓴다.
 - `src/app/features/`: 모듈을 앱에 연결한다. `<기능>.tsx`는 `AppFeature`(`app/app-feature.ts`)를 정의하고, `<기능>-views.tsx`는 Provider와 권한을 주입한 화면을 만든다.
 - `src/app/features.ts`의 `APP_FEATURES`가 등록 목록이다. `app/app.tsx`가 여기서 라우트, 메뉴, 가드, Provider를 모은다. 순서가 의미를 가진다(선행 기능이 앞, 먼저 등록한 Provider가 바깥).
 
 모듈은 API 클라이언트를 직접 import하지 않고 `contexts/XxxContext/context.ts`의 `XxxClientContext`로 `{ client, ...경로 }`를 받는다. 서버 경로는 이 값으로, 화면 주소는 `configs/<모듈>-config.ts`의 `*_ROUTE_PATTERNS`로 바꾼다.
 
-모듈 안의 흐름은 `services/xxx-api.ts`(응답을 zod로 검증) → `hooks/useXxx.ts`(TanStack Query) → 페이지 컴포넌트다. 화면 문구는 JSX에 직접 쓰지 않고 `xxx-text-keys.ts`(타입)와 `xxx-text.ts`(한국어 값)에 둔다. 목록의 검색·필터·페이지·정렬 상태는 URL에 둔다(`list-query`, `list-sort`).
+모듈 안의 흐름은 `services/xxx-api.ts`(응답을 zod로 검증) → `hooks/useXxx.ts`(TanStack Query) → 페이지 컴포넌트다. 화면 문구는 JSX에 직접 쓰지 않고 `xxx-text-keys.ts`(타입)와 `xxx-text.ts`(한국어 값)에 둔다. 목록의 검색·필터·페이지·정렬 상태는 URL에 둔다(`list/conditions.ts`, `list/sort-params.ts`).
 
 ### 권한
 
@@ -64,7 +64,7 @@ bun run format               # Prettier로 서식 정리
 
 `auth/auth-instance.ts`의 `authSession.client`가 액세스 토큰(`Authorization`)과 갱신을 처리한다. `api/http-client-instance.ts`의 `httpClient`는 이 클라이언트를 그대로 내보내며 기능 화면들이 쓴다.
 
-`@security` 표시가 있는 파일(`api/safe-id.ts`, `auth/secure-url.ts`, `auth/token-store.ts`, `auth/return-path.ts`, `list-sort/sort-params.ts`)이 보안 규칙의 단일 지점이다. 액세스 토큰은 메모리에만 둔다.
+`@security` 표시가 있는 파일(`api/safe-id.ts`, `auth/secure-url.ts`, `auth/token-store.ts`, `auth/return-path.ts`, `list/sort-params.ts`)이 보안 규칙의 단일 지점이다. 액세스 토큰은 메모리에만 둔다.
 
 ### 목 서버
 

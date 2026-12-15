@@ -1,5 +1,5 @@
 import type { QueryParams } from '../types/api-types'
-import type { ConditionChanges } from '../list-query/conditions'
+import type { ConditionChanges } from '../list/conditions'
 import { MATCH_MODES } from './match-modes'
 import type { MatchMode, MatchModes, SearchCondition } from '../types/search-types'
 

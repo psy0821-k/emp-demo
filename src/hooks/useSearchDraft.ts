@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useResetCount } from '../list-query/reset-signal'
+import { useResetCount } from './useResetCount'
 import { useUrlConditions } from './useUrlConditions'
 import type { HistoryMode } from './useUrlConditions'
 import { MATCH_MODES } from '../search/match-modes'
