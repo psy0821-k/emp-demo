@@ -27,6 +27,9 @@ public class AuthController {
     record LoginRequest(String loginId, String password, Boolean rememberMe) {
     }
 
+    record PasswordRequest(String currentPassword, String newPassword) {
+    }
+
     record LoginResponse(String accessToken, AuthService.User user) {
     }
 
@@ -67,6 +70,16 @@ public class AuthController {
     @GetMapping("/me")
     AuthService.User me() {
         return auth.toUser(access.currentAccount());
+    }
+
+    @PostMapping("/password")
+    ResponseEntity<Void> changePassword(@RequestBody PasswordRequest request,
+            @CookieValue(name = COOKIE, required = false) String token) {
+        if (request.currentPassword() == null || request.newPassword() == null) {
+            throw ApiException.badRequest("입력값을 확인해 주세요.");
+        }
+        auth.changePassword(access.currentAccount().getId(), request.currentPassword(), request.newPassword(), token);
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/logout")

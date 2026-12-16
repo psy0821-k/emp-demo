@@ -102,6 +102,35 @@ public class AuthService {
                 .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "로그인이 필요합니다."));
     }
 
+    /**
+     * 본인 비밀번호를 바꾸고 지금 로그인 외의 로그인은 끊는다.
+     * 현재 비밀번호가 틀려도 시도 횟수는 남겨야 하므로 ApiException에는 되돌리지 않는다
+     */
+    @Transactional(noRollbackFor = ApiException.class)
+    public void changePassword(Long accountId, String currentPassword, String newPassword, String refreshToken) {
+        Account account = accounts.findById(accountId)
+                .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "로그인이 필요합니다."));
+        Instant now = Instant.now();
+        if (account.isBlocked(now)) {
+            throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "시도가 많습니다. 잠시 후 다시 시도해 주세요.");
+        }
+        boolean isTooLong = currentPassword.getBytes(StandardCharsets.UTF_8).length > PASSWORD_MAX_BYTES;
+        if (isTooLong || !passwords.matches(currentPassword, account.getPasswordHash())) {
+            account.failLogin(now, MAX_FAILED_ATTEMPTS, BLOCK_TIME);
+            throw ApiException.invalidFields(Map.of("currentPassword", "현재 비밀번호가 올바르지 않습니다."));
+        }
+        String problem = PasswordPolicy.check(newPassword, currentPassword);
+        if (problem != null) {
+            throw ApiException.invalidFields(Map.of("newPassword", problem));
+        }
+        account.changePassword(passwords.encode(newPassword));
+        if (refreshToken == null) {
+            refreshTokens.deleteByAccountId(accountId);
+        } else {
+            refreshTokens.deleteByAccountIdAndTokenHashNot(accountId, hash(refreshToken));
+        }
+    }
+
     @Transactional
     public void logout(String refreshToken) {
         refreshTokens.deleteById(hash(refreshToken));

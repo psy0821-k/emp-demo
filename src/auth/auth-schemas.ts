@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { NEW_PASSWORD_MIN_LENGTH } from '../configs/auth-config'
 import { authText } from '../locales/auth-text'
 
 export const PASSWORD_MAX_LENGTH = 128
@@ -24,3 +25,26 @@ export const loginSchema = z.object({
 })
 
 export type LoginFormValues = z.input<typeof loginSchema>
+
+/** 비밀번호 변경. 새 비밀번호 규칙은 서버(PasswordPolicy)와 같다 */
+export const passwordChangeSchema = z
+  .object({
+    currentPassword: z.string().min(1, { error: () => authText('currentPasswordRequired') }),
+    newPassword: z
+      .string()
+      .min(NEW_PASSWORD_MIN_LENGTH, { error: () => authText('newPasswordMin', { limit: NEW_PASSWORD_MIN_LENGTH }) })
+      .max(PASSWORD_MAX_LENGTH, { error: () => authText('passwordMax', { limit: PASSWORD_MAX_LENGTH }) })
+      .regex(/[A-Za-z가-힣]/, { error: () => authText('newPasswordMix') })
+      .regex(/\d/, { error: () => authText('newPasswordMix') }),
+    confirmPassword: z.string(),
+  })
+  .refine((values) => values.newPassword !== values.currentPassword, {
+    path: ['newPassword'],
+    error: () => authText('newPasswordSame'),
+  })
+  .refine((values) => values.newPassword === values.confirmPassword, {
+    path: ['confirmPassword'],
+    error: () => authText('confirmMismatch'),
+  })
+
+export type PasswordChangeValues = z.input<typeof passwordChangeSchema>

@@ -97,3 +97,11 @@ export function readLoginInput(body: unknown): LoginInput | undefined {
 }
 
 export const LOGIN_FAILED_MESSAGE = '아이디 또는 비밀번호가 올바르지 않습니다.'
+
+/** 새 비밀번호 규칙. 서버(PasswordPolicy)와 같은 기준이고, 어긋나면 문구를 돌려준다 */
+export function checkNewPassword(password: string, currentPassword: string): string | undefined {
+  if (password.length < 8) return '비밀번호는 8자 이상이어야 합니다.'
+  if (!/[A-Za-z가-힣]/.test(password) || !/\d/.test(password)) return '영문과 숫자를 함께 넣어 주세요.'
+  if (password === currentPassword) return '현재 비밀번호와 다른 비밀번호를 입력해 주세요.'
+  return undefined
+}

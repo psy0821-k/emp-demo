@@ -4,11 +4,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import jakarta.servlet.http.Cookie;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.http.MediaType;
 
@@ -65,6 +67,41 @@ class AdminAccountTests extends ApiTestBase {
         login("staff.two", password).andExpect(status().isUnauthorized());
         assertThat(mapper.readTree(read("/admin-accounts?query=staff.two", token).andReturn().getResponse().getContentAsString())
                 .get("items").get(0).get("locked").asBoolean()).isFalse();
+    }
+
+    @Test
+    void changesOwnPassword() throws Exception {
+        String adminToken = adminToken();
+        create("/admin-accounts", adminToken,
+                Map.of("loginId", "staff.pw", "name", "변경자", "email", "pw@example.com", "roleId", "ADMIN"))
+                .andExpect(status().isCreated());
+        String temporary = temporaryPassword("staff.pw");
+        MvcResult first = login("staff.pw", temporary).andExpect(status().isOk()).andReturn();
+        String token = "Bearer " + mapper.readTree(first.getResponse().getContentAsString()).get("accessToken").asString();
+        Cookie firstCookie = first.getResponse().getCookie("refreshToken");
+        Cookie otherCookie = login("staff.pw", temporary).andReturn().getResponse().getCookie("refreshToken");
+
+        create("/auth/password", token, Map.of("currentPassword", "wrong-password1", "newPassword", "Better-pass1"))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.fieldErrors.currentPassword").exists());
+        create("/auth/password", token, Map.of("currentPassword", temporary, "newPassword", "short1"))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.fieldErrors.newPassword").exists());
+        create("/auth/password", token, Map.of("currentPassword", temporary, "newPassword", "onlyletters"))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.fieldErrors.newPassword").exists());
+        create("/auth/password", token, Map.of("currentPassword", temporary, "newPassword", temporary))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.fieldErrors.newPassword").exists());
+
+        // 리프레시 쿠키는 /api/auth 아래 요청에 브라우저가 함께 보낸다
+        mvc.perform(MockMvcRequestBuilders.post("/auth/password").cookie(firstCookie).header("Authorization", token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(mapper.writeValueAsString(Map.of("currentPassword", temporary, "newPassword", "Better-pass1"))))
+                .andExpect(status().isNoContent());
+        login("staff.pw", temporary).andExpect(status().isUnauthorized());
+        login("staff.pw", "Better-pass1").andExpect(status().isOk());
+        // 지금 로그인은 유지하고 다른 로그인은 끊는다
+        mvc.perform(MockMvcRequestBuilders.post("/auth/refresh").cookie(firstCookie)).andExpect(status().isOk());
+        mvc.perform(MockMvcRequestBuilders.post("/auth/refresh").cookie(otherCookie)).andExpect(status().isUnauthorized());
+        // 기록에는 비밀번호 변경이 남고 비밀번호는 남지 않는다
+        read("/audit-logs?size=100", adminToken).andExpect(jsonPath("$.items[?(@.target=='/auth/password')]").isNotEmpty());
     }
 
     private static String temporaryPassword(String loginId) throws IOException {

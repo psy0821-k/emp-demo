@@ -19,6 +19,8 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 class AuditRecorder implements WebMvcConfigurer, HandlerInterceptor {
 
     private static final String LOGIN_PATH = "/auth/login";
+    /** 인증 경로 중 비밀번호 변경만 남긴다. 본문은 기록하지 않는다 */
+    private static final String PASSWORD_PATH = "/auth/password";
     private static final String UNKNOWN = "알 수 없음";
     private static final int ACTOR_MAX_LENGTH = 50;
     private static final int TARGET_MAX_LENGTH = 255;
@@ -50,7 +52,7 @@ class AuditRecorder implements WebMvcConfigurer, HandlerInterceptor {
         if (path.equals(LOGIN_PATH)) {
             return method.equals("POST") ? (isSuccess ? "login" : "loginFail") : null;
         }
-        if (!isSuccess || path.startsWith("/auth/")) {
+        if (!isSuccess || (path.startsWith("/auth/") && !path.equals(PASSWORD_PATH))) {
             return null;
         }
         return switch (method) {

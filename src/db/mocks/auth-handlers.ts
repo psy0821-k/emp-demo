@@ -1,6 +1,17 @@
 import { http, HttpResponse } from 'msw'
-import { LOGIN_FAILED_MESSAGE, currentUser, readLoginInput, signIn, signOut, toPublicUser, verifyLogin } from './auth-logic'
+import {
+  LOGIN_FAILED_MESSAGE,
+  checkNewPassword,
+  currentUser,
+  readLoginInput,
+  readStrings,
+  signIn,
+  signOut,
+  toPublicUser,
+  verifyLogin,
+} from './auth-logic'
 import { API_BASE_URL } from './mock-config'
+import { createSalt, hashPassword } from './mock-password'
 import { errorReply, mockStore, unauthorizedReply, update } from './mock-handler-utils'
 
 /** 액세스 토큰이 유효한 시간 */
@@ -42,6 +53,28 @@ export const authHandlers = [
     const userId = readAccessToken(request.headers.get('Authorization'), now)
     const user = currentUser(await mockStore.load(), now)
     return user === undefined || user.id !== userId ? unauthorizedReply() : HttpResponse.json(toPublicUser(user))
+  }),
+
+  http.post(`${API_BASE_URL}/auth/password`, async ({ request }) => {
+    const now = Date.now()
+    const userId = readAccessToken(request.headers.get('Authorization'), now)
+    const state = await mockStore.load()
+    const user = currentUser(state, now)
+    if (user === undefined || user.id !== userId) return unauthorizedReply()
+    const input = readStrings(await request.json().catch(() => undefined), ['currentPassword', 'newPassword'])
+    if (input === undefined) return errorReply(400, '입력값을 확인해 주세요.')
+    if ((await verifyLogin(state, user.loginId, input.currentPassword)) === undefined) {
+      return errorReply(400, '입력값을 확인해 주세요.', { currentPassword: '현재 비밀번호가 올바르지 않습니다.' })
+    }
+    const problem = checkNewPassword(input.newPassword, input.currentPassword)
+    if (problem !== undefined) return errorReply(400, '입력값을 확인해 주세요.', { newPassword: problem })
+    const salt = createSalt()
+    const passwordHash = await hashPassword(input.newPassword, salt)
+    await update((current) => ({
+      ...current,
+      users: current.users.map((candidate) => (candidate.id === user.id ? { ...candidate, salt, passwordHash } : candidate)),
+    }))
+    return new HttpResponse(null, { status: 204 })
   }),
 
   http.post(`${API_BASE_URL}/auth/logout`, async () => {

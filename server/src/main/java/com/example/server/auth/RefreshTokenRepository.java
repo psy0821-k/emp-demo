@@ -7,5 +7,8 @@ public interface RefreshTokenRepository extends JpaRepository<RefreshToken, Stri
 
     void deleteByAccountId(Long accountId);
 
+    /** 지금 쓰는 토큰만 남기고 이 계정의 다른 로그인을 끊는다 */
+    void deleteByAccountIdAndTokenHashNot(Long accountId, String tokenHash);
+
     void deleteByAccountIdAndExpiresAtBefore(Long accountId, Instant now);
 }

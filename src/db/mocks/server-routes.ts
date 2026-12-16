@@ -5,6 +5,7 @@ export const SERVER_ROUTES: readonly string[] = [
   'POST /auth/refresh',
   'GET /auth/me',
   'POST /auth/logout',
+  'POST /auth/password',
   // 부서, 직원, 직급
   'GET /departments',
   'POST /departments',

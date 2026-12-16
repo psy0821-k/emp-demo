@@ -14,6 +14,18 @@ export type AuthTextKey =
   | 'invalidCredentials'
   | 'loginUnavailable'
   | 'tooManyAttempts'
+  | 'changePassword'
+  | 'passwordPageTitle'
+  | 'passwordGuide'
+  | 'currentPassword'
+  | 'newPassword'
+  | 'confirmPassword'
+  | 'currentPasswordRequired'
+  | 'newPasswordMin'
+  | 'newPasswordMix'
+  | 'newPasswordSame'
+  | 'confirmMismatch'
+  | 'passwordChanged'
 
 /** limit은 글자 수의 한계값 */
 export type AuthText = (key: AuthTextKey, values?: { limit: number }) => string
