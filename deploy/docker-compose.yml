@@ -37,6 +37,17 @@ services:
       TZ: Asia/Seoul
     volumes:
       - outbox:/data/outbox
+    # 이미지에 curl이 없어 bash의 /dev/tcp로 상태 확인 주소를 부른다
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - 'exec 3<>/dev/tcp/127.0.0.1/4000 && printf "GET /api/actuator/health HTTP/1.0\r\n\r\n" >&3 && grep -q "\"status\":\"UP\"" <&3'
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
     depends_on:
       db:
         condition: service_healthy
@@ -50,7 +61,8 @@ services:
       # HTTPS를 앞에서 처리하지 않으면 이 컴퓨터에서만 접속한다
       - '${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:80'
     depends_on:
-      - server
+      server:
+        condition: service_healthy
     restart: unless-stopped
 
 volumes:

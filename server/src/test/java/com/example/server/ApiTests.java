@@ -19,6 +19,13 @@ class ApiTests extends ApiTestBase {
     }
 
     @Test
+    void healthIsOpenButHidesDetailsAndOtherEndpoints() throws Exception {
+        mvc.perform(get("/actuator/health")).andExpect(status().isOk()).andExpect(jsonPath("$.status").value("UP"))
+                .andExpect(jsonPath("$.components").doesNotExist());
+        mvc.perform(get("/actuator/env")).andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void loginRefreshLogout() throws Exception {
         MvcResult login = login("ADMIN", PASSWORD).andExpect(status().isOk())
                 .andExpect(jsonPath("$.user.permissions.employees.read").value(1))

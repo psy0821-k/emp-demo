@@ -14,6 +14,15 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate
+management:
+  # 상태 확인(health)만 열고 세부 내용은 숨긴다
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
 app:
   # HS256 서명 키. 32바이트 이상
   jwt-secret: ${APP_JWT_SECRET}
