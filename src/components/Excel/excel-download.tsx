@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { downloadXlsx } from '../../utils/download-xlsx'
 import { useExcelText } from '../../locales/excel-text'
+import { getServerError } from '../../utils/server-error'
 
 export interface ExcelSheet {
   headers: string[]
@@ -26,8 +27,10 @@ export function ExcelDownload({ name, load }: { name: string; load: () => Promis
       }
       downloadXlsx(name, sheet.headers, sheet.rows)
       if (sheet.isTruncated) setMessage(text('truncated'))
-    } catch {
-      setMessage(text('downloadFailed'))
+    } catch (error) {
+      // 원인을 알 수 있게 개발 중에는 콘솔에 남기고, 화면에는 서버가 준 문구를 덧붙인다
+      if (import.meta.env.DEV) console.error('엑셀 내려받기 실패', error)
+      setMessage(`${text('downloadFailed')} (${getServerError(error).message})`)
     } finally {
       setIsBusy(false)
     }

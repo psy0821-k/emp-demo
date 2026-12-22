@@ -31,3 +31,5 @@ export const IMPORT_MAX_BYTES = 2 * 1024 * 1024
 /** 내려받을 때 한 번에 받는 쪽 크기와 전체 상한. 대량 데이터는 서버가 파일을 만들어 주는 방식으로 바꾼다 */
 export const EXPORT_PAGE_SIZE = 500
 export const EXPORT_MAX_ROWS = 5000
+/** 직원 목록 서버의 쪽 크기 상한. 내려받기는 이 크기로 나눠 받는다 */
+export const EMPLOYEE_EXPORT_PAGE_SIZE = 100

@@ -14,6 +14,7 @@ import type { EmployeeValues } from '../../types/employee-types'
 import { useDepartmentList } from '../../hooks/useDepartmentList'
 import { useEmployeeApi } from '../../hooks/useEmployees'
 import { EMPLOYEES_KEY } from '../../configs/query-keys'
+import { EMPLOYEE_EXPORT_PAGE_SIZE, EXPORT_MAX_ROWS } from '../../configs/limits'
 
 /** 직원 목록의 엑셀 내려받기와 일괄 등록. 내려받기는 지금 조건의 결과를 담는다 */
 export function EmployeeExcel({ query, canEdit }: { query: QueryParams; canEdit: boolean }) {
@@ -24,7 +25,7 @@ export function EmployeeExcel({ query, canEdit }: { query: QueryParams; canEdit:
   const queryClient = useQueryClient()
 
   const load = async () => {
-    const result = await collectPages((pageQuery) => api.list(pageQuery), query)
+    const result = await collectPages((pageQuery) => api.list(pageQuery), query, EXPORT_MAX_ROWS, EMPLOYEE_EXPORT_PAGE_SIZE)
     return {
       headers: [text('employeeNo'), ...EMPLOYEE_FIELDS.map((field) => field.label), text('status')],
       rows: result.items.map((employee) => [
