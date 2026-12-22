@@ -2,7 +2,10 @@ import { useState } from 'react'
 import { usePayrollText } from '../../locales/payroll-text'
 import { WAGE_TYPES } from '../../types/payroll-types'
 import type { Wage, WageType } from '../../types/payroll-types'
+import { formatAmount } from '../../utils/format-region'
 
+/** 연봉을 나누는 개월 수 */
+const MONTHS = 12
 const WAGE_KEYS = { standard: 'wageStandard', inclusive: 'wageInclusive' } as const
 
 interface WageFormProps {
@@ -13,22 +16,29 @@ interface WageFormProps {
   onSave: (wage: Wage) => void
 }
 
-/** 직원 한 명의 임금 방식과 금액. 포괄임금제는 월 총액과 포함된 초과 시간을 받는다 */
+/** 직원 한 명의 임금. 연봉을 받아 월 금액(연봉 ÷ 12)을 보여 주고, 포괄임금제는 포함된 초과 시간도 받는다 */
 export function WageForm({ name, initial, canEdit, disabled, onSave }: WageFormProps) {
   const text = usePayrollText()
   const [type, setType] = useState<WageType>(initial?.type ?? 'standard')
-  const [amount, setAmount] = useState(initial === null ? '' : String(initial.amount))
+  const [annual, setAnnual] = useState(initial === null ? '' : String(initial.annualSalary))
   const [hours, setHours] = useState(initial?.type === 'inclusive' ? String(initial.includedHours) : '')
   const [allowance, setAllowance] = useState(String(initial?.allowance ?? 0))
   const [error, setError] = useState('')
   const isInclusive = type === 'inclusive'
+  const monthly = /^\d{1,10}$/.test(annual) ? Math.floor(Number(annual) / MONTHS) : undefined
 
   const submit = () => {
-    const isAmountValid = /^[1-9]\d{0,8}$/.test(amount) && /^\d{1,9}$/.test(allowance)
+    const isAmountValid = /^[1-9]\d{0,9}$/.test(annual) && Number(annual) >= MONTHS && /^\d{1,9}$/.test(allowance)
     const isHoursValid = !isInclusive || (/^\d{1,3}$/.test(hours) && Number(hours) > 0)
     if (!isAmountValid || !isHoursValid) return setError(text('errWage'))
     setError('')
-    onSave({ type, amount: Number(amount), includedHours: isInclusive ? Number(hours) : 0, allowance: Number(allowance) })
+    onSave({
+      type,
+      annualSalary: Number(annual),
+      amount: Math.floor(Number(annual) / MONTHS),
+      includedHours: isInclusive ? Number(hours) : 0,
+      allowance: Number(allowance),
+    })
   }
 
   return (
@@ -53,9 +63,11 @@ export function WageForm({ name, initial, canEdit, disabled, onSave }: WageFormP
           </select>
         </label>{' '}
         <label>
-          {text(isInclusive ? 'monthlyTotal' : 'base')}{' '}
-          <input inputMode="numeric" value={amount} onChange={(event) => setAmount(event.target.value)} />
+          {text('annualSalary')} <input inputMode="numeric" value={annual} onChange={(event) => setAnnual(event.target.value)} />
         </label>{' '}
+        <span>
+          {text(isInclusive ? 'monthlyTotal' : 'monthlyPay')} <strong>{monthly === undefined ? '-' : formatAmount(monthly)}</strong>
+        </span>{' '}
         {isInclusive && (
           <label>
             {text('includedHours')} <input inputMode="numeric" value={hours} onChange={(event) => setHours(event.target.value)} />

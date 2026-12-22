@@ -24,6 +24,12 @@ const lineSchema = z.object({
   userId: z.string(),
   name: z.string(),
   wageType: z.enum(WAGE_TYPES),
+  annualSalary: z.number(),
+  /** 명세서에 보일 소속, 직급, 입사일, 지급일. 주지 않는 서버는 빈 글자로 본다 */
+  department: z.string().default(''),
+  position: z.string().default(''),
+  joinedAt: z.string().default(''),
+  payDate: z.string().default(''),
   base: z.number(),
   fixedOvertimePay: z.number(),
   overtimeHours: z.number(),
@@ -64,6 +70,8 @@ export const voucherSchema = z.object({
 
 const wageSchema = z.object({
   type: z.enum(WAGE_TYPES),
+  /** 연봉(원). 월 금액은 연봉 ÷ 12(원 아래 버림)다 */
+  annualSalary: z.number(),
   amount: z.number(),
   includedHours: z.number(),
   allowance: z.number(),

@@ -1,5 +1,114 @@
-.emp-main table.emp-slip {
-  max-width: 34rem;
+/* 급여 명세서: A4 종이 한 장 모양. 화면에서도 같은 모양으로 보이고 인쇄하면 이 종이만 남는다 */
+.emp-main .emp-slip {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 2.75rem 3rem;
+  color: #1b2a36;
+  background: #ffffff;
+  border: 1px solid var(--emp-color-border);
+}
+
+.emp-slip-company {
+  margin: 0 0 2rem;
+  padding-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #3b4a8c;
+  border-bottom: 1px solid #3b4a8c;
+}
+
+.emp-main .emp-slip .emp-slip-title {
+  margin: 0 0 2rem;
+  padding: 0;
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #2b3a7c;
+  border: 0;
+}
+
+.emp-main .emp-slip .emp-slip-heading {
+  margin: 1.75rem 0 0.6rem;
+  padding-top: 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1b2a36;
+  border-top: 2px solid #3b4a8c;
+}
+
+.emp-main table.emp-slip-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  box-shadow: none;
+  table-layout: fixed;
+  font-size: 0.9rem;
+}
+
+.emp-main .emp-slip-table :where(th, td) {
+  height: 2.1rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid #c3c9e2;
+  border-width: 1px 0;
+  text-align: left;
+}
+
+/* 항목 이름 칸은 옅은 회청색 바탕으로 가운데 정렬한다 */
+.emp-main .emp-slip-table :where(tbody th, thead th) {
+  font-weight: 600;
+  color: #1b2a36;
+  text-align: center;
+  background: #e8eaf1;
+  border-color: #ffffff;
+  border-width: 0 1px 1px 0;
+}
+
+.emp-main .emp-slip-table thead th {
+  border-bottom-color: #c3c9e2;
+}
+
+.emp-main .emp-slip-table :where(td.emp-num) {
+  text-align: right;
+}
+
+.emp-main table.emp-slip-total {
+  margin-top: 1.25rem;
+  border-top: 2px solid #3b4a8c;
+  border-bottom: 2px solid #3b4a8c;
+}
+
+.emp-slip-total th {
+  width: 25%;
+}
+
+.emp-slip-thanks {
+  margin: 2.5rem 0 0.5rem;
+  text-align: center;
+  color: #3a4660;
+}
+
+.emp-slip-sign {
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  .emp-main .emp-slip {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }
 
 .emp-main .emp-grid-fields {

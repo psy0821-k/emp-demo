@@ -7,12 +7,15 @@ const MONTHLY_HOURS = 209
 const OVERTIME_RATE = 1.5
 const MAX_AMOUNT = 999_999_999
 const MAX_HOURS = 300
+/** 연봉 상한(원) */
+const MAX_ANNUAL = 9_999_999_999
+const MONTHS = 12
 const DEDUCTION_KEYS = ['pension', 'health', 'care', 'employment', 'incomeTax', 'localTax'] as const
 /** companyEmployment와 accident(산재보험)는 회사만 내는 요율이다 */
 const RATE_KEYS = [...DEDUCTION_KEYS, 'companyEmployment', 'accident'] as const
 
 /** 저장 형식이 바뀌면 올려서 옛 저장 데이터를 버린다 */
-export const PAYROLL_STATE_VERSION = 2
+export const PAYROLL_STATE_VERSION = 4
 
 export type DeductionKey = (typeof DEDUCTION_KEYS)[number]
 /** 요율(%). care는 건강보험료의, localTax는 소득세의 비율이다 */
@@ -29,6 +32,9 @@ export interface PayPerson {
 export interface Wage {
   /** standard는 기본급, inclusive(포괄임금제)는 초과 수당이 포함된 월 총액 */
   type: 'standard' | 'inclusive'
+  /** 직원과 계약한 연봉(원). 월 금액은 여기서 12로 나눠 정한다 */
+  annualSalary: number
+  /** 월 금액(연봉 ÷ 12, 원 아래 버림). standard는 기본급, inclusive는 월 총액이다 */
   amount: number
   /** 포괄임금제에 포함된 월 초과 근무 시간 */
   includedHours: number
@@ -45,6 +51,12 @@ export interface PayLine {
   userId: string
   name: string
   wageType: Wage['type']
+  annualSalary: number
+  /** 명세서 윗부분에 보이는 소속, 직급, 입사일, 지급일. 시험 계정은 직원 정보와 이어져 있지 않아 예시 값이다 */
+  department: string
+  position: string
+  joinedAt: string
+  payDate: string
   base: number
   fixedOvertimePay: number
   overtimeHours: number
@@ -68,6 +80,8 @@ export interface PayrollState {
   edits: Record<string, LineEdit>
   /** 마감한 달의 확정 금액 */
   closed: Record<string, PayLine[]>
+  /** 시험용 연봉과 지난 급여를 한 번 넣었는지 */
+  isSeeded: boolean
 }
 
 export type PayrollFailure = { ok: false; status: 400 | 404 | 409; message: string }
@@ -80,6 +94,10 @@ const fail = (status: PayrollFailure['status'], message: string): PayrollFailure
 const isAmount = (value: unknown): value is number =>
   typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= MAX_AMOUNT
 const isHours = (value: unknown): value is number => typeof value === 'number' && value >= 0 && value <= MAX_HOURS
+const isAnnual = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= MAX_ANNUAL
+/** 연봉에서 월 금액(원 아래 버림) */
+export const monthlyOf = (annualSalary: number) => Math.floor(annualSalary / MONTHS)
 /** 원 아래를 버린다. 소수 계산의 오차로 1원이 줄지 않게 아주 작은 값을 더한다 */
 const won = (value: number) => Math.floor(value + 1e-6)
 
@@ -100,6 +118,7 @@ export function createPayrollState(): PayrollState {
     wages: {},
     edits: {},
     closed: {},
+    isSeeded: false,
   }
 }
 
@@ -140,6 +159,21 @@ function calculateCompanyShare(gross: number, rates: Rates, deductions: Deductio
   }
 }
 
+/** 시험 계정에 붙이는 예시 소속, 직급, 입사일 */
+const SAMPLE_PROFILES = [
+  { department: '경영지원본부', position: '본부장', joinedAt: '2018-03-02' },
+  { department: '인사팀', position: '팀장', joinedAt: '2019-07-15' },
+  { department: '서비스팀', position: '사원', joinedAt: '2023-02-01' },
+  { department: '재무팀', position: '대리', joinedAt: '2021-09-01' },
+  { department: '플랫폼팀', position: '과장', joinedAt: '2020-05-18' },
+] as const
+
+/** 사용자 id에서 항상 같은 예시 프로필을 고른다 */
+function profileOf(userId: string) {
+  const sum = [...userId].reduce((total, letter) => total + letter.charCodeAt(0), 0)
+  return SAMPLE_PROFILES[sum % SAMPLE_PROFILES.length] ?? SAMPLE_PROFILES[0]
+}
+
 function toLine(state: PayrollState, person: PayPerson, wage: Wage, month: string, overtimeOf: OvertimeOf): PayLine {
   const edit = state.edits[`${month}|${person.id}`] ?? { overtimeHours: null, deductions: {} }
   const overtimeHours = edit.overtimeHours ?? overtimeOf(person.id, month)
@@ -152,6 +186,9 @@ function toLine(state: PayrollState, person: PayPerson, wage: Wage, month: strin
     userId: person.id,
     name: person.name,
     wageType: wage.type,
+    annualSalary: wage.annualSalary,
+    ...profileOf(person.id),
+    payDate: `${month}-25`,
     ...pay,
     overtimeHours,
     allowance: wage.allowance,
@@ -177,14 +214,59 @@ export function monthLines(state: PayrollState, people: readonly PayPerson[], mo
   return { isClosed: false, lines, unsetNames }
 }
 
+/** 시험용 연봉(원). 직원 순서대로 돌려 쓴다 */
+const SAMPLE_ANNUAL_SALARIES = [72_000_000, 54_000_000, 42_000_000, 36_000_000, 48_000_000] as const
+const SAMPLE_CLOSED_MONTHS = 3
+
+/** 지난 달 이전의 `YYYY-MM`(가까운 달부터) */
+function previousMonths(now: Date, count: number): string[] {
+  return Array.from({ length: count }, (_, index) => {
+    const date = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1 - index, 1))
+    return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, '0')}`
+  })
+}
+
+/**
+ * 처음 한 번, 직원마다 연봉을 넣고 지난 세 달을 마감해 둔다. 내 급여 명세서와 PDF를 바로 볼 수 있게 하려는 시험 데이터다.
+ * 이미 넣었거나 직접 입력한 임금이 있으면 건드리지 않는다
+ */
+export function seedPayroll(
+  state: PayrollState,
+  people: readonly PayPerson[],
+  overtimeOf: OvertimeOf,
+  now: Date = new Date(),
+): PayrollState {
+  if (state.isSeeded || Object.keys(state.wages).length > 0 || Object.keys(state.closed).length > 0) return { ...state, isSeeded: true }
+  const wages: Record<string, Wage> = Object.fromEntries(
+    people.map((person, index) => {
+      const annualSalary = SAMPLE_ANNUAL_SALARIES[index % SAMPLE_ANNUAL_SALARIES.length] ?? SAMPLE_ANNUAL_SALARIES[0]
+      return [
+        person.id,
+        { type: 'standard', annualSalary, amount: monthlyOf(annualSalary), includedHours: 0, allowance: 100_000 } satisfies Wage,
+      ]
+    }),
+  )
+  const seeded: PayrollState = { ...state, wages, isSeeded: true }
+  const closed = Object.fromEntries(
+    previousMonths(now, SAMPLE_CLOSED_MONTHS).map((month) => [month, monthLines(seeded, people, month, overtimeOf).lines]),
+  )
+  return { ...seeded, closed }
+}
+
 export function setWage(state: PayrollState, people: readonly PayPerson[], userId: string, body: unknown): PayrollResult {
   if (!people.some((person) => person.id === userId)) return fail(404, '직원을 찾을 수 없습니다.')
   if (!isRecord(body)) return fail(400, '요청 본문을 읽을 수 없습니다.')
-  const { type, amount, includedHours, allowance } = body
+  const { type, annualSalary, includedHours, allowance } = body
   if (type !== 'standard' && type !== 'inclusive') return fail(400, '임금 방식을 골라 주세요.')
-  if (!isAmount(amount) || amount === 0 || !isAmount(allowance)) return fail(400, '금액을 확인해 주세요.')
+  if (!isAnnual(annualSalary) || annualSalary < MONTHS || !isAmount(allowance)) return fail(400, '연봉과 수당을 확인해 주세요.')
   if (!isHours(includedHours) || (type === 'inclusive' && includedHours === 0)) return fail(400, '포함된 초과 근무 시간을 확인해 주세요.')
-  const wage: Wage = { type, amount, includedHours: type === 'inclusive' ? includedHours : 0, allowance }
+  const wage: Wage = {
+    type,
+    annualSalary,
+    amount: monthlyOf(annualSalary),
+    includedHours: type === 'inclusive' ? includedHours : 0,
+    allowance,
+  }
   return { ok: true, state: { ...state, wages: { ...state.wages, [userId]: wage } } }
 }
 

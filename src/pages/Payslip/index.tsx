@@ -2,14 +2,10 @@ import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { PageHeader } from '../Header'
 import { usePayrollText } from '../../locales/payroll-text'
-import { DEDUCTION_KEYS } from '../../types/payroll-types'
-import type { Payslip } from '../../types/payroll-types'
-import { PRINT_CLASS, PRINT_STYLE } from '../../components/Payroll'
+import { PayslipSheet, PRINT_STYLE } from '../../components/Payroll'
 import { usePayrollApi } from '../../hooks/usePayroll'
-import { formatAmount } from '../../utils/format-region'
+import { printAsPdf } from '../../utils/print-as-pdf'
 import { PAYROLL_KEY } from '../../configs/query-keys'
-
-const EARNINGS = ['base', 'fixedOvertimePay', 'overtimePay', 'allowance'] as const
 
 /** 내 급여 명세서: 마감된 달만 보인다. 브라우저 인쇄로 출력하거나 PDF로 저장한다 */
 export function PayslipPage() {
@@ -39,41 +35,17 @@ export function PayslipPage() {
                 ))}
               </select>
             </label>
+            <button type="button" onClick={() => printAsPdf(`${text('payslipTitle')}_${selected.month}_${selected.name}`)}>
+              {text('savePdf')}
+            </button>
             <button type="button" onClick={() => window.print()}>
               {text('print')}
             </button>
+            <small>{text('pdfHelp')}</small>
           </div>
           <PayslipSheet slip={selected} />
         </>
       )}
     </section>
-  )
-}
-
-function PayslipSheet({ slip }: { slip: Payslip }) {
-  const text = usePayrollText()
-  const rows = [
-    ...EARNINGS.map((key) => [text(key), slip[key]] as const),
-    [text('gross'), slip.gross] as const,
-    ...DEDUCTION_KEYS.map((key) => [text(key), -slip.deductions[key]] as const),
-    [text('totalDeduction'), -slip.totalDeduction] as const,
-    [text('net'), slip.net] as const,
-  ]
-  return (
-    <table className={`${PRINT_CLASS} emp-slip`}>
-      <caption>
-        {slip.month} {text('payslipTitle')} · {slip.name} · {text('overtimeHours')} {slip.overtimeHours}
-        <br />
-        {text('net')} <strong>{formatAmount(slip.net)}</strong>
-      </caption>
-      <tbody>
-        {rows.map(([label, amount]) => (
-          <tr key={label}>
-            <th scope="row">{label}</th>
-            <td className="emp-num">{formatAmount(amount)}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
   )
 }
