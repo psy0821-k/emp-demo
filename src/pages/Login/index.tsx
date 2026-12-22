@@ -4,6 +4,8 @@ import { Navigate, useLocation } from 'react-router'
 import { getReturnPath } from '../../auth/return-path'
 import { LoginForm } from '../../components/Auth'
 import { useAuth } from '../../hooks/useAuth'
+import { useAuthText } from '../../locales/auth-text'
+import { useLoginText } from '../../locales/login-text'
 import S from './style.module.css'
 
 /** 개발 모드에서만 불러온다. 배포 빌드에는 시험 계정 안내와 목 코드가 들어가지 않는다 */
@@ -20,21 +22,23 @@ interface LoginPageProps {
 export function LoginPage({ footer }: LoginPageProps) {
   const { status } = useAuth()
   const location = useLocation()
+  const text = useLoginText()
+  const authText = useAuthText()
   if (status === 'authenticated') return <Navigate to={getReturnPath(location.state, '/')} replace />
   return (
     <div className={S.screen}>
-      <section className={S.intro} aria-label="서비스 소개">
+      <section className={S.intro} aria-label={text('intro')}>
         <p className={S.brand}>demo</p>
-        <p className={S.headline}>병원의 하루를 이어 주는 직원·물품 관리</p>
+        <p className={S.headline}>{text('headline')}</p>
         {/* 3교대 근무 띠: 근무표와 같은 색을 쓴다 */}
         <ul className={S.shiftBand}>
-          <li data-shift="day">주간</li>
-          <li data-shift="evening">오후</li>
-          <li data-shift="night">야간</li>
+          <li data-shift="day">{text('shiftDay')}</li>
+          <li data-shift="evening">{text('shiftEvening')}</li>
+          <li data-shift="night">{text('shiftNight')}</li>
         </ul>
       </section>
       <main className={`emp-login ${S.login}`}>
-        <h1>로그인</h1>
+        <h1>{authText('login')}</h1>
         <LoginForm />
         {footer}
         {MockHint !== undefined && (

@@ -1,3 +1,4 @@
+import { translateRegistered } from '../../i18n/translate-label'
 import { useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { FormField } from '../FormField'
@@ -110,7 +111,7 @@ export function AccountForm({ account, onSaved, onCancel }: AccountFormProps) {
           <option value="">{text('roleSelect')}</option>
           {roles.data?.map((role) => (
             <option key={role.id} value={role.id}>
-              {role.name}
+              {translateRegistered(role.name)}
             </option>
           ))}
         </select>

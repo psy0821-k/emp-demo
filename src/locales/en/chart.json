@@ -1,0 +1,9 @@
+{
+  "empty": "There is no data to show.",
+  "truncated": "Only part of the data is drawn. See the table for all values.",
+  "categoryHeader": "Category",
+  "labelHeader": "Item",
+  "valueHeader": "Value",
+  "ratioHeader": "Ratio",
+  "totalLabel": "Total"
+}

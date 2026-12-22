@@ -1,3 +1,4 @@
+import { translateLabel } from '../../i18n/translate-label'
 import { useState } from 'react'
 import { ASSET_CATEGORIES, EDITABLE_STATUSES } from '../../services/asset-api'
 import type { AssetOptions, AssetValues } from '../../services/asset-api'
@@ -70,7 +71,7 @@ export function AssetForm({ title, initial, options, disabled, onSubmit }: Asset
             <option value="">{text('choose')}</option>
             {options.departments.map((department) => (
               <option key={department.id} value={department.id}>
-                {department.name}
+                {translateLabel(department.name)}
               </option>
             ))}
           </select>

@@ -1,12 +1,12 @@
 import type { BadgeText, BadgeTextKey } from './badge-text-keys'
 
-const MESSAGES: Record<BadgeTextKey, string> = {
-  increase: '증가',
-  decrease: '감소',
-  unchanged: '변화 없음',
-}
+import ko from '../../locales/ko/badge.json'
+import en from '../../locales/en/badge.json'
+import { createMessages } from '../../i18n/create-messages'
 
-export const badgeText: BadgeText = (key) => MESSAGES[key]
+const MESSAGES = createMessages<BadgeTextKey>(ko, en)
+
+export const badgeText: BadgeText = (key) => MESSAGES(key)
 
 /** 증감 표시 화면 문구 */
 export function useBadgeText(): BadgeText {

@@ -1,0 +1,14 @@
+{
+  "pageTitle": "Search results",
+  "boxLabel": "Global search",
+  "guide": "Enter a search term in the box above and press Enter.",
+  "employee": "Employees",
+  "patient": "Patients",
+  "partner": "Partners",
+  "item": "Items",
+  "asset": "Equipment & Assets",
+  "document": "Documents",
+  "loading": "Searching.",
+  "loadFailed": "The search failed.",
+  "empty": "No results."
+}

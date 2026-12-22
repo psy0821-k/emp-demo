@@ -1,66 +1,12 @@
 import type { ApprovalText, ApprovalTextKey } from './approval-text-keys'
 
-const MESSAGES: Record<ApprovalTextKey, string> = {
-  inboxTitle: '결재함',
-  boxTodo: '결재할 문서',
-  boxMine: '내가 올린 문서',
-  write: '결재 작성',
-  writeTitle: '결재 작성',
-  detailTitle: '결재 문서',
-  formType: '양식',
-  formGeneral: '일반',
-  formLeave: '휴가',
-  formExpense: '지출',
-  title: '제목',
-  content: '내용',
-  approver1: '1차 결재자',
-  approver2: '2차 결재자(선택)',
-  approver3: '3차 결재자(선택)',
-  chooseApprover: '결재자를 고르세요',
-  leaveType: '휴가 종류',
-  leaveAnnual: '연차',
-  leaveHalf: '반차',
-  leaveSick: '병가',
-  startDate: '시작일',
-  endDate: '종료일',
-  usedAt: '사용일',
-  amount: '금액',
-  category: '항목',
-  chooseCategory: '항목 선택',
-  receipt: '영수증',
-  errReceipt: '영수증은 1MB 이하의 이미지나 PDF만 첨부할 수 있습니다.',
-  submit: '결재 올리기',
-  busy: '처리 중',
-  number: '문서 번호',
-  createdAt: '작성일',
-  requester: '신청자',
-  status: '상태',
-  statusPending: '진행 중',
-  statusApproved: '승인 완료',
-  statusRejected: '반려',
-  statusWithdrawn: '회수',
-  stepsTitle: '결재 단계',
-  stepWaiting: '대기',
-  stepApproved: '승인',
-  approve: '승인',
-  reject: '반려',
-  rejectReason: '반려 사유',
-  withdraw: '회수',
-  copy: '복사해 다시 쓰기',
-  backToList: '결재함으로',
-  loading: '불러오는 중입니다.',
-  loadFailed: '불러오지 못했습니다.',
-  actionFailed: '처리하지 못했습니다. 다시 시도해 주세요.',
-  empty: '문서가 없습니다.',
-  errTitle: '제목을 입력해 주세요.',
-  errContent: '내용을 입력해 주세요.',
-  errPeriod: '휴가 기간을 확인해 주세요. 반차는 하루만 고릅니다.',
-  errExpense: '사용일, 금액(1 이상의 정수), 항목을 입력해 주세요.',
-  errApprover: '1차 결재자를 고르고, 같은 사람을 두 번 넣지 마세요.',
-  errReason: '반려 사유를 입력해 주세요.',
-}
+import ko from './ko/approval.json'
+import en from './en/approval.json'
+import { createMessages } from '../i18n/create-messages'
 
-export const approvalText: ApprovalText = (key) => MESSAGES[key]
+const MESSAGES = createMessages<ApprovalTextKey>(ko, en)
+
+export const approvalText: ApprovalText = (key) => MESSAGES(key)
 
 /** 결재 화면 문구 */
 export function useApprovalText(): ApprovalText {

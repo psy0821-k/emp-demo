@@ -1,3 +1,4 @@
+import { formatDay } from '../../utils/format-region'
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
 import { StatusBadge } from '../../components/Badge'
@@ -60,7 +61,7 @@ export function BoardPage() {
                     <Link to={BOARD_ROUTES.detail.replace(':id', encodeURIComponent(post.id))}>{post.title}</Link>
                   </td>
                   <td>{post.authorName}</td>
-                  <td>{post.createdAt}</td>
+                  <td>{formatDay(post.createdAt)}</td>
                   <td className="emp-num">{post.commentCount}</td>
                 </tr>
               ))}

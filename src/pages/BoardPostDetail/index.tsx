@@ -1,3 +1,4 @@
+import { formatDay } from '../../utils/format-region'
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
 import { useState } from 'react'
@@ -35,7 +36,7 @@ export function PostDetailPage() {
           <article className="emp-panel">
             <p>
               <small>
-                {post.authorName} · {post.createdAt}
+                {post.authorName} · {formatDay(post.createdAt)}
               </small>
             </p>
             <p className="emp-prose">{post.body}</p>
@@ -86,7 +87,7 @@ export function PostDetailPage() {
             {post.comments.map((row) => (
               <li key={row.id}>
                 <span>
-                  <strong>{row.authorName}</strong> {row.body} <small>{row.createdAt}</small>
+                  <strong>{row.authorName}</strong> {row.body} <small>{formatDay(row.createdAt)}</small>
                 </span>
                 {row.canDelete && (
                   <button

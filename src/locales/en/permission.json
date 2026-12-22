@@ -1,0 +1,11 @@
+{
+  "forbiddenTitle": "No permission",
+  "forbiddenDescription": "You do not have permission to view this page. Contact an administrator.",
+  "checking": "Checking permissions.",
+  "retry": "Try again",
+  "unauthorized": "Your session has expired or authentication is required.",
+  "forbidden": "Cannot retrieve permission information. Contact an administrator.",
+  "timeout": "Permission check timed out.",
+  "invalid": "The permission response is malformed. Contact an administrator.",
+  "failed": "Cannot verify permissions. Check your network connection."
+}

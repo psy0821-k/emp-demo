@@ -1,3 +1,4 @@
+import { formatDay } from '../../utils/format-region'
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
 import { StatusBadge } from '../../components/Badge'
@@ -80,7 +81,7 @@ export function AssetDetailPage({ canEdit }: { canEdit: boolean }) {
             <ul className="emp-row-list">
               {asset.moves.map((move, index) => (
                 <li key={index}>
-                  {move.date}: {move.from} → {move.to}
+                  {formatDay(move.date)}: {move.from} → {move.to}
                 </li>
               ))}
             </ul>

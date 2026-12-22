@@ -1,3 +1,4 @@
+import { translateLabel } from '../../i18n/translate-label'
 import { useState } from 'react'
 import type { AppointmentOptions, AppointmentValues } from '../../services/appointment-api'
 import { useAppointmentText } from '../../locales/appointment-text'
@@ -42,7 +43,7 @@ export function AppointmentForm({ options, disabled, onSubmit }: AppointmentForm
               checked={values.employeeIds.includes(employee.id)}
               onChange={(event) => toggle(employee.id, event.target.checked)}
             />{' '}
-            {employee.name} ({employee.departmentName} {employee.position})
+            {employee.name} ({translateLabel(employee.departmentName)} {translateLabel(employee.position)})
           </label>
         ))}
       </fieldset>
@@ -56,7 +57,7 @@ export function AppointmentForm({ options, disabled, onSubmit }: AppointmentForm
             <option value="">{text('noChange')}</option>
             {options.departments.map((department) => (
               <option key={department.id} value={department.id}>
-                {department.name}
+                {translateLabel(department.name)}
               </option>
             ))}
           </select>
@@ -67,7 +68,7 @@ export function AppointmentForm({ options, disabled, onSubmit }: AppointmentForm
             <option value="">{text('noChange')}</option>
             {options.positions.map((position) => (
               <option key={position.id} value={position.id}>
-                {position.name}
+                {translateLabel(position.name)}
               </option>
             ))}
           </select>

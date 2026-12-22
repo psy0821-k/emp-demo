@@ -1,0 +1,11 @@
+{
+  "badRequest": "Invalid request. Check what you entered.",
+  "unauthorized": "Your session has expired. Please log in again.",
+  "forbidden": "You do not have access.",
+  "notFound": "The requested information was not found.",
+  "tooManyRequests": "Too many requests. Please try again later.",
+  "serverError": "A server problem occurred. Please try again later.",
+  "requestFailed": "The request failed. ({status})",
+  "network": "Cannot connect to the network.",
+  "timeout": "The request timed out. Please try again later."
+}

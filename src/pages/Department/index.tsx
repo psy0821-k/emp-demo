@@ -1,3 +1,4 @@
+import { translateLabel } from '../../i18n/translate-label'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 import { toFormErrors } from '../../components/FormField/form-errors'
@@ -89,6 +90,7 @@ export function DepartmentPage({ canEdit = false }: DepartmentPageProps) {
               label={text('treeLabel')}
               defaultExpanded="all"
               onActivate={(item) => setSelectedId(item.id)}
+              selectedId={selectedId ?? undefined}
               rowProps={drag.rowProps}
               onRowKeyDown={drag.onRowKeyDown}
               description={drag.description}
@@ -100,7 +102,7 @@ export function DepartmentPage({ canEdit = false }: DepartmentPageProps) {
 
           {selected !== undefined ? (
             <div aria-label={selected.name} role="group" className="emp-panel">
-              <h3>{selected.name}</h3>
+              <h3>{translateLabel(selected.name)}</h3>
               <p>
                 {text('leaderLabel')}: {selected.leader ?? text('noLeader')}
                 {selected.memberCount !== null && (

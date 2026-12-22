@@ -1,0 +1,15 @@
+{
+  "title": "Dashboard",
+  "loading": "Loading.",
+  "headcount": "Headcount",
+  "joinedIn": "Joined in {period}",
+  "leftIn": "Left in {period}",
+  "thisYear": "this year",
+  "activeDepartments": "Active departments",
+  "headcountByDepartment": "Headcount by department",
+  "joinLeaveTrend": "Joins and leaves",
+  "joined": "Joined",
+  "left": "Left",
+  "personUnit": "people",
+  "departmentUnit": "departments"
+}

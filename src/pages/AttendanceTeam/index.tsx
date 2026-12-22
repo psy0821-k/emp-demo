@@ -1,3 +1,4 @@
+import { formatDay } from '../../utils/format-region'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { PageHeader } from '../Header'
@@ -104,7 +105,7 @@ function CorrectionForm({ record, onClose }: { record: AttendanceRecord; onClose
       }}
     >
       <div className="emp-field-row">
-        <strong>{record.date}</strong>
+        <strong>{formatDay(record.date)}</strong>
         <label>
           {text('clockInTime')} <input type="time" value={values.clockIn} onChange={(event) => set('clockIn', event.target.value)} />
         </label>

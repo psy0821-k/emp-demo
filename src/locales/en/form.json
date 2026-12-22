@@ -1,0 +1,21 @@
+{
+  "required": "This field is required.",
+  "choose": "Please select an option.",
+  "check": "Please check this box.",
+  "minLength": "Enter at least {limit} characters.",
+  "maxLength": "Enter {limit} characters or fewer.",
+  "number": "Enter a number.",
+  "min": "Enter {limit} or more.",
+  "max": "Enter {limit} or less.",
+  "minItems": "Select at least {limit}.",
+  "maxItems": "Select {limit} or fewer.",
+  "fileType": "Only {limit} files can be uploaded.",
+  "fileSize": "Choose a file of {limit} MB or less.",
+  "datetime": "Not a valid date and time.",
+  "email": "Not a valid email address.",
+  "url": "Enter an http or https address.",
+  "date": "Not a valid date.",
+  "invalidField": "Check the entered value.",
+  "unknownServer": "The request could not be processed. Please try again later.",
+  "pending": "Processing…"
+}

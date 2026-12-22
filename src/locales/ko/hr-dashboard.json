@@ -1,0 +1,15 @@
+{
+  "title": "대시보드",
+  "loading": "불러오는 중입니다.",
+  "headcount": "재직 인원",
+  "joinedIn": "{period} 입사",
+  "leftIn": "{period} 퇴사",
+  "thisYear": "올해",
+  "activeDepartments": "사용 중인 부서",
+  "headcountByDepartment": "부서별 재직 인원",
+  "joinLeaveTrend": "입사·퇴사 추이",
+  "joined": "입사",
+  "left": "퇴사",
+  "personUnit": "명",
+  "departmentUnit": "개"
+}

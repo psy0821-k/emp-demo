@@ -1,3 +1,4 @@
+import { translateLabel } from '../../i18n/translate-label'
 import { useId, useMemo, useRef, useState } from 'react'
 import type { HTMLAttributes, KeyboardEvent, ReactNode } from 'react'
 import { buildTree, visibleRows } from '../../utils/tree-build'
@@ -23,6 +24,8 @@ interface TreeViewProps {
   onRowKeyDown?: ((event: KeyboardEvent<HTMLElement>, item: TreeItem) => void) | undefined
   /** 트리 설명(화면 낭독기용) */
   description?: string | undefined
+  /** 지금 고른 줄. 있으면 강조하고 화면 낭독기에 선택됨으로 알린다 */
+  selectedId?: string | undefined
 }
 
 const INDENT_PX = 20
@@ -40,6 +43,7 @@ export function TreeView({
   rowProps,
   onRowKeyDown,
   description,
+  selectedId,
 }: TreeViewProps) {
   const model = useMemo(() => buildTree(items), [items])
   const [expandedIds, setExpandedIds] = useState(() => initialExpanded(model, defaultExpanded))
@@ -107,6 +111,8 @@ export function TreeView({
               rowRefs.current.set(row.id, element)
             }}
             role="treeitem"
+            className={onActivate === undefined ? undefined : 'emp-tree-row'}
+            aria-selected={selectedId === undefined ? undefined : row.id === selectedId}
             aria-level={row.depth + 1}
             aria-setsize={row.setSize}
             aria-posinset={row.posInSet}
@@ -136,7 +142,7 @@ export function TreeView({
               {row.hasChildren ? (row.isExpanded ? '▾' : '▸') : ''}
             </span>
             {renderPrefix?.(item)}
-            <span>{item.label}</span>
+            <span>{translateLabel(item.label)}</span>
           </div>
         )
       })}

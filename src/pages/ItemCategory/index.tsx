@@ -1,3 +1,4 @@
+import { translateLabel } from '../../i18n/translate-label'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
 import { useMemo, useState } from 'react'
@@ -87,6 +88,7 @@ export function CategoryPage({ canEdit = false }: CategoryPageProps) {
               label={text('categoryTreeLabel')}
               defaultExpanded="all"
               onActivate={(item) => setSelectedId(item.id)}
+              selectedId={selectedId ?? undefined}
               rowProps={drag.rowProps}
               onRowKeyDown={drag.onRowKeyDown}
               description={drag.description}
@@ -98,7 +100,7 @@ export function CategoryPage({ canEdit = false }: CategoryPageProps) {
 
           {selected !== undefined ? (
             <div aria-label={selected.name} role="group" className="emp-panel">
-              <h3>{selected.name}</h3>
+              <h3>{translateLabel(selected.name)}</h3>
               {selected.itemCount !== null && (
                 <p>
                   {text('itemCountLabel')}: {selected.itemCount}

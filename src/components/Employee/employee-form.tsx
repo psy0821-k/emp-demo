@@ -1,3 +1,4 @@
+import { translateLabel } from '../../i18n/translate-label'
 import { useQueryClient } from '@tanstack/react-query'
 import { useZodForm } from '../../hooks/useZodForm'
 import { FormAlert } from '../Form/form-alert'
@@ -86,7 +87,7 @@ export function EmployeeForm({ employee, onSaved, onCancel }: EmployeeFormProps)
           return (
             <SelectField
               key={field.key}
-              label={field.label}
+              label={translateLabel(field.label)}
               options={withCurrentOption(field, employee, optionsOf(field))}
               placeholder={text('choose')}
               error={error}
@@ -94,7 +95,15 @@ export function EmployeeForm({ employee, onSaved, onCancel }: EmployeeFormProps)
             />
           )
         }
-        return <TextField key={field.key} label={field.label} type={INPUT_TYPES[field.kind]} error={error} {...form.register(field.key)} />
+        return (
+          <TextField
+            key={field.key}
+            label={translateLabel(field.label)}
+            type={INPUT_TYPES[field.kind]}
+            error={error}
+            {...form.register(field.key)}
+          />
+        )
       })}
       <div className="emp-actions">
         <SubmitButton isPending={isSubmitting}>{text('save')}</SubmitButton>

@@ -5,7 +5,7 @@ import { usePayrollText } from '../../locales/payroll-text'
 import type { Voucher } from '../../types/payroll-types'
 import { PRINT_CLASS, PRINT_STYLE } from '../../components/Payroll'
 import { usePayrollApi } from '../../hooks/usePayroll'
-import { formatAmount } from '../../utils/format-region'
+import { formatAmount, formatDay } from '../../utils/format-region'
 import { currentMonthKey as currentMonth } from '../../utils/date-key'
 import { TableHead } from '../../components/TableHead'
 import { PAYROLL_KEY } from '../../configs/query-keys'
@@ -48,7 +48,7 @@ export function VoucherPage() {
             <EmployeeAmounts employees={voucher.employees} />
             <table>
               <caption>
-                {text('voucherTitle')} · {voucher.date} · {text('headcount')} {voucher.headcount}
+                {text('voucherTitle')} · {formatDay(voucher.date)} · {text('headcount')} {voucher.headcount}
               </caption>
               <TableHead columns={COLUMNS} text={text} />
               <tbody>

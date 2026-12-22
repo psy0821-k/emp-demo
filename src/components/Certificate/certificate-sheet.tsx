@@ -1,3 +1,5 @@
+import { formatDay } from '../../utils/format-region'
+import { translateLabel } from '../../i18n/translate-label'
 import type { Certificate } from '../../services/certificate-api'
 import { useCertificateText } from '../../locales/certificate-text'
 
@@ -14,10 +16,10 @@ const TITLE_KEYS = { employment: 'employment', career: 'career' } as const
 /** 증명서 한 장. 브라우저 인쇄로 출력하거나 PDF로 저장한다 */
 export function CertificateSheet({ certificate }: { certificate: Certificate }) {
   const text = useCertificateText()
-  const period = `${certificate.joinedAt} ~ ${certificate.leftAt ?? text('present')}`
+  const period = `${formatDay(certificate.joinedAt)} ~ ${certificate.leftAt === null || certificate.leftAt === undefined ? text('present') : formatDay(certificate.leftAt)}`
   const rows = [
     [text('name'), certificate.employeeName],
-    [text('department'), certificate.departmentName],
+    [text('department'), translateLabel(certificate.departmentName)],
     [text('position'), certificate.position],
     [text('period'), period],
     [text('purpose'), certificate.purpose],
@@ -45,7 +47,7 @@ export function CertificateSheet({ certificate }: { certificate: Certificate }) 
           </tbody>
         </table>
         <p>{text(certificate.type === 'employment' ? 'confirmEmployment' : 'confirmCareer')}</p>
-        <p>{certificate.issuedAt}</p>
+        <p>{formatDay(certificate.issuedAt)}</p>
         <p>
           <strong>{certificate.companyName}</strong>
         </p>

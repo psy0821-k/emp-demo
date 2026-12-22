@@ -1,3 +1,4 @@
+import { translateLabel } from '../i18n/translate-label'
 import { z } from 'zod'
 import { isValidDate } from './employee-dates'
 import type { EmployeeField } from '../types/employee-field-types'
@@ -16,7 +17,7 @@ const lengthOf = (text: string): number => Array.from(text).length
  */
 export function checkEmployeeField(field: EmployeeField, rawValue: string, text: EmployeeText): string | undefined {
   const value = rawValue.trim()
-  const label = field.label
+  const label = translateLabel(field.label)
   if (value === '') {
     if (!field.required) return undefined
     return text(field.kind === 'select' || field.kind === 'date' ? 'fieldChoose' : 'fieldRequired', { label })

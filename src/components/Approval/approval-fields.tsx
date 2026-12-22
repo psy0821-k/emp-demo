@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { EXPENSE_CATEGORIES, RECEIPT_MAX_BYTES, RECEIPT_TYPES } from '../../configs/approval-config'
 import { useApprovalText } from '../../locales/approval-text'
+import { translateLabel } from '../../i18n/translate-label'
 import type { ApprovalValues } from '../../types/approval-types'
 import { LEAVE_TYPES } from '../../types/approval-types'
 import { LEAVE_KEYS } from './approval-labels'
@@ -56,7 +57,7 @@ export function ExpenseFields({ values, onChange }: FieldsProps) {
           <option value="">{text('chooseCategory')}</option>
           {EXPENSE_CATEGORIES.map((category) => (
             <option key={category} value={category}>
-              {category}
+              {translateLabel(category)}
             </option>
           ))}
         </select>

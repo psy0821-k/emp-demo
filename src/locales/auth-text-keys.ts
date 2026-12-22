@@ -2,6 +2,7 @@ export type AuthTextKey =
   | 'idLabel'
   | 'password'
   | 'showPassword'
+  | 'hidePassword'
   | 'login'
   | 'expired'
   | 'rememberMe'

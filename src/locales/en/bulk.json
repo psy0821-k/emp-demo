@@ -1,0 +1,14 @@
+{
+  "selected": "Selected",
+  "clearSelection": "Clear selection",
+  "processing": "Processing",
+  "succeeded": "Succeeded",
+  "failedCount": "Failed",
+  "failedIds": "Failed items",
+  "retryFailed": "Retry failed only",
+  "dismiss": "Close",
+  "confirmMessage": "This applies to the selected items. Continue?",
+  "confirm": "Confirm",
+  "cancel": "Cancel",
+  "overLimit": "The maximum number of items per batch was exceeded"
+}

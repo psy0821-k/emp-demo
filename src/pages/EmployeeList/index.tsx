@@ -1,3 +1,5 @@
+import { formatDay } from '../../utils/format-region'
+import { translateLabel } from '../../i18n/translate-label'
 import { Link } from 'react-router'
 import { PageHeader } from '../Header'
 import { StatusBadge } from '../../components/Badge'
@@ -97,7 +99,7 @@ export function EmployeeListPage({ canEdit = false }: EmployeeListPageProps) {
                     <th scope="col">{text('employeeNo')}</th>
                     {LIST_FIELDS.map((field) => (
                       <th key={field.key} scope="col">
-                        {field.label}
+                        {translateLabel(field.label)}
                       </th>
                     ))}
                     <th scope="col">{text('status')}</th>
@@ -110,9 +112,15 @@ export function EmployeeListPage({ canEdit = false }: EmployeeListPageProps) {
                       {LIST_FIELDS.map((field, index) => (
                         <td key={field.key}>
                           {index === 0 ? (
-                            <Link to={employeeRoute('detail', employee.id)}>{displayText(employee, field)}</Link>
+                            <Link to={employeeRoute('detail', employee.id)}>
+                              {field.kind === 'date'
+                                ? formatDay(displayText(employee, field))
+                                : translateLabel(displayText(employee, field))}
+                            </Link>
+                          ) : field.kind === 'date' ? (
+                            formatDay(displayText(employee, field))
                           ) : (
-                            displayText(employee, field)
+                            translateLabel(displayText(employee, field))
                           )}
                         </td>
                       ))}

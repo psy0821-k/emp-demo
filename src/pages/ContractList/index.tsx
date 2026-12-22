@@ -8,7 +8,7 @@ import { CONTRACT_ROUTES } from '../../configs/contract-config'
 import { ContractForm } from '../../components/Contract'
 import { useContractText } from '../../locales/contract-text'
 import { useContractAction, useContractApi } from '../../hooks/useContract'
-import { formatAmount } from '../../utils/format-region'
+import { formatAmount, formatDay } from '../../utils/format-region'
 import { TableHead } from '../../components/TableHead'
 import { CONTRACT_KEY } from '../../configs/query-keys'
 
@@ -66,7 +66,7 @@ export function ContractPage({ canEdit }: { canEdit: boolean }) {
                   </td>
                   <td>{contract.partnerName}</td>
                   <td>
-                    {contract.startDate} ~ {contract.endDate}
+                    {formatDay(contract.startDate)} ~ {formatDay(contract.endDate)}
                   </td>
                   <td className="emp-num">{formatAmount(contract.amount)}</td>
                   <td>

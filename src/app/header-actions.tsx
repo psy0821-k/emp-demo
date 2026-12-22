@@ -1,4 +1,5 @@
 import { APP_FEATURES } from '../features'
+import { PreferenceControls } from './preference-controls'
 
 const ACTIONS = APP_FEATURES.flatMap(({ name, HeaderActions }) => (HeaderActions ? [{ name, Action: HeaderActions }] : []))
 
@@ -6,6 +7,7 @@ const ACTIONS = APP_FEATURES.flatMap(({ name, HeaderActions }) => (HeaderActions
 export function HeaderActions() {
   return (
     <div className="emp-header-actions">
+      <PreferenceControls />
       {ACTIONS.map(({ name, Action }) => (
         <Action key={name} />
       ))}

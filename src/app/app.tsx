@@ -1,7 +1,10 @@
+import { Fragment } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { AppShell } from './app-shell'
 import { APP_FEATURES } from '../features'
 import { HomePage } from '../pages/Home'
+import { useGlossaryVersion } from '../i18n/glossary'
+import { useLanguage } from '../i18n/language'
 
 const routes = APP_FEATURES.flatMap((feature) => feature.routes ?? [])
 const publicRoutes = APP_FEATURES.flatMap((feature) => feature.publicRoutes ?? [])
@@ -11,6 +14,9 @@ const NotFound = APP_FEATURES.find((feature) => feature.NotFound !== undefined)?
 const ErrorLayout = APP_FEATURES.find((feature) => feature.ErrorLayout !== undefined)?.ErrorLayout
 
 export function App() {
+  // 문구는 호출할 때 현재 언어로 고르므로, 언어가 바뀌면 화면을 다시 그린다
+  const { language } = useLanguage()
+  const glossaryVersion = useGlossaryVersion()
   const pages = (
     <BrowserRouter>
       <Routes>
@@ -33,8 +39,12 @@ export function App() {
       </Routes>
     </BrowserRouter>
   )
-  return APP_FEATURES.reduceRight(
-    (children, { name, Provider }) => (Provider ? <Provider key={name}>{children}</Provider> : children),
-    pages,
+  return (
+    <Fragment key={`${language}-${glossaryVersion}`}>
+      {APP_FEATURES.reduceRight(
+        (children, { name, Provider }) => (Provider ? <Provider key={name}>{children}</Provider> : children),
+        pages,
+      )}
+    </Fragment>
   )
 }

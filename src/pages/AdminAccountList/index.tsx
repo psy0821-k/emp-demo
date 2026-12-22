@@ -1,3 +1,4 @@
+import { translateRegistered } from '../../i18n/translate-label'
 import { useQueryClient } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
 import { StatusBadge } from '../../components/Badge'
@@ -5,6 +6,7 @@ import { useLiveSearch } from '../../hooks/useLiveSearch'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { formatDateTime } from '../../utils/format-date-time'
+import { formatRelativeTime } from '../../utils/format-relative-time'
 import { AccountForm, HistoryButton, HistoryPanel, LockAction, Pager, ResetAction } from '../../components/AdminAccount'
 import { DEFAULT_PAGE_SIZE } from '../../configs/admin-account-config'
 import { useAdminAccountText } from '../../locales/admin-account-text'
@@ -115,13 +117,17 @@ export function AccountListPage({ canEdit = false, currentAccountId, pageSize = 
                     <td>{account.loginId}</td>
                     <td>{account.name}</td>
                     <td>{account.email}</td>
-                    <td>{account.role.name}</td>
+                    <td>{translateRegistered(account.role.name)}</td>
                     <td>
                       <StatusBadge tone={account.locked ? 'danger' : 'ok'}>
                         {account.locked ? text('lockedMark') : text('active')}
                       </StatusBadge>
                     </td>
-                    <td>{account.lastLoginAt === null ? text('never') : formatDateTime(account.lastLoginAt)}</td>
+                    <td>
+                      {account.lastLoginAt === null
+                        ? text('never')
+                        : `${formatDateTime(account.lastLoginAt)} (${formatRelativeTime(account.lastLoginAt)})`}
+                    </td>
                     <td>
                       <span className="emp-row-actions">
                         {canEdit && (

@@ -1,0 +1,7 @@
+{
+  "navigation": "Page navigation",
+  "previous": "Previous",
+  "next": "Next",
+  "pageSize": "Items per page",
+  "total": "{formatted} in total"
+}

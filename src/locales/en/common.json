@@ -1,0 +1,6 @@
+{
+  "loading": "Loading",
+  "error": "Could not load the value",
+  "retry": "Try again",
+  "noValue": "No value"
+}

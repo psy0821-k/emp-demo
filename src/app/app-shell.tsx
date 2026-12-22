@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
 import { AdminHeader, SidebarMenu } from '../components/Admin'
 import { AdminLayout } from '../layouts/AdminLayout'
@@ -6,6 +7,9 @@ import { toMenuItems } from './app-menu-items'
 import { APP_FEATURES } from '../features'
 import { HeaderActions } from './header-actions'
 import { findSectionId, toSectionMenu } from './menu-sections'
+import { isTouchPath } from '../configs/touch-paths'
+import { loadGlossary } from '../i18n/load-glossary'
+import { translateLabel } from '../i18n/translate-label'
 
 const HOME_MENU: AppMenuItem = { path: '/', label: '홈' }
 
@@ -21,6 +25,12 @@ const MENU = [HOME_MENU, ...APP_FEATURES.flatMap((feature) => feature.menu ?? []
 export function AppShell() {
   const { pathname } = useLocation()
   const canShow = useMenuFilter()
+  // 로그인한 화면을 열 때 서버에 등록한 이름(부서 등)의 번역을 받아 둔다
+  useEffect(() => {
+    const controller = new AbortController()
+    void loadGlossary(controller.signal)
+    return () => controller.abort()
+  }, [])
   const items = toSectionMenu(toMenuItems(MENU.filter(({ path }) => canShow(path))))
   return (
     <AdminLayout
@@ -29,7 +39,7 @@ export function AppShell() {
           title={
             <Link to="/" className="emp-brand">
               <strong>demo</strong>
-              <span>병원 운영</span>
+              <span>{translateLabel('병원 운영')}</span>
             </Link>
           }
           actions={<HeaderActions />}
@@ -49,7 +59,7 @@ export function AppShell() {
       }
     >
       {/* 기능 화면의 기본 모양(버튼, 입력, 표)은 .emp-main 안에서 적용된다 */}
-      <div className="emp-main" data-section={findSectionId(pathname)}>
+      <div className="emp-main" data-section={findSectionId(pathname)} data-touch={isTouchPath(pathname) || undefined}>
         <Outlet />
       </div>
     </AdminLayout>

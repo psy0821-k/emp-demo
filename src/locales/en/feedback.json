@@ -1,0 +1,11 @@
+{
+  "confirm": "Confirm",
+  "cancel": "Cancel",
+  "close": "Close",
+  "processing": "Processing",
+  "failed": "The request failed. Please try again.",
+  "success": "Success",
+  "error": "Error",
+  "info": "Notice",
+  "warning": "Warning"
+}

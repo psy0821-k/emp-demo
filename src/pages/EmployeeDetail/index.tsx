@@ -1,3 +1,5 @@
+import { formatDay } from '../../utils/format-region'
+import { translateLabel } from '../../i18n/translate-label'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { PageHeader } from '../Header'
@@ -62,8 +64,8 @@ export function EmployeeDetailPage({ canEdit = false }: EmployeeDetailPageProps)
               <dd>{employee.data.employeeNo}</dd>
               {EMPLOYEE_FIELDS.map((field) => (
                 <div key={field.key}>
-                  <dt>{field.label}</dt>
-                  <dd>{displayText(employee.data, field)}</dd>
+                  <dt>{translateLabel(field.label)}</dt>
+                  <dd>{field.kind === 'date' ? formatDay(displayText(employee.data, field)) : displayText(employee.data, field)}</dd>
                 </div>
               ))}
               <dt>{text('status')}</dt>

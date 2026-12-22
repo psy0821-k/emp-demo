@@ -1,3 +1,4 @@
+import { translateLabel } from '../../i18n/translate-label'
 import { useId, useState } from 'react'
 import type { FormEvent } from 'react'
 import { FormField } from '../FormField'
@@ -68,7 +69,7 @@ export function DepartmentForm({ department, parentId, parentChoices, isSaving, 
             <option value="">{text('topLevel')}</option>
             {parentChoices.map((choice) => (
               <option key={choice.id} value={choice.id}>
-                {choice.name}
+                {translateLabel(choice.name)}
               </option>
             ))}
           </select>

@@ -1,3 +1,4 @@
+import { formatDay } from '../../utils/format-region'
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
 import { StatusBadge } from '../../components/Badge'
@@ -77,7 +78,7 @@ export function RepairPage({ canEdit }: { canEdit: boolean }) {
                   <td>{item.symptom}</td>
                   <td>{item.reporterName}</td>
                   <td>{item.workerName}</td>
-                  <td>{item.dueDate}</td>
+                  <td>{formatDay(item.dueDate)}</td>
                   <td>{item.result}</td>
                   <td>
                     <StatusBadge tone={STATUS_TONES[item.status]}>{text(item.status)}</StatusBadge>

@@ -1,3 +1,4 @@
+import { formatDay } from '../../utils/format-region'
 import type { ReactNode } from 'react'
 import { formatMinutes } from './attendance-format'
 import { useAttendanceText } from '../../locales/attendance-text'
@@ -27,7 +28,7 @@ export function RecordTable({ records, action }: RecordTableProps) {
         <tbody>
           {records.map((record) => (
             <tr key={record.id}>
-              <td>{record.date}</td>
+              <td>{formatDay(record.date)}</td>
               <td>
                 <ShiftBadge shift={record.shift} />
               </td>

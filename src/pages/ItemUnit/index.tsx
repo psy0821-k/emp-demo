@@ -1,3 +1,4 @@
+import { translateLabel } from '../../i18n/translate-label'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
 import { StatusBadge } from '../../components/Badge'
@@ -66,7 +67,7 @@ export function UnitPage({ canEdit = false }: UnitPageProps) {
             {list.data.map((unit) => (
               <li key={unit.id} style={{ opacity: unit.active ? 1 : 0.6 }}>
                 <span>
-                  {unit.name} {!unit.active && <StatusBadge>{text('inactiveMark')}</StatusBadge>}
+                  {translateLabel(unit.name)} {!unit.active && <StatusBadge>{text('inactiveMark')}</StatusBadge>}
                 </span>
                 <ActiveToggle
                   active={unit.active}

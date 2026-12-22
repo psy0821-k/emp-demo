@@ -7,7 +7,7 @@ import { APPROVAL_ROUTES } from '../../configs/approval-config'
 import { useApprovalText } from '../../locales/approval-text'
 import type { Approval } from '../../types/approval-types'
 import { useApprovalApi } from '../../hooks/useApproval'
-import { formatAmount } from '../../utils/format-region'
+import { formatAmount, formatDay } from '../../utils/format-region'
 import { isSafeId } from '../../api/safe-id'
 import { FORM_KEYS, STATUS_KEYS, STATUS_TONES, LEAVE_KEYS } from '../../components/Approval'
 import { APPROVAL_KEY } from '../../configs/query-keys'
@@ -53,17 +53,17 @@ function ApprovalBody({ approval }: { approval: Approval }) {
     <div className="emp-panel">
       <h3>{approval.title}</h3>
       <p className="emp-summary">
-        {approval.number} · {text(FORM_KEYS[approval.form])} · {approval.requesterName} · {approval.createdAt} ·{' '}
+        {approval.number} · {text(FORM_KEYS[approval.form])} · {approval.requesterName} · {formatDay(approval.createdAt)} ·{' '}
         <StatusBadge tone={STATUS_TONES[approval.status]}>{text(STATUS_KEYS[approval.status])}</StatusBadge>
       </p>
       {leave !== null && (
         <p>
-          {text(LEAVE_KEYS[leave.type])}: {leave.startDate} ~ {leave.endDate}
+          {text(LEAVE_KEYS[leave.type])}: {formatDay(leave.startDate)} ~ {formatDay(leave.endDate)}
         </p>
       )}
       {expense !== null && (
         <p>
-          {expense.usedAt} · {expense.category} · {formatAmount(expense.amount)}
+          {formatDay(expense.usedAt)} · {expense.category} · {formatAmount(expense.amount)}
           {expense.receipt !== undefined && (
             <>
               {' · '}

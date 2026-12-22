@@ -1,3 +1,4 @@
+import { formatDay } from '../../utils/format-region'
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
 import { StatusBadge } from '../../components/Badge'
@@ -54,7 +55,7 @@ export function ApprovalInboxPage() {
                     <Link to={approvalDetailRoute(approval.id)}>{approval.title}</Link>
                   </td>
                   <td>{approval.requesterName}</td>
-                  <td>{approval.createdAt}</td>
+                  <td>{formatDay(approval.createdAt)}</td>
                   <td>
                     <StatusBadge tone={STATUS_TONES[approval.status]}>{text(STATUS_KEYS[approval.status])}</StatusBadge>
                   </td>

@@ -1,11 +1,9 @@
 import type { HistoryValue } from '../types/history-types'
+import { formatDateTime } from './format-date-time'
 
-/** 이력 시각을 이 기기의 시간대 `YYYY-MM-DD HH:mm`로 보인다. 읽을 수 없으면 받은 글자 그대로다 */
+/** 이력 시각을 화면 언어와 지역 시간대에 맞춰 `Intl`로 보인다. 읽을 수 없으면 받은 글자 그대로다 */
 export function formatHistoryTime(at: string): string {
-  const date = new Date(at)
-  if (Number.isNaN(date.getTime())) return at
-  const two = (value: number) => String(value).padStart(2, '0')
-  return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())} ${two(date.getHours())}:${two(date.getMinutes())}`
+  return formatDateTime(at) || at
 }
 
 /** 값을 글자로 바꾼다. 빈 값은 `empty`, 불리언은 `yes`, `no`다 */

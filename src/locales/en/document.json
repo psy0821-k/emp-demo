@@ -1,0 +1,21 @@
+{
+  "pageTitle": "Documents",
+  "search": "Search title or category",
+  "title": "Title",
+  "category": "Category",
+  "file": "File",
+  "version": "Version",
+  "updatedAt": "Updated",
+  "download": "Download",
+  "saveInfo": "Save details",
+  "note": "What changed",
+  "uploadVersion": "Upload new version",
+  "addTitle": "Upload new document",
+  "upload": "Upload",
+  "errTooLarge": "Files can be up to 1 MB.",
+  "errRead": "Could not read the file.",
+  "loading": "Loading.",
+  "loadFailed": "Could not load.",
+  "actionFailed": "The request failed. Check the file type and size.",
+  "empty": "There are no documents."
+}

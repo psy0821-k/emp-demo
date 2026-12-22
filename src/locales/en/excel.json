@@ -1,0 +1,23 @@
+{
+  "download": "Download Excel",
+  "busy": "Processing...",
+  "nothing": "There is no data to download.",
+  "truncated": "There is a lot of data, so only the first 5,000 rows are included.",
+  "downloadFailed": "Could not download.",
+  "uploadTitle": "Register in bulk with Excel",
+  "template": "Get template",
+  "file": "Excel file",
+  "register": "Register",
+  "registered": "Registered",
+  "stopped": "Stopped partway.",
+  "failedRow": "Failed rows",
+  "tooLarge": "Files can be up to 2 MB.",
+  "unreadable": "Could not read the Excel (.xlsx) file.",
+  "missingColumns": "Missing columns:",
+  "noRows": "There are no rows to register.",
+  "tooMany": "You can register up to 1,000 rows at once.",
+  "fixRows": "Fix the rows below and upload again.",
+  "row": "Row",
+  "required": "This field is required.",
+  "unknownName": "Not in the list, or several have the same name."
+}

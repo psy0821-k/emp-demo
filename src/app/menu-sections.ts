@@ -1,5 +1,6 @@
 import { ADMIN_SECTION, SECTIONS } from '../configs/menu-sections'
 import type { ShellMenuItem } from './app-menu-items'
+import { translateLabel } from '../i18n/translate-label'
 
 export type SectionId = (typeof SECTIONS)[number]['id'] | typeof ADMIN_SECTION.id | 'home'
 
@@ -16,7 +17,7 @@ export function toSectionMenu(items: readonly ShellMenuItem[]) {
   const home = items.filter((item) => findSectionId(item.href) === 'home')
   const groups = [...SECTIONS, ADMIN_SECTION].map(({ id, label }) => ({
     id,
-    label,
+    label: translateLabel(label),
     children: items.filter((item) => findSectionId(item.href) === id),
   }))
   return [...home, ...groups.filter((group) => group.children.length > 0)]

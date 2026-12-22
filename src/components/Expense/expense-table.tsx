@@ -1,8 +1,9 @@
+import { translateLabel } from '../../i18n/translate-label'
 import type { ReactNode } from 'react'
 import { StatusBadge } from '../Badge'
 import type { Expense } from '../../services/expense-api'
 import { useExpenseText } from '../../locales/expense-text'
-import { formatAmount } from '../../utils/format-region'
+import { formatAmount, formatDay } from '../../utils/format-region'
 
 interface ExpenseTableProps {
   items: Expense[]
@@ -34,12 +35,12 @@ export function ExpenseTable({ items, showRequester = false, action }: ExpenseTa
         <tbody>
           {items.map((expense) => (
             <tr key={expense.docId}>
-              <td>{expense.usedAt}</td>
+              <td>{formatDay(expense.usedAt)}</td>
               {showRequester && <td>{expense.requesterName}</td>}
               <td>
                 {expense.number} {expense.title}
               </td>
-              <td>{expense.category}</td>
+              <td>{translateLabel(expense.category)}</td>
               <td className="emp-num">{formatAmount(expense.amount)}</td>
               <td>
                 {expense.receipt === undefined ? (

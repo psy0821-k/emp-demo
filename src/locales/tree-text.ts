@@ -1,10 +1,12 @@
 import type { TreeText, TreeTextKey } from './tree-text-keys'
 
-const MESSAGES: Record<TreeTextKey, string> = {
-  dragHint: '끌어서 옮기거나, Alt와 방향키로 순서와 상위를 바꿀 수 있습니다.',
-}
+import ko from './ko/tree.json'
+import en from './en/tree.json'
+import { createMessages } from '../i18n/create-messages'
 
-export const treeText: TreeText = (key) => MESSAGES[key]
+const MESSAGES = createMessages<TreeTextKey>(ko, en)
+
+export const treeText: TreeText = (key) => MESSAGES(key)
 
 /** 트리 화면 문구 */
 export function useTreeText(): TreeText {

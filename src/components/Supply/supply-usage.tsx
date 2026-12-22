@@ -1,3 +1,4 @@
+import { translateLabel } from '../../i18n/translate-label'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import type { createSupplyApi } from '../../services/supply-api'
@@ -32,7 +33,7 @@ export function SupplyUsage({ api }: { api: ReturnType<typeof createSupplyApi> }
             <tbody>
               {usage.data.items.map((row) => (
                 <tr key={`${row.departmentName} ${row.itemName}`}>
-                  <td>{row.departmentName}</td>
+                  <td>{translateLabel(row.departmentName)}</td>
                   <td>{row.itemName}</td>
                   <td className="emp-num">{row.quantity}</td>
                 </tr>

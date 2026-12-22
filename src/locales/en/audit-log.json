@@ -1,0 +1,17 @@
+{
+  "pageTitle": "Audit log",
+  "actor": "Actor",
+  "from": "From",
+  "to": "To",
+  "time": "Time",
+  "action": "Action",
+  "target": "Target",
+  "login": "Login succeeded",
+  "loginFail": "Login failed",
+  "create": "Create",
+  "update": "Update",
+  "delete": "Delete",
+  "loading": "Loading.",
+  "loadFailed": "Could not load.",
+  "empty": "There are no records."
+}

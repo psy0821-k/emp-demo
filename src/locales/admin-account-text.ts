@@ -1,68 +1,12 @@
 import type { AdminAccountText, AdminAccountTextKey } from './admin-account-text-keys'
 
-const MESSAGES: Record<AdminAccountTextKey, string> = {
-  manageTitle: '관리자 계정',
-  searchLabel: '검색',
-  searchHint: '아이디, 이름, 이메일',
-  searchButton: '검색',
-  addAccount: '계정 추가',
-  newTitle: '계정 추가',
-  editTitle: '계정 수정',
-  loginId: '아이디',
-  name: '이름',
-  email: '이메일',
-  role: '역할',
-  roleSelect: '역할 선택',
-  status: '상태',
-  active: '정상',
-  lockedMark: '잠김',
-  lastLogin: '마지막 로그인',
-  never: '기록 없음',
-  actions: '작업',
-  edit: '수정',
-  save: '저장',
-  saving: '저장 중',
-  cancel: '취소',
-  saved: '저장했습니다.',
-  loading: '불러오는 중입니다.',
-  loadFailed: '계정을 불러오지 못했습니다.',
-  rolesLoadFailed: '역할 목록을 불러오지 못했습니다.',
-  retry: '다시 시도',
-  noAccounts: '조건에 맞는 계정이 없습니다.',
-  pagination: '쪽 이동',
-  prevPage: '이전',
-  nextPage: '다음',
-  lock: '잠금',
-  unlock: '잠금 해제',
-  confirmLock: '이 계정을 잠글까요? 잠기면 로그인할 수 없고 접속 중인 세션이 종료됩니다.',
-  confirmUnlock: '이 계정의 잠금을 해제할까요?',
-  lockedDone: '계정을 잠갔습니다.',
-  unlockedDone: '잠금을 해제했습니다.',
-  resetPassword: '비밀번호 초기화',
-  confirmReset: '비밀번호를 초기화할까요? 임시 비밀번호가 사용자에게 전달되고 접속 중인 세션이 종료됩니다.',
-  resetDone: '임시 비밀번호를 사용자에게 전달했습니다.',
-  confirm: '확인',
-  working: '처리 중',
-  actionRefused: '이 작업은 할 수 없습니다. 본인 계정이거나 마지막 관리자일 수 있습니다.',
-  requestFailed: '요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.',
-  history: '로그인 이력',
-  historyLoadFailed: '로그인 이력을 불러오지 못했습니다.',
-  noHistory: '로그인 기록이 없습니다.',
-  time: '시각',
-  ip: 'IP',
-  result: '결과',
-  success: '성공',
-  failure: '실패',
-  reason: '사유',
-  loginIdInvalid: '아이디는 영문 소문자로 시작해 소문자, 숫자, 점, 밑줄, 하이픈만 쓰고 4~30자로 입력해 주세요.',
-  nameRequired: '이름을 입력해 주세요.',
-  nameTooLong: '이름은 50자 이하로 입력해 주세요.',
-  emailRequired: '이메일을 입력해 주세요.',
-  emailInvalid: '올바른 이메일 형식이 아닙니다.',
-  roleRequired: '역할을 선택해 주세요.',
-}
+import ko from './ko/admin-account.json'
+import en from './en/admin-account.json'
+import { createMessages } from '../i18n/create-messages'
 
-export const adminAccountText: AdminAccountText = (key) => MESSAGES[key]
+const MESSAGES = createMessages<AdminAccountTextKey>(ko, en)
+
+export const adminAccountText: AdminAccountText = (key) => MESSAGES(key)
 
 /** 관리자 계정 화면 문구 */
 export function useAdminAccountText(): AdminAccountText {

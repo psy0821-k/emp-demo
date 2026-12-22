@@ -1,3 +1,4 @@
+import { formatDay } from '../../utils/format-region'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
 import { PageHeader } from '../Header'
@@ -99,7 +100,7 @@ export function CertificatePage() {
                   <td>{text(item.type)}</td>
                   <td>{item.employeeName}</td>
                   <td>{item.purpose}</td>
-                  <td>{item.issuedAt}</td>
+                  <td>{formatDay(item.issuedAt)}</td>
                 </tr>
               ))}
             </tbody>

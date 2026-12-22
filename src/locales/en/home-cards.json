@@ -1,0 +1,17 @@
+{
+  "title": "Today's tasks",
+  "loading": "Loading.",
+  "loadFailed": "Could not load the status.",
+  "retry": "Try again",
+  "empty": "There are no cards to show.",
+  "approvalTodo": "Pending approvals",
+  "todayAppointment": "Today's appointments",
+  "lowStock": "Low-stock items",
+  "brokenAsset": "Broken equipment",
+  "openRepair": "Open repair requests",
+  "overdueCheck": "Overdue checks",
+  "followUp": "Follow-up consultations",
+  "supplyWaiting": "Supply requests waiting",
+  "expiringContract": "Contracts expiring soon",
+  "overdueFacility": "Facilities with overdue checks"
+}

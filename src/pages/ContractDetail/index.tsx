@@ -6,7 +6,7 @@ import { ContractAttachment, ContractForm } from '../../components/Contract'
 import { CONTRACT_ROUTES } from '../../configs/contract-config'
 import { useContractText } from '../../locales/contract-text'
 import { useContractAction, useContractApi } from '../../hooks/useContract'
-import { formatAmount } from '../../utils/format-region'
+import { formatAmount, formatDay } from '../../utils/format-region'
 import { CONTRACT_KEY } from '../../configs/query-keys'
 
 /** 계약 한 건: 정보, 첨부, 갱신, 해지. 변경은 canEdit이고 해지한 계약은 보기만 한다 */
@@ -34,7 +34,7 @@ export function ContractDetailPage({ canEdit }: { canEdit: boolean }) {
       {contract !== undefined && (
         <>
           <p className="emp-panel">
-            {contract.partnerName} · {contract.startDate} ~ {contract.endDate} · {formatAmount(contract.amount)} ·{' '}
+            {contract.partnerName} · {formatDay(contract.startDate)} ~ {formatDay(contract.endDate)} · {formatAmount(contract.amount)} ·{' '}
             <strong>{text(contract.status)}</strong>
           </p>
           {contract.memo !== '' && <p>{contract.memo}</p>}
@@ -107,7 +107,7 @@ export function ContractDetailPage({ canEdit }: { canEdit: boolean }) {
               <ul className="emp-row-list">
                 {contract.history.map((period) => (
                   <li key={period.endDate}>
-                    {period.startDate} ~ {period.endDate} · {formatAmount(period.amount)}
+                    {formatDay(period.startDate)} ~ {formatDay(period.endDate)} · {formatAmount(period.amount)}
                   </li>
                 ))}
               </ul>
