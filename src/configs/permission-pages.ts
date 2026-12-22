@@ -188,6 +188,11 @@ export const PERMISSION_PAGES = [
     route: '/admin-accounts',
   },
   {
+    id: 'translations',
+    title: '번역 관리',
+    route: '/translations',
+  },
+  {
     id: 'audit-logs',
     title: '감사 로그',
     route: '/audit-logs',

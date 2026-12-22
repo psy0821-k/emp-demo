@@ -228,6 +228,12 @@ export const DEFAULT_ROLES: ExampleRole[] = [
         update: 1,
         delete: 1,
       },
+      translations: {
+        create: 1,
+        read: 1,
+        update: 1,
+        delete: 1,
+      },
       'audit-logs': {
         create: 1,
         read: 1,
@@ -486,6 +492,12 @@ export const DEFAULT_ROLES: ExampleRole[] = [
         update: 0,
         delete: 0,
       },
+      translations: {
+        create: 0,
+        read: 0,
+        update: 0,
+        delete: 0,
+      },
       'audit-logs': {
         create: 0,
         read: 0,
@@ -739,6 +751,12 @@ export const DEFAULT_ROLES: ExampleRole[] = [
         delete: 0,
       },
       'admin-accounts': {
+        create: 0,
+        read: 0,
+        update: 0,
+        delete: 0,
+      },
+      translations: {
         create: 0,
         read: 0,
         update: 0,

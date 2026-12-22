@@ -15,6 +15,7 @@ import { documentHandlers } from './document-handlers'
 import { searchHandlers } from './search-handlers'
 import { adminAccountHandlers } from './admin-account-handlers'
 import { auditLogHandlers } from './audit-log-handlers'
+import { translationHandlers } from './translation-handlers'
 import { trainingHandlers } from './training-handlers'
 import { contractHandlers } from './contract-handlers'
 import { boardHandlers } from './board-handlers'
@@ -42,6 +43,7 @@ const mockHandlers = [
   ...searchHandlers,
   ...adminAccountHandlers,
   ...auditLogHandlers,
+  ...translationHandlers,
   ...trainingHandlers,
   ...contractHandlers,
   ...boardHandlers,

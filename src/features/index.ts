@@ -21,6 +21,7 @@ import { documentFeature } from './document'
 import { globalSearchFeature } from './global-search'
 import { adminAccountFeature } from './admin-account'
 import { auditLogFeature } from './audit-log'
+import { translationFeature } from './translation'
 import { trainingFeature } from './training'
 import { contractFeature } from './contract'
 import { boardFeature } from './board'
@@ -51,6 +52,7 @@ export const APP_FEATURES: AppFeature[] = [
   globalSearchFeature,
   adminAccountFeature,
   auditLogFeature,
+  translationFeature,
   trainingFeature,
   contractFeature,
   boardFeature,
