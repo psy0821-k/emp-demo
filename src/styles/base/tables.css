@@ -19,7 +19,7 @@
 }
 
 .emp-main :where(thead th) {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--emp-color-text-muted);
   background: var(--emp-color-surface-sunken);
@@ -27,8 +27,12 @@
   white-space: nowrap;
 }
 
+.emp-main :where(tbody tr) {
+  transition: background-color var(--emp-motion-fast);
+}
+
 .emp-main :where(tbody tr:hover) {
-  background: var(--emp-color-primary-soft);
+  background: var(--emp-color-surface-sunken);
 }
 
 .emp-main :where(td button, td select, td input) {

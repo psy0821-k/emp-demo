@@ -3,44 +3,85 @@
  * 영역 색(--emp-section-*)은 의무기록의 색 분류 탭처럼 지금 있는 업무 영역을 알려 준다.
  */
 :root {
-  --emp-color-bg: #eef3f6;
+  --emp-color-bg: #f3f5f7;
   --emp-color-surface: #ffffff;
-  --emp-color-surface-sunken: #f6f9fb;
-  --emp-color-text: #14283c;
-  --emp-color-text-muted: #556b7f;
-  --emp-color-border: #cbd8e1;
-  --emp-color-primary: #175a96;
-  --emp-color-primary-strong: #0f4473;
-  --emp-color-primary-soft: #e3eef8;
+  --emp-color-surface-sunken: #f7f9fa;
+  --emp-color-text: #1b2a36;
+  --emp-color-text-muted: #536472;
+  --emp-color-border: #d3dce3;
+  /* 입력 칸 테두리. 배경과 3:1 이상 */
+  --emp-color-border-input: #71828f;
+  --emp-color-primary: #1b5e8c;
+  --emp-color-primary-strong: #134a70;
+  --emp-color-primary-soft: #e6eff6;
   --emp-color-primary-text: #ffffff;
-  --emp-color-danger: #b3261e;
-  --emp-color-danger-soft: #fbeceb;
-  --emp-color-ok: #1c6b45;
-  --emp-color-ok-soft: #e4f3ea;
-  --emp-color-warn: #855200;
-  --emp-color-warn-soft: #fcf0d8;
+  --emp-color-danger: #b91c1c;
+  --emp-color-danger-soft: #fdeceb;
+  --emp-color-ok: #15803d;
+  --emp-color-ok-soft: #e3f5ea;
+  --emp-color-warn: #854d0e;
+  --emp-color-warn-soft: #fdf1d3;
 
-  --emp-section-home: #14283c;
-  --emp-section-people: #1a6db0;
-  --emp-section-work: #6b4fa0;
-  --emp-section-supply: #0e7c72;
-  --emp-section-facility: #8a5710;
-  --emp-section-office: #a53d61;
-  --emp-section-admin: #52636f;
+  --emp-section-home: #1b2a36;
+  --emp-section-people: #1b5e8c;
+  --emp-section-work: #1d4ed8;
+  --emp-section-supply: #15803d;
+  --emp-section-facility: #b45309;
+  --emp-section-office: #4d7c0f;
+  --emp-section-admin: #536472;
 
   /* 3교대 근무 색 */
   --emp-shift-day: #f7c948;
   --emp-shift-evening: #ef8a6b;
   --emp-shift-night: #4b4fa6;
-  --emp-shift-off: #dbe4ea;
+  --emp-shift-off: #dde4ea;
 }
 
 /* 크기, 모양, 그림자 */
 :root {
   --emp-space: 0.75rem;
-  --emp-radius: 8px;
-  --emp-radius-small: 5px;
+  --emp-radius: 6px;
+  --emp-radius-small: 4px;
   --emp-menu-width: 15rem;
-  --emp-shadow: 0 1px 2px rgb(20 40 60 / 6%);
+  --emp-shadow: none;
   --emp-section: var(--emp-section-home);
+  /* 반응 속도: 눌림은 즉시(150ms), 올라옴은 조금 느리게(200ms) */
+  --emp-motion-fast: 150ms ease-out;
+  --emp-motion: 200ms ease-out;
+
+  --emp-brand: #1b2a36;
+}
+
+/* 다크 모드. 라이트 값과 같은 변수 이름만 덮어쓴다 */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --emp-color-bg: #12171c;
+  --emp-color-surface: #1a2128;
+  --emp-color-surface-sunken: #202a32;
+  --emp-color-text: #e6ebef;
+  --emp-color-text-muted: #9fadb8;
+  --emp-color-border: #2f3b45;
+  --emp-color-border-input: #7a8b98;
+  --emp-color-primary: #6cb2e6;
+  --emp-color-primary-strong: #9ccdf0;
+  --emp-color-primary-soft: #1f3b52;
+  --emp-color-primary-text: #0b1620;
+  --emp-color-danger: #f87171;
+  --emp-color-danger-soft: #3a1d1d;
+  --emp-color-ok: #4ade80;
+  --emp-color-ok-soft: #14301f;
+  --emp-color-warn: #fbbf24;
+  --emp-color-warn-soft: #382d12;
+
+  --emp-section-home: #e6ebef;
+  --emp-section-people: #6cb2e6;
+  --emp-section-work: #60a5fa;
+  --emp-section-supply: #4ade80;
+  --emp-section-facility: #fbbf24;
+  --emp-section-office: #a3e635;
+  --emp-section-admin: #9fadb8;
+
+  --emp-shift-off: #2f3b45;
+  --emp-shadow: none;
+  --emp-brand: #0c1217;
 }

@@ -2,7 +2,7 @@
 .emp-badge {
   display: inline-block;
   padding: 0.05rem 0.55rem;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
   font-weight: 700;
   white-space: nowrap;
   color: var(--emp-color-text-muted);

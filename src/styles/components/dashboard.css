@@ -44,6 +44,7 @@
   border: 1px solid var(--emp-color-border);
   border-top: 5px solid var(--emp-color-border);
   border-radius: var(--emp-radius);
+  transition: border-color var(--emp-motion-fast);
 }
 
 .emp-main a.emp-todo:hover {

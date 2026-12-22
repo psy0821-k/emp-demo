@@ -2,9 +2,12 @@
 .emp-main a.emp-button {
   display: inline-flex;
   align-items: center;
-  min-height: 2.35rem;
+  min-height: 2.5rem;
   padding: 0.35rem var(--emp-space);
   font-weight: 600;
+  transition:
+    background-color var(--emp-motion-fast),
+    border-color var(--emp-motion-fast);
   text-decoration: none;
   border: 1px solid var(--emp-color-border);
   border-radius: var(--emp-radius-small);

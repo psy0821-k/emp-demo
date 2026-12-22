@@ -22,6 +22,7 @@
 @import './components/pagination.css' layer(ui);
 @import './components/dashboard.css' layer(ui);
 @import './components/list.css' layer(ui);
+@import './components/tree.css' layer(ui);
 @import './components/shift.css' layer(ui);
 @import './components/attendance.css' layer(ui);
 @import './components/payroll.css' layer(ui);

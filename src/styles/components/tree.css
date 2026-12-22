@@ -1,0 +1,30 @@
+/* 트리의 줄: 누를 수 있는 줄은 손 모양 커서와 눌림, 선택 표시가 있다 */
+.emp-tree-row {
+  min-height: 2rem;
+  padding-right: 0.5rem;
+  border-left: 4px solid transparent;
+  border-radius: var(--emp-radius-small);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--emp-motion-fast);
+}
+
+.emp-tree-row:hover {
+  background: var(--emp-color-surface-sunken);
+}
+
+/* 누르는 순간 */
+.emp-tree-row:active {
+  background: var(--emp-color-primary-soft);
+}
+
+/* 고른 줄은 색 띠와 굵은 글씨로 알린다 */
+.emp-tree-row[aria-selected='true'] {
+  font-weight: 700;
+  background: var(--emp-color-primary-soft);
+  border-left-color: var(--emp-color-primary);
+}
+
+.emp-tree-row[aria-disabled='true'] {
+  cursor: default;
+}

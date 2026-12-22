@@ -16,6 +16,40 @@
   gap: 0.5rem;
 }
 
+.emp-field-control--inset {
+  position: relative;
+  display: block;
+  max-width: 28rem;
+}
+
+.emp-field-control--inset > input {
+  width: 100%;
+  max-width: none;
+  padding-right: 2.75rem;
+}
+
+/* 입력칸 안쪽 오른쪽의 아이콘 버튼 */
+:where(.emp-main, .emp-login, dialog) .emp-field-control--inset > .emp-inset-button {
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  min-height: 0;
+  height: 2rem;
+  padding: 0;
+  color: var(--emp-color-text-muted);
+  background: none;
+  border: 0;
+  transform: translateY(-50%);
+}
+
+:where(.emp-main, .emp-login, dialog) .emp-field-control--inset > .emp-inset-button:hover:not(:disabled) {
+  color: var(--emp-color-text);
+  background: var(--emp-color-surface-sunken);
+}
+
 .emp-field-control > :is(input:not([type='checkbox'], [type='radio']), select, textarea) {
   flex: 1;
   min-width: 0;

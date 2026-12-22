@@ -1,12 +1,22 @@
 /* 기능 화면의 기본 모양. 클래스가 없는 요소도 같은 모양이 되게 틀 안의 요소에 준다 */
 :where(.emp-main, .emp-login, dialog) :where(button, input, select, textarea) {
   font: inherit;
-  min-height: 2.35rem;
+  min-height: 2.5rem;
   padding: 0.35rem var(--emp-space);
   border: 1px solid var(--emp-color-border);
   border-radius: var(--emp-radius-small);
   background: var(--emp-color-surface);
   color: inherit;
+  transition:
+    background-color var(--emp-motion-fast),
+    border-color var(--emp-motion-fast),
+    box-shadow var(--emp-motion-fast),
+    transform var(--emp-motion-fast);
+}
+
+/* 버튼 테두리는 옅게 두고, 값을 넣는 칸만 경계를 또렷하게 한다 */
+:where(.emp-main, .emp-login, dialog) :where(input, select, textarea) {
+  border-color: var(--emp-color-border-input);
 }
 
 :where(.emp-main, .emp-login, dialog) :where(input[type='checkbox'], input[type='radio']) {
@@ -37,6 +47,60 @@
 :where(.emp-main, .emp-login, dialog) :where(button[type='submit']) {
   color: var(--emp-color-primary-text);
   background: var(--emp-color-primary);
+  border-color: var(--emp-color-primary);
+}
+
+/* 누르는 순간 살짝 눌리고 색이 진해져 눌렸음을 알린다 */
+:where(.emp-main, .emp-login, dialog) :where(button:active:not(:disabled, [aria-disabled='true'])) {
+  transform: translateY(1px);
+  border-color: var(--emp-color-primary-strong);
+  background-color: var(--emp-color-primary-soft);
+}
+
+:where(.emp-main, .emp-login, dialog) :where(button[type='submit']:active:not(:disabled)) {
+  background-color: var(--emp-color-primary-strong);
+}
+
+/* 파일 선택: 글자 입력칸이 아니라 버튼과 파일 이름이 한 줄에 놓인다 */
+:where(.emp-main, .emp-login, dialog) :where(input[type='file']) {
+  padding: 0.25rem 0.5rem 0.25rem 0.25rem;
+  color: var(--emp-color-text-muted);
+  cursor: pointer;
+}
+
+:where(.emp-main, .emp-login, dialog) input[type='file']::file-selector-button {
+  margin-right: 0.75rem;
+  min-height: 1.9rem;
+  padding: 0.25rem 0.9rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--emp-color-text);
+  cursor: pointer;
+  border: 1px solid var(--emp-color-border-input);
+  border-radius: var(--emp-radius-small);
+  background: var(--emp-color-surface-sunken);
+  transition:
+    background-color var(--emp-motion-fast),
+    border-color var(--emp-motion-fast);
+}
+
+:where(.emp-main, .emp-login, dialog) input[type='file']:hover::file-selector-button {
+  border-color: var(--emp-color-primary);
+  background: var(--emp-color-primary-soft);
+}
+
+:where(.emp-main, .emp-login, dialog) input[type='file']:active::file-selector-button {
+  border-color: var(--emp-color-primary-strong);
+  background: var(--emp-color-primary-soft);
+}
+
+:where(.emp-main, .emp-login, dialog) input[type='file']:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+/* 값을 넣는 칸에 들어가면 테두리가 강조된다 */
+:where(.emp-main, .emp-login, dialog) :where(input, select, textarea):focus-visible {
   border-color: var(--emp-color-primary);
 }
 
