@@ -2,6 +2,8 @@ export type TrainingTextKey =
   | 'pageTitle'
   | 'statusTitle'
   | 'title'
+  | 'description'
+  | 'descriptionHint'
   | 'date'
   | 'capacity'
   | 'required'

@@ -1,3 +1,4 @@
+import { formatDay } from '../../utils/format-region'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { PageHeader } from '../Header'
@@ -9,7 +10,7 @@ import { useTrainingAction, useTrainingApi } from '../../hooks/useTraining'
 import { TableHead } from '../../components/TableHead'
 import { TRAINING_KEY } from '../../configs/query-keys'
 
-const EMPTY: CourseValues = { title: '', date: '', capacity: 20, required: false, approval: 'auto' }
+const EMPTY: CourseValues = { title: '', description: '', date: '', capacity: 20, required: false, approval: 'auto' }
 const COLUMNS = ['title', 'date', 'seats', 'approval', 'required'] as const
 
 /** 교육 과정 목록과 신청. 신청은 누구나, 과정 등록과 승인, 수료는 canEdit(서버가 권한을 검증한다) */
@@ -39,6 +40,16 @@ export function TrainingPage({ canEdit }: { canEdit: boolean }) {
         >
           <label>
             {text('title')} <input maxLength={60} value={values.title} onChange={(event) => change({ title: event.target.value })} />
+          </label>
+          <label className="emp-toolbar-wide">
+            {text('description')}
+            <textarea
+              maxLength={500}
+              rows={3}
+              placeholder={text('descriptionHint')}
+              value={values.description}
+              onChange={(event) => change({ description: event.target.value })}
+            />
           </label>
           <label>
             {text('date')} <input type="date" value={values.date} onChange={(event) => change({ date: event.target.value })} />
@@ -85,8 +96,11 @@ export function TrainingPage({ canEdit }: { canEdit: boolean }) {
             <tbody>
               {list.data.items.map((course) => (
                 <tr key={course.id}>
-                  <td>{course.title}</td>
-                  <td>{course.date}</td>
+                  <td>
+                    {course.title}
+                    {course.description !== '' && <p className="emp-cell-note">{course.description}</p>}
+                  </td>
+                  <td>{formatDay(course.date)}</td>
                   <td>
                     <StatusBadge tone={course.takenSeats >= course.capacity ? 'warn' : 'ok'}>
                       {course.takenSeats}/{course.capacity}

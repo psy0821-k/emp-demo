@@ -11,6 +11,8 @@ const enrollmentSchema = z.object({
 const courseSchema = z.object({
   id: z.string(),
   title: z.string(),
+  /** 교육 내용 설명. 설명을 주지 않는 서버는 빈 글자로 본다 */
+  description: z.string().default(''),
   date: z.string(),
   capacity: z.number(),
   takenSeats: z.number(),
@@ -30,6 +32,7 @@ export type EnrollmentAction = 'approve' | 'reject' | 'complete'
 
 export interface CourseValues {
   title: string
+  description: string
   date: string
   capacity: number
   required: boolean

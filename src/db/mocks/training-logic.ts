@@ -3,7 +3,7 @@ import type { HrState } from './hr-types'
 import { isRecord, isDate } from './mock-values'
 
 /** 저장 형식이 바뀌면 올려서 옛 저장 데이터를 버린다 */
-export const TRAINING_STATE_VERSION = 1
+export const TRAINING_STATE_VERSION = 2
 
 export type EnrollmentStatus = 'pending' | 'confirmed' | 'rejected' | 'completed'
 export type EnrollmentAction = 'approve' | 'reject' | 'complete'
@@ -18,6 +18,8 @@ export interface Enrollment {
 export interface Course {
   id: string
   title: string
+  /** 교육 내용 설명(500자까지) */
+  description: string
   date: string
   capacity: number
   required: boolean
@@ -58,6 +60,7 @@ export function addCourse(state: TrainingState, body: unknown): TrainingResult {
   const course: Course = {
     id: `course-${state.nextId}`,
     title,
+    description: field(body, 'description', 500),
     date,
     capacity,
     required: isRecord(body) && body['required'] === true,
