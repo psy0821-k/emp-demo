@@ -1,5 +1,6 @@
+import { formatDay } from '../../utils/format-region'
 import { useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { PageHeader } from '../Header'
 import { StatusBadge } from '../../components/Badge'
 import { AppointmentForm } from '../../components/Appointment'
@@ -7,6 +8,10 @@ import { useAppointmentText } from '../../locales/appointment-text'
 import { useAppointmentAction, useAppointmentApi } from '../../hooks/useAppointment'
 import { TableHead } from '../../components/TableHead'
 import { APPOINTMENT_KEY } from '../../configs/query-keys'
+import { filterAppointments } from '../../utils/appointment-filter'
+import type { AppointmentStatusFilter } from '../../utils/appointment-filter'
+
+const STATUS_FILTERS = ['all', 'scheduled', 'applied'] as const
 
 const COLUMNS = ['date', 'employee', 'before', 'after', 'reason', 'status'] as const
 
@@ -15,9 +20,12 @@ export function AppointmentPage({ canEdit }: { canEdit: boolean }) {
   const text = useAppointmentText()
   const api = useAppointmentApi()
   const [employeeId, setEmployeeId] = useState('')
+  const [keyword, setKeyword] = useState('')
+  const [status, setStatus] = useState<AppointmentStatusFilter>('all')
   const options = useQuery({ queryKey: [...APPOINTMENT_KEY, 'options'], queryFn: ({ signal }) => api.options(signal) })
   const list = useQuery({ queryKey: [...APPOINTMENT_KEY, 'list', employeeId], queryFn: ({ signal }) => api.list(employeeId, signal) })
   const action = useAppointmentAction()
+  const items = useMemo(() => filterAppointments(list.data?.items ?? [], keyword, status), [list.data, keyword, status])
 
   return (
     <section aria-labelledby="appointment-title">
@@ -34,19 +42,34 @@ export function AppointmentPage({ canEdit }: { canEdit: boolean }) {
             ))}
           </select>
         </label>
+        <label>
+          {text('status')}{' '}
+          <select value={status} onChange={(event) => setStatus(STATUS_FILTERS.find((value) => value === event.target.value) ?? 'all')}>
+            {STATUS_FILTERS.map((value) => (
+              <option key={value} value={value}>
+                {text(value === 'all' ? 'allStatuses' : value)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {text('search')}{' '}
+          <input type="search" value={keyword} placeholder={text('searchHint')} onChange={(event) => setKeyword(event.target.value)} />
+        </label>
       </div>
       <p role={action.message?.kind === 'error' ? 'alert' : 'status'}>{action.message?.text ?? ''}</p>
       {list.isPending && <p role="status">{text('loading')}</p>}
       {(list.isError || options.isError) && <p role="alert">{text('loadFailed')}</p>}
       {list.data?.items.length === 0 && <p className="emp-empty">{text('empty')}</p>}
-      {list.data !== undefined && list.data.items.length > 0 && (
+      {list.data !== undefined && list.data.items.length > 0 && items.length === 0 && <p className="emp-empty">{text('noResult')}</p>}
+      {items.length > 0 && (
         <div className="emp-table-wrap">
           <table>
             <TableHead columns={COLUMNS} text={text} />
             <tbody>
-              {list.data.items.map((item) => (
+              {items.map((item) => (
                 <tr key={item.id}>
-                  <td>{item.date}</td>
+                  <td>{formatDay(item.date)}</td>
                   <td>{item.employeeName}</td>
                   <td>
                     {item.before.departmentName} {item.before.position}
