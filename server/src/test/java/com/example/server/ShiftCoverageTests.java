@@ -104,6 +104,17 @@ class ShiftCoverageTests extends ApiTestBase {
                 .andExpect(jsonPath("$[?(@.id == '" + employee + "')]").exists());
     }
 
+    @Test
+    void stillSavesAccountAfterLinkedEmployeeLeft() throws Exception {
+        String admin = adminToken();
+        long employee = newEmployee(newDepartment());
+        Member member = newMember(admin, "STAFF");
+        link(admin, member, employee).andExpect(status().isOk());
+        jdbc.sql("update employee set status = 'left' where id = ?").param(employee).update();
+
+        link(admin, member, employee).andExpect(status().isOk());
+    }
+
     private long newDepartment() {
         return jdbc.sql("insert into department (name, sort_order) values (?, 99) returning id")
                 .param("병동 " + UUID.randomUUID().toString().substring(0, 8))
