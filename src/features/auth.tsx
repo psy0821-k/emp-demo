@@ -3,8 +3,10 @@ import { LoginPage } from '../pages/Login'
 import type { AppFeature } from './feature-types'
 import { AuthFeatureProvider } from '../contexts/AuthContext/provider'
 import { UserMenu } from '../components/Auth'
-import { PasswordChangePage } from '../pages/PasswordChange'
 import { PASSWORD_ROUTE } from '../configs/auth-config'
+import { lazyPage } from './lazy-page'
+
+const PasswordChangePage = lazyPage(() => import('../pages/PasswordChange'), 'PasswordChangePage')
 
 export const authFeature: AppFeature = {
   name: '로그인',

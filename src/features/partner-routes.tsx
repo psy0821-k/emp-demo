@@ -1,7 +1,9 @@
 import { PARTNER_ROUTE_PATTERNS } from '../configs/partner-config'
-import { PartnerDetailPage } from '../pages/PartnerDetail'
-import { PartnerListPage } from '../pages/PartnerList'
 import { useCanEdit } from '../hooks/useCanEdit'
+import { lazyPage } from './lazy-page'
+
+const PartnerDetailPage = lazyPage(() => import('../pages/PartnerDetail'), 'PartnerDetailPage')
+const PartnerListPage = lazyPage(() => import('../pages/PartnerList'), 'PartnerListPage')
 
 const LIST_ROUTE = PARTNER_ROUTE_PATTERNS.list
 

@@ -1,8 +1,11 @@
 import { PARTNER_ROUTE_PATTERNS } from '../configs/partner-config'
-import { PartnerCreatePage, PartnerEditPage } from '../pages/PartnerForm'
 import type { AppFeature } from './feature-types'
 import { PartnerProvider } from '../contexts/PartnerContext/provider'
 import { PartnerDetailRoute, PartnerListRoute } from './partner-routes'
+import { lazyPage } from './lazy-page'
+
+const PartnerCreatePage = lazyPage(() => import('../pages/PartnerForm'), 'PartnerCreatePage')
+const PartnerEditPage = lazyPage(() => import('../pages/PartnerForm'), 'PartnerEditPage')
 const LIST_ROUTE = PARTNER_ROUTE_PATTERNS.list
 
 /**

@@ -1,15 +1,17 @@
 import { INVENTORY_ROUTES } from '../configs/inventory-config'
-import { StockListPage } from '../pages/InventoryStockList'
-import { StockReceivePage } from '../pages/InventoryStockReceive'
-import { PurchaseOrderPage } from '../pages/InventoryPurchaseOrder'
-import { StockReleasePage } from '../pages/InventoryStockRelease'
-import { StockTransferPage } from '../pages/InventoryStockTransfer'
-import { StockCountPage } from '../pages/InventoryStockCount'
-import { SafetyStockPage } from '../pages/InventorySafetyStock'
-import { MovementListPage } from '../pages/InventoryMovementList'
 import type { AppFeature } from './feature-types'
 import { InventoryProvider } from '../contexts/InventoryContext/provider'
 import { ReorderRoute, WarehouseRoute } from './inventory-routes'
+import { lazyPage } from './lazy-page'
+
+const StockListPage = lazyPage(() => import('../pages/InventoryStockList'), 'StockListPage')
+const StockReceivePage = lazyPage(() => import('../pages/InventoryStockReceive'), 'StockReceivePage')
+const PurchaseOrderPage = lazyPage(() => import('../pages/InventoryPurchaseOrder'), 'PurchaseOrderPage')
+const StockReleasePage = lazyPage(() => import('../pages/InventoryStockRelease'), 'StockReleasePage')
+const StockTransferPage = lazyPage(() => import('../pages/InventoryStockTransfer'), 'StockTransferPage')
+const StockCountPage = lazyPage(() => import('../pages/InventoryStockCount'), 'StockCountPage')
+const SafetyStockPage = lazyPage(() => import('../pages/InventorySafetyStock'), 'SafetyStockPage')
+const MovementListPage = lazyPage(() => import('../pages/InventoryMovementList'), 'MovementListPage')
 /** 재고 화면. 권한 모듈과 함께면 아래 주소를 권한 페이지로 등록해야 열린다 */
 export const inventoryFeature: AppFeature = {
   name: '재고',

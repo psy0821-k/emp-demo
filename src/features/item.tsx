@@ -1,9 +1,12 @@
 import { ITEM_ROUTE_PATTERNS } from '../configs/item-config'
-import { ItemCreatePage, ItemEditPage } from '../pages/ItemForm'
 import type { AppFeature } from './feature-types'
 import { ItemProvider } from '../contexts/ItemContext/provider'
 import { CategoryRoute, ItemDetailRoute, ItemListRoute, UnitRoute } from './item-routes'
 import { ITEM_CATEGORIES_ROUTE, UNITS_ROUTE } from '../configs/routes'
+import { lazyPage } from './lazy-page'
+
+const ItemCreatePage = lazyPage(() => import('../pages/ItemForm'), 'ItemCreatePage')
+const ItemEditPage = lazyPage(() => import('../pages/ItemForm'), 'ItemEditPage')
 
 const LIST_ROUTE = ITEM_ROUTE_PATTERNS.list
 

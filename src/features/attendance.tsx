@@ -1,8 +1,10 @@
 import { ATTENDANCE_ROUTES } from '../configs/attendance-config'
-import { MyAttendancePage } from '../pages/AttendanceMy'
 import type { AppFeature } from './feature-types'
 import { AttendanceProvider } from '../contexts/AttendanceContext/provider'
 import { AttendanceSettingsRoute, ScheduleRoute, TeamAttendanceRoute } from './attendance-routes'
+import { lazyPage } from './lazy-page'
+
+const MyAttendancePage = lazyPage(() => import('../pages/AttendanceMy'), 'MyAttendancePage')
 /** 근태 화면. 권한 모듈과 함께면 아래 주소를 권한 페이지로 등록해야 열린다 */
 export const attendanceFeature: AppFeature = {
   name: '근태',

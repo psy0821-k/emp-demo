@@ -1,8 +1,10 @@
-import { AttendanceSettingsPage } from '../pages/AttendanceSettings'
 import { ATTENDANCE_ROUTES } from '../configs/attendance-config'
-import { SchedulePage } from '../pages/AttendanceSchedule'
-import { TeamAttendancePage } from '../pages/AttendanceTeam'
 import { useCanEdit } from '../hooks/useCanEdit'
+import { lazyPage } from './lazy-page'
+
+const AttendanceSettingsPage = lazyPage(() => import('../pages/AttendanceSettings'), 'AttendanceSettingsPage')
+const SchedulePage = lazyPage(() => import('../pages/AttendanceSchedule'), 'SchedulePage')
+const TeamAttendancePage = lazyPage(() => import('../pages/AttendanceTeam'), 'TeamAttendancePage')
 
 // 수정 버튼은 해당 권한 페이지의 수정 권한이 있을 때만 보인다(서버가 최종으로 검증한다)
 export function ScheduleRoute() {

@@ -1,8 +1,10 @@
-import { AssetAuditPage } from '../pages/AssetAudit'
 import { ASSET_ROUTES } from '../configs/asset-config'
-import { AssetDetailPage } from '../pages/AssetDetail'
-import { AssetListPage } from '../pages/AssetList'
 import { useCanEdit } from '../hooks/useCanEdit'
+import { lazyPage } from './lazy-page'
+
+const AssetAuditPage = lazyPage(() => import('../pages/AssetAudit'), 'AssetAuditPage')
+const AssetDetailPage = lazyPage(() => import('../pages/AssetDetail'), 'AssetDetailPage')
+const AssetListPage = lazyPage(() => import('../pages/AssetList'), 'AssetListPage')
 
 // 등록, 수정, 실사는 수정 권한이 있을 때만 보인다(서버가 최종으로 검증한다)
 export function AssetListRoute() {

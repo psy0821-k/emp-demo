@@ -1,8 +1,11 @@
 import { EMPLOYEE_ROUTE_PATTERNS } from '../configs/employee-config'
-import { EmployeeCreatePage, EmployeeEditPage } from '../pages/EmployeeForm'
 import type { AppFeature } from './feature-types'
 import { EmployeeProvider } from '../contexts/EmployeeContext/provider'
 import { EmployeeDetailRoute, EmployeeListRoute } from './employee-routes'
+import { lazyPage } from './lazy-page'
+
+const EmployeeCreatePage = lazyPage(() => import('../pages/EmployeeForm'), 'EmployeeCreatePage')
+const EmployeeEditPage = lazyPage(() => import('../pages/EmployeeForm'), 'EmployeeEditPage')
 const LIST_ROUTE = EMPLOYEE_ROUTE_PATTERNS.list
 
 /**

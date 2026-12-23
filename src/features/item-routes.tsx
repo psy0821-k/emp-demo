@@ -1,10 +1,12 @@
 import { ITEM_ROUTE_PATTERNS } from '../configs/item-config'
-import { ItemDetailPage } from '../pages/ItemDetail'
-import { ItemListPage } from '../pages/ItemList'
-import { CategoryPage } from '../pages/ItemCategory'
-import { UnitPage } from '../pages/ItemUnit'
 import { useCanEdit } from '../hooks/useCanEdit'
 import { ITEM_CATEGORIES_ROUTE, UNITS_ROUTE } from '../configs/routes'
+import { lazyPage } from './lazy-page'
+
+const ItemDetailPage = lazyPage(() => import('../pages/ItemDetail'), 'ItemDetailPage')
+const ItemListPage = lazyPage(() => import('../pages/ItemList'), 'ItemListPage')
+const CategoryPage = lazyPage(() => import('../pages/ItemCategory'), 'CategoryPage')
+const UnitPage = lazyPage(() => import('../pages/ItemUnit'), 'UnitPage')
 
 const LIST_ROUTE = ITEM_ROUTE_PATTERNS.list
 
