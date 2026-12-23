@@ -3,6 +3,7 @@ package com.example.server;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.request;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -57,7 +58,10 @@ class NotificationTests extends ApiTestBase {
     void acceptsTicketOnlyOnce() throws Exception {
         String ticket = ticket(newMember(adminToken(), "ADMIN"));
 
-        mvc.perform(get("/notifications/stream").param("ticket", ticket)).andExpect(request().asyncStarted());
+        // nginx가 응답을 모아 두면 알림이 늦게 가므로 버퍼링을 끄라고 알린다
+        mvc.perform(get("/notifications/stream").param("ticket", ticket))
+                .andExpect(request().asyncStarted())
+                .andExpect(header().string("X-Accel-Buffering", "no"));
         mvc.perform(get("/notifications/stream").param("ticket", ticket)).andExpect(status().isUnauthorized());
         mvc.perform(get("/notifications/stream").param("ticket", "unknown")).andExpect(status().isUnauthorized());
         mvc.perform(post("/notifications/ticket")).andExpect(status().isUnauthorized());
