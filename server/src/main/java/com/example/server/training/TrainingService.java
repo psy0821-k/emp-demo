@@ -26,7 +26,7 @@ public class TrainingService {
     record Enrollment(String id, String employeeId, String employeeName, String status) {
     }
 
-    record Course(String id, String title, String date, int capacity, long takenSeats, boolean required, String approval,
+    record Course(String id, String title, String description, String date, int capacity, long takenSeats, boolean required, String approval,
             List<Enrollment> enrollments) {
     }
 
@@ -88,8 +88,10 @@ public class TrainingService {
                 .orElseThrow(() -> ApiException.badRequest("교육일을 입력해 주세요."));
         int capacity = Inputs.integer(body.get("capacity"), 1, 1000)
                 .orElseThrow(() -> ApiException.badRequest("정원은 1~1000명입니다."));
-        jdbc.sql("insert into training_course (title, course_date, capacity, required, approval) values (?, ?, ?, ?, ?)")
-                .params(title, date, capacity, Boolean.TRUE.equals(body.get("required")),
+        String description = Inputs.limit(Inputs.text(body, "description"), 500);
+        jdbc.sql("insert into training_course (title, description, course_date, capacity, required, approval) "
+                        + "values (?, ?, ?, ?, ?, ?)")
+                .params(title, description, date, capacity, Boolean.TRUE.equals(body.get("required")),
                         Inputs.text(body, "approval").equals("manager") ? "manager" : "auto")
                 .update();
     }
@@ -175,7 +177,8 @@ public class TrainingService {
                     long taken = own.stream()
                             .filter(entry -> entry.status().equals("confirmed") || entry.status().equals("completed"))
                             .count();
-                    return new Course(row.getString("id"), row.getString("title"), row.getString("course_date"),
+                    return new Course(row.getString("id"), row.getString("title"), row.getString("description"),
+                            row.getString("course_date"),
                             row.getInt("capacity"), taken, row.getBoolean("required"), row.getString("approval"), own);
                 })
                 .list();

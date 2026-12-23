@@ -121,7 +121,8 @@ class WorkTests extends ApiTestBase {
                 .andExpect(jsonPath("$.leftAt").doesNotExist());
 
         create("/trainings", token, Map.of("title", "보안 교육", "date", LocalDate.now().toString(), "capacity", 1,
-                "required", true, "approval", "manager")).andExpect(status().isNoContent());
+                "required", true, "approval", "manager", "description", " 개인정보 보호 ")).andExpect(status().isNoContent());
+        read("/trainings", token).andExpect(jsonPath("$.items[0].description").value("개인정보 보호"));
         String courseId = json("/trainings", token).get("items").get(0).get("id").asString();
         create("/trainings/" + courseId + "/enrollments", token, Map.of("employeeId", employeeId)).andExpect(status().isNoContent());
         create("/trainings/" + courseId + "/enrollments", token, Map.of("employeeId", employeeId)).andExpect(status().isConflict());
