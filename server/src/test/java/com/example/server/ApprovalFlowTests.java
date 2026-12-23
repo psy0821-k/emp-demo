@@ -14,8 +14,10 @@ class ApprovalFlowTests extends ApiTestBase {
         String admin = adminToken();
         Member requester = newMember(admin, "ADMIN");
         String other = newMember(admin, "ADMIN").id();
+        // 인원 제한만으로 거절되는지 보려면 네 명 모두 있는 계정이어야 한다
+        List<String> four = List.of("1", other, newMember(admin, "ADMIN").id(), newMember(admin, "ADMIN").id());
 
-        for (List<String> approvers : List.of(List.<String>of(), List.of(other, other), List.of("1", other, "2", "3"))) {
+        for (List<String> approvers : List.of(List.<String>of(), List.of(other, other), four)) {
             create("/approvals", requester.token(), document(approvers)).andExpect(status().isBadRequest());
         }
     }

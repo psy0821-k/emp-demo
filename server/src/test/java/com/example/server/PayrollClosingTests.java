@@ -16,7 +16,8 @@ class PayrollClosingTests extends ApiTestBase {
         setAnnualSalary(admin, id, 24_000_000);
 
         create("/payroll/ledger/2001-01/close", admin, Map.of()).andExpect(status().isNoContent());
-        create("/payroll/ledger/2001-01/close", admin, Map.of()).andExpect(status().isConflict());
+        create("/payroll/ledger/2001-01/close", admin, Map.of()).andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message").value("이미 마감한 달입니다."));
         setAnnualSalary(admin, id, 36_000_000);
 
         read("/payroll/ledger?month=2001-01", admin)
