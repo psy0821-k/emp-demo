@@ -137,7 +137,9 @@ public class AttendanceService {
     AttendanceViews.Settings settings() {
         AttendanceSetting setting = calendar.setting();
         return new AttendanceViews.Settings(setting.isJudgeLate(), setting.getAnnualDays(), new AttendanceViews.Shifts(
-                view(setting.hours("day")), view(setting.hours("evening")), view(setting.hours("night"))));
+                view(setting.hours("day")), view(setting.hours("evening")), view(setting.hours("night"))),
+                new AttendanceViews.MinimumStaff(setting.minimumStaff("day"), setting.minimumStaff("evening"),
+                        setting.minimumStaff("night")));
     }
 
     void saveSettings(Map<String, Object> body) {
@@ -148,6 +150,16 @@ public class AttendanceService {
                 .orElseThrow(() -> ApiException.badRequest("연차 일수를 확인해 주세요."));
         Map<String, Object> hours = Inputs.object(body.get("shifts")).orElse(Map.of());
         calendar.setting().change(judgeLate, annualDays, hours(hours.get("day")), hours(hours.get("evening")), hours(hours.get("night")));
+        // 보내지 않으면 그대로 둔다
+        if (body.containsKey("minimumStaff")) {
+            Map<String, Object> minimum = Inputs.object(body.get("minimumStaff")).orElse(Map.of());
+            calendar.setting().changeMinimumStaff(staff(minimum.get("day")), staff(minimum.get("evening")),
+                    staff(minimum.get("night")));
+        }
+    }
+
+    private static int staff(Object raw) {
+        return Inputs.integer(raw, 0, 100).orElseThrow(() -> ApiException.badRequest("최소 인원을 확인해 주세요."));
     }
 
     private static AttendanceSetting.Hours hours(Object raw) {

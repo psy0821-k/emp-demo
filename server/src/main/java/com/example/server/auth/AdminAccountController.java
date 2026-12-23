@@ -33,6 +33,12 @@ public class AdminAccountController {
         return accounts.roles();
     }
 
+    @GetMapping("/employees")
+    List<AdminAccountService.EmployeeOption> employees() {
+        access.require(PAGE_ID, Action.READ);
+        return accounts.employees();
+    }
+
     @GetMapping
     AdminAccountService.Accounts list(@RequestParam Map<String, String> params) {
         access.require(PAGE_ID, Action.READ);

@@ -22,6 +22,7 @@ public class Account {
     private Instant lastLoginAt;
     private int failedAttempts;
     private Instant blockedUntil;
+    private Long employeeId;
 
     protected Account() {
     }
@@ -69,6 +70,14 @@ public class Account {
         this.name = name;
         this.email = email;
         this.roleId = roleId;
+    }
+
+    public Long getEmployeeId() {
+        return employeeId;
+    }
+
+    void linkEmployee(Long employeeId) {
+        this.employeeId = employeeId;
     }
 
     void changePassword(String passwordHash) {

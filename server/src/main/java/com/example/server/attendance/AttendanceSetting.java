@@ -24,6 +24,10 @@ public class AttendanceSetting {
     private LocalTime nightStart;
     private LocalTime nightEnd;
 
+    private int minDay;
+    private int minEvening;
+    private int minNight;
+
     protected AttendanceSetting() {
     }
 
@@ -36,6 +40,22 @@ public class AttendanceSetting {
         this.eveningEnd = evening.end();
         this.nightStart = night.start();
         this.nightEnd = night.end();
+    }
+
+    void changeMinimumStaff(int day, int evening, int night) {
+        this.minDay = day;
+        this.minEvening = evening;
+        this.minNight = night;
+    }
+
+    /** 근무조의 최소 인원. 휴무일이거나 정하지 않았으면 0 */
+    int minimumStaff(String shift) {
+        return switch (shift) {
+            case "day" -> minDay;
+            case "evening" -> minEvening;
+            case "night" -> minNight;
+            default -> 0;
+        };
     }
 
     boolean isJudgeLate() {

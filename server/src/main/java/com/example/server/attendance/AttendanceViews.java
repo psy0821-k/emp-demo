@@ -32,7 +32,10 @@ final class AttendanceViews {
     record Shifts(Hours day, Hours evening, Hours night) {
     }
 
-    record Settings(boolean judgeLate, int annualDays, Shifts shifts) {
+    record MinimumStaff(int day, int evening, int night) {
+    }
+
+    record Settings(boolean judgeLate, int annualDays, Shifts shifts, MinimumStaff minimumStaff) {
     }
 
     private AttendanceViews() {

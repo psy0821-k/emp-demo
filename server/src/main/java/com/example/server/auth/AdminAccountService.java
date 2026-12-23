@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
+import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,7 +35,11 @@ public class AdminAccountService {
     public record LoginRecords(List<LoginRecord> items, long total) {
     }
 
+    public record EmployeeOption(String id, String name, String departmentName) {
+    }
+
     private final AccountRepository accounts;
+    private final JdbcClient jdbc;
     private final RefreshTokenRepository refreshTokens;
     private final LoginHistoryRepository history;
     private final PasswordEncoder passwords;
@@ -43,13 +48,15 @@ public class AdminAccountService {
     private final SecureRandom random = new SecureRandom();
 
     AdminAccountService(AccountRepository accounts, RefreshTokenRepository refreshTokens, LoginHistoryRepository history,
-            PasswordEncoder passwords, PasswordDelivery delivery, Roles roles) {
+            PasswordEncoder passwords, PasswordDelivery delivery, Roles roles,
+            JdbcClient jdbc) {
         this.accounts = accounts;
         this.refreshTokens = refreshTokens;
         this.history = history;
         this.passwords = passwords;
         this.delivery = delivery;
         this.roles = roles;
+        this.jdbc = jdbc;
     }
 
     public List<AuthService.RoleName> roles() {
@@ -78,6 +85,7 @@ public class AdminAccountService {
         String password = temporaryPassword();
         Account account = new Account(loginId, profile.name(), passwords.encode(password), profile.roleId());
         account.changeProfile(profile.name(), profile.email(), profile.roleId());
+        link(account, body);
         accounts.save(account);
         delivery.deliver(loginId, profile.email(), password);
         return view(account);
@@ -94,6 +102,7 @@ public class AdminAccountService {
             requireAnotherAdmin(account, "마지막 관리자의 역할은 바꿀 수 없습니다.");
         }
         account.changeProfile(profile.name(), profile.email(), profile.roleId());
+        link(account, body);
         return view(account);
     }
 
@@ -128,6 +137,39 @@ public class AdminAccountService {
         return new LoginRecords(page.getContent().stream()
                 .map(record -> new LoginRecord(record.getAt().toString(), record.getIp(), record.isSuccess(), record.getReason()))
                 .toList(), page.getTotalElements());
+    }
+
+    /** 계정에 연결할 직원을 고르는 목록(재직자) */
+    @Transactional(readOnly = true)
+    public List<EmployeeOption> employees() {
+        return jdbc.sql("""
+                select e.id, e.name, d.name from employee e join department d on d.id = e.department_id
+                where e.status = 'active' order by d.sort_order, d.id, e.name, e.id""")
+                .query((row, index) -> new EmployeeOption(row.getString(1), row.getString(2), row.getString(3)))
+                .list();
+    }
+
+    /** employeeId를 보내지 않으면 그대로, 빈 글자면 연결을 푼다. 직원 한 명은 계정 하나에만 연결한다 */
+    private void link(Account account, Map<String, Object> body) {
+        if (!body.containsKey("employeeId")) {
+            return;
+        }
+        String value = Inputs.text(body, "employeeId");
+        if (value.isEmpty()) {
+            account.linkEmployee(null);
+            return;
+        }
+        Long employeeId = Inputs.id(value)
+                .filter(id -> jdbc.sql("select count(*) from employee where id = ? and status = 'active'")
+                        .param(id)
+                        .query(Long.class)
+                        .single() > 0)
+                .orElseThrow(() -> ApiException.badRequest("연결할 직원을 골라 주세요."));
+        if (accounts.findByEmployeeId(employeeId).filter(other -> !other.getId().equals(account.getId())).isPresent()) {
+            String message = "다른 계정에 연결된 직원입니다.";
+            throw ApiException.conflict(message, Map.of("employeeId", message));
+        }
+        account.linkEmployee(employeeId);
     }
 
     private record Profile(String name, String email, String roleId) {
@@ -176,6 +218,7 @@ public class AdminAccountService {
                 .map(found -> new AuthService.RoleName(found.id(), found.name()))
                 .orElseGet(() -> new AuthService.RoleName("", "-"));
         return new AccountView(String.valueOf(account.getId()), account.getLoginId(), account.getName(), account.getEmail(), role,
-                account.isLocked(), Objects.toString(account.getLastLoginAt(), null));
+                account.isLocked(), Objects.toString(account.getLastLoginAt(), null),
+                Objects.toString(account.getEmployeeId(), ""));
     }
 }

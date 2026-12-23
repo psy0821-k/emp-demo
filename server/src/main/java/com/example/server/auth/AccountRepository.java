@@ -13,6 +13,8 @@ public interface AccountRepository extends JpaRepository<Account, Long> {
 
     Optional<Account> findByLoginId(String loginId);
 
+    java.util.Optional<Account> findByEmployeeId(Long employeeId);
+
     boolean existsByLoginIdIgnoreCase(String loginId);
 
     /** 동시에 시도해도 실패 횟수를 빠짐없이 세도록 계정을 잠그고 읽는다 */

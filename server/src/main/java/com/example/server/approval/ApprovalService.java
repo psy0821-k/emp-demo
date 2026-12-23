@@ -1,5 +1,6 @@
 package com.example.server.approval;
 
+import com.example.server.attendance.ShiftCoverage;
 import com.example.server.attendance.WorkCalendar;
 import com.example.server.auth.Account;
 import com.example.server.auth.AccountRepository;
@@ -41,14 +42,16 @@ public class ApprovalService {
     private final AccountRepository accounts;
 
     private final WorkCalendar calendar;
+    private final ShiftCoverage coverage;
     private final JdbcClient jdbc;
     private final ApplicationEventPublisher events;
 
-    ApprovalService(ApprovalRepository approvals, AccountRepository accounts, WorkCalendar calendar, JdbcClient jdbc,
-            ApplicationEventPublisher events) {
+    ApprovalService(ApprovalRepository approvals, AccountRepository accounts, WorkCalendar calendar, ShiftCoverage coverage,
+            JdbcClient jdbc, ApplicationEventPublisher events) {
         this.approvals = approvals;
         this.accounts = accounts;
         this.calendar = calendar;
+        this.coverage = coverage;
         this.jdbc = jdbc;
         this.events = events;
     }
@@ -82,7 +85,9 @@ public class ApprovalService {
         return Inputs.id(id)
                 .flatMap(approvals::findById)
                 .filter(doc -> doc.canView(me))
-                .map(doc -> ApprovalView.of(doc, me))
+                // 근무 인원은 결재할 사람에게만 알려 준다
+                .map(doc -> ApprovalView.of(doc, me,
+                        doc.canDecide(me) && doc.getLeaveType() != null ? coverageOf(doc) : null))
                 .orElseThrow(ApprovalService::notFound);
     }
 
@@ -154,6 +159,9 @@ public class ApprovalService {
         if (decision.equals("reject") && reason.isEmpty()) {
             throw ApiException.badRequest("반려 사유를 입력해 주세요.");
         }
+        if (decision.equals("approve") && doc.getLeaveType() != null) {
+            requireReasonForShortage(doc, reason);
+        }
         doc.decide(decision.equals("approve"), reason);
         // 결재가 남았으면 다음 결재자에게, 끝났으면 신청자에게 알린다
         if (doc.isPending()) {
@@ -161,6 +169,19 @@ public class ApprovalService {
         } else {
             publish(doc.getRequesterId(), decision.equals("approve") ? "approved" : "rejected", doc);
         }
+    }
+
+    /** 근무 인원이 부족해도 승인할 수 있지만 사유를 남긴다 */
+    private void requireReasonForShortage(Approval doc, String reason) {
+        coverage.lockDepartment(doc.getRequesterId());
+        if (reason.isEmpty() && !coverageOf(doc).shortages().isEmpty()) {
+            String message = "근무 인원이 부족합니다. 승인 사유를 입력해 주세요.";
+            throw ApiException.invalidFields(Map.of("reason", message));
+        }
+    }
+
+    private ShiftCoverage.Coverage coverageOf(Approval doc) {
+        return coverage.check(doc.getRequesterId(), doc.getLeaveStart(), doc.getLeaveEnd());
     }
 
     void withdraw(String id, Long me) {
