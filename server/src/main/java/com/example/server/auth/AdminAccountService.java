@@ -159,6 +159,10 @@ public class AdminAccountService {
             account.linkEmployee(null);
             return;
         }
+        // 연결한 직원이 퇴사한 뒤에도 계정의 다른 항목은 고칠 수 있어야 한다
+        if (value.equals(Objects.toString(account.getEmployeeId(), ""))) {
+            return;
+        }
         Long employeeId = Inputs.id(value)
                 .filter(id -> jdbc.sql("select count(*) from employee where id = ? and status = 'active'")
                         .param(id)
