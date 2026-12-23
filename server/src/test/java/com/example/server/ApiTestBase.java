@@ -4,6 +4,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Map;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -53,6 +55,21 @@ abstract class ApiTestBase {
     protected String adminToken() throws Exception {
         return "Bearer " + mapper.readTree(login("ADMIN", PASSWORD).andReturn().getResponse().getContentAsString())
                 .get("accessToken").asString();
+    }
+
+    protected record Member(String id, String token) {
+    }
+
+    /** 새 계정을 만들고 임시 비밀번호로 로그인한다 */
+    protected Member newMember(String adminToken, String roleId) throws Exception {
+        String loginId = "m" + UUID.randomUUID().toString().substring(0, 10);
+        String created = create("/admin-accounts", adminToken,
+                Map.of("loginId", loginId, "name", loginId, "email", loginId + "@example.com", "roleId", roleId))
+                .andReturn().getResponse().getContentAsString();
+        String temporary = Files.readAllLines(Path.of("build/outbox", loginId + ".txt")).get(1).split(": ")[1];
+        String session = login(loginId, temporary).andReturn().getResponse().getContentAsString();
+        return new Member(mapper.readTree(created).get("id").asString(),
+                "Bearer " + mapper.readTree(session).get("accessToken").asString());
     }
 
     protected ResultActions read(String url, String token) throws Exception {
