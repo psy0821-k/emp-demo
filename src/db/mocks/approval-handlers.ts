@@ -1,7 +1,9 @@
 import { http, HttpResponse } from 'msw'
 import { createApproval, decideApproval, findApproval, listApprovals, withdrawApproval } from './approval-logic'
+import type { ApprovalDoc } from './approval-logic'
 import { loadApprovalState, loadPeople, replyApproval } from './approval-store'
 import { isLeaveOverdrawn, isLeaveOverlapped } from './attendance-logic'
+import type { LeaveRequest } from './attendance-logic'
 import { activeLeaves, loadAttendanceState } from './attendance-store'
 import { ensureHolidays } from './holidays'
 import { API_BASE_URL } from './mock-config'
@@ -12,6 +14,17 @@ const BASE = `${API_BASE_URL}/approvals`
 
 function todayText(now: Date = new Date()): string {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+}
+
+/** 날짜가 겹치거나 잔여 일수가 모자라면 409 응답을, 신청할 수 있으면 undefined를 돌려준다 */
+async function rejectLeave(docs: readonly ApprovalDoc[], added: LeaveRequest) {
+  const booked = activeLeaves(docs)
+  if (isLeaveOverlapped(booked, added)) {
+    const message = '이미 휴가를 신청한 날짜가 있습니다.'
+    return errorReply(409, message, { startDate: message })
+  }
+  await ensureHolidays([added.startDate.slice(0, 4), added.endDate.slice(0, 4)])
+  return isLeaveOverdrawn(loadAttendanceState(), [...booked, added], added) ? errorReply(409, '남은 연차가 부족합니다.') : undefined
 }
 
 export const approvalHandlers = [
@@ -38,15 +51,9 @@ export const approvalHandlers = [
     if (me === undefined) return unauthorizedReply()
     const state = loadApprovalState()
     const result = createApproval(state, users, me.id, body, todayText())
-    const added = result.ok ? result.state.docs.at(-1) : undefined
-    if (result.ok && added?.leave) {
-      await ensureHolidays([added.leave.startDate.slice(0, 4), added.leave.endDate.slice(0, 4)])
-      const request = { userId: me.id, ...added.leave }
-      const overlapMessage = '이미 휴가를 신청한 날짜가 있습니다.'
-      if (isLeaveOverlapped(activeLeaves(state.docs), request)) return errorReply(409, overlapMessage, { startDate: overlapMessage })
-      if (isLeaveOverdrawn(loadAttendanceState(), activeLeaves(result.state.docs), request))
-        return errorReply(409, '남은 연차가 부족합니다.')
-    }
+    const leave = result.ok ? result.state.docs.at(-1)?.leave : undefined
+    const rejection = leave ? await rejectLeave(state.docs, { userId: me.id, ...leave }) : undefined
+    if (rejection !== undefined) return rejection
     return replyApproval(result)
   }),
   http.post(`${BASE}/:id/decision`, async ({ params, request }) => {
