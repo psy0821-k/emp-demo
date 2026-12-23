@@ -25,6 +25,7 @@ public class ApprovalService {
     private static final List<String> FORMS = List.of("general", "leave", "expense");
     private static final List<String> LEAVE_TYPES = List.of("annual", "half", "sick");
     private static final int MAX_APPROVERS = 3;
+    private static final int MAX_HALVES_PER_DAY = 2;
     private static final long MAX_AMOUNT = 999_999_999_999L;
     /** 영수증은 이미지나 PDF, 1MB 이하. base64는 원본보다 약 4/3배 길다 */
     private static final Pattern RECEIPT =
@@ -94,21 +95,36 @@ public class ApprovalService {
         ApprovalInput.Expense expense = form.equals("expense") ? readExpense(body.get("expense")) : null;
         List<ApprovalStep> steps = readSteps(body.get("approverIds"), requester.getId());
         if (leave != null) {
-            requireLeaveBalance(requester.getId(), leave);
+            requireAvailableLeave(requester.getId(), leave);
         }
         approvals.save(new Approval(new ApprovalInput(form, title, content, leave, expense), requester.getId(),
                 requester.getName(), steps));
     }
 
-    /** 같은 사람이 동시에 신청해 잔여 일수를 넘기지 않게 트랜잭션이 끝날 때까지 하나씩 처리한다 */
-    private void requireLeaveBalance(Long accountId, ApprovalInput.Leave leave) {
+    /** 날짜가 겹치지 않고 잔여 일수가 남아야 한다. 같은 사람의 동시 신청은 트랜잭션이 끝날 때까지 하나씩 처리한다 */
+    private void requireAvailableLeave(Long accountId, ApprovalInput.Leave leave) {
         jdbc.sql("select 1 from (select pg_advisory_xact_lock(3, ?)) as locked")
                 .param(accountId.intValue())
                 .query(Integer.class)
                 .single();
+        if (isLeaveOverlapped(accountId, leave)) {
+            String message = "이미 휴가를 신청한 날짜가 있습니다.";
+            throw ApiException.conflict(message, Map.of("startDate", message));
+        }
         if (!calendar.hasLeaveBalance(accountId, leave.type(), leave.startDate(), leave.endDate())) {
             throw ApiException.conflict("남은 연차가 부족합니다.");
         }
+    }
+
+    /** 승인됐거나 결재를 기다리는 휴가와 날짜가 겹치는지. 같은 날 반차는 두 번까지 된다 */
+    private boolean isLeaveOverlapped(Long accountId, ApprovalInput.Leave added) {
+        List<Approval> clashes = approvals.findByRequesterIdAndLeaveTypeNotNull(accountId).stream()
+                .filter(doc -> doc.isActive() && !doc.getLeaveStart().isAfter(added.endDate())
+                        && !doc.getLeaveEnd().isBefore(added.startDate()))
+                .toList();
+        boolean isHalfOnly = added.type().equals("half")
+                && clashes.stream().allMatch(doc -> doc.getLeaveType().equals("half"));
+        return isHalfOnly ? clashes.size() >= MAX_HALVES_PER_DAY : !clashes.isEmpty();
     }
 
     /** 승인 또는 반려. 반려는 사유가 필요하다 */

@@ -1,7 +1,7 @@
 import { http, HttpResponse } from 'msw'
 import { createApproval, decideApproval, findApproval, listApprovals, withdrawApproval } from './approval-logic'
 import { loadApprovalState, loadPeople, replyApproval } from './approval-store'
-import { isLeaveOverdrawn } from './attendance-logic'
+import { isLeaveOverdrawn, isLeaveOverlapped } from './attendance-logic'
 import { activeLeaves, loadAttendanceState } from './attendance-store'
 import { ensureHolidays } from './holidays'
 import { API_BASE_URL } from './mock-config'
@@ -36,11 +36,14 @@ export const approvalHandlers = [
     const body = await readJson(request)
     const { me, users } = await loadPeople()
     if (me === undefined) return unauthorizedReply()
-    const result = createApproval(loadApprovalState(), users, me.id, body, todayText())
+    const state = loadApprovalState()
+    const result = createApproval(state, users, me.id, body, todayText())
     const added = result.ok ? result.state.docs.at(-1) : undefined
     if (result.ok && added?.leave) {
       await ensureHolidays([added.leave.startDate.slice(0, 4), added.leave.endDate.slice(0, 4)])
       const request = { userId: me.id, ...added.leave }
+      const overlapMessage = '이미 휴가를 신청한 날짜가 있습니다.'
+      if (isLeaveOverlapped(activeLeaves(state.docs), request)) return errorReply(409, overlapMessage, { startDate: overlapMessage })
       if (isLeaveOverdrawn(loadAttendanceState(), activeLeaves(result.state.docs), request))
         return errorReply(409, '남은 연차가 부족합니다.')
     }

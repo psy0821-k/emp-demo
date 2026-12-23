@@ -15,6 +15,12 @@ import { APPROVAL_KEY } from '../../configs/query-keys'
 
 const APPROVER_KEYS = ['approver1', 'approver2', 'approver3'] as const
 
+/** 휴가 신청의 409는 날짜 겹침(시작일 오류가 있음) 또는 잔여 일수 부족이다 */
+function findSubmitError(failure: unknown, { form }: ApprovalValues) {
+  if (form !== 'leave' || !(failure instanceof ApiError) || failure.status !== 409) return 'actionFailed'
+  return failure.parsed.fieldErrors?.['startDate'] === undefined ? 'errLeaveBalance' : 'errLeaveOverlap'
+}
+
 /** 결재 작성. 주소에 from이 있으면 그 문서를 복사해 채운다 */
 export function ApprovalWritePage() {
   const text = useApprovalText()
@@ -45,11 +51,7 @@ function ApprovalWriteForm({ initial }: { initial: ApprovalValues }) {
       await queryClient.invalidateQueries({ queryKey: APPROVAL_KEY })
       void navigate(`${APPROVAL_ROUTES.inbox}?box=mine`)
     },
-    // 휴가 신청의 409는 잔여 일수 부족이다
-    onError: (failure, submitted) =>
-      setError(
-        text(submitted.form === 'leave' && failure instanceof ApiError && failure.status === 409 ? 'errLeaveBalance' : 'actionFailed'),
-      ),
+    onError: (failure, submitted) => setError(text(findSubmitError(failure, submitted))),
   })
   const change = (next: Partial<ApprovalValues>) => setValues((current) => ({ ...current, ...next }))
   const chooseApprover = (index: number, id: string) => {

@@ -55,6 +55,7 @@ export type ApprovalTextKey =
   | 'errContent'
   | 'errPeriod'
   | 'errLeaveBalance'
+  | 'errLeaveOverlap'
   | 'errExpense'
   | 'errApprover'
   | 'errReason'

@@ -55,6 +55,7 @@
   "errContent": "내용을 입력해 주세요.",
   "errPeriod": "휴가 기간을 확인해 주세요. 반차는 하루만 고릅니다.",
   "errLeaveBalance": "남은 연차가 부족합니다.",
+  "errLeaveOverlap": "이미 휴가를 신청한 날짜가 있습니다.",
   "errExpense": "사용일, 금액(1 이상의 정수), 항목을 입력해 주세요.",
   "errApprover": "1차 결재자를 고르고, 같은 사람을 두 번 넣지 마세요.",
   "errReason": "반려 사유를 입력해 주세요."

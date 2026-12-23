@@ -7,6 +7,7 @@ const WORK_SHIFTS = ['day', 'evening', 'night'] as const
 const OVERTIME_UNIT = 30
 const DAY_MS = 86_400_000
 const MAX_LEAVE_SPAN_DAYS = 366
+const MAX_HALVES_PER_DAY = 2
 
 /** 저장 형식이 바뀌면 올려서 옛 저장 데이터를 버린다 */
 export const ATTENDANCE_STATE_VERSION = 1
@@ -180,6 +181,15 @@ export function usedLeaveDays(state: AttendanceState, requests: readonly LeaveRe
       const workDays = dates.filter((date) => date.startsWith(`${year}-`) && shiftOf(state, userId, date) !== 'off').length
       return total + (request.type === 'half' ? workDays * 0.5 : workDays)
     }, 0)
+}
+
+/** 승인됐거나 결재를 기다리는 휴가(`booked`)와 날짜가 겹치는지. 같은 날 반차는 두 번까지 된다 */
+export function isLeaveOverlapped(booked: readonly LeaveRequest[], added: LeaveRequest): boolean {
+  const clashes = booked.filter(
+    (request) => request.userId === added.userId && request.startDate <= added.endDate && request.endDate >= added.startDate,
+  )
+  const isHalfOnly = added.type === 'half' && clashes.every((request) => request.type === 'half')
+  return isHalfOnly ? clashes.length >= MAX_HALVES_PER_DAY : clashes.length > 0
 }
 
 /**
