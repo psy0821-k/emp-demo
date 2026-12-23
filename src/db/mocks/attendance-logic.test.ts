@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { createAttendanceState, evaluateRecord, isLeaveOverdrawn } from './attendance-logic'
+import { createAttendanceState, evaluateRecord, isLeaveOverdrawn, isLeaveOverlapped } from './attendance-logic'
 import type { LeaveRequest } from './attendance-logic'
 
 const leave = (startDate: string, endDate: string, type: LeaveRequest['type'] = 'annual'): LeaveRequest => ({
@@ -32,5 +32,32 @@ describe('잔여 연차', () => {
   test('병가는 잔여 일수와 상관없다', () => {
     const sick = leave('2027-08-02', '2027-08-02', 'sick')
     expect(isLeaveOverdrawn(createAttendanceState(), [full, sick], sick)).toBe(false)
+  })
+})
+
+describe('휴가 기간 겹침', () => {
+  const booked = leave('2027-03-02', '2027-03-04')
+  const half = leave('2027-03-10', '2027-03-10', 'half')
+
+  test('하루라도 같은 날이 있으면 겹친다', () => {
+    expect(isLeaveOverlapped([booked], leave('2027-03-04', '2027-03-05'))).toBe(true)
+    expect(isLeaveOverlapped([booked], leave('2027-03-03', '2027-03-03', 'sick'))).toBe(true)
+  })
+
+  test('날짜가 이어지기만 하면 겹치지 않는다', () => {
+    expect(isLeaveOverlapped([booked], leave('2027-03-05', '2027-03-05'))).toBe(false)
+  })
+
+  test('같은 날 반차는 두 번까지 된다', () => {
+    expect(isLeaveOverlapped([half], half)).toBe(false)
+    expect(isLeaveOverlapped([half, half], half)).toBe(true)
+  })
+
+  test('반차가 있는 날에 연차는 겹친다', () => {
+    expect(isLeaveOverlapped([half], leave('2027-03-10', '2027-03-10'))).toBe(true)
+  })
+
+  test('다른 사람의 휴가는 상관없다', () => {
+    expect(isLeaveOverlapped([{ ...booked, userId: 'u2' }], booked)).toBe(false)
   })
 })

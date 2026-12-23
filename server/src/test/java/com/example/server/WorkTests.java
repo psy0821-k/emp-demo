@@ -154,6 +154,30 @@ class WorkTests extends ApiTestBase {
     }
 
     @Test
+    void rejectsOverlappingLeave() throws Exception {
+        Person person = newPerson(adminToken());
+        LocalDate monday = LocalDate.of(2027, 3, 1);
+        LocalDate halfDay = monday.plusWeeks(1);
+
+        requestLeave(person, "annual", monday.plusDays(1), monday.plusDays(3)).andExpect(status().isNoContent());
+        requestLeave(person, "sick", monday.plusDays(3), monday.plusDays(4))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message").value("이미 휴가를 신청한 날짜가 있습니다."))
+                .andExpect(jsonPath("$.fieldErrors.startDate").exists());
+        requestLeave(person, "annual", monday.plusDays(4), monday.plusDays(4)).andExpect(status().isNoContent());
+        // 같은 날 반차는 두 번까지
+        requestLeave(person, "half", halfDay, halfDay).andExpect(status().isNoContent());
+        requestLeave(person, "half", halfDay, halfDay).andExpect(status().isNoContent());
+        requestLeave(person, "half", halfDay, halfDay).andExpect(status().isConflict());
+        // 회수한 휴가의 날짜는 다시 신청할 수 있다
+        LocalDate later = monday.plusWeeks(2);
+        requestLeave(person, "annual", later, later).andExpect(status().isNoContent());
+        String id = json("/approvals?box=mine", person.token()).get("items").get(0).get("id").asString();
+        create("/approvals/" + id + "/withdraw", person.token(), Map.of()).andExpect(status().isNoContent());
+        requestLeave(person, "annual", later, later).andExpect(status().isNoContent());
+    }
+
+    @Test
     void countsOvertimeFromClockInAfterShiftEnd() throws Exception {
         String admin = adminToken();
         Person person = newPerson(admin);
