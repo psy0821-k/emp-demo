@@ -75,6 +75,26 @@ class InventoryRuleTests extends ApiTestBase {
     }
 
     @Test
+    void issuesSuppliesFromEarliestExpiryAndSkipsExpired() throws Exception {
+        String token = adminToken();
+        JsonNode late = newStock(token, LocalDate.now().plusYears(2), 3);
+        String itemId = late.get("itemId").asString();
+        String expired = receiveLot(token, itemId, "LOT-X", LocalDate.now().plusYears(1), 3);
+        expire(expired);
+        String soon = receiveLot(token, itemId, "LOT-S", LocalDate.now().plusMonths(1), 3);
+
+        create("/supplies", token, Map.of("departmentId", "3", "itemId", itemId, "quantity", 4))
+                .andExpect(status().isNoContent());
+        String requestId = mapper.readTree(read("/supplies", token).andReturn().getResponse().getContentAsString())
+                .get("items").get(0).get("id").asString();
+        create("/supplies/" + requestId + "/issue", token, Map.of()).andExpect(status().isNoContent());
+
+        assertThat(quantityOf(soon)).isZero();
+        assertThat(quantityOf(late.get("id").asString())).isEqualTo(2);
+        assertThat(quantityOf(expired)).isEqualTo(3);
+    }
+
+    @Test
     void requiresReasonToAdjust() throws Exception {
         String token = adminToken();
         String stockId = newStock(token, LocalDate.now().plusYears(1), 3).get("id").asString();
@@ -104,10 +124,28 @@ class InventoryRuleTests extends ApiTestBase {
     /** 만료 재고는 입고할 수 없으므로, 입고한 뒤 유효기간이 지난 것으로 바꾼다 */
     private JsonNode expiredStock(String token, int quantity) throws Exception {
         JsonNode stock = newStock(token, LocalDate.now().plusYears(1), quantity);
-        jdbc.sql("update stock set expiry_date = current_date - 1 where id = ?")
-                .param(Long.valueOf(stock.get("id").asString()))
-                .update();
+        expire(stock.get("id").asString());
         return stock;
+    }
+
+    /** 다른 제조번호를 입고하고 재고 id를 돌려준다 */
+    private String receiveLot(String token, String itemId, String lotNumber, LocalDate expiryDate, int quantity)
+            throws Exception {
+        create("/stock-movements", token, Map.of("type", "receive", "itemId", itemId, "lotNumber", lotNumber,
+                "quantity", quantity, "expiryDate", expiryDate.toString(), "warehouseId", "1", "locationId", "1"))
+                .andExpect(status().isNoContent());
+        return String.valueOf(jdbc.sql("select id from stock where item_id = ? and lot_number = ?")
+                .params(Long.valueOf(itemId), lotNumber)
+                .query(Long.class)
+                .single());
+    }
+
+    private void expire(String stockId) {
+        jdbc.sql("update stock set expiry_date = current_date - 1 where id = ?").param(Long.valueOf(stockId)).update();
+    }
+
+    private int quantityOf(String stockId) {
+        return jdbc.sql("select quantity from stock where id = ?").param(Long.valueOf(stockId)).query(Integer.class).single();
     }
 
     private JsonNode stockOf(String token, String itemId) throws Exception {

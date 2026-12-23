@@ -55,6 +55,9 @@ class OperationTests extends ApiTestBase {
         String repairId = json("/maintenance/requests", token).get("items").get(0).get("id").asString();
         create("/maintenance/requests/" + repairId + "/complete", token, Map.of("result", "수리"))
                 .andExpect(status().isConflict());
+        // 담당자로 고를 직원이 있어야 한다(다른 테스트가 만든 직원에 기대지 않는다)
+        create("/employees", token, Map.of("name", "보전담당", "departmentId", "3", "positionId", "1", "joinedAt", "2025-01-02"))
+                .andExpect(status().isCreated());
         String workerId = json("/maintenance/options", token).get("employees").get(0).get("id").asString();
         create("/maintenance/requests/" + repairId + "/assign", token,
                 Map.of("workerId", workerId, "dueDate", "2027-01-05")).andExpect(status().isNoContent());
@@ -142,7 +145,9 @@ class OperationTests extends ApiTestBase {
         String one = json("/supplies", token).get("items").get(0).get("id").asString();
         create("/supplies/" + one + "/issue", token, Map.of()).andExpect(status().isNoContent());
         create("/supplies/" + one + "/issue", token, Map.of()).andExpect(status().isConflict());
-        read("/supplies/usage", token).andExpect(jsonPath("$.items[0].quantity").value(1));
+        // 다른 테스트의 지급 내역도 함께 오므로 품목으로 고른다
+        read("/supplies/usage", token)
+                .andExpect(jsonPath("$.items[?(@.itemName=='" + item.get("name").asString() + "')].quantity").value(1));
     }
 
     private JsonNode json(String url, String token) throws Exception {
