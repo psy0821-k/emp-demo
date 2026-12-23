@@ -16,7 +16,7 @@ bun run lint                 # ESLint (Prettier 서식 검사 포함)
 bun run format               # Prettier로 서식 정리
 ```
 
-테스트 러너는 아직 없다(Vitest, Playwright 도입 예정). 변경 검증은 타입 검사, 린트, 빌드, 개발 서버 화면 확인으로 한다.
+화면 테스트는 Vitest(`bun run test`), 서버 테스트는 JUnit(`cd server && ./gradlew test`)이다. 화면 테스트는 화면 없이 도는 순수 함수만 다루므로(E2E 없음) 화면 변경은 타입 검사, 린트, 빌드, 개발 서버 확인도 함께 한다.
 
 시험 계정(비밀번호는 모두 `Admin1234!`):
 
