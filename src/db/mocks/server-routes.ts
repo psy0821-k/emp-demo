@@ -162,4 +162,9 @@ export const SERVER_ROUTES: readonly string[] = [
   'GET /search',
   'GET /dashboard/cards',
   'GET /dashboard/hr',
+  // 번역
+  'GET /translations',
+  'POST /translations',
+  'PUT /translations/:id',
+  'DELETE /translations/:id',
 ]
