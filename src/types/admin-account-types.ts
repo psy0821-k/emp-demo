@@ -16,6 +16,8 @@ export const accountSchema = z.object({
   email: z.string(),
   role: roleSchema,
   locked: z.boolean(),
+  /** 연결한 직원. 없으면 빈 글자 */
+  employeeId: z.string().default(''),
   lastLoginAt: z
     .string()
     .nullish()
@@ -25,6 +27,7 @@ export const accountSchema = z.object({
 const total = z.number().int().nonnegative()
 
 export const roleListSchema = z.array(roleSchema)
+export const employeeOptionListSchema = z.array(z.object({ id: z.string(), name: z.string(), departmentName: z.string() }))
 export const accountPageSchema = z.object({ items: z.array(accountSchema), total })
 
 /** 로그인 이력 한 줄. 사유가 없으면 null */
@@ -51,6 +54,8 @@ export interface AccountInput {
   name: string
   email: string
   roleId: string
+  /** 빈 글자면 직원을 연결하지 않는다 */
+  employeeId: string
 }
 
 /** 행 안의 작업(잠금, 비밀번호 초기화)이 받는 값 */

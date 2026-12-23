@@ -8,6 +8,7 @@ import { activeLeaves, loadAttendanceState } from './attendance-store'
 import { ensureHolidays } from './holidays'
 import { API_BASE_URL } from './mock-config'
 import { errorReply, unauthorizedReply } from './mock-handler-utils'
+import { coverageOf } from './shift-coverage-store'
 import { readJson } from './mock-values'
 
 const BASE = `${API_BASE_URL}/approvals`
@@ -42,10 +43,12 @@ export const approvalHandlers = [
     return HttpResponse.json(listApprovals(loadApprovalState(), me.id, box))
   }),
   http.get(`${BASE}/:id`, async ({ params }) => {
-    const { me } = await loadPeople()
+    const { me, users } = await loadPeople()
     if (me === undefined) return unauthorizedReply()
     const found = findApproval(loadApprovalState(), String(params['id']), me.id)
-    return found === undefined ? errorReply(404, '결재 문서를 찾을 수 없습니다.') : HttpResponse.json(found)
+    if (found === undefined) return errorReply(404, '결재 문서를 찾을 수 없습니다.')
+    // 근무 인원은 결재할 사람에게만 알려 준다
+    return HttpResponse.json(found.canDecide ? { ...found, coverage: coverageOf(found, users) } : found)
   }),
   http.post(BASE, async ({ request }) => {
     const body = await readJson(request)
@@ -60,9 +63,19 @@ export const approvalHandlers = [
   }),
   http.post(`${BASE}/:id/decision`, async ({ params, request }) => {
     const body = await readJson(request)
-    const { me } = await loadPeople()
+    const { me, users } = await loadPeople()
     if (me === undefined) return unauthorizedReply()
-    return replyApproval(decideApproval(loadApprovalState(), String(params['id']), me.id, body, todayText()))
+    const state = loadApprovalState()
+    const id = String(params['id'])
+    const result = decideApproval(state, id, me.id, body, todayText())
+    // 근무 인원이 부족해도 승인할 수 있지만 사유를 남긴다
+    const step = result.ok ? result.state.docs.find((doc) => doc.id === id)?.steps.find((item) => item.approverId === me.id) : undefined
+    const doc = state.docs.find((candidate) => candidate.id === id)
+    if (step?.status === 'approved' && step.reason === '' && doc !== undefined && (coverageOf(doc, users)?.shortages.length ?? 0) > 0) {
+      const message = '근무 인원이 부족합니다. 승인 사유를 입력해 주세요.'
+      return errorReply(400, message, { reason: message })
+    }
+    return replyApproval(result)
   }),
   http.post(`${BASE}/:id/withdraw`, async ({ params }) => {
     const { me } = await loadPeople()

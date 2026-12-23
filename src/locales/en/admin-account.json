@@ -57,5 +57,8 @@
   "nameTooLong": "Enter 50 characters or fewer.",
   "emailRequired": "Enter an email address.",
   "emailInvalid": "Not a valid email address.",
-  "roleRequired": "Select a role."
+  "roleRequired": "Select a role.",
+  "employee": "Linked employee",
+  "employeeNone": "Not linked",
+  "employeeHint": "Used to count department staffing when leave is approved."
 }

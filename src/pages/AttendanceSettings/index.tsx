@@ -32,6 +32,9 @@ function SettingsForm({ initial, canEdit }: { initial: AttendanceSettings; canEd
   const setTime = (code: (typeof WORK_SHIFTS)[number], key: 'start' | 'end', value: string) =>
     setValues((current) => ({ ...current, shifts: { ...current.shifts, [code]: { ...current.shifts[code], [key]: value } } }))
 
+  const setMinimum = (code: (typeof WORK_SHIFTS)[number], value: number) =>
+    setValues((current) => ({ ...current, minimumStaff: { ...current.minimumStaff, [code]: value } }))
+
   return (
     <form
       className="emp-form"
@@ -75,8 +78,19 @@ function SettingsForm({ initial, canEdit }: { initial: AttendanceSettings; canEd
               {text('shiftEnd')}{' '}
               <input type="time" value={values.shifts[code].end} onChange={(event) => setTime(code, 'end', event.target.value)} />
             </label>
+            <label>
+              {text('minimumStaff')}{' '}
+              <input
+                type="number"
+                min={0}
+                max={100}
+                value={values.minimumStaff[code]}
+                onChange={(event) => setMinimum(code, Math.trunc(Number(event.target.value)))}
+              />
+            </label>
           </div>
         ))}
+        <p className="emp-summary">{text('minimumStaffHint')}</p>
         {canEdit && (
           <button type="submit" disabled={action.isPending}>
             {text('save')}

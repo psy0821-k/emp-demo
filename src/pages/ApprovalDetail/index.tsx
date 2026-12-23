@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
 import { StatusBadge } from '../../components/Badge'
+import { ShiftBadge } from '../../components/Attendance'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { APPROVAL_ROUTES } from '../../configs/approval-config'
@@ -90,6 +91,26 @@ function ApprovalBody({ approval }: { approval: Approval }) {
   )
 }
 
+/** 승인하면 부족해지는 근무 */
+function CoverageNotice({ coverage }: { coverage: NonNullable<Approval['coverage']> }) {
+  const text = useApprovalText()
+  if (!coverage.linked) return <p className="emp-summary">{text('coverageUnlinked')}</p>
+  if (coverage.shortages.length === 0) return null
+  return (
+    <div className="emp-panel" role="region" aria-labelledby="coverage-title">
+      <h4 id="coverage-title">{text('shortageTitle')}</h4>
+      <ul>
+        {coverage.shortages.map((shortage) => (
+          <li key={shortage.date}>
+            {formatDay(shortage.date)} <ShiftBadge shift={shortage.shift} /> {text('shortageRemaining')} {shortage.remaining} /{' '}
+            {text('shortageMinimum')} {shortage.minimum}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 /** 승인, 반려, 회수, 복사. 버튼 표시는 편의이며 서버가 다시 확인한다 */
 function ApprovalActions({ approval }: { approval: Approval }) {
   const text = useApprovalText()
@@ -104,6 +125,11 @@ function ApprovalActions({ approval }: { approval: Approval }) {
     // 다른 사람이 먼저 처리해 거절됐을 수 있으므로 성공과 실패 모두 다시 받는다
     onSettled: () => queryClient.invalidateQueries({ queryKey: APPROVAL_KEY }),
   })
+  const hasShortage = (approval.coverage?.shortages.length ?? 0) > 0
+  const approve = () => {
+    if (hasShortage && reason.trim() === '') setError(text('errShortageReason'))
+    else action.mutate(() => api.decide(approval.id, 'approve', reason))
+  }
   const reject = () => {
     if (reason.trim() === '') setError(text('errReason'))
     else action.mutate(() => api.decide(approval.id, 'reject', reason))
@@ -111,18 +137,15 @@ function ApprovalActions({ approval }: { approval: Approval }) {
 
   return (
     <>
+      {approval.coverage !== undefined && <CoverageNotice coverage={approval.coverage} />}
       {approval.canDecide && (
         <div className="emp-toolbar">
-          <button
-            type="button"
-            className="emp-button--primary"
-            disabled={action.isPending}
-            onClick={() => action.mutate(() => api.decide(approval.id, 'approve', reason))}
-          >
+          <button type="button" className="emp-button--primary" disabled={action.isPending} onClick={approve}>
             {text('approve')}
           </button>
           <label>
-            {text('rejectReason')} <input maxLength={200} value={reason} onChange={(event) => setReason(event.target.value)} />
+            {text(hasShortage ? 'decisionReason' : 'rejectReason')}{' '}
+            <input maxLength={200} value={reason} onChange={(event) => setReason(event.target.value)} />
           </label>
           <button type="button" className="emp-button--danger" disabled={action.isPending} onClick={reject}>
             {text('reject')}

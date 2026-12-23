@@ -13,6 +13,8 @@ import type { AccountResult } from './admin-account-logic'
 import { API_BASE_URL } from './mock-config'
 import { createUserId, errorReply, mockStore } from './mock-handler-utils'
 import { readJson } from './mock-values'
+import { createHrStore } from './hr-store'
+import { activeEmployees } from './shift-coverage-store'
 
 const BASE = `${API_BASE_URL}/admin-accounts`
 
@@ -31,17 +33,24 @@ function readPaging(url: string) {
 /** 관리자 계정의 목 서버. 로그인 목 서버와 같은 계정을 쓰므로 등록한 계정으로 로그인할 수 있다 */
 export const adminAccountHandlers = [
   http.get(`${BASE}/roles`, () => HttpResponse.json(listRoles())),
+  http.get(`${BASE}/employees`, () => {
+    const departments = createHrStore(window.localStorage).load().departments
+    const nameOf = (id: string) => departments.find((department) => department.id === id)?.name ?? ''
+    return HttpResponse.json(activeEmployees().map(({ id, name, departmentId }) => ({ id, name, departmentName: nameOf(departmentId) })))
+  }),
   http.get(BASE, async ({ request }) => {
     const { query, page, size } = readPaging(request.url)
     return HttpResponse.json(listAccounts(await mockStore.load(), query, page, size))
   }),
   http.post(BASE, async ({ request }) => {
     const body = await readJson(request)
-    return reply(await createAccount(await mockStore.load(), body, createUserId()), 201)
+    const employeeIds = activeEmployees().map((employee) => employee.id)
+    return reply(await createAccount(await mockStore.load(), body, createUserId(), employeeIds), 201)
   }),
   http.patch(`${BASE}/:id`, async ({ params, request }) => {
     const body = await readJson(request)
-    return reply(updateAccount(await mockStore.load(), String(params['id']), body))
+    const employeeIds = activeEmployees().map((employee) => employee.id)
+    return reply(updateAccount(await mockStore.load(), String(params['id']), body, employeeIds))
   }),
   http.post(`${BASE}/:id/lock`, async ({ params }) => reply(setAccountLocked(await mockStore.load(), String(params['id']), true))),
   http.post(`${BASE}/:id/unlock`, async ({ params }) => reply(setAccountLocked(await mockStore.load(), String(params['id']), false))),

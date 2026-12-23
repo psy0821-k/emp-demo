@@ -40,5 +40,7 @@
   "loading": "Loading.",
   "loadFailed": "Could not load.",
   "actionFailed": "The request failed. Please try again.",
-  "empty": "There are no records."
+  "empty": "There are no records.",
+  "minimumStaff": "Minimum staff",
+  "minimumStaffHint": "Warns when approving leave would leave a department shift below this number. 0 turns the check off."
 }

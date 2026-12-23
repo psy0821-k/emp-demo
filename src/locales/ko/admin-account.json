@@ -57,5 +57,8 @@
   "nameTooLong": "이름은 50자 이하로 입력해 주세요.",
   "emailRequired": "이메일을 입력해 주세요.",
   "emailInvalid": "올바른 이메일 형식이 아닙니다.",
-  "roleRequired": "역할을 선택해 주세요."
+  "roleRequired": "역할을 선택해 주세요.",
+  "employee": "연결한 직원",
+  "employeeNone": "연결 안 함",
+  "employeeHint": "휴가를 결재할 때 부서의 근무 인원을 셉니다."
 }

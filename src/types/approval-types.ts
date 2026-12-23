@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { WORK_SHIFTS } from './attendance-types'
 
 export const APPROVAL_FORMS = ['general', 'leave', 'expense'] as const
 export const LEAVE_TYPES = ['annual', 'half', 'sick'] as const
@@ -18,6 +19,12 @@ const stepSchema = z.object({
   reason: z.string(),
 })
 
+/** 휴가를 승인하면 부족해지는 근무. linked가 false면 신청자 계정에 직원이 연결되지 않아 확인하지 못한 것이다 */
+const coverageSchema = z.object({
+  linked: z.boolean(),
+  shortages: z.array(z.object({ date: z.string(), shift: z.enum(WORK_SHIFTS), remaining: z.number(), minimum: z.number() })),
+})
+
 /** 결재 문서. can* 값은 지금 로그인한 사람이 할 수 있는 일이며 서버가 정한다 */
 export const approvalSchema = z.object({
   id: z.string(),
@@ -34,6 +41,8 @@ export const approvalSchema = z.object({
   canDecide: z.boolean(),
   canWithdraw: z.boolean(),
   canCopy: z.boolean(),
+  /** 휴가를 결재할 사람에게만 온다 */
+  coverage: coverageSchema.optional(),
 })
 export const approvalPageSchema = z.object({ items: z.array(approvalSchema), totalCount: z.number().int().nonnegative() })
 export const approverListSchema = z.array(z.object({ id: z.string(), name: z.string() }))

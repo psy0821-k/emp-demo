@@ -62,5 +62,11 @@
   "noticeRequested": "An approval is waiting for you.",
   "noticeApproved": "Your request was approved.",
   "noticeRejected": "Your request was rejected.",
-  "noticeWithdrawn": "An approval request was withdrawn."
+  "noticeWithdrawn": "An approval request was withdrawn.",
+  "shortageTitle": "Approving leaves these shifts short-staffed",
+  "shortageRemaining": "Remaining",
+  "shortageMinimum": "Minimum",
+  "decisionReason": "Reason",
+  "errShortageReason": "Staffing is short. Enter a reason to approve.",
+  "coverageUnlinked": "Staffing was not checked because the requester account is not linked to an employee."
 }

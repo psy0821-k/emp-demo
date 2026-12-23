@@ -33,6 +33,7 @@ export function toAccount(user: MockUser) {
     role: user.role ?? { id: '', name: '-' },
     locked: user.locked === true,
     lastLoginAt: user.lastLoginAt ?? null,
+    employeeId: user.employeeId ?? '',
   }
 }
 
@@ -55,6 +56,19 @@ function readProfile(body: unknown): { name: string; email: string; role: MockRo
   return { name, email, role }
 }
 
+/** employeeId를 보내지 않으면 그대로, 빈 글자면 연결을 푼다. 직원 한 명은 계정 하나에만 연결한다 */
+function link(state: MockState, user: MockUser, body: unknown, employeeIds: readonly string[]): MockUser | AccountFailure {
+  if (!isRecord(body) || body['employeeId'] === undefined) return user
+  const employeeId = readText(body, 'employeeId')
+  if (employeeId === (user.employeeId ?? '')) return user
+  if (employeeId === '') return { ...user, employeeId: undefined }
+  if (!employeeIds.includes(employeeId)) return fail(400, '연결할 직원을 골라 주세요.')
+  if (state.users.some((other) => other.id !== user.id && other.employeeId === employeeId)) {
+    return fail(409, '다른 계정에 연결된 직원입니다.')
+  }
+  return { ...user, employeeId }
+}
+
 const replaceUser = (state: MockState, user: MockUser): AccountResult => ({
   ok: true,
   user,
@@ -67,24 +81,31 @@ async function temporaryPassword() {
   return { salt, passwordHash: await hashPassword(MOCK_PASSWORD, salt) }
 }
 
-export async function createAccount(state: MockState, body: unknown, id: string): Promise<AccountResult> {
+export async function createAccount(
+  state: MockState,
+  body: unknown,
+  id: string,
+  employeeIds: readonly string[] = [],
+): Promise<AccountResult> {
   const loginId = readText(body, 'loginId')
   if (!LOGIN_ID_PATTERN.test(loginId)) return fail(400, '아이디 형식을 확인해 주세요.')
   if (state.users.some((user) => user.loginId.toLowerCase() === loginId)) return fail(409, '이미 있는 아이디입니다.')
   const profile = readProfile(body)
   if ('ok' in profile) return profile
-  const user: MockUser = { id, loginId, ...profile, ...(await temporaryPassword()) }
+  const user = link(state, { id, loginId, ...profile, ...(await temporaryPassword()) }, body, employeeIds)
+  if ('ok' in user) return user
   return { ok: true, user, state: { ...state, users: [...state.users, user] } }
 }
 
-export function updateAccount(state: MockState, id: string, body: unknown): AccountResult {
+export function updateAccount(state: MockState, id: string, body: unknown, employeeIds: readonly string[] = []): AccountResult {
   const user = state.users.find((candidate) => candidate.id === id)
   if (user === undefined) return fail(404, '계정을 찾을 수 없습니다.')
   const profile = readProfile(body)
   if ('ok' in profile) return profile
   // 본인의 역할을 바꾸면 관리 화면에 다시 들어오지 못할 수 있다
   if (state.signedIn?.userId === id && profile.role.id !== user.role?.id) return fail(409, '본인의 역할은 바꿀 수 없습니다.')
-  return replaceUser(state, { ...user, ...profile })
+  const linked = link(state, { ...user, ...profile }, body, employeeIds)
+  return 'ok' in linked ? linked : replaceUser(state, linked)
 }
 
 export function setAccountLocked(state: MockState, id: string, locked: boolean): AccountResult {

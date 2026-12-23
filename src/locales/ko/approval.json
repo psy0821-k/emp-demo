@@ -62,5 +62,11 @@
   "noticeRequested": "결재 요청이 왔습니다.",
   "noticeApproved": "결재가 승인되었습니다.",
   "noticeRejected": "결재가 반려되었습니다.",
-  "noticeWithdrawn": "결재 요청이 회수되었습니다."
+  "noticeWithdrawn": "결재 요청이 회수되었습니다.",
+  "shortageTitle": "승인하면 근무 인원이 부족합니다",
+  "shortageRemaining": "남는 인원",
+  "shortageMinimum": "최소 인원",
+  "decisionReason": "승인·반려 사유",
+  "errShortageReason": "근무 인원이 부족합니다. 승인 사유를 입력해 주세요.",
+  "coverageUnlinked": "신청자 계정에 직원이 연결되지 않아 근무 인원을 확인하지 못했습니다."
 }

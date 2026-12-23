@@ -1,7 +1,13 @@
 import type { HttpClient } from '../types/api-types'
 import { adminAccountPath } from '../configs/admin-account-config'
 import type { AdminAccountApiOptions } from '../configs/admin-account-config'
-import { accountPageSchema, accountSchema, assertValidAccountId, roleListSchema } from '../types/admin-account-types'
+import {
+  accountPageSchema,
+  accountSchema,
+  assertValidAccountId,
+  employeeOptionListSchema,
+  roleListSchema,
+} from '../types/admin-account-types'
 import type { AccountInput } from '../types/admin-account-types'
 
 const SEARCH_MAX_LENGTH = 100
@@ -18,6 +24,9 @@ export function createAdminAccountApi(client: HttpClient, options: AdminAccountA
     async roles(signal?: AbortSignal) {
       return roleListSchema.parse(await client.get(adminAccountPath(options.basePath, 'roles'), { signal }))
     },
+    async employees(signal?: AbortSignal) {
+      return employeeOptionListSchema.parse(await client.get(adminAccountPath(options.basePath, 'employees'), { signal }))
+    },
     /** 검색어는 앞뒤 공백을 지우고 100자까지만 보낸다 */
     async list(query: string, page: number, size: number, signal?: AbortSignal) {
       const trimmed = Array.from(query.trim()).slice(0, SEARCH_MAX_LENGTH).join('')
@@ -25,12 +34,12 @@ export function createAdminAccountApi(client: HttpClient, options: AdminAccountA
       return accountPageSchema.parse(await client.get(base, { query: params, signal }))
     },
     async create(input: AccountInput) {
-      const body: AccountInput = { loginId: input.loginId, name: input.name, email: input.email, roleId: input.roleId }
+      const body: AccountInput = { ...input }
       return accountSchema.parse(await client.post(base, body))
     },
     async update(id: string, input: AccountInput) {
       // 아이디는 바꿀 수 없으므로 본문에 넣지 않는다
-      const body = { name: input.name, email: input.email, roleId: input.roleId }
+      const body = { name: input.name, email: input.email, roleId: input.roleId, employeeId: input.employeeId }
       return accountSchema.parse(await client.patch(accountPath(id), body))
     },
   }

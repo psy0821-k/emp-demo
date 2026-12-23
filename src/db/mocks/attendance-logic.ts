@@ -10,7 +10,7 @@ const MAX_LEAVE_SPAN_DAYS = 366
 const MAX_HALVES_PER_DAY = 2
 
 /** 저장 형식이 바뀌면 올려서 옛 저장 데이터를 버린다 */
-export const ATTENDANCE_STATE_VERSION = 1
+export const ATTENDANCE_STATE_VERSION = 2
 
 export type ShiftCode = (typeof SHIFT_CODES)[number]
 
@@ -24,6 +24,8 @@ export interface AttendanceSettings {
   judgeLate: boolean
   annualDays: number
   shifts: Record<(typeof WORK_SHIFTS)[number], ShiftTime>
+  /** 근무조별 최소 인원. 0이면 확인하지 않는다 */
+  minimumStaff: Record<(typeof WORK_SHIFTS)[number], number>
 }
 
 export interface AttendanceRecord {
@@ -75,6 +77,7 @@ export function createAttendanceState(): AttendanceState {
       judgeLate: false,
       annualDays: 15,
       shifts: { day: { start: '09:00', end: '18:00' }, evening: { start: '13:00', end: '22:00' }, night: { start: '22:00', end: '07:00' } },
+      minimumStaff: { day: 0, evening: 0, night: 0 },
     },
     schedule: {},
     holidays: {},
@@ -158,6 +161,17 @@ function readShiftTime(raw: unknown): ShiftTime | undefined {
   return { start: raw['start'], end: raw['end'] }
 }
 
+/** 보내지 않으면 지금 값을 그대로 둔다 */
+function readMinimumStaff(raw: unknown, current: AttendanceSettings['minimumStaff']): AttendanceSettings['minimumStaff'] | undefined {
+  if (raw === undefined) return current
+  if (!isRecord(raw)) return undefined
+  const [day, evening, night] = WORK_SHIFTS.map((code) => {
+    const value = raw[code]
+    return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 100 ? value : undefined
+  })
+  return day === undefined || evening === undefined || night === undefined ? undefined : { day, evening, night }
+}
+
 export function updateSettings(state: AttendanceState, body: unknown): AttendanceResult {
   if (!isRecord(body) || typeof body['judgeLate'] !== 'boolean') return fail(400, '설정을 확인해 주세요.')
   const annualDays = body['annualDays']
@@ -167,7 +181,10 @@ export function updateSettings(state: AttendanceState, body: unknown): Attendanc
   const shifts = isRecord(body['shifts']) ? body['shifts'] : {}
   const [day, evening, night] = WORK_SHIFTS.map((code) => readShiftTime(shifts[code]))
   if (day === undefined || evening === undefined || night === undefined) return fail(400, '근무 시간을 확인해 주세요.')
-  return { ok: true, state: { ...state, settings: { judgeLate: body['judgeLate'], annualDays, shifts: { day, evening, night } } } }
+  const minimumStaff = readMinimumStaff(body['minimumStaff'], state.settings.minimumStaff)
+  if (minimumStaff === undefined) return fail(400, '최소 인원을 확인해 주세요.')
+  const settings = { judgeLate: body['judgeLate'], annualDays, shifts: { day, evening, night }, minimumStaff }
+  return { ok: true, state: { ...state, settings } }
 }
 
 /** 한 해에 쓴 연차. 연차는 휴무일을 뺀 일수, 반차는 0.5일, 병가는 빼지 않는다 */

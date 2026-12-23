@@ -63,5 +63,11 @@ export type ApprovalTextKey =
   | 'noticeApproved'
   | 'noticeRejected'
   | 'noticeWithdrawn'
+  | 'shortageTitle'
+  | 'shortageRemaining'
+  | 'shortageMinimum'
+  | 'decisionReason'
+  | 'errShortageReason'
+  | 'coverageUnlinked'
 
 export type ApprovalText = (key: ApprovalTextKey) => string

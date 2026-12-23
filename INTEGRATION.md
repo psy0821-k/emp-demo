@@ -178,6 +178,8 @@
 - 파일 형식과 크기를 서버가 다시 검증한다
 - 새 파일을 올려도 이전 버전을 지우지 않는다
 - 검색 결과를 로그인한 사용자의 권한으로 거른다
+- 근무 인원 확인: GET /approvals/{id}는 휴가를 결재할 차례인 사람에게만 `coverage: { linked, shortages: [{ date, shift, remaining, minimum }] }`를 함께 준다. 부족한 근무가 있으면 POST /approvals/{id}/decision의 승인에도 사유가 필요하다(400 fieldErrors.reason). 근태 설정에는 `minimumStaff: { day, evening, night }`(0~100, 0은 확인 안 함)가 있다
+- GET /admin-accounts/employees: 계정에 연결할 재직자 `[{ id, name, departmentName }]`. 계정의 `employeeId`(빈 글자는 연결 없음)는 직원 한 명당 계정 하나만 연결한다(409 fieldErrors.employeeId)
 - GET /admin-accounts/roles, GET, POST /admin-accounts, PATCH /admin-accounts/{id}: 관리 권한, 입력 검증, 아이디 중복(409 fieldErrors.loginId), 마지막 관리자의 강등 거부, 임시 비밀번호 발급과 전달을 서버가 최종으로 책임진다
 - POST /admin-accounts/{id}/lock, /unlock: 본인과 마지막 관리자의 잠금 거부, 잠금 때 세션 정리, 로그인 실패 횟수 제한과 잠금 상태 관리
 - POST /admin-accounts/{id}/reset-password: 임시 비밀번호 발급 또는 재설정 메일, 첫 로그인 때 변경 강제, 기존 세션 정리

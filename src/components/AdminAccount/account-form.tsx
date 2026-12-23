@@ -7,7 +7,7 @@ import { useAdminAccountText } from '../../locales/admin-account-text'
 import type { Account } from '../../types/admin-account-types'
 import { toAccountFormValues, validateAccount } from './account-validation'
 import type { AccountField, AccountFormValues } from './account-validation'
-import { useAdminAccountApi, useRoles } from '../../hooks/useAdminAccounts'
+import { useAdminAccountApi, useEmployeeOptions, useRoles } from '../../hooks/useAdminAccounts'
 
 interface AccountFormProps {
   /** 고칠 계정. 없으면 새 계정을 등록한다 */
@@ -27,6 +27,8 @@ export function AccountForm({ account, onSaved, onCancel }: AccountFormProps) {
   const api = useAdminAccountApi()
   const roles = useRoles()
   const roleId = useId()
+  const employees = useEmployeeOptions()
+  const employeeId = useId()
   const isNew = account === null
   const [values, setValues] = useState<AccountFormValues>(() => toAccountFormValues(account))
   const [errors, setErrors] = useState<Partial<Record<AccountField, string>>>({})
@@ -34,7 +36,7 @@ export function AccountForm({ account, onSaved, onCancel }: AccountFormProps) {
   const [isSaving, setIsSaving] = useState(false)
   const pending = useRef(false)
 
-  const change = (field: AccountField) => (value: string) => {
+  const change = (field: keyof AccountFormValues) => (value: string) => {
     setValues((current) => ({ ...current, [field]: value }))
     setErrors((current) => ({ ...current, [field]: undefined }))
   }
@@ -129,6 +131,24 @@ export function AccountForm({ account, onSaved, onCancel }: AccountFormProps) {
             {roleError}
           </p>
         )}
+      </div>
+      <div className="emp-field">
+        <label htmlFor={employeeId}>{text('employee')}</label>
+        <select
+          id={employeeId}
+          name="employeeId"
+          value={values.employeeId}
+          disabled={employees.data === undefined}
+          onChange={(event) => change('employeeId')(event.target.value)}
+        >
+          <option value="">{text('employeeNone')}</option>
+          {employees.data?.map((employee) => (
+            <option key={employee.id} value={employee.id}>
+              {employee.name} ({employee.departmentName})
+            </option>
+          ))}
+        </select>
+        <p className="emp-summary">{text('employeeHint')}</p>
       </div>
       <div className="emp-actions">
         <button type="submit" className="emp-button--primary" disabled={isSaving || roles.data === undefined}>

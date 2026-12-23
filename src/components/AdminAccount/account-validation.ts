@@ -7,7 +7,7 @@ export const EMAIL_MAX_LENGTH = 254
 export type AccountField = 'loginId' | 'name' | 'email' | 'roleId'
 
 /** 폼의 값(모두 글자) */
-export type AccountFormValues = Record<AccountField, string>
+export type AccountFormValues = Record<AccountField | 'employeeId', string>
 
 const LOGIN_ID_PATTERN = /^[a-z][a-z0-9._-]{3,29}$/
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -21,6 +21,7 @@ export function validateAccount(raw: AccountFormValues, isNew: boolean) {
     name: raw.name.trim(),
     email: raw.email.trim(),
     roleId: raw.roleId,
+    employeeId: raw.employeeId,
   }
   const errors: Partial<Record<AccountField, AdminAccountTextKey>> = {}
 
@@ -41,5 +42,6 @@ export function toAccountFormValues(account: Account | null): AccountFormValues 
     name: account?.name ?? '',
     email: account?.email ?? '',
     roleId: account?.role.id ?? '',
+    employeeId: account?.employeeId ?? '',
   }
 }

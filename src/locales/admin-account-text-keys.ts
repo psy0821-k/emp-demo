@@ -58,5 +58,8 @@ export type AdminAccountTextKey =
   | 'emailRequired'
   | 'emailInvalid'
   | 'roleRequired'
+  | 'employee'
+  | 'employeeNone'
+  | 'employeeHint'
 
 export type AdminAccountText = (key: AdminAccountTextKey) => string

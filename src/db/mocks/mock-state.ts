@@ -20,6 +20,8 @@ export interface MockUser {
   lastLoginAt?: string | undefined
   /** 로그인한 시각(최근 순) */
   logins?: string[] | undefined
+  /** 연결한 직원. 부서별 근무 인원을 셀 때 쓴다 */
+  employeeId?: string | undefined
 }
 
 /** 목 서버가 기억하는 것. 로그인 중 표시는 실제 서버의 세션이나 리프레시 쿠키 자리다 */

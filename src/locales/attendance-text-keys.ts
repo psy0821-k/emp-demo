@@ -41,5 +41,7 @@ export type AttendanceTextKey =
   | 'loadFailed'
   | 'actionFailed'
   | 'empty'
+  | 'minimumStaff'
+  | 'minimumStaffHint'
 
 export type AttendanceText = (key: AttendanceTextKey) => string

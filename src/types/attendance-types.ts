@@ -56,11 +56,14 @@ export const teamSchema = z.object({
 })
 
 const shiftTime = z.object({ start: z.string(), end: z.string() })
+const staffCount = z.number().int().nonnegative()
 
 export const settingsSchema = z.object({
   judgeLate: z.boolean(),
   annualDays: z.number().int().nonnegative(),
   shifts: z.object({ day: shiftTime, evening: shiftTime, night: shiftTime }),
+  /** 근무조별 최소 인원. 0이면 확인하지 않는다 */
+  minimumStaff: z.object({ day: staffCount, evening: staffCount, night: staffCount }),
 })
 
 export type AttendanceRecord = z.infer<typeof recordSchema>
