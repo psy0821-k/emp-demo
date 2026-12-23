@@ -17,7 +17,8 @@ final class PayCalculator {
     private PayCalculator() {
     }
 
-    static Line line(String userId, String name, Wage wage, Edit edit, double workedOvertime, Map<String, Double> rates) {
+    static Line line(String userId, String name, Wage wage, Edit edit, double workedOvertime, Map<String, Double> rates,
+            String payDate) {
         double hours = edit.overtimeHours() != null ? edit.overtimeHours() : workedOvertime;
         long base = wage.amount();
         long fixedOvertimePay = 0;
@@ -35,7 +36,7 @@ final class PayCalculator {
         Deductions deductions = deductions(gross, rates, edit.deductions());
         CompanyShare company = new CompanyShare(deductions.pension(), deductions.health(), deductions.care(),
                 percent(gross, rates.get("companyEmployment")), percent(gross, rates.get("accident")));
-        return new Line(userId, name, wage.type(), base, fixedOvertimePay, hours, overtimePay, wage.allowance(), gross,
+        return new Line(userId, name, wage.type(), wage.annualSalary(), "", "", "", payDate, base, fixedOvertimePay, hours, overtimePay, wage.allowance(), gross,
                 deductions, deductions.total(), gross - deductions.total(), company, company.total(), edit);
     }
 

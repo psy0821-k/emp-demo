@@ -6,8 +6,8 @@ import java.util.Map;
 /** 급여의 값. 금액은 원 단위 정수다 */
 final class PayrollTypes {
 
-    /** standard는 기본급, inclusive(포괄임금제)는 초과 수당이 포함된 월 총액 */
-    record Wage(String type, long amount, double includedHours, long allowance) {
+    /** amount는 연봉 ÷ 12(원 아래 버림)다. standard는 기본급, inclusive(포괄임금제)는 초과 수당이 포함된 월 총액 */
+    record Wage(String type, long annualSalary, long amount, double includedHours, long allowance) {
     }
 
     record Edit(Double overtimeHours, Map<String, Long> deductions) {
@@ -30,8 +30,9 @@ final class PayrollTypes {
         }
     }
 
-    record Line(String userId, String name, String wageType, long base, long fixedOvertimePay, double overtimeHours,
-            long overtimePay, long allowance, long gross, Deductions deductions, long totalDeduction, long net,
+    /** 소속, 직급, 입사일은 계정이 직원 정보와 이어져 있지 않아 빈 글자다 */
+    record Line(String userId, String name, String wageType, long annualSalary, String department, String position,
+            String joinedAt, String payDate, long base, long fixedOvertimePay, double overtimeHours, long overtimePay, long allowance, long gross, Deductions deductions, long totalDeduction, long net,
             CompanyShare company, long companyTotal, Edit edit) {
     }
 

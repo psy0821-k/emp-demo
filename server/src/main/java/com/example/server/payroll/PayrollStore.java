@@ -42,16 +42,19 @@ class PayrollStore {
     Map<Long, Wage> wages() {
         Map<Long, Wage> wages = new LinkedHashMap<>();
         jdbc.sql("select * from payroll_wage").query().listOfRows().forEach(row -> wages.put((Long) row.get("account_id"),
-                new Wage((String) row.get("wage_type"), (Long) row.get("amount"), (Double) row.get("included_hours"),
+                new Wage((String) row.get("wage_type"), (Long) row.get("annual_salary"),
+                        (Long) row.get("amount"), (Double) row.get("included_hours"),
                         (Long) row.get("allowance"))));
         return wages;
     }
 
     void saveWage(Long accountId, Wage wage) {
-        jdbc.sql("insert into payroll_wage (account_id, wage_type, amount, included_hours, allowance) values (?, ?, ?, ?, ?) "
+        jdbc.sql("insert into payroll_wage (account_id, wage_type, annual_salary, amount, included_hours, allowance) "
+                        + "values (?, ?, ?, ?, ?, ?) "
                         + "on conflict (account_id) do update set wage_type = excluded.wage_type, amount = excluded.amount, "
+                        + "annual_salary = excluded.annual_salary, "
                         + "included_hours = excluded.included_hours, allowance = excluded.allowance")
-                .params(accountId, wage.type(), wage.amount(), wage.includedHours(), wage.allowance())
+                .params(accountId, wage.type(), wage.annualSalary(), wage.amount(), wage.includedHours(), wage.allowance())
                 .update();
     }
 

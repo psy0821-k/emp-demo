@@ -24,6 +24,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class PayrollService {
 
     private static final long MAX_AMOUNT = 999_999_999;
+    private static final long MAX_ANNUAL_SALARY = 9_999_999_999L;
+    private static final int MONTHS = 12;
+    private static final int PAY_DAY = 25;
     private static final double MAX_HOURS = 300;
     private static final List<String> DEDUCTION_KEYS =
             List.of("pension", "health", "care", "employment", "incomeTax", "localTax");
@@ -81,7 +84,8 @@ public class PayrollService {
                 unsetNames.add(account.getName());
             } else {
                 lines.add(PayCalculator.line(String.valueOf(account.getId()), account.getName(), wage,
-                        edits.getOrDefault(account.getId(), Edit.NONE), overtime.getOrDefault(account.getId(), 0.0), rates));
+                        edits.getOrDefault(account.getId(), Edit.NONE), overtime.getOrDefault(account.getId(), 0.0), rates,
+                        month.atDay(PAY_DAY).toString()));
             }
         }
         return new Ledger(false, lines, unsetNames);
@@ -143,17 +147,18 @@ public class PayrollService {
         if (!type.equals("standard") && !type.equals("inclusive")) {
             throw ApiException.badRequest("임금 방식을 골라 주세요.");
         }
-        long amount = Inputs.whole(body.get("amount"), 1, MAX_AMOUNT)
-                .orElseThrow(() -> ApiException.badRequest("금액을 확인해 주세요."));
+        String amountMessage = "연봉과 수당을 확인해 주세요.";
+        long annualSalary = Inputs.whole(body.get("annualSalary"), MONTHS, MAX_ANNUAL_SALARY)
+                .orElseThrow(() -> ApiException.badRequest(amountMessage));
         long allowance = Inputs.whole(body.get("allowance"), 0, MAX_AMOUNT)
-                .orElseThrow(() -> ApiException.badRequest("금액을 확인해 주세요."));
+                .orElseThrow(() -> ApiException.badRequest(amountMessage));
         String hoursMessage = "포함된 초과 근무 시간을 확인해 주세요.";
         double includedHours = number(body.get("includedHours"), MAX_HOURS, hoursMessage);
         boolean isInclusive = type.equals("inclusive");
         if (isInclusive && includedHours == 0) {
             throw ApiException.badRequest(hoursMessage);
         }
-        store.saveWage(accountId, new Wage(type, amount, isInclusive ? includedHours : 0, allowance));
+        store.saveWage(accountId, new Wage(type, annualSalary, annualSalary / MONTHS, isInclusive ? includedHours : 0, allowance));
     }
 
     @Transactional(readOnly = true)

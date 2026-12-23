@@ -84,10 +84,12 @@ class WorkTests extends ApiTestBase {
         read("/attendance/settings", admin).andExpect(jsonPath("$.shifts.day.start").value("09:00"));
 
         update("/payroll/settings/wages/" + staff.id(), admin,
-                Map.of("type", "standard", "amount", 2_090_000, "includedHours", 0, "allowance", 100_000))
+                Map.of("type", "standard", "annualSalary", 25_080_000, "includedHours", 0, "allowance", 100_000))
                 .andExpect(status().isNoContent());
         // 시급 10,000원 × 2시간 × 1.5
         JsonNode line = lineOf(json("/payroll/ledger?month=" + month, admin), staff.id());
+        assertThat(line.get("annualSalary").asLong()).isEqualTo(25_080_000);
+        assertThat(line.get("payDate").asString()).isEqualTo(month + "-25");
         assertThat(line.get("overtimePay").asLong()).isEqualTo(30_000);
         assertThat(line.get("gross").asLong()).isEqualTo(2_220_000);
         assertThat(line.get("deductions").get("pension").asLong()).isEqualTo(105_450);
