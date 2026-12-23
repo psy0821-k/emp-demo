@@ -25,6 +25,16 @@ $env:APP_SEED_ADMIN_PASSWORD = '<첫 ADMIN 계정 비밀번호>'
 
 주소는 `http://localhost:4000/api`다. `DB_URL`, `DB_USERNAME`(기본 `postgres`), `APP_COOKIE_SECURE`(HTTPS 배포 시 `true`), `APP_FORWARD_HEADERS`(프록시 뒤에서는 `native`)도 바꿀 수 있다.
 
+## Neon DB로 실행
+
+저장소 루트의 `neon.ts`가 Neon 구성이다. 루트에서 `neon deploy`(또는 `neon env pull`)를 실행하면 `.env`에 `DATABASE_URL`(pooled)과 `DATABASE_URL_UNPOOLED`(직접 연결)가 저장된다. `neon` profile을 켜면 서버가 이 값을 읽어 앱은 pooled 연결, Flyway 마이그레이션은 직접 연결을 쓴다. `APP_JWT_SECRET`은 위와 같이 필요하고 `DB_URL`, `DB_PASSWORD`는 필요 없다.
+
+```powershell
+$env:APP_JWT_SECRET = '<32바이트 이상 임의 문자열>'
+$env:APP_SEED_ADMIN_PASSWORD = '<첫 ADMIN 계정 비밀번호>'
+.\gradlew.bat bootRun --args='--spring.profiles.active=neon'
+```
+
 ## 화면과 함께 실행
 
 설치된 DB 없이 내장 PostgreSQL로 서버를 띄운다. 데이터는 `data/postgres`에 남는다(`LOCAL_DB_DIR`로 변경). 처음부터 다시 시작하려면 서버를 끄고 이 폴더를 지운다. 팀장(`manager01`)과 직원(`staff01`) 시험 계정이 `APP_SEED_ADMIN_PASSWORD`와 같은 비밀번호로 만들어진다. 운영에서는 아래 "실행"처럼 설치한 PostgreSQL을 쓴다. 환경 변수는 위의 `APP_JWT_SECRET`, `APP_SEED_ADMIN_PASSWORD`를 설정하고, `DB_PASSWORD`에는 아무 값이나 넣는다.

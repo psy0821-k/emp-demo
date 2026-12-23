@@ -6,3 +6,4 @@ dist
 # 배포용 비밀 값
 deploy/.env
 .env
+.neon
