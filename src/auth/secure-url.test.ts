@@ -15,6 +15,10 @@ describe('인증 요청 주소', () => {
     expect(() => assertSecureUrl('//example.com', false, 'https:')).not.toThrow()
   })
 
+  test('역슬래시로 쓴 외부 주소도 막는다', () => {
+    expect(() => assertSecureUrl('\\\\example.com', false, 'http:')).toThrow()
+  })
+
   test('명시적으로 허용하면 막지 않는다', () => {
     expect(() => assertSecureUrl('http://example.com', true)).not.toThrow()
   })

@@ -1,6 +1,14 @@
 import { describe, expect, test } from 'vitest'
-import type { Stock } from '../types/inventory-types'
-import { expiryStatus, findFirstExpiring, parseQuantity, parseSafetyStock } from './inventory-logic'
+import type { CountValues, ReceiveValues, ReleaseValues, Stock } from '../types/inventory-types'
+import {
+  expiryStatus,
+  findCountError,
+  findFirstExpiring,
+  findReceiveError,
+  findReleaseError,
+  parseQuantity,
+  parseSafetyStock,
+} from './inventory-logic'
 
 const TODAY = '2027-01-10'
 const stock = (id: string, expiryDate: string, quantity: number) => ({ id, expiryDate, quantity }) as Stock
@@ -30,5 +38,20 @@ describe('재고 화면 규칙', () => {
       stock('soon', '2027-02-01', 1),
     ]
     expect(findFirstExpiring(stocks, TODAY)?.id).toBe('soon')
+  })
+
+  test('만료된 재고는 출고 입력에서 거른다', () => {
+    const values = { quantity: '1', partnerId: '' } as ReleaseValues
+    expect(findReleaseError(values, stock('old', '2027-01-09', 5), TODAY)).toBe('errExpired')
+  })
+
+  test('유효기간이 제조일자보다 늦지 않으면 입고 입력에서 거른다', () => {
+    const values = { itemId: 'i-1', lotNumber: 'L1', quantity: '1', manufactureDate: TODAY, expiryDate: TODAY } as ReceiveValues
+    expect(findReceiveError(values)).toBe('errExpiryOrder')
+  })
+
+  test('실사 차이가 있으면 사유를 받는다', () => {
+    const values = { actualQuantity: '3', reason: ' ' } as CountValues
+    expect(findCountError(values, stock('s', '2027-03-01', 5))).toBe('errCountReason')
   })
 })
