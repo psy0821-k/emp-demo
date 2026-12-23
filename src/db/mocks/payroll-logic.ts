@@ -27,6 +27,8 @@ export type CompanyShare = Record<'pension' | 'health' | 'care' | 'employment' |
 export interface PayPerson {
   id: string
   name: string
+  /** 계정에 연결한 직원의 소속, 직급, 입사일 */
+  profile?: Pick<PayLine, 'department' | 'position' | 'joinedAt'>
 }
 
 export interface Wage {
@@ -52,7 +54,7 @@ export interface PayLine {
   name: string
   wageType: Wage['type']
   annualSalary: number
-  /** 명세서 윗부분에 보이는 소속, 직급, 입사일, 지급일. 시험 계정은 직원 정보와 이어져 있지 않아 예시 값이다 */
+  /** 명세서 윗부분에 보이는 소속, 직급, 입사일, 지급일. 계정에 직원이 연결되어 있지 않으면 예시 값이다 */
   department: string
   position: string
   joinedAt: string
@@ -163,9 +165,9 @@ function calculateCompanyShare(gross: number, rates: Rates, deductions: Deductio
 const SAMPLE_PROFILES = [
   { department: '경영지원본부', position: '본부장', joinedAt: '2018-03-02' },
   { department: '인사팀', position: '팀장', joinedAt: '2019-07-15' },
-  { department: '서비스팀', position: '사원', joinedAt: '2023-02-01' },
+  { department: '외과병동', position: '사원', joinedAt: '2023-02-01' },
   { department: '재무팀', position: '대리', joinedAt: '2021-09-01' },
-  { department: '플랫폼팀', position: '과장', joinedAt: '2020-05-18' },
+  { department: '내과병동', position: '과장', joinedAt: '2020-05-18' },
 ] as const
 
 /** 사용자 id에서 항상 같은 예시 프로필을 고른다 */
@@ -187,7 +189,7 @@ function toLine(state: PayrollState, person: PayPerson, wage: Wage, month: strin
     name: person.name,
     wageType: wage.type,
     annualSalary: wage.annualSalary,
-    ...profileOf(person.id),
+    ...(person.profile ?? profileOf(person.id)),
     payDate: `${month}-25`,
     ...pay,
     overtimeHours,

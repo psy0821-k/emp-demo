@@ -39,6 +39,26 @@ class PayrollStore {
         jdbc.sql("update payroll_rate set rate = ? where rate_key = ?").params(rate, key).update();
     }
 
+    /** 명세서 윗부분에 보이는 소속, 직급, 입사일 */
+    record Profile(String department, String position, String joinedAt) {
+
+        static final Profile NONE = new Profile("", "", "");
+    }
+
+    /** 직원이 연결된 계정의 정보만 돌려준다 */
+    Map<Long, Profile> profiles() {
+        Map<Long, Profile> profiles = new LinkedHashMap<>();
+        jdbc.sql("""
+                select a.id, d.name as department, e.position, cast(e.joined_at as varchar) as joined_at
+                from account a
+                join employee e on e.id = a.employee_id
+                join department d on d.id = e.department_id""")
+                .query().listOfRows()
+                .forEach(row -> profiles.put((Long) row.get("id"), new Profile((String) row.get("department"),
+                        (String) row.get("position"), (String) row.get("joined_at"))));
+        return profiles;
+    }
+
     Map<Long, Wage> wages() {
         Map<Long, Wage> wages = new LinkedHashMap<>();
         jdbc.sql("select * from payroll_wage").query().listOfRows().forEach(row -> wages.put((Long) row.get("account_id"),

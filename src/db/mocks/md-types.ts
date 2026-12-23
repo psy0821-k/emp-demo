@@ -1,5 +1,5 @@
 /** 기준 정보(거래처, 품목) 목 데이터의 저장 형식 버전. 모양을 바꾸면 올려서 옛 저장 데이터를 버린다 */
-export const MD_STATE_VERSION = 3
+export const MD_STATE_VERSION = 4
 
 export interface MdPartner {
   id: string

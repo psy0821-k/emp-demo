@@ -12,17 +12,17 @@ const UNIT = (name: string): string => UNITS.find((unit) => unit.name === name)?
 
 /** 분류 트리. [id, 부모, 이름] 순서가 화면 순서다 */
 const CATEGORY_ROWS: Array<[string, string | null, string]> = [
-  ['c-1', null, '전자부품'],
-  ['c-2', 'c-1', '반도체'],
-  ['c-3', 'c-2', '메모리'],
-  ['c-4', 'c-2', '프로세서'],
-  ['c-5', 'c-1', '수동소자'],
-  ['c-6', null, '원자재'],
-  ['c-7', 'c-6', '금속'],
-  ['c-8', 'c-6', '플라스틱'],
-  ['c-9', null, '포장재'],
-  ['c-10', 'c-9', '박스'],
-  ['c-11', 'c-9', '완충재'],
+  ['c-1', null, '의료용품'],
+  ['c-2', 'c-1', '의약품'],
+  ['c-3', 'c-2', '주사제'],
+  ['c-4', 'c-2', '경구약'],
+  ['c-5', 'c-1', '위생재료'],
+  ['c-6', null, '진료재료'],
+  ['c-7', 'c-6', '정형·처치재'],
+  ['c-8', 'c-6', '검사·시술재'],
+  ['c-9', null, '감염관리'],
+  ['c-10', 'c-9', '폐기물 용기'],
+  ['c-11', 'c-9', '멸균재'],
   ['c-12', null, '소모품'],
   ['c-13', 'c-12', '사무용품'],
 ]
@@ -48,10 +48,10 @@ const partner = (index: number, name: string, kind: 'S' | 'C' | 'B', base: strin
 
 /** 가상의 거래처 예시. 실제 회사와 무관하다 */
 const PARTNERS: MdPartner[] = [
-  partner(1, '한빛전자', 'S', '123456789', {
+  partner(1, '한빛제약', 'S', '123456789', {
     representative: '김하늘',
     businessType: '제조업',
-    businessItem: '반도체 부품',
+    businessItem: '의약품',
     phone: '02-555-0101',
     email: 'sales@hanbit.example',
     address: '서울특별시 금천구 가산로 1',
@@ -59,14 +59,14 @@ const PARTNERS: MdPartner[] = [
   partner(2, '대성유통', 'C', '214876543', {
     representative: '이대성',
     businessType: '도소매',
-    businessItem: '전자제품',
+    businessItem: '의료용품',
     phone: '031-555-0102',
     address: '경기도 성남시 분당구 판교로 2',
   }),
   partner(3, '미래소재', 'S', '305112233', {
     representative: '박미래',
     businessType: '제조업',
-    businessItem: '플라스틱 원료',
+    businessItem: '위생재료',
     phone: '032-555-0103',
   }),
   partner(4, '푸른물류', 'B', '412345678', {
@@ -84,14 +84,14 @@ const PARTNERS: MdPartner[] = [
   partner(6, '다온산업', 'B', '613579246', {
     representative: '강다온',
     businessType: '제조업',
-    businessItem: '금속 가공',
+    businessItem: '의료기기',
     phone: '053-555-0106',
     email: 'info@daon.example',
   }),
   partner(7, '세종정밀', 'S', '702468135', {
     representative: '윤세종',
     businessType: '제조업',
-    businessItem: '정밀 기계',
+    businessItem: '검사 장비',
     phone: '042-555-0107',
   }),
   partner(8, '로고스상사', 'C', '819283746', {
@@ -100,10 +100,10 @@ const PARTNERS: MdPartner[] = [
     businessItem: '사무용품',
     phone: '02-555-0108',
   }),
-  partner(9, '하늘부품', 'S', '926374851', {
+  partner(9, '하늘메디칼', 'S', '926374851', {
     representative: '한하늘',
     businessType: '제조업',
-    businessItem: '전자 부품',
+    businessItem: '의료 소모품',
     phone: '031-555-0109',
   }),
   partner(10, '청솔패키지', 'S', '137485962', {
@@ -115,19 +115,19 @@ const PARTNERS: MdPartner[] = [
   partner(11, '바른화학', 'S', '248596173', {
     representative: '서바른',
     businessType: '제조업',
-    businessItem: '화학 제품',
+    businessItem: '소독제',
     phone: '052-555-0111',
   }),
-  partner(12, '든든철강', 'S', '359607284', {
+  partner(12, '든든의료기', 'S', '359607284', {
     representative: '권든든',
     businessType: '제조업',
-    businessItem: '철강',
+    businessItem: '의료용 가구',
     phone: '054-555-0112',
   }),
-  partner(13, '누리전자부품', 'B', '460718395', {
+  partner(13, '누리메디', 'B', '460718395', {
     representative: '문누리',
     businessType: '도소매',
-    businessItem: '전자 부품',
+    businessItem: '의료 소모품',
     phone: '02-555-0113',
   }),
   partner(14, '오름상사', 'C', '', {
@@ -171,46 +171,46 @@ const CONTACTS: MdContact[] = [
 /** 품목 예시. [이름, 분류, 유형, 규격, 단위, 매입 단가, 판매 단가, 재고 관리] */
 type ItemRow = [string, string, MdItemType, string, string, number, number, boolean]
 const ITEM_ROWS: ItemRow[] = [
-  ['메모리 모듈 8GB', 'c-3', 'goods', 'DDR5 8GB', '개', 38000, 45000, true],
-  ['메모리 모듈 16GB', 'c-3', 'goods', 'DDR5 16GB', '개', 72000, 85000, true],
-  ['메모리 모듈 32GB', 'c-3', 'goods', 'DDR5 32GB', '개', 139000, 162000, true],
-  ['플래시 메모리 128GB', 'c-3', 'goods', 'NAND 128GB', '개', 21000, 26000, true],
-  ['플래시 메모리 256GB', 'c-3', 'goods', 'NAND 256GB', '개', 39000, 47000, true],
-  ['마이크로컨트롤러 A1', 'c-4', 'goods', '32bit 120MHz', '개', 3200, 4500, true],
-  ['마이크로컨트롤러 A2', 'c-4', 'goods', '32bit 240MHz', '개', 5100, 7000, true],
-  ['신호처리 칩 S10', 'c-4', 'goods', 'DSP 400MHz', '개', 9800, 13500, true],
-  ['저항 1kΩ', 'c-5', 'material', '1/4W 5%', '팩', 1200, 1800, true],
-  ['저항 10kΩ', 'c-5', 'material', '1/4W 5%', '팩', 1200, 1800, true],
-  ['커패시터 100nF', 'c-5', 'material', '50V 세라믹', '팩', 1500, 2200, true],
-  ['커패시터 10uF', 'c-5', 'material', '25V 전해', '팩', 1900, 2700, true],
-  ['인덕터 10uH', 'c-5', 'material', '2A', '팩', 2400, 3300, true],
-  ['알루미늄 판재 2T', 'c-7', 'material', '1000x2000x2mm', '개', 48000, 0, true],
-  ['알루미늄 판재 5T', 'c-7', 'material', '1000x2000x5mm', '개', 112000, 0, true],
-  ['스테인리스 봉 12파이', 'c-7', 'material', 'SUS304 12mm 1m', 'm', 6800, 0, true],
-  ['구리선 1.5sq', 'c-7', 'material', '1.5mm² 100m', '롤', 54000, 0, true],
-  ['ABS 수지', 'c-8', 'material', '펠릿 25kg', 'kg', 2300, 0, true],
-  ['PC 수지', 'c-8', 'material', '펠릿 25kg', 'kg', 3100, 0, true],
-  ['PET 필름 0.1T', 'c-8', 'material', '폭 1200mm', '롤', 38000, 0, true],
-  ['제어 보드 CB-100', 'c-1', 'product', '4층 PCB 100x80', '개', 0, 38000, true],
-  ['제어 보드 CB-200', 'c-1', 'product', '6층 PCB 120x90', '개', 0, 62000, true],
-  ['센서 모듈 SM-01', 'c-1', 'product', '온습도 센서', '개', 0, 14500, true],
-  ['센서 모듈 SM-02', 'c-1', 'product', '압력 센서', '개', 0, 21500, true],
-  ['전원 어댑터 24V', 'c-1', 'product', '24V 2A', '개', 0, 18000, true],
-  ['포장 박스 소', 'c-10', 'supply', '200x150x100', '박스', 4200, 0, true],
-  ['포장 박스 중', 'c-10', 'supply', '300x250x150', '박스', 6500, 0, true],
-  ['포장 박스 대', 'c-10', 'supply', '450x350x250', '박스', 9800, 0, true],
-  ['에어캡 롤', 'c-11', 'supply', '폭 1m 50m', '롤', 12000, 0, true],
-  ['완충 스펀지', 'c-11', 'supply', '두께 10mm', '세트', 8500, 0, true],
+  ['항생제 주사 10바이알', 'c-3', 'goods', '1g', '개', 38000, 45000, true],
+  ['인플루엔자 백신 10도즈', 'c-3', 'goods', '0.5mL 프리필드', '개', 72000, 85000, true],
+  ['알부민 주사액', 'c-3', 'goods', '20% 100mL', '개', 139000, 162000, true],
+  ['속효성 인슐린', 'c-3', 'goods', '100단위/mL 10mL', '개', 21000, 26000, true],
+  ['진통제 주사 50앰플', 'c-3', 'goods', '30mg', '개', 39000, 47000, true],
+  ['해열진통제 500mg', 'c-4', 'goods', '100정', '개', 3200, 4500, true],
+  ['위장약 복합정', 'c-4', 'goods', '100정', '개', 5100, 7000, true],
+  ['혈압약 5mg', 'c-4', 'goods', '100정', '개', 9800, 13500, true],
+  ['알코올 솜', 'c-5', 'material', '100매', '팩', 1200, 1800, true],
+  ['멸균 거즈', 'c-5', 'material', '5x5cm 50매', '팩', 1200, 1800, true],
+  ['일회용 주사기 3mL', 'c-5', 'material', '10개입', '팩', 1500, 2200, true],
+  ['일회용 주사기 10mL', 'c-5', 'material', '10개입', '팩', 1900, 2700, true],
+  ['라텍스 장갑', 'c-5', 'material', '중형 50매', '팩', 2400, 3300, true],
+  ['알루미늄 부목 소', 'c-7', 'material', '30cm', '개', 48000, 0, true],
+  ['알루미늄 부목 대', 'c-7', 'material', '90cm', '개', 112000, 0, true],
+  ['산소 튜브', 'c-7', 'material', '내경 5mm', 'm', 6800, 0, true],
+  ['거즈 원단', 'c-7', 'material', '90cm x 100m', '롤', 54000, 0, true],
+  ['석고 분말', 'c-8', 'material', '25kg 포대', 'kg', 2300, 0, true],
+  ['초음파 겔', 'c-8', 'material', '5kg 용기', 'kg', 3100, 0, true],
+  ['멸균 포장 필름', 'c-8', 'material', '폭 300mm', '롤', 38000, 0, true],
+  ['수술 준비 세트 A', 'c-1', 'product', '소수술용', '개', 0, 38000, true],
+  ['수술 준비 세트 B', 'c-1', 'product', '대수술용', '개', 0, 62000, true],
+  ['드레싱 세트', 'c-1', 'product', '상처 소독용', '개', 0, 14500, true],
+  ['도뇨 세트', 'c-1', 'product', '성인용', '개', 0, 21500, true],
+  ['흡입 치료 세트', 'c-1', 'product', '마스크 포함', '개', 0, 18000, true],
+  ['의료폐기물 용기 소', 'c-10', 'supply', '5L 20개', '박스', 4200, 0, true],
+  ['의료폐기물 용기 중', 'c-10', 'supply', '10L 20개', '박스', 6500, 0, true],
+  ['의료폐기물 용기 대', 'c-10', 'supply', '20L 20개', '박스', 9800, 0, true],
+  ['멸균 포장 롤', 'c-11', 'supply', '폭 200mm 200m', '롤', 12000, 0, true],
+  ['멸균 표시 테이프', 'c-11', 'supply', '19mm 10롤', '세트', 8500, 0, true],
   ['A4 복사용지', 'c-13', 'supply', '80g 500매', '박스', 23000, 0, false],
   ['볼펜 흑색', 'c-13', 'supply', '0.7mm 12자루', '팩', 3600, 0, false],
   ['스테이플러 심', 'c-13', 'supply', '10호 1000개', '팩', 900, 0, false],
   ['라벨 용지', 'c-13', 'supply', '100x50 500장', '롤', 7200, 0, false],
-  ['물류 대행 서비스', 'c-12', 'supply', '월 정액', '세트', 0, 0, false],
-  ['제품 설치 서비스', 'c-12', 'supply', '방문 1회', '세트', 0, 90000, false],
+  ['의료폐기물 처리 서비스', 'c-12', 'supply', '월 정액', '세트', 0, 0, false],
+  ['출장 검진 서비스', 'c-12', 'supply', '방문 1회', '세트', 0, 90000, false],
   ['외부 검사 수수료', 'c-12', 'supply', '건당', '세트', 45000, 0, false],
-  ['LED 모듈 5W', 'c-1', 'goods', '5W 백색', '개', 2800, 4000, true],
-  ['릴레이 5V', 'c-5', 'material', '5V 10A', '개', 1100, 1700, true],
-  ['방열판 소형', 'c-7', 'material', '40x40x15', '개', 1400, 2100, true],
+  ['전자 체온계', 'c-1', 'goods', '접촉식', '개', 2800, 4000, true],
+  ['압박 붕대', 'c-5', 'material', '10cm', '개', 1100, 1700, true],
+  ['손가락 부목', 'c-7', 'material', '소형', '개', 1400, 2100, true],
 ]
 const ITEMS: MdItem[] = ITEM_ROWS.map(([name, categoryId, type, spec, unit, buyPrice, sellPrice, stockManaged], index) => ({
   id: `i-${index + 1}`,
@@ -258,7 +258,7 @@ function seedPrices(today: string): MdPrice[] {
   ]
 }
 
-/** 시연용 변경 이력: 거래처 한빛전자(p-1)와 품목 메모리 모듈(i-1)의 등록, 수정 기록 */
+/** 시연용 변경 이력: 거래처 한빛제약(p-1)과 품목 항생제 주사(i-1)의 등록, 수정 기록 */
 const HISTORY: MdHistory[] = [
   { id: 'h-1', targetType: 'partner', targetId: 'p-1', at: '2026-01-05T09:12:00+09:00', actor: 'ADMIN', action: 'create', changes: [] },
   {

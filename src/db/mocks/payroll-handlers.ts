@@ -1,5 +1,6 @@
 import { http, HttpResponse } from 'msw'
 import { currentUser } from './auth-logic'
+import { createHrStore } from './hr-store'
 import { API_BASE_URL } from './mock-config'
 import { errorReply, mockStore, unauthorizedReply } from './mock-handler-utils'
 import { closeMonth, editLine, monthLines, payslipsOf, reopenMonth, setRates, setWage, voucherOf } from './payroll-logic'
@@ -12,7 +13,14 @@ const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/
 
 async function loadUsers() {
   const state = await mockStore.load()
-  return { me: currentUser(state, Date.now()), users: state.users }
+  const { employees, departments } = createHrStore(window.localStorage).load()
+  const users = state.users.map((user) => {
+    const employee = employees.find((row) => row.id === user.employeeId)
+    if (employee === undefined) return user
+    const department = departments.find((row) => row.id === employee.departmentId)?.name ?? ''
+    return { ...user, profile: { department, position: employee.position, joinedAt: employee.joinedAt } }
+  })
+  return { me: currentUser(state, Date.now()), users }
 }
 
 export const payrollHandlers = [

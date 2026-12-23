@@ -76,6 +76,7 @@ public class PayrollService {
         Map<Long, Edit> edits = store.edits(month.toString());
         Map<Long, Double> overtime = calendar.overtimeHours(month);
         Map<String, Double> rates = store.rates();
+        Map<Long, PayrollStore.Profile> profiles = store.profiles();
         List<Line> lines = new ArrayList<>();
         List<String> unsetNames = new ArrayList<>();
         for (Account account : allAccounts()) {
@@ -85,7 +86,8 @@ public class PayrollService {
             } else {
                 lines.add(PayCalculator.line(String.valueOf(account.getId()), account.getName(), wage,
                         edits.getOrDefault(account.getId(), Edit.NONE), overtime.getOrDefault(account.getId(), 0.0), rates,
-                        month.atDay(PAY_DAY).toString()));
+                        month.atDay(PAY_DAY).toString())
+                        .withProfile(profiles.getOrDefault(account.getId(), PayrollStore.Profile.NONE)));
             }
         }
         return new Ledger(false, lines, unsetNames);

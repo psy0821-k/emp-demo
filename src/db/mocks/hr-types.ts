@@ -1,6 +1,6 @@
 /** 목 서버가 저장하는 조직, 직원 데이터의 모양. 서버가 실제로 가진다고 가정하는 값이다 */
 
-export const HR_STATE_VERSION = 2
+export const HR_STATE_VERSION = 3
 
 export const POSITION_KINDS = ['rank', 'duty'] as const
 export type PositionKind = (typeof POSITION_KINDS)[number]

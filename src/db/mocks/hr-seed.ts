@@ -15,12 +15,12 @@ const DEPARTMENTS: HrDepartment[] = [
   { id: 'd1', parentId: null, name: '경영지원본부', active: true },
   { id: 'd2', parentId: 'd1', name: '인사팀', active: true },
   { id: 'd3', parentId: 'd1', name: '재무팀', active: true },
-  { id: 'd4', parentId: null, name: '개발본부', active: true },
-  { id: 'd5', parentId: 'd4', name: '플랫폼팀', active: true },
-  { id: 'd6', parentId: 'd4', name: '서비스팀', active: true },
-  { id: 'd7', parentId: null, name: '영업본부', active: true },
-  { id: 'd8', parentId: 'd7', name: '국내영업팀', active: true },
-  { id: 'd9', parentId: 'd7', name: '마케팅팀', active: false },
+  { id: 'd4', parentId: null, name: '간호부', active: true },
+  { id: 'd5', parentId: 'd4', name: '내과병동', active: true },
+  { id: 'd6', parentId: 'd4', name: '외과병동', active: true },
+  { id: 'd7', parentId: null, name: '진료지원부', active: true },
+  { id: 'd8', parentId: 'd7', name: '원무팀', active: true },
+  { id: 'd9', parentId: 'd7', name: '홍보팀', active: false },
 ]
 
 const POSITIONS: HrPosition[] = [

@@ -30,10 +30,16 @@ final class PayrollTypes {
         }
     }
 
-    /** 소속, 직급, 입사일은 계정이 직원 정보와 이어져 있지 않아 빈 글자다 */
+    /** 소속, 직급, 입사일은 계정에 연결한 직원 정보이며, 연결이 없으면 빈 글자다 */
     record Line(String userId, String name, String wageType, long annualSalary, String department, String position,
             String joinedAt, String payDate, long base, long fixedOvertimePay, double overtimeHours, long overtimePay, long allowance, long gross, Deductions deductions, long totalDeduction, long net,
             CompanyShare company, long companyTotal, Edit edit) {
+
+        Line withProfile(PayrollStore.Profile profile) {
+            return new Line(userId, name, wageType, annualSalary, profile.department(), profile.position(),
+                    profile.joinedAt(), payDate, base, fixedOvertimePay, overtimeHours, overtimePay, allowance, gross,
+                    deductions, totalDeduction, net, company, companyTotal, edit);
+        }
     }
 
     record Ledger(boolean isClosed, List<Line> lines, List<String> unsetNames) {

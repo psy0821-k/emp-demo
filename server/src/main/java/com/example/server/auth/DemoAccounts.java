@@ -4,6 +4,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
+import org.springframework.core.annotation.Order;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -13,7 +14,7 @@ import org.springframework.stereotype.Component;
  * 비밀번호가 공개되므로 관리자 계정은 만들지 않는다
  */
 @Component
-class DemoAccounts {
+public class DemoAccounts {
 
     private record DemoAccount(String loginId, String name, String roleId) {
     }
@@ -42,8 +43,17 @@ class DemoAccounts {
         return !password.isBlank() && ACCOUNTS.stream().anyMatch(account -> account.loginId().equalsIgnoreCase(loginId));
     }
 
+    /** 팀장, 직원 순서. 비밀번호를 설정하지 않았으면 비어 있다 */
+    public List<Account> accounts() {
+        if (password.isBlank()) {
+            return List.of();
+        }
+        return ACCOUNTS.stream().flatMap(demo -> accounts.findByLoginId(demo.loginId()).stream()).toList();
+    }
+
     /** ADMIN을 만드는 시작 작업이 끝난 뒤에 만든다. 먼저 만들면 ADMIN 계정이 생성되지 않는다 */
     @EventListener(ApplicationReadyEvent.class)
+    @Order(0)
     void seed() {
         if (password.isBlank()) {
             return;
@@ -60,9 +70,7 @@ class DemoAccounts {
      * 직원이 없거나 이미 연결한 계정이 있으면 손대지 않는다
      */
     private void linkToOneDepartment() {
-        List<Account> demos = ACCOUNTS.stream()
-                .flatMap(demo -> accounts.findByLoginId(demo.loginId()).stream())
-                .toList();
+        List<Account> demos = accounts();
         if (demos.stream().anyMatch(account -> account.getEmployeeId() != null)) {
             return;
         }
