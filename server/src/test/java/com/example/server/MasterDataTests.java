@@ -36,7 +36,7 @@ class MasterDataTests extends ApiTestBase {
     @Test
     void managesItemsCategoriesAndUnits() throws Exception {
         String token = adminToken();
-        read("/items/1", token).andExpect(jsonPath("$.categoryName").value("전자부품 > 반도체 > 메모리"))
+        read("/items/1", token).andExpect(jsonPath("$.categoryName").value("의료용품 > 의약품 > 주사제"))
                 .andExpect(jsonPath("$.unitName").value("개"));
 
         Map<String, Object> item = Map.of("name", "시험 품목", "type", "goods", "categoryId", "3", "unitId", "1", "buyPrice", 10,

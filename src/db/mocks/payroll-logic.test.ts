@@ -57,6 +57,15 @@ describe('급여 줄 계산', () => {
     expect(line?.payDate).toBe('2026-11-25')
     expect(line?.department).not.toBe('')
   })
+
+  test('계정에 직원이 연결되어 있으면 그 직원의 소속, 직급, 입사일을 쓴다', () => {
+    const profile = { department: '내과병동', position: '대리', joinedAt: '2024-01-02' }
+    const people = [{ id: 'u1', name: '김하나', profile }]
+    const state = stateOf(
+      setWage(createPayrollState(), people, 'u1', { type: 'standard', annualSalary: 36_000_000, includedHours: 0, allowance: 0 }),
+    )
+    expect(monthLines(state, people, '2026-11', noOvertime).lines[0]).toMatchObject(profile)
+  })
 })
 
 describe('시험 데이터', () => {

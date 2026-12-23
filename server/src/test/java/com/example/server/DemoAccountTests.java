@@ -3,14 +3,42 @@ package com.example.server;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.example.server.payroll.SamplePayrollSeeder;
+import java.time.YearMonth;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.test.context.TestPropertySource;
 
 /** 배포본 체험 계정. 비밀번호를 설정했을 때만 만든다 */
 @TestPropertySource(properties = {"app.demo-password=demo-pass-1", "app.seed-sample-data=true"})
 class DemoAccountTests extends ApiTestBase {
+
+    @Autowired
+    private JdbcClient jdbc;
+    @Autowired
+    private SamplePayrollSeeder payrollSeeder;
+
+    @Test
+    void letsVisitorsSeePayslips() throws Exception {
+        // 테스트 클래스들이 DB를 함께 쓰므로, 급여를 비운 처음 상태에서 확인한다
+        jdbc.sql("delete from payroll_closed").update();
+        jdbc.sql("delete from payroll_edit").update();
+        jdbc.sql("delete from payroll_wage").update();
+        payrollSeeder.seed();
+        payrollSeeder.seed();
+
+        String month = YearMonth.now().minusMonths(1).toString();
+        for (String loginId : List.of("manager01", "staff01")) {
+            read("/payroll/payslips", token(loginId))
+                    .andExpect(jsonPath("$.length()").value(1))
+                    .andExpect(jsonPath("$[0].month").value(month))
+                    .andExpect(jsonPath("$[0].department").isNotEmpty())
+                    .andExpect(jsonPath("$[0].net").isNumber());
+        }
+    }
 
     @Test
     void createsManagerAndStaffButNotAnotherAdmin() throws Exception {
