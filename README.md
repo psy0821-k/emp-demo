@@ -95,3 +95,4 @@ cd server && ./gradlew test   # 서버 API와 업무 규칙 (설치한 DB 없이
 
 - [INTEGRATION.md](INTEGRATION.md): 서버가 제공해야 하는 API 계약
 - [server/README.md](server/README.md): 서버 실행과 환경 변수
+- [deploy/vercel-render.md](deploy/vercel-render.md): Vercel, Render, Neon에 배포하는 순서
