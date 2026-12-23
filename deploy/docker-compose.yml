@@ -27,6 +27,8 @@ services:
       APP_JWT_SECRET: ${APP_JWT_SECRET:?APP_JWT_SECRET을 설정해 주세요}
       APP_SEED_ADMIN_PASSWORD: ${APP_SEED_ADMIN_PASSWORD:-}
       APP_SEED_SAMPLE_DATA: ${APP_SEED_SAMPLE_DATA:-false}
+      # 체험 계정(팀장, 직원)의 비밀번호. 로그인 화면에 공개된다. 비우면 만들지 않는다
+      APP_DEMO_PASSWORD: ${APP_DEMO_PASSWORD:-}
       # 비우면 키가 필요 없는 공휴일 API를 쓴다
       APP_HOLIDAY_API_KEY: ${APP_HOLIDAY_API_KEY:-}
       # http://localhost는 브라우저가 안전한 주소로 보므로 로컬에서도 true로 동작한다
@@ -57,6 +59,9 @@ services:
     build:
       context: ..
       dockerfile: deploy/web.Dockerfile
+      args:
+        # 서버와 같은 값을 써서 로그인 화면에 안내한다
+        VITE_DEMO_PASSWORD: ${APP_DEMO_PASSWORD:-}
     ports:
       # HTTPS를 앞에서 처리하지 않으면 이 컴퓨터에서만 접속한다
       - '${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:80'
