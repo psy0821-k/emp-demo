@@ -4,7 +4,7 @@ import type { InvRefs } from './inv-logic'
 
 const NOW = new Date(2026, 11, 23, 10, 0)
 const refs: InvRefs = {
-  items: [{ id: 'i-1', itemCode: 'IT-1', name: '거즈', active: true, stockManaged: true, unitName: '개' }],
+  items: [{ id: 'i-1', itemCode: 'IT-1', name: '거즈', active: true }],
   partners: [],
 }
 const receipt = {
