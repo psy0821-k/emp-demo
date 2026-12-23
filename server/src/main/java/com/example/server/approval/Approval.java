@@ -82,6 +82,17 @@ public class Approval {
         return -1;
     }
 
+    /** 지금 결재할 차례인 사람. 끝난 문서면 null */
+    Long currentApproverId() {
+        int index = currentStep();
+        return index < 0 ? null : steps.get(index).getApproverId();
+    }
+
+    /** 회수를 알릴 대상 */
+    Long firstApproverId() {
+        return steps.getFirst().getApproverId();
+    }
+
     boolean canDecide(Long accountId) {
         int index = currentStep();
         return index >= 0 && steps.get(index).getApproverId().equals(accountId);

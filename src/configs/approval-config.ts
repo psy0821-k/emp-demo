@@ -7,6 +7,12 @@ export const APPROVAL_PATHS = {
   approvers: '/approvers',
 } as const
 
+/** 실시간 알림의 티켓 발급과 연결 주소 */
+export const NOTIFICATION_PATHS = {
+  ticket: '/notifications/ticket',
+  stream: '/notifications/stream',
+} as const
+
 /** 라우터에 등록할 화면 주소 */
 export const APPROVAL_ROUTES = {
   inbox: '/approvals',

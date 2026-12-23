@@ -1,3 +1,4 @@
+import { ApprovalNotifier } from '../components/Approval'
 import { APPROVAL_ROUTES } from '../configs/approval-config'
 import { ApprovalDetailPage } from '../pages/ApprovalDetail'
 import { ApprovalInboxPage } from '../pages/ApprovalInbox'
@@ -8,6 +9,7 @@ import { ApprovalProvider } from '../contexts/ApprovalContext/provider'
 export const approvalFeature: AppFeature = {
   name: '결재',
   Provider: ApprovalProvider,
+  HeaderActions: ApprovalNotifier,
   routes: [
     { path: APPROVAL_ROUTES.inbox, element: <ApprovalInboxPage /> },
     { path: APPROVAL_ROUTES.write, element: <ApprovalWritePage /> },

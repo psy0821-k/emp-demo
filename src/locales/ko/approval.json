@@ -58,5 +58,9 @@
   "errLeaveOverlap": "이미 휴가를 신청한 날짜가 있습니다.",
   "errExpense": "사용일, 금액(1 이상의 정수), 항목을 입력해 주세요.",
   "errApprover": "1차 결재자를 고르고, 같은 사람을 두 번 넣지 마세요.",
-  "errReason": "반려 사유를 입력해 주세요."
+  "errReason": "반려 사유를 입력해 주세요.",
+  "noticeRequested": "결재 요청이 왔습니다.",
+  "noticeApproved": "결재가 승인되었습니다.",
+  "noticeRejected": "결재가 반려되었습니다.",
+  "noticeWithdrawn": "결재 요청이 회수되었습니다."
 }

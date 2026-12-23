@@ -59,5 +59,9 @@ export type ApprovalTextKey =
   | 'errExpense'
   | 'errApprover'
   | 'errReason'
+  | 'noticeRequested'
+  | 'noticeApproved'
+  | 'noticeRejected'
+  | 'noticeWithdrawn'
 
 export type ApprovalText = (key: ApprovalTextKey) => string

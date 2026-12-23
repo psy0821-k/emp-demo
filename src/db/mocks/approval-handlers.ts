@@ -28,6 +28,8 @@ async function rejectLeave(docs: readonly ApprovalDoc[], added: LeaveRequest) {
 }
 
 export const approvalHandlers = [
+  // 목 서버는 브라우저 하나가 사용자 한 명이라 다른 사람의 결재를 알릴 수 없다. 화면은 404를 받으면 연결하지 않는다
+  http.post(`${API_BASE_URL}/notifications/ticket`, () => errorReply(404, '실시간 알림은 실제 서버에서 동작합니다.')),
   http.get(`${API_BASE_URL}/approvers`, async () => {
     const { me, users } = await loadPeople()
     if (me === undefined) return unauthorizedReply()

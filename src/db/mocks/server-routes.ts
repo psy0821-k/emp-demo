@@ -65,6 +65,9 @@ export const SERVER_ROUTES: readonly string[] = [
   'POST /approvals',
   'POST /approvals/:id/decision',
   'POST /approvals/:id/withdraw',
+  // 실시간 알림
+  'POST /notifications/ticket',
+  'GET /notifications/stream',
   // 근태
   'GET /attendance/me',
   'POST /attendance/clock-in',

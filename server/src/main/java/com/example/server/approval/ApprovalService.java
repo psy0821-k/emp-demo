@@ -6,10 +6,12 @@ import com.example.server.auth.AccountRepository;
 import com.example.server.common.ApiException;
 import com.example.server.common.Inputs;
 import com.example.server.common.ListQuery;
+import com.example.server.notification.ApprovalNotice;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -40,12 +42,15 @@ public class ApprovalService {
 
     private final WorkCalendar calendar;
     private final JdbcClient jdbc;
+    private final ApplicationEventPublisher events;
 
-    ApprovalService(ApprovalRepository approvals, AccountRepository accounts, WorkCalendar calendar, JdbcClient jdbc) {
+    ApprovalService(ApprovalRepository approvals, AccountRepository accounts, WorkCalendar calendar, JdbcClient jdbc,
+            ApplicationEventPublisher events) {
         this.approvals = approvals;
         this.accounts = accounts;
         this.calendar = calendar;
         this.jdbc = jdbc;
+        this.events = events;
     }
 
     /** 결재자로 고를 수 있는 사람(본인과 잠긴 계정 제외) */
@@ -97,8 +102,13 @@ public class ApprovalService {
         if (leave != null) {
             requireAvailableLeave(requester.getId(), leave);
         }
-        approvals.save(new Approval(new ApprovalInput(form, title, content, leave, expense), requester.getId(),
-                requester.getName(), steps));
+        Approval saved = approvals.save(new Approval(new ApprovalInput(form, title, content, leave, expense),
+                requester.getId(), requester.getName(), steps));
+        publish(saved.currentApproverId(), "requested", saved);
+    }
+
+    private void publish(Long recipientId, String type, Approval doc) {
+        events.publishEvent(new ApprovalNotice(recipientId, type, String.valueOf(doc.getId()), doc.getNumber(), doc.getTitle()));
     }
 
     /** 날짜가 겹치지 않고 잔여 일수가 남아야 한다. 같은 사람의 동시 신청은 트랜잭션이 끝날 때까지 하나씩 처리한다 */
@@ -145,6 +155,12 @@ public class ApprovalService {
             throw ApiException.badRequest("반려 사유를 입력해 주세요.");
         }
         doc.decide(decision.equals("approve"), reason);
+        // 결재가 남았으면 다음 결재자에게, 끝났으면 신청자에게 알린다
+        if (doc.isPending()) {
+            publish(doc.currentApproverId(), "requested", doc);
+        } else {
+            publish(doc.getRequesterId(), decision.equals("approve") ? "approved" : "rejected", doc);
+        }
     }
 
     void withdraw(String id, Long me) {
@@ -155,6 +171,7 @@ public class ApprovalService {
         if (!doc.withdraw()) {
             throw ApiException.conflict("결재가 시작됐거나 끝난 문서는 회수할 수 없습니다.");
         }
+        publish(doc.firstApproverId(), "withdrawn", doc);
     }
 
     private Approval findForUpdate(String id) {

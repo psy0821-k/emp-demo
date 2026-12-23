@@ -33,3 +33,7 @@ export const EXPORT_PAGE_SIZE = 500
 export const EXPORT_MAX_ROWS = 5000
 /** 직원 목록 서버의 쪽 크기 상한. 내려받기는 이 크기로 나눠 받는다 */
 export const EMPLOYEE_EXPORT_PAGE_SIZE = 100
+
+/** 알림 연결이 끊긴 뒤 다시 시도하는 간격(ms). 실패할 때마다 두 배로 늘린다 */
+export const NOTIFICATION_RETRY_MS = 1000
+export const NOTIFICATION_MAX_RETRY_MS = 30_000

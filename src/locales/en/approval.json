@@ -58,5 +58,9 @@
   "errLeaveOverlap": "You already requested leave on one of these dates.",
   "errExpense": "Enter the date, amount (an integer of 1 or more) and category.",
   "errApprover": "Choose a 1st approver and do not add the same person twice.",
-  "errReason": "Enter a reason for rejection."
+  "errReason": "Enter a reason for rejection.",
+  "noticeRequested": "An approval is waiting for you.",
+  "noticeApproved": "Your request was approved.",
+  "noticeRejected": "Your request was rejected.",
+  "noticeWithdrawn": "An approval request was withdrawn."
 }
