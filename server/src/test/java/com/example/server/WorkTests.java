@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
+import org.springframework.test.web.servlet.ResultActions;
 import tools.jackson.databind.JsonNode;
 
 /** 결재, 근태, 경비, 급여, 증명서, 교육 */
@@ -136,6 +137,44 @@ class WorkTests extends ApiTestBase {
     }
 
     /** 관리자 계정을 만들고 전달받은 임시 비밀번호로 로그인한다 */
+    @Test
+    void rejectsLeaveOverBalance() throws Exception {
+        String admin = adminToken();
+        Person person = newPerson(admin);
+        // 2027-07-05는 월요일이다. 2주는 평일 10일이라 두 번이면 15일을 넘는다
+        LocalDate monday = LocalDate.of(2027, 7, 5);
+
+        requestLeave(person, "annual", monday, monday.plusDays(11)).andExpect(status().isNoContent());
+        // 결재를 기다리는 휴가도 뺀다
+        requestLeave(person, "annual", monday.plusWeeks(4), monday.plusWeeks(4).plusDays(11))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message").value("남은 연차가 부족합니다."));
+        requestLeave(person, "sick", monday.plusWeeks(4), monday.plusWeeks(4).plusDays(11)).andExpect(status().isNoContent());
+        requestLeave(person, "half", monday.plusWeeks(8), monday.plusWeeks(8)).andExpect(status().isNoContent());
+    }
+
+    @Test
+    void countsOvertimeFromClockInAfterShiftEnd() throws Exception {
+        String admin = adminToken();
+        Person person = newPerson(admin);
+        LocalDate today = LocalDate.now();
+        create("/attendance/clock-in", person.token(), Map.of()).andExpect(status().isNoContent());
+        String url = "/attendance/me?month=" + today.toString().substring(0, 7);
+        String recordId = json(url, person.token()).get("records").get(0).get("id").asString();
+        update("/attendance/schedule", admin, Map.of("userId", person.id(), "date", today.toString(), "shift", "day"))
+                .andExpect(status().isNoContent());
+        update("/attendance/records/" + recordId, admin, Map.of("clockIn", "19:00", "clockOut", "20:00", "note", "정정"))
+                .andExpect(status().isNoContent());
+
+        read(url, person.token()).andExpect(jsonPath("$.records[0].overtimeMinutes").value(60));
+    }
+
+    private ResultActions requestLeave(Person person, String type, LocalDate start, LocalDate end) throws Exception {
+        return create("/approvals", person.token(), Map.of("form", "leave", "title", "휴가", "content", "내용",
+                "approverIds", List.of("1"),
+                "leave", Map.of("type", type, "startDate", start.toString(), "endDate", end.toString())));
+    }
+
     private Person newPerson(String admin) throws Exception {
         String loginId = "work" + UUID.randomUUID().toString().substring(0, 8);
         String id = json(create("/admin-accounts", admin,

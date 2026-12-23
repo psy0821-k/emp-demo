@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.ToDoubleFunction;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -80,7 +81,9 @@ public class WorkCalendar {
             LocalDateTime end = record.getWorkDate().plusDays(hours.end().isAfter(hours.start()) ? 0 : 1).atTime(hours.end());
             isLate = setting.isJudgeLate() && record.getClockIn().isAfter(start);
             isEarly = setting.isJudgeLate() && left != null && left.isBefore(end);
-            overtime = left == null ? 0 : floorUnit(minutes(end, left));
+            // 근무 종료 뒤에 출근했으면 출근한 때부터 센다
+            LocalDateTime overtimeFrom = record.getClockIn().isAfter(end) ? record.getClockIn() : end;
+            overtime = left == null ? 0 : floorUnit(minutes(overtimeFrom, left));
         }
         return new AttendanceViews.Day(String.valueOf(record.getId()), record.getWorkDate().toString(), shift,
                 STAMP.format(record.getClockIn()), left == null ? null : STAMP.format(left), worked, isLate, isEarly, overtime,
@@ -118,14 +121,36 @@ public class WorkCalendar {
         List<Approval> leaves = approvals.approvedLeaves().stream().filter(doc -> !doc.getLeaveType().equals("sick")).toList();
         return accountId -> leaves.stream()
                 .filter(doc -> doc.getRequesterId().equals(accountId))
-                .mapToDouble(doc -> {
-                    long workDays = doc.getLeaveStart()
-                            .datesUntil(doc.getLeaveEnd().plusDays(1))
-                            .limit(MAX_LEAVE_SPAN_DAYS)
-                            .filter(date -> date.getYear() == year && !shiftOf(assigned, accountId, date).equals("off"))
-                            .count();
-                    return doc.getLeaveType().equals("half") ? workDays * 0.5 : workDays;
-                })
+                .mapToDouble(doc -> leaveDays(assigned, accountId, doc.getLeaveType(), doc.getLeaveStart(), doc.getLeaveEnd(), year))
                 .sum();
+    }
+
+    /** 이 휴가를 더해도 연차가 남는지. 결재를 기다리는 휴가도 함께 빼고, 병가는 세지 않는다 */
+    public boolean hasLeaveBalance(Long accountId, String type, LocalDate start, LocalDate end) {
+        if (type.equals("sick")) {
+            return true;
+        }
+        int annualDays = setting().getAnnualDays();
+        List<Approval> others = approvals.findByRequesterIdAndLeaveTypeNotNull(accountId).stream()
+                .filter(doc -> doc.isActive() && !doc.getLeaveType().equals("sick"))
+                .toList();
+        return IntStream.rangeClosed(start.getYear(), end.getYear()).allMatch(year -> {
+            Map<String, String> assigned = assigned(LocalDate.of(year, 1, 1), LocalDate.of(year, 12, 31));
+            double taken = others.stream()
+                    .mapToDouble(doc -> leaveDays(assigned, accountId, doc.getLeaveType(), doc.getLeaveStart(),
+                            doc.getLeaveEnd(), year))
+                    .sum();
+            return taken + leaveDays(assigned, accountId, type, start, end, year) <= annualDays;
+        });
+    }
+
+    /** 휴가 한 건이 그 해에 쓰는 일수. 휴무일은 빼고 반차는 0.5일이다 */
+    private double leaveDays(Map<String, String> assigned, Long accountId, String type, LocalDate start, LocalDate end,
+            int year) {
+        long workDays = start.datesUntil(end.plusDays(1))
+                .limit(MAX_LEAVE_SPAN_DAYS)
+                .filter(date -> date.getYear() == year && !shiftOf(assigned, accountId, date).equals("off"))
+                .count();
+        return type.equals("half") ? workDays * 0.5 : workDays;
     }
 }

@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { PageHeader } from '../Header'
 import { useState } from 'react'
+import { ApiError } from '../../api/api-error'
 import { useNavigate, useSearchParams } from 'react-router'
 import { APPROVAL_ROUTES } from '../../configs/approval-config'
 import { ExpenseFields, LeaveFields, FORM_KEYS } from '../../components/Approval'
@@ -44,7 +45,11 @@ function ApprovalWriteForm({ initial }: { initial: ApprovalValues }) {
       await queryClient.invalidateQueries({ queryKey: APPROVAL_KEY })
       void navigate(`${APPROVAL_ROUTES.inbox}?box=mine`)
     },
-    onError: () => setError(text('actionFailed')),
+    // 휴가 신청의 409는 잔여 일수 부족이다
+    onError: (failure, submitted) =>
+      setError(
+        text(submitted.form === 'leave' && failure instanceof ApiError && failure.status === 409 ? 'errLeaveBalance' : 'actionFailed'),
+      ),
   })
   const change = (next: Partial<ApprovalValues>) => setValues((current) => ({ ...current, ...next }))
   const chooseApprover = (index: number, id: string) => {

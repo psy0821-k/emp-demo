@@ -1,5 +1,6 @@
 package com.example.server.approval;
 
+import com.example.server.attendance.WorkCalendar;
 import com.example.server.auth.Account;
 import com.example.server.auth.AccountRepository;
 import com.example.server.common.ApiException;
@@ -11,6 +12,7 @@ import java.util.Map;
 import java.util.regex.Pattern;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
+import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,9 +37,14 @@ public class ApprovalService {
     private final ApprovalRepository approvals;
     private final AccountRepository accounts;
 
-    ApprovalService(ApprovalRepository approvals, AccountRepository accounts) {
+    private final WorkCalendar calendar;
+    private final JdbcClient jdbc;
+
+    ApprovalService(ApprovalRepository approvals, AccountRepository accounts, WorkCalendar calendar, JdbcClient jdbc) {
         this.approvals = approvals;
         this.accounts = accounts;
+        this.calendar = calendar;
+        this.jdbc = jdbc;
     }
 
     /** 결재자로 고를 수 있는 사람(본인과 잠긴 계정 제외) */
@@ -86,8 +93,22 @@ public class ApprovalService {
         ApprovalInput.Leave leave = form.equals("leave") ? readLeave(body.get("leave")) : null;
         ApprovalInput.Expense expense = form.equals("expense") ? readExpense(body.get("expense")) : null;
         List<ApprovalStep> steps = readSteps(body.get("approverIds"), requester.getId());
+        if (leave != null) {
+            requireLeaveBalance(requester.getId(), leave);
+        }
         approvals.save(new Approval(new ApprovalInput(form, title, content, leave, expense), requester.getId(),
                 requester.getName(), steps));
+    }
+
+    /** 같은 사람이 동시에 신청해 잔여 일수를 넘기지 않게 트랜잭션이 끝날 때까지 하나씩 처리한다 */
+    private void requireLeaveBalance(Long accountId, ApprovalInput.Leave leave) {
+        jdbc.sql("select 1 from (select pg_advisory_xact_lock(3, ?)) as locked")
+                .param(accountId.intValue())
+                .query(Integer.class)
+                .single();
+        if (!calendar.hasLeaveBalance(accountId, leave.type(), leave.startDate(), leave.endDate())) {
+            throw ApiException.conflict("남은 연차가 부족합니다.");
+        }
     }
 
     /** 승인 또는 반려. 반려는 사유가 필요하다 */

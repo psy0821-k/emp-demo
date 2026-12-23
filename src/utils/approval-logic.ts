@@ -17,8 +17,13 @@ export const EMPTY_APPROVAL: ApprovalValues = {
 
 export type ApprovalErrorKey = 'errTitle' | 'errContent' | 'errPeriod' | 'errExpense' | 'errApprover'
 
-function isPeriodValid({ leaveType, startDate, endDate }: ApprovalValues): boolean {
-  if (startDate === '' || endDate === '' || endDate < startDate) return false
+/** 종료일을 비우면 시작일 하루짜리 휴가다 */
+const endDateOf = ({ startDate, endDate }: ApprovalValues) => endDate || startDate
+
+function isPeriodValid(values: ApprovalValues): boolean {
+  const { leaveType, startDate } = values
+  const endDate = endDateOf(values)
+  if (startDate === '' || endDate < startDate) return false
   return leaveType !== 'half' || startDate === endDate
 }
 
@@ -42,7 +47,7 @@ export function toApprovalBody(values: ApprovalValues) {
     title: values.title.trim(),
     content: values.content.trim(),
     approverIds: values.approverIds.filter((id) => id !== ''),
-    ...(values.form === 'leave' ? { leave: { type: values.leaveType, startDate: values.startDate, endDate: values.endDate } } : {}),
+    ...(values.form === 'leave' ? { leave: { type: values.leaveType, startDate: values.startDate, endDate: endDateOf(values) } } : {}),
     ...(values.form === 'expense'
       ? {
           expense: {

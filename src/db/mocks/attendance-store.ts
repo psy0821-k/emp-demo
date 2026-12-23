@@ -1,4 +1,5 @@
 import { HttpResponse } from 'msw'
+import type { ApprovalDoc } from './approval-logic'
 import { loadApprovalState } from './approval-store'
 import { ATTENDANCE_STATE_VERSION, createAttendanceState } from './attendance-logic'
 import type { AttendanceResult, AttendanceState, LeaveRequest } from './attendance-logic'
@@ -39,6 +40,13 @@ export function replyAttendance(result: AttendanceResult) {
   if (!result.ok) return errorReply(result.status, result.message)
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(result.state))
   return new HttpResponse(null, { status: 204 })
+}
+
+/** 승인됐거나 결재를 기다리는 휴가. 잔여 일수를 따질 때 쓴다 */
+export function activeLeaves(docs: readonly ApprovalDoc[]): LeaveRequest[] {
+  return docs.flatMap((doc) =>
+    (doc.status === 'approved' || doc.status === 'pending') && doc.leave !== null ? [{ userId: doc.requesterId, ...doc.leave }] : [],
+  )
 }
 
 /** 결재에서 최종 승인된 휴가 */

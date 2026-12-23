@@ -116,6 +116,11 @@ public class Approval {
         return status.equals(PENDING);
     }
 
+    /** 승인됐거나 결재를 기다리는 문서. 반려와 회수한 문서는 빠진다 */
+    public boolean isActive() {
+        return status.equals(PENDING) || status.equals(APPROVED);
+    }
+
     boolean isRequestedBy(Long accountId) {
         return requesterId.equals(accountId);
     }

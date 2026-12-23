@@ -34,7 +34,8 @@ export function LeaveFields({ values, onChange }: FieldsProps) {
       </label>{' '}
       <label>
         {text('endDate')} <input type="date" value={values.endDate} onChange={(event) => onChange({ endDate: event.target.value })} />
-      </label>
+      </label>{' '}
+      <small>{text('endDateHint')}</small>
     </p>
   )
 }

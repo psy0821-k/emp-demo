@@ -21,6 +21,7 @@
   "leaveSick": "Sick leave",
   "startDate": "Start date",
   "endDate": "End date",
+  "endDateHint": "Leave empty for a single day.",
   "usedAt": "Date used",
   "amount": "Amount",
   "category": "Category",
@@ -53,6 +54,7 @@
   "errTitle": "Enter a title.",
   "errContent": "Enter the content.",
   "errPeriod": "Check the leave period. A half day is a single day.",
+  "errLeaveBalance": "Not enough annual leave left.",
   "errExpense": "Enter the date, amount (an integer of 1 or more) and category.",
   "errApprover": "Choose a 1st approver and do not add the same person twice.",
   "errReason": "Enter a reason for rejection."

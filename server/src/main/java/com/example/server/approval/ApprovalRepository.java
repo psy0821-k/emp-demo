@@ -19,6 +19,9 @@ public interface ApprovalRepository extends JpaRepository<Approval, Long> {
     /** 최종 승인된 휴가 */
     List<Approval> findByStatusAndLeaveTypeNotNull(String status);
 
+    /** 한 사람의 휴가 신청(상태와 관계없이 전부) */
+    List<Approval> findByRequesterIdAndLeaveTypeNotNull(Long requesterId);
+
     /** 최종 승인된 지출 */
     List<Approval> findByStatusAndAmountNotNull(String status);
 

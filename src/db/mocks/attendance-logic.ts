@@ -112,7 +112,8 @@ export function evaluateRecord(state: AttendanceState, record: AttendanceRecord)
     workedMinutes,
     late: judgeLate && arrived > start,
     early: judgeLate && left !== undefined && left < end,
-    overtimeMinutes: left === undefined ? 0 : floor(left - end),
+    // 근무 종료 뒤에 출근했으면 출근한 때부터 센다
+    overtimeMinutes: left === undefined ? 0 : floor(left - Math.max(end, arrived)),
   }
 }
 
@@ -179,6 +180,16 @@ export function usedLeaveDays(state: AttendanceState, requests: readonly LeaveRe
       const workDays = dates.filter((date) => date.startsWith(`${year}-`) && shiftOf(state, userId, date) !== 'off').length
       return total + (request.type === 'half' ? workDays * 0.5 : workDays)
     }, 0)
+}
+
+/**
+ * 새 휴가를 포함한 신청(승인, 결재 대기)이 연차 일수를 넘는지. 병가는 세지 않는다.
+ * `requests`에는 `added`도 들어 있어야 한다
+ */
+export function isLeaveOverdrawn(state: AttendanceState, requests: readonly LeaveRequest[], added: LeaveRequest): boolean {
+  if (added.type === 'sick') return false
+  const years = [Number(added.startDate.slice(0, 4)), Number(added.endDate.slice(0, 4))]
+  return years.some((year) => usedLeaveDays(state, requests, added.userId, year) > state.settings.annualDays)
 }
 
 /** 한 사람의 한 달(`YYYY-MM`) 기록(최근 날짜부터) */
