@@ -28,6 +28,8 @@ app:
   jwt-secret: ${APP_JWT_SECRET}
   # 계정이 하나도 없을 때 만드는 ADMIN 계정의 비밀번호
   seed-admin-password: ${APP_SEED_ADMIN_PASSWORD:}
+  # 배포본 체험 계정(팀장, 직원)의 비밀번호. 화면에 공개되는 값이며 비우면 만들지 않는다
+  demo-password: ${APP_DEMO_PASSWORD:}
   # HTTPS로 배포하면 true
   cookie-secure: ${APP_COOKIE_SECURE:false}
   # 임시 비밀번호를 남기는 폴더

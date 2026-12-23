@@ -3,5 +3,9 @@
   "headline": "병원의 하루를 이어 주는 직원·물품 관리",
   "shiftDay": "주간",
   "shiftEvening": "오후",
-  "shiftNight": "야간"
+  "shiftNight": "야간",
+  "demoTitle": "체험 계정",
+  "demoNotice": "누구나 함께 쓰는 계정이라 비밀번호는 바꿀 수 없습니다. 개인정보는 입력하지 마세요. 비밀번호:",
+  "demoManager": "팀장 (결재, 근태 관리)",
+  "demoStaff": "직원 (휴가 신청, 내 근태)"
 }

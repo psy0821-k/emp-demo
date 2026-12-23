@@ -1,4 +1,5 @@
 export { ConnectionError } from './connection-error'
+export { DemoHint } from './demo-hint'
 export { LoginForm } from './login-form'
 export { PasswordChangeForm } from './password-change-form'
 export { UserMenu } from './user-menu'

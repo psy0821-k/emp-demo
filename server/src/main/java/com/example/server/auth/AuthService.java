@@ -46,12 +46,14 @@ public class AuthService {
     private final PasswordEncoder passwords;
     private final JwtEncoder jwtEncoder;
     private final Roles roles;
+    private final DemoAccounts demoAccounts;
     private final SecureRandom random = new SecureRandom();
     /** 없는 아이디도 해시를 비교해 응답 시간으로 아이디 존재를 알 수 없게 한다 */
     private final String dummyHash;
 
     public AuthService(AccountRepository accounts, RefreshTokenRepository refreshTokens, LoginHistoryRepository history,
-            PasswordEncoder passwords, JwtEncoder jwtEncoder, Roles roles) {
+            PasswordEncoder passwords, JwtEncoder jwtEncoder, Roles roles, DemoAccounts demoAccounts) {
+        this.demoAccounts = demoAccounts;
         this.accounts = accounts;
         this.refreshTokens = refreshTokens;
         this.history = history;
@@ -110,6 +112,9 @@ public class AuthService {
     public void changePassword(Long accountId, String currentPassword, String newPassword, String refreshToken) {
         Account account = accounts.findById(accountId)
                 .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "로그인이 필요합니다."));
+        if (demoAccounts.isShared(account.getLoginId())) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "체험 계정은 비밀번호를 바꿀 수 없습니다.");
+        }
         Instant now = Instant.now();
         if (account.isBlocked(now)) {
             throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "시도가 많습니다. 잠시 후 다시 시도해 주세요.");

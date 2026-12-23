@@ -2,7 +2,7 @@ import { Suspense, lazy } from 'react'
 import type { ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router'
 import { getReturnPath } from '../../auth/return-path'
-import { LoginForm } from '../../components/Auth'
+import { DemoHint, LoginForm } from '../../components/Auth'
 import { useAuth } from '../../hooks/useAuth'
 import { useAuthText } from '../../locales/auth-text'
 import { useLoginText } from '../../locales/login-text'
@@ -40,6 +40,7 @@ export function LoginPage({ footer }: LoginPageProps) {
       <main className={`emp-login ${S.login}`}>
         <h1>{authText('login')}</h1>
         <LoginForm />
+        <DemoHint password={import.meta.env['VITE_DEMO_PASSWORD']} />
         {footer}
         {MockHint !== undefined && (
           <Suspense fallback={null}>
