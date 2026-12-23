@@ -55,6 +55,9 @@ public class StockMovementService {
         int quantity = quantity(body, "quantity", 1, "수량을 확인해 주세요.");
         LocalDate expiryDate = Inputs.date(Inputs.text(body, "expiryDate"))
                 .orElseThrow(() -> ApiException.badRequest("유효기간을 확인해 주세요."));
+        if (expiryDate.isBefore(LocalDate.now())) {
+            throw ApiException.badRequest("유효기간이 지난 재고는 입고할 수 없습니다.");
+        }
         String manufactureDate = Inputs.text(body, "manufactureDate");
         if (!manufactureDate.isEmpty() && Inputs.date(manufactureDate).filter(expiryDate::isAfter).isEmpty()) {
             throw ApiException.badRequest("제조일자를 확인해 주세요. 유효기간은 제조일자보다 늦어야 합니다.");

@@ -272,6 +272,7 @@ export function receiveStock(state: InvState, refs: InvRefs, body: unknown, now:
   }
   const expiryDate = trimmed(body['expiryDate'])
   if (!isValidDateText(expiryDate)) return fail(400, '유효기간을 확인해 주세요.')
+  if (expiryDate < todayText(now)) return fail(400, '유효기간이 지난 재고는 입고할 수 없습니다.')
   const manufactureDate = trimmed(body['manufactureDate'])
   if (manufactureDate !== '' && (!isValidDateText(manufactureDate) || expiryDate <= manufactureDate)) {
     return fail(400, '제조일자를 확인해 주세요. 유효기간은 제조일자보다 늦어야 합니다.')
