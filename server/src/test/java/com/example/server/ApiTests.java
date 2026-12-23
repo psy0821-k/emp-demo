@@ -62,10 +62,12 @@ class ApiTests extends ApiTestBase {
                 .andExpect(jsonPath("$.fieldErrors.joinedAt").exists());
 
         Map<String, String> employee = Map.of("name", "김민준", "departmentId", "2", "positionId", "1", "joinedAt", "2026-03-02");
-        create("/employees", token, employee).andExpect(status().isCreated())
-                .andExpect(jsonPath("$.employeeNo").value("2026-0001"))
-                .andExpect(jsonPath("$.position").value("사원"));
-        update("/employees/1", token, employee).andExpect(status().isOk());
+        // 다른 테스트가 먼저 직원을 만들 수 있어 사번의 순번과 id는 정해 두지 않는다
+        String created = create("/employees", token, employee).andExpect(status().isCreated())
+                .andExpect(jsonPath("$.employeeNo").value(org.hamcrest.Matchers.matchesPattern("2026-\\d{4}")))
+                .andExpect(jsonPath("$.position").value("사원"))
+                .andReturn().getResponse().getContentAsString();
+        update("/employees/" + mapper.readTree(created).get("id").asString(), token, employee).andExpect(status().isOk());
 
         mvc.perform(get("/employees?departmentId=1&includeChildren=true").param("q", "인사").header("Authorization", token))
                 .andExpect(jsonPath("$.totalCount").value(1))
