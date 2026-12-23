@@ -4,6 +4,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
+import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
@@ -26,9 +27,13 @@ class DemoAccounts {
     private final PasswordEncoder passwords;
     private final String password;
 
-    DemoAccounts(AccountRepository accounts, PasswordEncoder passwords, @Value("${app.demo-password}") String password) {
+    private final JdbcClient jdbc;
+
+    DemoAccounts(AccountRepository accounts, PasswordEncoder passwords, JdbcClient jdbc,
+            @Value("${app.demo-password}") String password) {
         this.accounts = accounts;
         this.passwords = passwords;
+        this.jdbc = jdbc;
         this.password = password;
     }
 
@@ -47,5 +52,39 @@ class DemoAccounts {
                 .filter(account -> !accounts.existsByLoginIdIgnoreCase(account.loginId()))
                 .forEach(account -> accounts.save(
                         new Account(account.loginId(), account.name(), passwords.encode(password), account.roleId())));
+        linkToOneDepartment();
+    }
+
+    /**
+     * 근무 인원 경고를 볼 수 있게 두 계정을 같은 부서의 시연 직원에 잇고 주간 최소 인원을 둔다.
+     * 직원이 없거나 이미 연결한 계정이 있으면 손대지 않는다
+     */
+    private void linkToOneDepartment() {
+        List<Account> demos = ACCOUNTS.stream()
+                .flatMap(demo -> accounts.findByLoginId(demo.loginId()).stream())
+                .toList();
+        if (demos.stream().anyMatch(account -> account.getEmployeeId() != null)) {
+            return;
+        }
+        List<Long> employees = jdbc.sql("""
+                select id from (
+                    select id, department_id, count(*) over (partition by department_id) as members
+                    from employee
+                    where status = 'active' and id not in (select employee_id from account where employee_id is not null)
+                ) free
+                where members >= ?
+                order by department_id, id
+                limit ?""")
+                .params(demos.size(), demos.size())
+                .query(Long.class)
+                .list();
+        if (employees.size() < demos.size()) {
+            return;
+        }
+        for (int index = 0; index < demos.size(); index++) {
+            demos.get(index).linkEmployee(employees.get(index));
+            accounts.save(demos.get(index));
+        }
+        jdbc.sql("update attendance_setting set min_day = ? where min_day = 0").param(demos.size()).update();
     }
 }
