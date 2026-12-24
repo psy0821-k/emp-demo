@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router'
 import { ConnectionError } from '../components/Auth'
 import { useAuth } from '../hooks/useAuth'
+import { useIsSlow } from '../hooks/useIsSlow'
 
 interface ProtectedRouteProps {
   loginPath?: string | undefined
@@ -15,12 +16,14 @@ interface ProtectedRouteProps {
 export function ProtectedRoute({ loginPath = '/login', fallback = null, errorFallback }: ProtectedRouteProps) {
   const { status, restore } = useAuth()
   const location = useLocation()
-  if (status === 'loading') return fallback
+  // 쉬던 서버는 깨어나는 데 오래 걸린다. 빈 화면으로 두지 않고 로그인 화면(체험 계정 안내)을 먼저 보여 준다
+  const isSlow = useIsSlow(status === 'loading')
+  if (status === 'loading' && !isSlow) return fallback
   // 네트워크 오류를 로그아웃으로 보지 않는다
   if (status === 'unavailable') {
     return errorFallback ?? <ConnectionError onRetry={() => void restore()} />
   }
-  if (status === 'anonymous') {
+  if (status === 'loading' || status === 'anonymous') {
     return <Navigate to={loginPath} replace state={{ from: location }} />
   }
   return <Outlet />

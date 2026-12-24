@@ -1,4 +1,5 @@
 import { ApiError } from '../api/api-error'
+import { LOGIN_TIMEOUT_MS } from '../configs/limits'
 import type { HttpClient } from '../types/api-types'
 import type { TokenStore } from './token-store'
 
@@ -22,6 +23,8 @@ export function createRefresher(getClient: () => HttpClient, store: TokenStore, 
     try {
       const { accessToken } = await getClient().post<{ accessToken: string }>(path, undefined, {
         skipAuthRefresh: true,
+        // 첫 방문의 로그인 상태 확인이 서버를 깨우는 요청이 되므로 로그인만큼 기다린다
+        timeoutMs: LOGIN_TIMEOUT_MS,
       })
       if (store.getVersion() !== version) return 'stale'
       store.set(accessToken)
