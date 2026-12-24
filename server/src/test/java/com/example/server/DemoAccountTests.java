@@ -3,6 +3,8 @@ package com.example.server;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.example.server.approval.SampleApprovalSeeder;
+import com.example.server.board.SampleBoardSeeder;
 import com.example.server.payroll.SamplePayrollSeeder;
 import java.time.YearMonth;
 import java.util.List;
@@ -20,6 +22,10 @@ class DemoAccountTests extends ApiTestBase {
     private JdbcClient jdbc;
     @Autowired
     private SamplePayrollSeeder payrollSeeder;
+    @Autowired
+    private SampleApprovalSeeder approvalSeeder;
+    @Autowired
+    private SampleBoardSeeder boardSeeder;
 
     @Test
     void letsVisitorsSeePayslips() throws Exception {
@@ -38,6 +44,24 @@ class DemoAccountTests extends ApiTestBase {
                     .andExpect(jsonPath("$[0].department").isNotEmpty())
                     .andExpect(jsonPath("$[0].net").isNumber());
         }
+    }
+
+    @Test
+    void showsSampleApprovalsAndPosts() throws Exception {
+        jdbc.sql("delete from approval_step").update();
+        jdbc.sql("delete from approval").update();
+        jdbc.sql("delete from post").update();
+        approvalSeeder.seed();
+        approvalSeeder.seed();
+        boardSeeder.seed();
+        boardSeeder.seed();
+
+        // 팀장에게는 결재할 문서가, 직원에게는 진행 상태가 다른 신청 문서가 보인다
+        read("/approvals", token("manager01")).andExpect(jsonPath("$.items.length()").value(2));
+        read("/approvals?box=mine", token("staff01")).andExpect(jsonPath("$.items.length()").value(4));
+        read("/board", token("staff01"))
+                .andExpect(jsonPath("$.items.length()").value(3))
+                .andExpect(jsonPath("$.items[0].pinned").value(true));
     }
 
     @Test
