@@ -5,7 +5,9 @@ import com.example.server.payroll.PayrollTypes.Deductions;
 import com.example.server.payroll.PayrollTypes.Edit;
 import com.example.server.payroll.PayrollTypes.Line;
 import com.example.server.payroll.PayrollTypes.Wage;
+import java.time.YearMonth;
 import java.util.Map;
+import java.util.function.LongSupplier;
 
 /** 한 사람의 한 달 급여 계산. 목 서버(payroll-logic.ts)와 같은 식이다 */
 final class PayCalculator {
@@ -32,24 +34,33 @@ final class PayCalculator {
             base = wage.amount() - fixedOvertimePay;
             overtimePay = won(hourly * Math.max(hours - wage.includedHours(), 0) * OVERTIME_RATE);
         }
-        long gross = base + fixedOvertimePay + overtimePay + wage.allowance();
-        Deductions deductions = deductions(gross, rates, edit.deductions());
+        long gross = base + fixedOvertimePay + overtimePay + wage.allowance() + wage.mealAllowance();
+        // 식대는 한도까지 소득세와 4대 보험을 매기지 않는다
+        long taxable = gross - Math.min(wage.mealAllowance(), StatutoryRules.MEAL_EXEMPT_LIMIT);
+        Deductions deductions = deductions(taxable, wage, YearMonth.parse(payDate.substring(0, 7)), rates, edit.deductions());
         CompanyShare company = new CompanyShare(deductions.pension(), deductions.health(), deductions.care(),
-                percent(gross, rates.get("companyEmployment")), percent(gross, rates.get("accident")));
-        return new Line(userId, name, wage.type(), wage.annualSalary(), "", "", "", payDate, base, fixedOvertimePay, hours, overtimePay, wage.allowance(), gross,
+                percent(taxable, rates.get("companyEmployment")), percent(taxable, rates.get("accident")));
+        return new Line(userId, name, wage.type(), wage.annualSalary(), "", "", "", payDate, base, fixedOvertimePay, hours, overtimePay, wage.allowance(), wage.mealAllowance(), gross,
                 deductions, deductions.total(), gross - deductions.total(), company, company.total(), edit);
     }
 
-    private static Deductions deductions(long gross, Map<String, Double> rates, Map<String, Long> edited) {
-        long health = deduction("health", gross, rates, edited);
-        long incomeTax = deduction("incomeTax", gross, rates, edited);
-        return new Deductions(deduction("pension", gross, rates, edited), health, deduction("care", health, rates, edited),
-                deduction("employment", gross, rates, edited), incomeTax, deduction("localTax", incomeTax, rates, edited));
+    private static Deductions deductions(long taxable, Wage wage, YearMonth month, Map<String, Double> rates,
+            Map<String, Long> edited) {
+        long pension = deduction("pension", edited,
+                () -> percent(StatutoryRules.pensionBase(taxable, month), rates.get("pension")));
+        long health = deduction("health", edited,
+                () -> StatutoryRules.healthPremium(percent(taxable, rates.get("health"))));
+        long incomeTax = deduction("incomeTax", edited,
+                () -> StatutoryRules.incomeTax(taxable, wage.dependents(), wage.children()));
+        return new Deductions(pension, health, deduction("care", edited, () -> percent(health, rates.get("care"))),
+                deduction("employment", edited, () -> percent(taxable, rates.get("employment"))), incomeTax,
+                deduction("localTax", edited, () -> percent(incomeTax, rates.get("localTax"))));
     }
 
-    private static long deduction(String key, long from, Map<String, Double> rates, Map<String, Long> edited) {
+    /** 담당자가 고친 값이 있으면 그 값, 없으면 계산한 값 */
+    private static long deduction(String key, Map<String, Long> edited, LongSupplier calculated) {
         Long fixed = edited.get(key);
-        return fixed != null ? fixed : percent(from, rates.get(key));
+        return fixed != null ? fixed : calculated.getAsLong();
     }
 
     private static long percent(long from, double rate) {

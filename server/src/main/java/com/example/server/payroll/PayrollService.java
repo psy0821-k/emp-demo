@@ -31,6 +31,7 @@ public class PayrollService {
     private static final int MONTHS = 12;
     private static final int PAY_DAY = 25;
     private static final double MAX_HOURS = 300;
+    private static final int MAX_DEPENDENTS = 20;
     private static final List<String> DEDUCTION_KEYS =
             List.of("pension", "health", "care", "employment", "incomeTax", "localTax");
 
@@ -185,7 +186,16 @@ public class PayrollService {
         if (isInclusive && includedHours == 0) {
             throw ApiException.badRequest(hoursMessage);
         }
-        store.saveWage(accountId, new Wage(type, annualSalary, annualSalary / MONTHS, isInclusive ? includedHours : 0, allowance));
+        // 식대와 가족 수를 보내지 않으면 식대 0원, 본인 1명으로 본다
+        long mealAllowance = Inputs.whole(body.getOrDefault("mealAllowance", 0), 0, MAX_AMOUNT)
+                .orElseThrow(() -> ApiException.badRequest(amountMessage));
+        String familyMessage = "공제대상가족 수와 자녀 수를 확인해 주세요.";
+        int dependents = Math.toIntExact(Inputs.whole(body.getOrDefault("dependents", 1), 1, MAX_DEPENDENTS)
+                .orElseThrow(() -> ApiException.badRequest(familyMessage)));
+        int children = Math.toIntExact(Inputs.whole(body.getOrDefault("children", 0), 0, dependents - 1)
+                .orElseThrow(() -> ApiException.badRequest(familyMessage)));
+        store.saveWage(accountId, new Wage(type, annualSalary, annualSalary / MONTHS, isInclusive ? includedHours : 0, allowance,
+                mealAllowance, dependents, children));
     }
 
     @Transactional(readOnly = true)

@@ -64,17 +64,21 @@ class PayrollStore {
         jdbc.sql("select * from payroll_wage").query().listOfRows().forEach(row -> wages.put((Long) row.get("account_id"),
                 new Wage((String) row.get("wage_type"), (Long) row.get("annual_salary"),
                         (Long) row.get("amount"), (Double) row.get("included_hours"),
-                        (Long) row.get("allowance"))));
+                        (Long) row.get("allowance"), (Long) row.get("meal_allowance"), (Integer) row.get("dependents"),
+                        (Integer) row.get("children"))));
         return wages;
     }
 
     void saveWage(Long accountId, Wage wage) {
-        jdbc.sql("insert into payroll_wage (account_id, wage_type, annual_salary, amount, included_hours, allowance) "
-                        + "values (?, ?, ?, ?, ?, ?) "
+        jdbc.sql("insert into payroll_wage (account_id, wage_type, annual_salary, amount, included_hours, allowance, "
+                        + "meal_allowance, dependents, children) values (?, ?, ?, ?, ?, ?, ?, ?, ?) "
                         + "on conflict (account_id) do update set wage_type = excluded.wage_type, amount = excluded.amount, "
                         + "annual_salary = excluded.annual_salary, "
-                        + "included_hours = excluded.included_hours, allowance = excluded.allowance")
-                .params(accountId, wage.type(), wage.annualSalary(), wage.amount(), wage.includedHours(), wage.allowance())
+                        + "included_hours = excluded.included_hours, allowance = excluded.allowance, "
+                        + "meal_allowance = excluded.meal_allowance, dependents = excluded.dependents, "
+                        + "children = excluded.children")
+                .params(accountId, wage.type(), wage.annualSalary(), wage.amount(), wage.includedHours(), wage.allowance(),
+                        wage.mealAllowance(), wage.dependents(), wage.children())
                 .update();
     }
 
