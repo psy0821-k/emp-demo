@@ -1,5 +1,6 @@
 package com.example.server.payroll;
 
+import com.example.server.accounting.AccountingService;
 import com.example.server.attendance.WorkCalendar;
 import com.example.server.auth.Account;
 import com.example.server.auth.AccountRepository;
@@ -15,6 +16,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.ToLongFunction;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -56,7 +59,10 @@ public class PayrollService {
     private final AccountRepository accounts;
     private final WorkCalendar calendar;
 
-    PayrollService(PayrollStore store, AccountRepository accounts, WorkCalendar calendar) {
+    private final AccountingService accounting;
+
+    PayrollService(PayrollStore store, AccountRepository accounts, WorkCalendar calendar, AccountingService accounting) {
+        this.accounting = accounting;
         this.store = store;
         this.accounts = accounts;
         this.calendar = calendar;
@@ -116,6 +122,7 @@ public class PayrollService {
             throw ApiException.badRequest("급여 대상이 없습니다. 급여 설정에서 임금을 먼저 입력해 주세요.");
         }
         store.close(month, lines);
+        post(yearMonth, lines);
     }
 
     void reopen(String month) {
@@ -123,6 +130,24 @@ public class PayrollService {
         if (store.reopen(month) == 0) {
             throw ApiException.conflict("마감하지 않은 달입니다.");
         }
+        accounting.reversePayroll(month);
+    }
+
+    /** 회계 원장이 생기기 전에 마감한 달은 서버를 시작할 때 전표를 만든다 */
+    @EventListener(ApplicationReadyEvent.class)
+    public void postMissingVouchers() {
+        store.lock();
+        store.allClosed().forEach((month, lines) -> {
+            if (!accounting.hasPayroll(month)) {
+                post(YearMonth.parse(month), lines);
+            }
+        });
+    }
+
+    private void post(YearMonth month, List<Line> lines) {
+        accounting.postPayroll(month.toString(), voucher(month, lines).entries().stream()
+                .map(entry -> new AccountingService.Posting(entry.account(), entry.detail(), entry.debit(), entry.credit()))
+                .toList());
     }
 
     @Transactional(readOnly = true)
