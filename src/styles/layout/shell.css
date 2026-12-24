@@ -306,6 +306,32 @@
   font-weight: 400;
 }
 
+.emp-user-menu {
+  position: relative;
+}
+
+.emp-user-menu-panel {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 100%;
+  padding: var(--emp-space);
+  white-space: nowrap;
+  background: var(--emp-color-surface);
+  border: 1px solid var(--emp-color-border);
+  border-radius: var(--emp-radius-small);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 18%);
+}
+
+/* display 지정이 hidden 속성을 덮지 않게 한다 */
+.emp-user-menu-panel[hidden] {
+  display: none;
+}
+
 .emp-preferences {
   display: flex;
   flex-wrap: wrap;
