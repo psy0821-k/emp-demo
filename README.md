@@ -2,6 +2,18 @@
 
 병원의 직원·근태·급여·물품·결재를 한곳에서 다루는 관리자 프로그램이다. 화면(React)과 서버(Spring Boot)를 함께 담았다.
 
+## 바로 써 보기
+
+**https://emp-demo-one.vercel.app**
+
+| 아이디 | 비밀번호 | 역할 |
+|---|---|---|
+| `staff01` | `Admin1234!` | 직원 |
+| `manager01` | `Admin1234!` | 팀장 |
+
+- 무료 서버라 한국 시간 08:00~22:00 밖이거나 잠들어 있으면 **첫 접속에 2~3분**이 걸리고, 그사이 로그인이 실패할 수 있다. 잠시 뒤 다시 시도한다.
+- 여러 사람이 함께 쓰는 계정이라 다른 방문자가 만든 데이터가 보일 수 있다.
+
 ## 주요 기능
 
 | 영역 | 기능 |
@@ -28,7 +40,7 @@
 
 - 화면: React, TypeScript, Vite, TanStack Query, zod, MSW(개발용 목 서버), Vitest
 - 서버: Java 25, Spring Boot, PostgreSQL, Flyway, JUnit
-- 배포: Docker Compose(nginx, 서버, PostgreSQL), GitHub Actions
+- 배포: Vercel(화면), Render(서버), Neon(PostgreSQL), GitHub Actions. 직접 띄울 때는 Docker Compose
 
 ## 실행
 
@@ -79,6 +91,7 @@ npm run dev
 
 ```bash
 npm test                 # 화면 규칙 (Vitest)
+npm run test:e2e         # 화면 흐름 (Playwright, 목 서버). 처음 한 번 npx playwright install chromium
 cd server && ./gradlew test   # 서버 API와 업무 규칙 (설치한 DB 없이 임시 PostgreSQL)
 ```
 

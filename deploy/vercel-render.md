@@ -40,6 +40,8 @@ GitHub 저장소를 연결해 Web Service를 만든다.
 
 저장소를 가져온다(Framework Preset: Vite). 환경 변수 `VITE_DEMO_PASSWORD`에 `APP_DEMO_PASSWORD`와 같은 값을 넣는다. 빌드할 때 화면에 들어가므로 값을 바꾸면 다시 배포한다.
 
+저장소를 GitHub 계정 연결 없이 주소로만 연결하면 push해도 다시 배포되지 않는다. Render 화면에서 직접 배포하거나 계정에 GitHub를 연결한다.
+
 ## 5. 확인
 
 - `https://<Vercel 주소>/api/actuator/health`가 `{"status":"UP"}`이다.
