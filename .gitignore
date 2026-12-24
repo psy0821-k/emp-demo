@@ -8,3 +8,7 @@ deploy/.env
 .env
 .neon
 .vercel
+
+# E2E 실행 결과
+test-results
+playwright-report
