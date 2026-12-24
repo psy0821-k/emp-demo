@@ -7,3 +7,4 @@ dist
 deploy/.env
 .env
 .neon
+.vercel
