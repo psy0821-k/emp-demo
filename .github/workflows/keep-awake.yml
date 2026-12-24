@@ -1,0 +1,20 @@
+name: 서버 깨우기
+
+# Render 무료 서버는 요청이 없으면 잠들고, 깨어나는 데 2~3분이 걸린다.
+# 무료 사용 시간(월 750시간)을 다 쓰지 않도록 한국 시간 08:00~21:50에만 10분마다 부른다.
+on:
+  schedule:
+    - cron: '*/10 23,0-12 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    name: 상태 확인
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: >-
+          curl --fail --silent --show-error --max-time 240 --retry 3 --retry-delay 30 --retry-all-errors
+          https://emp-demo-server-3g2d.onrender.com/api/actuator/health
