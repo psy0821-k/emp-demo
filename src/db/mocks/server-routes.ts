@@ -95,6 +95,12 @@ export const SERVER_ROUTES: readonly string[] = [
   'PUT /payroll/settings/wages/:userId',
   'GET /payroll/voucher',
   'GET /payroll/payslips',
+  // 회계
+  'GET /accounting/accounts',
+  'GET /accounting/journals',
+  'POST /accounting/journals',
+  'GET /accounting/trial-balance',
+  'GET /accounting/accounts/:code/ledger',
   // 증명서, 교육
   'GET /certificates/employees',
   'GET /certificates',

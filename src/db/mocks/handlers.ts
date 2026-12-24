@@ -5,6 +5,7 @@ import { certificateHandlers } from './certificate-handlers'
 import { approvalHandlers } from './approval-handlers'
 import { attendanceHandlers } from './attendance-handlers'
 import { payrollHandlers } from './payroll-handlers'
+import { accountingHandlers } from './accounting-handlers'
 import { expenseHandlers } from './expense-handlers'
 import { mdHandlers } from './md-handlers'
 import { invHandlers } from './inv-handlers'
@@ -33,6 +34,7 @@ const mockHandlers = [
   ...approvalHandlers,
   ...attendanceHandlers,
   ...payrollHandlers,
+  ...accountingHandlers,
   ...expenseHandlers,
   ...mdHandlers,
   ...invHandlers,

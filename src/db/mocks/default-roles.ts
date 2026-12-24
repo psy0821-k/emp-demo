@@ -78,6 +78,12 @@ export const DEFAULT_ROLES: ExampleRole[] = [
         update: 1,
         delete: 1,
       },
+      accounting: {
+        create: 1,
+        read: 1,
+        update: 1,
+        delete: 1,
+      },
       'payroll-voucher': {
         create: 1,
         read: 1,
@@ -337,6 +343,12 @@ export const DEFAULT_ROLES: ExampleRole[] = [
         delete: 0,
       },
       'payroll-payslips': {
+        create: 0,
+        read: 1,
+        update: 0,
+        delete: 0,
+      },
+      accounting: {
         create: 0,
         read: 1,
         update: 0,
@@ -603,6 +615,12 @@ export const DEFAULT_ROLES: ExampleRole[] = [
       'payroll-payslips': {
         create: 0,
         read: 1,
+        update: 0,
+        delete: 0,
+      },
+      accounting: {
+        create: 0,
+        read: 0,
         update: 0,
         delete: 0,
       },
