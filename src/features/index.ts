@@ -11,6 +11,7 @@ import { approvalFeature } from './approval'
 import { attendanceFeature } from './attendance'
 import { payrollFeature } from './payroll'
 import { expenseFeature } from './expense'
+import { accountingFeature } from './accounting'
 import { partnerFeature } from './partner'
 import { itemFeature } from './item'
 import { inventoryFeature } from './inventory'
@@ -41,6 +42,7 @@ export const APP_FEATURES: AppFeature[] = [
   approvalFeature,
   attendanceFeature,
   payrollFeature,
+  accountingFeature,
   expenseFeature,
   partnerFeature,
   itemFeature,

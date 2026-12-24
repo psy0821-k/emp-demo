@@ -68,6 +68,11 @@ export const PERMISSION_PAGES = [
     route: '/payroll/voucher',
   },
   {
+    id: 'accounting',
+    title: '회계 원장',
+    route: '/accounting',
+  },
+  {
     id: 'expenses',
     title: '내 경비',
     route: '/expenses',

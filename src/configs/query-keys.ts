@@ -38,3 +38,6 @@ export const PARTNERS_KEY = ['partners'] as const
 export const PAYROLL_KEY = ['payroll'] as const
 
 export const TRAINING_KEY = ['training'] as const
+
+/** 회계 원장 */
+export const ACCOUNTING_KEY = ['accounting'] as const
