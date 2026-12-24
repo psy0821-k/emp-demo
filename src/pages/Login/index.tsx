@@ -2,7 +2,7 @@ import { Suspense, lazy } from 'react'
 import type { ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router'
 import { getReturnPath } from '../../auth/return-path'
-import { DemoHint, LoginForm } from '../../components/Auth'
+import { ConnectionError, DemoHint, LoginForm } from '../../components/Auth'
 import { useAuth } from '../../hooks/useAuth'
 import { useAuthText } from '../../locales/auth-text'
 import { useLoginText } from '../../locales/login-text'
@@ -20,7 +20,7 @@ interface LoginPageProps {
 
 /** 로그인 화면. 이미 로그인했으면 원래 가려던 화면으로 보낸다 */
 export function LoginPage({ footer }: LoginPageProps) {
-  const { status } = useAuth()
+  const { status, restore } = useAuth()
   const location = useLocation()
   const text = useLoginText()
   const authText = useAuthText()
@@ -39,6 +39,7 @@ export function LoginPage({ footer }: LoginPageProps) {
       </section>
       <main className={`emp-login ${S.login}`}>
         <h1>{authText('login')}</h1>
+        {status === 'unavailable' && <ConnectionError onRetry={() => void restore()} />}
         <LoginForm />
         <DemoHint password={import.meta.env['VITE_DEMO_PASSWORD']} />
         {footer}
