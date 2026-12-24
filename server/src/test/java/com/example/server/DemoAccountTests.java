@@ -51,6 +51,13 @@ class DemoAccountTests extends ApiTestBase {
         jdbc.sql("delete from approval_step").update();
         jdbc.sql("delete from approval").update();
         jdbc.sql("delete from post").update();
+        // 방문자가 팀장 계정으로 올린 문서가 있어도 직원의 예시 문서는 넣는다
+        String staffId = mapper.readTree(read("/approvers", token("manager01")).andReturn().getResponse().getContentAsString())
+                .valueStream().filter(item -> item.get("name").asString().equals("체험 직원")).findFirst().orElseThrow()
+                .get("id").asString();
+        create("/approvals", token("manager01"),
+                Map.of("form", "general", "title", "방문자 문서", "content", "내용", "approverIds", List.of(staffId)))
+                .andExpect(status().isNoContent());
         approvalSeeder.seed();
         approvalSeeder.seed();
         boardSeeder.seed();

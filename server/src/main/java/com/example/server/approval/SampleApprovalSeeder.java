@@ -16,7 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 /**
  * 배포본 결재함이 비어 보이지 않게 직원이 팀장에게 올린 문서를 넣는다.
- * `APP_SEED_SAMPLE_DATA=true`이고 결재 문서가 한 건도 없을 때만 넣는다
+ * `APP_SEED_SAMPLE_DATA=true`이고 체험 직원이 올린 문서가 한 건도 없을 때만 넣는다
  */
 @Component
 public class SampleApprovalSeeder {
@@ -42,11 +42,14 @@ public class SampleApprovalSeeder {
         // 팀장, 직원 순서
         List<Account> demos = demoAccounts.accounts();
         boolean isLinked = demos.size() == 2 && demos.stream().allMatch(account -> account.getEmployeeId() != null);
-        if (!isEnabled || !isLinked || approvals.count() > 0) {
+        if (!isEnabled || !isLinked) {
             return;
         }
         Account manager = demos.get(0);
         Account staff = demos.get(1);
+        if (approvals.findAllByOrderByIdDesc().stream().anyMatch(doc -> doc.isRequestedBy(staff.getId()))) {
+            return;
+        }
         List<String> approverIds = List.of(String.valueOf(manager.getId()));
 
         service.create(staff, Map.of("form", "general", "title", "신규 간호사 교육 계획",
