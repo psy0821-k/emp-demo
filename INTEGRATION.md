@@ -204,6 +204,15 @@
 - GET /dashboard/hr: 인사 현황 집계(재직 인원, 올해·작년 입사와 퇴사, 사용 중인 부서 수, 부서별 재직 인원, 연도별 입사·퇴사 추이). 홈 대시보드가 쓴다. 서버가 조회 권한을 검사하고 아래 형태로 답한다(화면의 권한 가드는 편의일 뿐이다)
 - 응답 예: { asOf, period: { current: "올해", previous: "작년" }, headcount, joined: { current, previous }, left: { current, previous }, activeDepartments?, headcountByDepartment?: [{ name, count }], trend: { labels, joined: [], left: [] } }. joined는 입사와 재입사를 합친 수이고 월별로 보이려면 period와 trend.labels만 바꾼다. 계약과 다르면 화면은 0으로 바꾸지 않고 오류를 보인다
 
+회계 원장
+
+- GET /accounting/accounts: 계정과목 [{ code, name, type }] (고정 목록)
+- GET /accounting/journals?month: 그달 전표 [{ id, date, description, source(manual, payroll, reversal), lines: [{ accountCode, accountName, detail, debit, credit }] }]
+- POST /accounting/journals({ date, description, lines: [{ accountCode, debit, credit }] }): 2~20줄, 한 줄은 차변과 대변 중 한쪽만, 차변 합과 대변 합이 다르면 400
+- GET /accounting/trial-balance?month: 그달 말까지의 { rows: [{ code, name, type, debit, credit, balance }], totalDebit, totalCredit }
+- GET /accounting/accounts/{code}/ledger?month: { account, opening, lines: [{ journalId, date, description, debit, credit, balance }] }
+- 급여를 마감하면 전표를 만들고, 마감을 취소하면 지우지 않고 반대 전표를 남긴다
+
 ## 실행 방법
 
 고른 기능은 이미 연결되어 있다. 의존성은 package.json에 적혀 있다.
