@@ -6,6 +6,7 @@ import { formatAmount } from '../../utils/format-region'
 
 /** 연봉을 나누는 개월 수 */
 const MONTHS = 12
+const MAX_DEPENDENTS = 20
 const WAGE_KEYS = { standard: 'wageStandard', inclusive: 'wageInclusive' } as const
 
 interface WageFormProps {
@@ -23,6 +24,9 @@ export function WageForm({ name, initial, canEdit, disabled, onSave }: WageFormP
   const [annual, setAnnual] = useState(initial === null ? '' : String(initial.annualSalary))
   const [hours, setHours] = useState(initial?.type === 'inclusive' ? String(initial.includedHours) : '')
   const [allowance, setAllowance] = useState(String(initial?.allowance ?? 0))
+  const [meal, setMeal] = useState(String(initial?.mealAllowance ?? 0))
+  const [dependents, setDependents] = useState(String(initial?.dependents ?? 1))
+  const [children, setChildren] = useState(String(initial?.children ?? 0))
   const [error, setError] = useState('')
   const isInclusive = type === 'inclusive'
   const monthly = /^\d{1,10}$/.test(annual) ? Math.floor(Number(annual) / MONTHS) : undefined
@@ -30,7 +34,10 @@ export function WageForm({ name, initial, canEdit, disabled, onSave }: WageFormP
   const submit = () => {
     const isAmountValid = /^[1-9]\d{0,9}$/.test(annual) && Number(annual) >= MONTHS && /^\d{1,9}$/.test(allowance)
     const isHoursValid = !isInclusive || (/^\d{1,3}$/.test(hours) && Number(hours) > 0)
-    if (!isAmountValid || !isHoursValid) return setError(text('errWage'))
+    if (!isAmountValid || !isHoursValid || !/^\d{1,9}$/.test(meal)) return setError(text('errWage'))
+    const family = Number(dependents)
+    const isFamilyValid = /^\d{1,2}$/.test(dependents) && family >= 1 && family <= MAX_DEPENDENTS
+    if (!isFamilyValid || !/^\d{1,2}$/.test(children) || Number(children) >= family) return setError(text('errFamily'))
     setError('')
     onSave({
       type,
@@ -38,6 +45,9 @@ export function WageForm({ name, initial, canEdit, disabled, onSave }: WageFormP
       amount: Math.floor(Number(annual) / MONTHS),
       includedHours: isInclusive ? Number(hours) : 0,
       allowance: Number(allowance),
+      mealAllowance: Number(meal),
+      dependents: family,
+      children: Number(children),
     })
   }
 
@@ -75,6 +85,15 @@ export function WageForm({ name, initial, canEdit, disabled, onSave }: WageFormP
         )}{' '}
         <label>
           {text('allowance')} <input inputMode="numeric" value={allowance} onChange={(event) => setAllowance(event.target.value)} />
+        </label>{' '}
+        <label>
+          {text('mealAllowance')} <input inputMode="numeric" value={meal} onChange={(event) => setMeal(event.target.value)} />
+        </label>{' '}
+        <label>
+          {text('dependents')} <input inputMode="numeric" value={dependents} onChange={(event) => setDependents(event.target.value)} />
+        </label>{' '}
+        <label>
+          {text('children')} <input inputMode="numeric" value={children} onChange={(event) => setChildren(event.target.value)} />
         </label>{' '}
         {canEdit && (
           <button type="submit" disabled={disabled}>

@@ -6,7 +6,7 @@ import { getLocale } from '../../i18n/locale'
 import { formatAmount, formatDay } from '../../utils/format-region'
 import { PRINT_CLASS } from './print-style'
 
-const EARNINGS = ['base', 'fixedOvertimePay', 'overtimePay', 'allowance'] as const
+const EARNINGS = ['base', 'fixedOvertimePay', 'overtimePay', 'allowance', 'mealAllowance'] as const
 
 /** 'YYYY-MM'을 화면 언어의 `2026년 11월`, `November 2026`로 바꾼다. 읽을 수 없으면 받은 글자 그대로다 */
 function formatMonth(month: string): string {

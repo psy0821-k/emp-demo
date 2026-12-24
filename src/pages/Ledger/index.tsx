@@ -18,6 +18,7 @@ const COLUMNS = [
   'overtimeHours',
   'overtimePay',
   'allowance',
+  'mealAllowance',
   'gross',
   'totalDeduction',
   'net',
@@ -87,6 +88,7 @@ export function LedgerPage({ canEdit }: { canEdit: boolean }) {
                       <td className="emp-num">{line.overtimeHours}</td>
                       <td className="emp-num">{formatAmount(line.overtimePay)}</td>
                       <td className="emp-num">{formatAmount(line.allowance)}</td>
+                      <td className="emp-num">{formatAmount(line.mealAllowance)}</td>
                       <td className="emp-num">{formatAmount(line.gross)}</td>
                       <td className="emp-num">{formatAmount(line.totalDeduction)}</td>
                       <td className="emp-num">

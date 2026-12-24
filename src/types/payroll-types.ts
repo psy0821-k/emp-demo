@@ -4,7 +4,7 @@ export const DEDUCTION_KEYS = ['pension', 'health', 'care', 'employment', 'incom
 export const WAGE_TYPES = ['standard', 'inclusive'] as const
 
 /** companyEmployment와 accident(산재보험)는 회사만 내는 요율이다 */
-export const RATE_KEYS = [...DEDUCTION_KEYS, 'companyEmployment', 'accident'] as const
+export const RATE_KEYS = ['pension', 'health', 'care', 'employment', 'localTax', 'companyEmployment', 'accident'] as const
 
 export type DeductionKey = (typeof DEDUCTION_KEYS)[number]
 export type WageType = (typeof WAGE_TYPES)[number]
@@ -18,7 +18,8 @@ const amounts = z.object({
   localTax: z.number(),
 })
 
-const ratesSchema = amounts.extend({ companyEmployment: z.number(), accident: z.number() })
+/** 소득세는 간이세액표로 계산해 요율이 없다 */
+const ratesSchema = amounts.omit({ incomeTax: true }).extend({ companyEmployment: z.number(), accident: z.number() })
 
 const lineSchema = z.object({
   userId: z.string(),
@@ -35,6 +36,7 @@ const lineSchema = z.object({
   overtimeHours: z.number(),
   overtimePay: z.number(),
   allowance: z.number(),
+  mealAllowance: z.number().default(0),
   gross: z.number(),
   deductions: amounts,
   totalDeduction: z.number(),
@@ -75,6 +77,10 @@ const wageSchema = z.object({
   amount: z.number(),
   includedHours: z.number(),
   allowance: z.number(),
+  /** 식대(한도까지 비과세), 본인을 포함한 공제대상가족 수, 8~20세 자녀 수 */
+  mealAllowance: z.number().default(0),
+  dependents: z.number().default(1),
+  children: z.number().default(0),
 })
 
 export const settingsSchema = z.object({
