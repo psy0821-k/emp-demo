@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://RENDER_SERVICE_NAME.onrender.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://emp-demo-server-3g2d.onrender.com/api/:path*" },
     { "source": "/((?!assets/).*)", "destination": "/index.html" }
   ],
   "headers": [
