@@ -16,10 +16,9 @@ import { ensureHolidays } from './holidays'
 import { API_BASE_URL } from './mock-config'
 import { errorReply, unauthorizedReply } from './mock-handler-utils'
 import { readJson } from './mock-values'
-import { addDays } from '../../utils/date-key'
+import { addDays, isMonthKey } from '../../utils/date-key'
 
 const BASE = `${API_BASE_URL}/attendance`
-const MONTH_PATTERN = /^\d{4}-\d{2}$/
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 const query = (url: string, name: string) => new URL(url).searchParams.get(name) ?? ''
 const pad = (value: number) => String(value).padStart(2, '0')
@@ -33,7 +32,7 @@ export const attendanceHandlers = [
     const { me } = await loadPeople()
     if (me === undefined) return unauthorizedReply()
     const month = query(request.url, 'month')
-    if (!MONTH_PATTERN.test(month)) return errorReply(400, '조회할 달을 확인해 주세요.')
+    if (!isMonthKey(month)) return errorReply(400, '조회할 달을 확인해 주세요.')
     const today = nowText().slice(0, 10)
     await ensureHolidays([month.slice(0, 4), today.slice(0, 4)])
     const state = loadAttendanceState()
@@ -77,7 +76,7 @@ export const attendanceHandlers = [
     const { me, users } = await loadPeople()
     if (me === undefined) return unauthorizedReply()
     const month = query(request.url, 'month')
-    if (!MONTH_PATTERN.test(month)) return errorReply(400, '조회할 달을 확인해 주세요.')
+    if (!isMonthKey(month)) return errorReply(400, '조회할 달을 확인해 주세요.')
     await ensureHolidays([month.slice(0, 4)])
     const state = loadAttendanceState()
     const leaves = approvedLeaves()
