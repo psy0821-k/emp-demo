@@ -8,7 +8,7 @@ import { useAuthText } from '../../locales/auth-text'
 export function PasswordField(props: Omit<TextFieldProps, 'type' | 'suffix' | 'isSuffixInset'>) {
   const [isVisible, setIsVisible] = useState(false)
   const text = useAuthText()
-  const Icon = isVisible ? EyeOff : Eye
+  const Icon = isVisible ? Eye : EyeOff
   return (
     <TextField
       {...props}
