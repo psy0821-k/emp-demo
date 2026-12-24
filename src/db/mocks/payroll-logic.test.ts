@@ -91,3 +91,30 @@ describe('시험 데이터', () => {
     expect(Object.keys(state.closed).sort()).toEqual(['2026-10', '2026-11', '2026-12'])
   })
 })
+
+describe('간이세액표와 상·하한', () => {
+  const lineOf = (body: Record<string, number>, month: string) => {
+    const wage = { type: 'standard', includedHours: 0, allowance: 0, ...body }
+    const state = stateOf(setWage(createPayrollState(), PEOPLE, 'u1', wage))
+    return monthLines(state, PEOPLE, month, noOvertime).lines[0]
+  }
+
+  test('식대는 20만원까지 빼고 가족 수와 자녀 수로 세액을 읽는다', () => {
+    const line = lineOf({ annualSalary: 36_000_000, mealAllowance: 250_000 }, '2026-12')
+    expect(line).toMatchObject({ gross: 3_250_000, deductions: { pension: 144_875, incomeTax: 77_770 } })
+    expect(lineOf({ annualSalary: 36_000_000, dependents: 3, children: 1 }, '2026-12')?.deductions.incomeTax).toBe(11_110)
+  })
+
+  test('국민연금 상한은 지급 달에 따라 다르고 1,000만원을 넘으면 계산식을 쓴다', () => {
+    const body = { annualSalary: 1_200_000_000 }
+    expect(lineOf(body, '2026-06')?.deductions.pension).toBe(302_575)
+    expect(lineOf(body, '2026-07')?.deductions.pension).toBe(313_025)
+    expect(lineOf(body, '2026-12')?.deductions.incomeTax).toBe(38_392_000)
+    expect(lineOf({ annualSalary: 2_400_000_000 }, '2026-12')?.deductions.health).toBe(4_591_740)
+  })
+
+  test('자녀 수가 공제대상가족 수 이상이면 거절한다', () => {
+    const body = { type: 'standard', annualSalary: 36_000_000, includedHours: 0, allowance: 0, dependents: 2, children: 2 }
+    expect(setWage(createPayrollState(), PEOPLE, 'u1', body).ok).toBe(false)
+  })
+})

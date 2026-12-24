@@ -1,4 +1,5 @@
 import { isRecord } from './mock-values'
+import { MEAL_EXEMPT_LIMIT, healthPremium, incomeTax as tableIncomeTax, pensionBase } from './statutory-rules'
 
 /** 급여 목 서버의 규칙. 실제 서버가 지켜야 할 규칙과 같다. 금액은 원 단위 정수다 */
 
@@ -10,12 +11,13 @@ const MAX_HOURS = 300
 /** 연봉 상한(원) */
 const MAX_ANNUAL = 9_999_999_999
 const MONTHS = 12
+const MAX_DEPENDENTS = 20
 const DEDUCTION_KEYS = ['pension', 'health', 'care', 'employment', 'incomeTax', 'localTax'] as const
-/** companyEmployment와 accident(산재보험)는 회사만 내는 요율이다 */
-const RATE_KEYS = [...DEDUCTION_KEYS, 'companyEmployment', 'accident'] as const
+/** companyEmployment와 accident(산재보험)는 회사만 내는 요율이다. 소득세는 간이세액표로 계산해 요율이 없다 */
+const RATE_KEYS = ['pension', 'health', 'care', 'employment', 'localTax', 'companyEmployment', 'accident'] as const
 
 /** 저장 형식이 바뀌면 올려서 옛 저장 데이터를 버린다 */
-export const PAYROLL_STATE_VERSION = 4
+export const PAYROLL_STATE_VERSION = 5
 
 export type DeductionKey = (typeof DEDUCTION_KEYS)[number]
 /** 요율(%). care는 건강보험료의, localTax는 소득세의 비율이다 */
@@ -41,6 +43,12 @@ export interface Wage {
   /** 포괄임금제에 포함된 월 초과 근무 시간 */
   includedHours: number
   allowance: number
+  /** 식대. 한도까지 비과세다 */
+  mealAllowance: number
+  /** 본인을 포함한 공제대상가족 수 */
+  dependents: number
+  /** 8세 이상 20세 이하 자녀 수 */
+  children: number
 }
 
 /** 담당자가 고친 값. 없는 값은 자동으로 계산한다 */
@@ -64,6 +72,7 @@ export interface PayLine {
   overtimeHours: number
   overtimePay: number
   allowance: number
+  mealAllowance: number
   gross: number
   deductions: Deductions
   totalDeduction: number
@@ -112,7 +121,6 @@ export function createPayrollState(): PayrollState {
       health: 3.595,
       care: 13.14,
       employment: 0.9,
-      incomeTax: 3,
       localTax: 10,
       companyEmployment: 1.15,
       accident: 1.47,
@@ -136,28 +144,28 @@ function calculatePay(wage: Wage, hours: number) {
   return { base: wage.amount - fixedOvertimePay, fixedOvertimePay, overtimePay: won(hourly * excess * OVERTIME_RATE) }
 }
 
-function calculateDeductions(gross: number, rates: Rates, edited: Partial<Deductions>): Deductions {
-  const of = (key: DeductionKey, from: number) => edited[key] ?? won((from * rates[key]) / 100)
-  const health = of('health', gross)
-  const incomeTax = of('incomeTax', gross)
+function calculateDeductions(taxable: number, wage: Wage, month: string, rates: Rates, edited: Partial<Deductions>): Deductions {
+  const percent = (from: number, rate: number) => won((from * rate) / 100)
+  const health = edited.health ?? healthPremium(percent(taxable, rates.health))
+  const incomeTax = edited.incomeTax ?? tableIncomeTax(taxable, wage.dependents, wage.children)
   return {
-    pension: of('pension', gross),
+    pension: edited.pension ?? percent(pensionBase(taxable, month), rates.pension),
     health,
-    care: of('care', health),
-    employment: of('employment', gross),
+    care: edited.care ?? percent(health, rates.care),
+    employment: edited.employment ?? percent(taxable, rates.employment),
     incomeTax,
-    localTax: of('localTax', incomeTax),
+    localTax: edited.localTax ?? percent(incomeTax, rates.localTax),
   }
 }
 
 /** 연금, 건강, 장기요양은 직원이 내는 만큼 회사도 낸다 */
-function calculateCompanyShare(gross: number, rates: Rates, deductions: Deductions): CompanyShare {
+function calculateCompanyShare(taxable: number, rates: Rates, deductions: Deductions): CompanyShare {
   return {
     pension: deductions.pension,
     health: deductions.health,
     care: deductions.care,
-    employment: won((gross * rates.companyEmployment) / 100),
-    accident: won((gross * rates.accident) / 100),
+    employment: won((taxable * rates.companyEmployment) / 100),
+    accident: won((taxable * rates.accident) / 100),
   }
 }
 
@@ -180,10 +188,12 @@ function toLine(state: PayrollState, person: PayPerson, wage: Wage, month: strin
   const edit = state.edits[`${month}|${person.id}`] ?? { overtimeHours: null, deductions: {} }
   const overtimeHours = edit.overtimeHours ?? overtimeOf(person.id, month)
   const pay = calculatePay(wage, overtimeHours)
-  const gross = pay.base + pay.fixedOvertimePay + pay.overtimePay + wage.allowance
-  const deductions = calculateDeductions(gross, state.rates, edit.deductions)
+  const gross = pay.base + pay.fixedOvertimePay + pay.overtimePay + wage.allowance + wage.mealAllowance
+  // 식대는 한도까지 소득세와 4대 보험을 매기지 않는다
+  const taxable = gross - Math.min(wage.mealAllowance, MEAL_EXEMPT_LIMIT)
+  const deductions = calculateDeductions(taxable, wage, month, state.rates, edit.deductions)
   const totalDeduction = DEDUCTION_KEYS.reduce((sum, key) => sum + deductions[key], 0)
-  const company = calculateCompanyShare(gross, state.rates, deductions)
+  const company = calculateCompanyShare(taxable, state.rates, deductions)
   return {
     userId: person.id,
     name: person.name,
@@ -194,6 +204,7 @@ function toLine(state: PayrollState, person: PayPerson, wage: Wage, month: strin
     ...pay,
     overtimeHours,
     allowance: wage.allowance,
+    mealAllowance: wage.mealAllowance,
     gross,
     deductions,
     totalDeduction,
@@ -244,7 +255,16 @@ export function seedPayroll(
       const annualSalary = SAMPLE_ANNUAL_SALARIES[index % SAMPLE_ANNUAL_SALARIES.length] ?? SAMPLE_ANNUAL_SALARIES[0]
       return [
         person.id,
-        { type: 'standard', annualSalary, amount: monthlyOf(annualSalary), includedHours: 0, allowance: 100_000 } satisfies Wage,
+        {
+          type: 'standard',
+          annualSalary,
+          amount: monthlyOf(annualSalary),
+          includedHours: 0,
+          allowance: 100_000,
+          mealAllowance: 0,
+          dependents: 1,
+          children: 0,
+        } satisfies Wage,
       ]
     }),
   )
@@ -258,9 +278,13 @@ export function seedPayroll(
 export function setWage(state: PayrollState, people: readonly PayPerson[], userId: string, body: unknown): PayrollResult {
   if (!people.some((person) => person.id === userId)) return fail(404, '직원을 찾을 수 없습니다.')
   if (!isRecord(body)) return fail(400, '요청 본문을 읽을 수 없습니다.')
-  const { type, annualSalary, includedHours, allowance } = body
+  const { type, annualSalary, includedHours, allowance, mealAllowance = 0, dependents = 1, children = 0 } = body
   if (type !== 'standard' && type !== 'inclusive') return fail(400, '임금 방식을 골라 주세요.')
-  if (!isAnnual(annualSalary) || annualSalary < MONTHS || !isAmount(allowance)) return fail(400, '연봉과 수당을 확인해 주세요.')
+  if (!isAnnual(annualSalary) || annualSalary < MONTHS || !isAmount(allowance) || !isAmount(mealAllowance))
+    return fail(400, '연봉과 수당을 확인해 주세요.')
+  if (!isAmount(dependents) || dependents < 1 || dependents > MAX_DEPENDENTS || !isAmount(children) || children >= dependents) {
+    return fail(400, '공제대상가족 수와 자녀 수를 확인해 주세요.')
+  }
   if (!isHours(includedHours) || (type === 'inclusive' && includedHours === 0)) return fail(400, '포함된 초과 근무 시간을 확인해 주세요.')
   const wage: Wage = {
     type,
@@ -268,6 +292,9 @@ export function setWage(state: PayrollState, people: readonly PayPerson[], userI
     amount: monthlyOf(annualSalary),
     includedHours: type === 'inclusive' ? includedHours : 0,
     allowance,
+    mealAllowance,
+    dependents,
+    children,
   }
   return { ok: true, state: { ...state, wages: { ...state.wages, [userId]: wage } } }
 }
