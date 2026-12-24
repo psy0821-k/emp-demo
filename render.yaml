@@ -1,0 +1,35 @@
+# Render 서버 설정. 화면은 Vercel, DB는 Neon에 둔다(deploy/vercel-render.md).
+# sync: false 값은 저장소에 적지 않고 Render 화면에서 직접 입력한다.
+services:
+  - type: web
+    name: emp-demo-server
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./deploy/server.Dockerfile
+    dockerContext: ./server
+    healthCheckPath: /api/actuator/health
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: APP_JWT_SECRET
+        generateValue: true
+      - key: APP_SEED_ADMIN_PASSWORD
+        sync: false
+      - key: APP_DEMO_PASSWORD
+        sync: false
+      - key: APP_SEED_SAMPLE_DATA
+        value: "true"
+      - key: APP_COOKIE_SECURE
+        value: "true"
+      - key: APP_FORWARD_HEADERS
+        value: native
+      - key: TZ
+        value: Asia/Seoul
+      - key: PORT
+        value: "4000"
