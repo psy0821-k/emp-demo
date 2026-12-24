@@ -1,6 +1,7 @@
 import type { InvRefs, InvResult, InvSale, InvSalesOrder, InvState } from './inv-logic'
-import { includesText, todayText } from './md-logic'
+import { includesText } from './md-logic'
 import { isRecord, text as trimmed } from './mock-values'
+import { todayKey } from '../../utils/date-key'
 
 const MAX_QUANTITY = 1_000_000
 const MAX_PRICE = 999_999_999_999
@@ -11,7 +12,7 @@ const isCount = (value: unknown, min: number, max: number): value is number =>
   typeof value === 'number' && Number.isInteger(value) && value >= min && value <= max
 
 /** 화면에 내려 주는 수주 목록(최근 것부터). 쓸 수 있는 재고는 유효기간이 지나지 않은 것만 센다 */
-export function listSalesOrders(state: InvState, refs: InvRefs, today: string = todayText()) {
+export function listSalesOrders(state: InvState, refs: InvRefs, today: string = todayKey()) {
   const items = [...state.salesOrders].reverse().map((order) => {
     const item = refs.items.find((candidate) => candidate.id === order.itemId)
     const availableQuantity = state.stocks
@@ -40,7 +41,7 @@ export function createSalesOrder(state: InvState, refs: InvRefs, body: unknown, 
     quantity,
     shippedQuantity: 0,
     unitPrice,
-    orderedAt: todayText(now),
+    orderedAt: todayKey(now),
     status: 'open',
   }
   return { ok: true, value: null, state: { ...state, nextId: state.nextId + 1, salesOrders: [...state.salesOrders, order] } }

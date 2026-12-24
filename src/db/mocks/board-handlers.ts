@@ -17,10 +17,10 @@ import { MOCK_ADMIN } from './mock-accounts'
 import { API_BASE_URL } from './mock-config'
 import { errorReply, mockStore, unauthorizedReply } from './mock-handler-utils'
 import { readJson } from './mock-values'
+import { todayKey } from '../../utils/date-key'
 
 const BASE = `${API_BASE_URL}/board`
 const STORAGE_KEY = 'emp-mock-board'
-const today = () => new Date().toLocaleDateString('sv-SE')
 
 async function me(): Promise<BoardUser | undefined> {
   const user = currentUser(await mockStore.load(), Date.now())
@@ -79,7 +79,7 @@ export const boardHandlers = [
   }),
   http.post(BASE, async ({ request }) => {
     const body = await readJson(request)
-    return change((user) => addPost(loadBoard(), body, user, today()))
+    return change((user) => addPost(loadBoard(), body, user, todayKey()))
   }),
   http.put(`${BASE}/:id`, async ({ request, params }) => {
     const body = await readJson(request)
@@ -92,7 +92,7 @@ export const boardHandlers = [
   }),
   http.post(`${BASE}/:id/comments`, async ({ request, params }) => {
     const body = await readJson(request)
-    return change((user) => addComment(loadBoard(), String(params['id']), body, user, today()))
+    return change((user) => addComment(loadBoard(), String(params['id']), body, user, todayKey()))
   }),
   http.delete(`${BASE}/:id/comments/:commentId`, ({ params }) =>
     change((user) => deleteComment(loadBoard(), String(params['id']), String(params['commentId']), user)),

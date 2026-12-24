@@ -5,10 +5,10 @@ import type { DocumentResult, DocumentState } from './document-logic'
 import { API_BASE_URL } from './mock-config'
 import { errorReply, mockStore, unauthorizedReply } from './mock-handler-utils'
 import { readJson } from './mock-values'
+import { todayKey } from '../../utils/date-key'
 
 const BASE = `${API_BASE_URL}/documents`
 const STORAGE_KEY = 'emp-mock-document'
-const today = () => new Date().toLocaleDateString('sv-SE')
 const me = async () => currentUser(await mockStore.load(), Date.now())
 
 export function loadDocuments(): DocumentState {
@@ -50,12 +50,12 @@ export const documentHandlers = [
   http.post(BASE, async ({ request }) => {
     const body = await readJson(request)
     const user = await me()
-    return user === undefined ? unauthorizedReply() : reply(addDocument(loadDocuments(), body, user.name, today()))
+    return user === undefined ? unauthorizedReply() : reply(addDocument(loadDocuments(), body, user.name, todayKey()))
   }),
   http.post(`${BASE}/:id/versions`, async ({ request, params }) => {
     const body = await readJson(request)
     const user = await me()
-    return user === undefined ? unauthorizedReply() : reply(addVersion(loadDocuments(), String(params['id']), body, user.name, today()))
+    return user === undefined ? unauthorizedReply() : reply(addVersion(loadDocuments(), String(params['id']), body, user.name, todayKey()))
   }),
   http.put(`${BASE}/:id`, async ({ request, params }) => {
     const body = await readJson(request)

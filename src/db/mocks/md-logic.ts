@@ -28,8 +28,6 @@ export function paginate<T>(rows: readonly T[], page: number, size: number): { i
 /** 최근 등록순(배열의 뒤쪽이 최근) */
 export const newestFirst = <T>(rows: readonly T[]): T[] => [...rows].reverse()
 
-export const lengthOf = (text: string): number => Array.from(text).length
-
 /** 검색어(앞뒤 공백 제거, 소문자). 대소문자 없이 포함 여부를 본다 */
 export const keywordOf = (params: URLSearchParams): string => (params.get('q') ?? '').trim().toLowerCase()
 
@@ -68,11 +66,6 @@ export function sortRows<T>(rows: readonly T[], spec: SortSpec | null, valueOf: 
     const order = typeof a === 'number' && typeof b === 'number' ? a - b : String(a).localeCompare(String(b), 'ko')
     return order * sign
   })
-}
-
-/** 이 기기의 날짜(YYYY-MM-DD). 실제 서버라면 서버의 날짜가 기준이다 */
-export function todayText(now: Date = new Date()): string {
-  return `${String(now.getFullYear()).padStart(4, '0')}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
 }
 
 /** 실제 달력에 있는 YYYY-MM-DD인지 */

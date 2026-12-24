@@ -1,5 +1,6 @@
-import { addDays, shiftOf } from './attendance-logic'
+import { shiftOf } from './attendance-logic'
 import type { AttendanceState, LeaveRequest } from './attendance-logic'
+import { addDays } from '../../utils/date-key'
 
 /** 휴가를 승인하면 같은 근무조의 인원이 최소 인원보다 적어지는 날짜를 찾는다. 실제 서버(ShiftCoverage)와 같은 규칙이다 */
 

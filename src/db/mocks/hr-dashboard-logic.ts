@@ -1,3 +1,4 @@
+import { todayKey } from '../../utils/date-key'
 import type { HrState } from './hr-types'
 
 const MAX_DEPARTMENTS = 10
@@ -18,8 +19,6 @@ export interface HrDashboardResponse {
   headcountByDepartment: { name: string; count: number }[]
   trend: { labels: string[]; joined: number[]; left: number[] }
 }
-
-const pad = (value: number): string => String(value).padStart(2, '0')
 
 /** 이벤트 날짜(YYYY-MM-DD)의 연도. 형식이 다르면 undefined */
 const yearOf = (date: string): number | undefined => (/^\d{4}-\d{2}-\d{2}$/.test(date) ? Number(date.slice(0, 4)) : undefined)
@@ -52,7 +51,7 @@ export function buildHrDashboard(state: HrState, now: Date = new Date()): HrDash
     .slice(0, MAX_DEPARTMENTS)
 
   return {
-    asOf: `${year}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`,
+    asOf: todayKey(now),
     period: { current: '올해', previous: '작년' },
     headcount: state.employees.filter((employee) => employee.status === 'active').length,
     joined: { current: joinedByYear.get(year) ?? 0, previous: joinedByYear.get(year - 1) ?? 0 },

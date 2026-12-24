@@ -6,7 +6,7 @@ import type { Voucher } from '../../types/payroll-types'
 import { PRINT_CLASS, PRINT_STYLE } from '../../components/Payroll'
 import { usePayrollApi } from '../../hooks/usePayroll'
 import { formatAmount, formatDay } from '../../utils/format-region'
-import { currentMonthKey as currentMonth } from '../../utils/date-key'
+import { currentMonthKey } from '../../utils/date-key'
 import { TableHead } from '../../components/TableHead'
 import { PAYROLL_KEY } from '../../configs/query-keys'
 
@@ -17,7 +17,7 @@ const EMPLOYEE_COLUMNS = ['employee', 'gross', 'totalDeduction', 'net', 'company
 export function VoucherPage() {
   const text = usePayrollText()
   const api = usePayrollApi()
-  const [month, setMonth] = useState(() => currentMonth())
+  const [month, setMonth] = useState(() => currentMonthKey())
   const query = useQuery({
     queryKey: [...PAYROLL_KEY, 'voucher', month],
     queryFn: ({ signal }) => api.voucher(month, signal),

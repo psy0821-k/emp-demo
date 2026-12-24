@@ -1,9 +1,6 @@
 import { getStatusMessage } from './status-message'
 import type { ParsedApiError } from '../types/api-types'
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
+import { isRecord } from '../utils/is-record'
 
 /** 필드마다 첫 번째 문구만 남긴다 */
 function parseFieldErrors(value: unknown): Record<string, string> | undefined {

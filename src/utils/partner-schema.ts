@@ -5,12 +5,9 @@ import type { PartnerField } from '../types/partner-field-types'
 import type { Partner, PartnerValues } from '../types/partner-types'
 import { isChecked, readText } from '../types/partner-types'
 import type { PartnerText } from '../locales/partner-text-keys'
+import { EMAIL_PATTERN, lengthOf } from './text-rules'
 
 const DEFAULT_MAX_LENGTH = 100
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-const lengthOf = (text: string): number => Array.from(text).length
-
 /**
  * 항목 하나의 값을 검사한다. 문제가 없으면 undefined, 있으면 화면에 보일 문구다.
  * 서버 검증을 대신하지 않는다.

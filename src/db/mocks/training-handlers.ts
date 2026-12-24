@@ -6,11 +6,11 @@ import { errorReply, mockStore, unauthorizedReply } from './mock-handler-utils'
 import { addCourse, createTrainingState, decideEnrollment, enroll, listMissing, takenSeats, TRAINING_STATE_VERSION } from './training-logic'
 import type { EnrollmentAction, TrainingResult, TrainingState } from './training-logic'
 import { readJson } from './mock-values'
+import { todayKey } from '../../utils/date-key'
 
 const BASE = `${API_BASE_URL}/trainings`
 const STORAGE_KEY = 'emp-mock-training'
 const ACTIONS: EnrollmentAction[] = ['approve', 'reject', 'complete']
-const today = () => new Date().toLocaleDateString('sv-SE')
 const signedIn = async () => currentUser(await mockStore.load(), Date.now()) !== undefined
 
 export function loadTraining(): TrainingState {
@@ -64,6 +64,6 @@ export const trainingHandlers = [
     if (!(await signedIn())) return unauthorizedReply()
     const action = ACTIONS.find((candidate) => candidate === params['action'])
     if (action === undefined) return errorReply(404, '알 수 없는 요청입니다.')
-    return reply(decideEnrollment(loadTraining(), String(params['id']), String(params['enrollmentId']), action, today()))
+    return reply(decideEnrollment(loadTraining(), String(params['id']), String(params['enrollmentId']), action, todayKey()))
   }),
 ]

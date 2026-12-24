@@ -6,11 +6,12 @@ import { usePagination } from '../../hooks/usePagination'
 import { toSortQuery } from '../../utils/sort-params'
 import { useListSort } from '../../hooks/useListSort'
 import { StockExcel, StockFilterForm } from '../../components/Inventory'
-import { daysUntil, expiryStatus, isBelowSafety, todayText } from '../../utils/inventory-logic'
+import { daysUntil, expiryStatus, isBelowSafety } from '../../utils/inventory-logic'
 import { useInventoryText } from '../../locales/inventory-text'
 import type { Stock } from '../../types/inventory-types'
 import { useInventoryApi } from '../../hooks/useInventory'
 import { INVENTORY_KEY } from '../../configs/query-keys'
+import { todayKey } from '../../utils/date-key'
 
 const SORT_KEYS = ['itemName', 'lotNumber', 'expiryDate', 'quantity']
 const FILTER_KEYS = ['item', 'lot', 'warehouse'] as const
@@ -21,7 +22,7 @@ export function StockListPage() {
   const api = useInventoryApi()
   const [params] = useSearchParams()
   const { sort, setSort } = useListSort(SORT_KEYS)
-  const today = todayText()
+  const today = todayKey()
   const expiring = params.get('expiring') === 'true'
   const shortage = params.get('shortage') === 'true'
   const query = {

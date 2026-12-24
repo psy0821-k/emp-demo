@@ -1,11 +1,12 @@
-import { expiryStatus, findFirstExpiring, todayText } from '../../utils/inventory-logic'
+import { expiryStatus, findFirstExpiring } from '../../utils/inventory-logic'
 import { useInventoryText } from '../../locales/inventory-text'
 import type { StockChoice } from '../../hooks/useStockChoice'
+import { todayKey } from '../../utils/date-key'
 
 /** 품목과 재고(제조번호, 위치)를 고른다. 먼저 만료되는 재고를 표시해 선입선출을 안내한다(강제하지 않는다) */
 export function StockPicker({ choice }: { choice: StockChoice }) {
   const text = useInventoryText()
-  const today = todayText()
+  const today = todayKey()
   const first = findFirstExpiring(choice.stocks, today)
   const selected = choice.stock
   const isExpired = selected !== undefined && expiryStatus(selected.expiryDate, today) === 'expired'

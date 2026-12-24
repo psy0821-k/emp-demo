@@ -1,7 +1,6 @@
 import { http, HttpResponse } from 'msw'
 import { loadPeople } from './approval-store'
 import {
-  addDays,
   clockIn,
   clockOut,
   correctRecord,
@@ -17,6 +16,7 @@ import { ensureHolidays } from './holidays'
 import { API_BASE_URL } from './mock-config'
 import { errorReply, unauthorizedReply } from './mock-handler-utils'
 import { readJson } from './mock-values'
+import { addDays } from '../../utils/date-key'
 
 const BASE = `${API_BASE_URL}/attendance`
 const MONTH_PATTERN = /^\d{4}-\d{2}$/

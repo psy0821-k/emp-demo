@@ -1,8 +1,9 @@
-import { includesText, isValidDateText, isValidId, paginate, readPaging, readSortQuery, sortRows, todayText } from './md-logic'
+import { includesText, isValidDateText, isValidId, paginate, readPaging, readSortQuery, sortRows } from './md-logic'
 import { applyOrderReceipt } from './inv-order-logic'
 import { applySalesShipment } from './inv-sales-order-logic'
 import { SEED_PLACES } from './inv-seed-places'
 import { isRecord, text as trimmed } from './mock-values'
+import { addDays, todayKey } from '../../utils/date-key'
 
 /** 재고 목 데이터의 저장 형식 버전. 모양을 바꾸면 올려서 옛 저장 데이터를 버린다 */
 export const INV_STATE_VERSION = 3
@@ -12,7 +13,6 @@ const CODE_PATTERN = /^[A-Za-z0-9_-]{1,20}$/
 const LOT_PATTERN = /^[A-Za-z0-9._-]{1,30}$/
 const MAX_QUANTITY = 1_000_000
 const EXPIRY_WARNING_DAYS = 90
-const DAY_MS = 86_400_000
 const SORT_KEYS = ['itemName', 'lotNumber', 'expiryDate', 'quantity'] as const
 
 export interface InvLocation {
@@ -114,11 +114,8 @@ export type InvResult<T> = { ok: true; state: InvState; value: T } | InvFailure
 
 const fail = (status: InvFailure['status'], message: string): InvFailure => ({ ok: false, status, message })
 
-const addDays = (today: string, days: number): string =>
-  new Date(Date.parse(`${today}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10)
-
 /** 예시 데이터. 유효기간은 오늘 기준이라 임박, 만료 표시를 바로 볼 수 있다 */
-export function createSeedInvState(refs: InvRefs, today: string = todayText()): InvState {
+export function createSeedInvState(refs: InvRefs, today: string = todayKey()): InvState {
   const warehouses: InvWarehouse[] = [
     {
       id: 'w-1',
@@ -209,7 +206,7 @@ export function addLocation(state: InvState, warehouseId: string, body: unknown)
   return { ok: true, value, state: { ...replaceWarehouse(state, value), nextId: state.nextId + 1 } }
 }
 
-export function listStocks(state: InvState, refs: InvRefs, params: URLSearchParams, today: string = todayText()) {
+export function listStocks(state: InvState, refs: InvRefs, params: URLSearchParams, today: string = todayKey()) {
   const paging = readPaging(params)
   const sort = readSortQuery(params, SORT_KEYS)
   if (paging === undefined || sort === undefined) return fail(400, '요청 조건을 확인해 주세요.')
@@ -272,7 +269,7 @@ export function receiveStock(state: InvState, refs: InvRefs, body: unknown, now:
   }
   const expiryDate = trimmed(body['expiryDate'])
   if (!isValidDateText(expiryDate)) return fail(400, '유효기간을 확인해 주세요.')
-  if (expiryDate < todayText(now)) return fail(400, '유효기간이 지난 재고는 입고할 수 없습니다.')
+  if (expiryDate < todayKey(now)) return fail(400, '유효기간이 지난 재고는 입고할 수 없습니다.')
   const manufactureDate = trimmed(body['manufactureDate'])
   if (manufactureDate !== '' && (!isValidDateText(manufactureDate) || expiryDate <= manufactureDate)) {
     return fail(400, '제조일자를 확인해 주세요. 유효기간은 제조일자보다 늦어야 합니다.')
@@ -310,7 +307,7 @@ export function receiveStock(state: InvState, refs: InvRefs, body: unknown, now:
     itemName: item.name,
     lotNumber,
     quantity,
-    occurredAt: `${todayText(now)} ${time}`,
+    occurredAt: `${todayKey(now)} ${time}`,
     actor: '시험 사용자',
     reason: trimmed(body['reason']).slice(0, 200),
     partnerName: partner?.name ?? null,
@@ -338,7 +335,7 @@ function withMovement(
     itemCode: item?.itemCode ?? '',
     itemName: item?.name ?? '',
     lotNumber: stock.lotNumber,
-    occurredAt: `${todayText(now)} ${time}`,
+    occurredAt: `${todayKey(now)} ${time}`,
     actor: '시험 사용자',
   }
   return { ...state, nextId: state.nextId + 1, movements: [...state.movements, movement] }
@@ -362,7 +359,7 @@ export function releaseStock(state: InvState, refs: InvRefs, body: unknown, now:
   const outgoing = readOutgoing(state, body)
   if ('ok' in outgoing) return outgoing
   const { stock, quantity } = outgoing
-  if (stock.expiryDate < todayText(now)) return fail(409, '유효기간이 지난 재고는 출고할 수 없습니다.')
+  if (stock.expiryDate < todayKey(now)) return fail(409, '유효기간이 지난 재고는 출고할 수 없습니다.')
   const partnerId = body['partnerId']
   const partner = refs.partners.find((candidate) => candidate.id === partnerId && candidate.active)
   if (typeof partnerId === 'string' && partnerId !== '' && partner === undefined) return fail(400, '거래처를 찾을 수 없습니다.')
@@ -370,7 +367,7 @@ export function releaseStock(state: InvState, refs: InvRefs, body: unknown, now:
   const item = refs.items.find((candidate) => candidate.id === stock.itemId)
   const shipment =
     typeof salesOrderId === 'string' && item !== undefined
-      ? applySalesShipment(state, salesOrderId, item, quantity, todayText(now))
+      ? applySalesShipment(state, salesOrderId, item, quantity, todayKey(now))
       : undefined
   if (shipment !== undefined && !shipment.ok) return shipment
   const next = {

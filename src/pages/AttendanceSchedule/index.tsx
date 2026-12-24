@@ -1,11 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { PageHeader } from '../Header'
-import { addDays, currentWeekStart, ShiftBadge, SHIFT_KEYS } from '../../components/Attendance'
+import { currentWeekStart, ShiftBadge, SHIFT_KEYS } from '../../components/Attendance'
 import { useAttendanceText } from '../../locales/attendance-text'
 import { SHIFT_CODES } from '../../types/attendance-types'
 import { useAttendanceAction, useAttendanceApi } from '../../hooks/useAttendance'
 import { ATTENDANCE_KEY } from '../../configs/query-keys'
+import { addDays } from '../../utils/date-key'
 
 /** 주간 근무표. 직원별, 날짜별 근무 유형. 바꾸면 바로 저장한다. canEdit는 표시용이며 서버가 권한을 검증한다 */
 export function SchedulePage({ canEdit }: { canEdit: boolean }) {

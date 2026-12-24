@@ -2,16 +2,15 @@ import { MOCK_PASSWORD } from './mock-accounts'
 import { createSalt, hashPassword } from './mock-password'
 import { seedAccounts } from './mock-roles'
 import type { MockRole, MockState, MockUser } from './mock-state'
+import { EMAIL_PATTERN } from '../../utils/text-rules'
+import { isRecord } from '../../utils/is-record'
 
 const LOGIN_ID_PATTERN = /^[a-z][a-z0-9._-]{3,29}$/
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
 export type AccountFailure = { ok: false; status: 400 | 404 | 409; message: string }
 export type AccountResult = { ok: true; state: MockState; user: MockUser } | AccountFailure
 
 const fail = (status: AccountFailure['status'], message: string): AccountFailure => ({ ok: false, status, message })
 
-const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null
 const readText = (body: unknown, key: string): string => {
   const value = isRecord(body) ? body[key] : undefined
   return typeof value === 'string' ? value.trim() : ''

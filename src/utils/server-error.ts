@@ -1,13 +1,10 @@
 import { formText } from '../locales/form-text'
+import { isRecord } from './is-record'
 
 /** 서버가 돌려준 오류. api 모듈의 ParsedApiError와 같은 모양이다 */
 export interface ServerError {
   message: string
   fieldErrors?: Record<string, string> | undefined
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
 function isText(value: unknown): value is string {

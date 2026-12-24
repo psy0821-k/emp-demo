@@ -6,7 +6,7 @@ import { LineEditForm } from '../../components/Payroll'
 import { usePayrollText } from '../../locales/payroll-text'
 import { usePayrollAction, usePayrollApi } from '../../hooks/usePayroll'
 import { formatAmount } from '../../utils/format-region'
-import { currentMonthKey as currentMonth } from '../../utils/date-key'
+import { currentMonthKey } from '../../utils/date-key'
 import { TableHead } from '../../components/TableHead'
 import { PAYROLL_KEY } from '../../configs/query-keys'
 
@@ -30,7 +30,7 @@ const WAGE_KEYS = { standard: 'wageStandard', inclusive: 'wageInclusive' } as co
 export function LedgerPage({ canEdit }: { canEdit: boolean }) {
   const text = usePayrollText()
   const api = usePayrollApi()
-  const [month, setMonth] = useState(() => currentMonth())
+  const [month, setMonth] = useState(() => currentMonthKey())
   const [editingId, setEditingId] = useState('')
   const ledger = useQuery({
     queryKey: [...PAYROLL_KEY, 'ledger', month],

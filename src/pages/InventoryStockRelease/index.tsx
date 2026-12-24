@@ -2,12 +2,13 @@ import { useState } from 'react'
 import { PageHeader } from '../Header'
 import { useSearchParams } from 'react-router'
 import { StockPicker } from '../../components/Inventory'
-import { findReleaseError, todayText } from '../../utils/inventory-logic'
+import { findReleaseError } from '../../utils/inventory-logic'
 import { useInventoryText } from '../../locales/inventory-text'
 import type { ReleaseValues } from '../../types/inventory-types'
 import { useInventoryApi } from '../../hooks/useInventory'
 import { useStockAction } from '../../hooks/useStockAction'
 import { useStockChoice } from '../../hooks/useStockChoice'
+import { todayKey } from '../../utils/date-key'
 
 const EMPTY: Omit<ReleaseValues, 'stockId'> = { quantity: '', partnerId: '', reason: '' }
 
@@ -37,7 +38,7 @@ export function StockReleasePage() {
         onSubmit={(event) => {
           event.preventDefault()
           const submitted = { ...values, stockId: choice.stockId, salesOrderId }
-          action.submit(findReleaseError(submitted, choice.stock, todayText()), () => api.release(submitted))
+          action.submit(findReleaseError(submitted, choice.stock, todayKey()), () => api.release(submitted))
         }}
       >
         <StockPicker choice={choice} />

@@ -25,13 +25,6 @@ export function parseDate(value: string): number | undefined {
   return new Date(time).toISOString().slice(0, 10) === value ? time : undefined
 }
 
-/** 오늘을 `YYYY-MM-DD`로(로컬 날짜 기준) */
-export function todayText(now: Date = new Date()): string {
-  const month = String(now.getMonth() + 1).padStart(2, '0')
-  const day = String(now.getDate()).padStart(2, '0')
-  return `${now.getFullYear()}-${month}-${day}`
-}
-
 /** 유효기간까지 남은 일수. 오늘이 유효기간이면 0, 지났으면 음수. 날짜를 읽을 수 없으면 undefined */
 export function daysUntil(expiryDate: string, today: string): number | undefined {
   const expiry = parseDate(expiryDate)

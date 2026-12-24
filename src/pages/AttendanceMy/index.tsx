@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { PageHeader } from '../Header'
-import { currentMonth, RecordTable, ShiftBadge } from '../../components/Attendance'
+import { RecordTable, ShiftBadge } from '../../components/Attendance'
+import { currentMonthKey } from '../../utils/date-key'
 import { useAttendanceText } from '../../locales/attendance-text'
 import { useAttendanceAction, useAttendanceApi } from '../../hooks/useAttendance'
 import { ATTENDANCE_KEY } from '../../configs/query-keys'
@@ -10,7 +11,7 @@ import { ATTENDANCE_KEY } from '../../configs/query-keys'
 export function MyAttendancePage() {
   const text = useAttendanceText()
   const api = useAttendanceApi()
-  const [month, setMonth] = useState(currentMonth)
+  const [month, setMonth] = useState(() => currentMonthKey())
   const mine = useQuery({
     queryKey: [...ATTENDANCE_KEY, 'me', month],
     queryFn: ({ signal }) => api.mine(month, signal),

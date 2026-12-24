@@ -10,12 +10,9 @@ import { API_BASE_URL } from './mock-config'
 import { errorReply, unauthorizedReply } from './mock-handler-utils'
 import { coverageOf } from './shift-coverage-store'
 import { readJson } from './mock-values'
+import { todayKey } from '../../utils/date-key'
 
 const BASE = `${API_BASE_URL}/approvals`
-
-function todayText(now: Date = new Date()): string {
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
-}
 
 /** 날짜가 겹치거나 잔여 일수가 모자라면 409 응답을, 신청할 수 있으면 undefined를 돌려준다 */
 async function rejectLeave(docs: readonly ApprovalDoc[], added: LeaveRequest) {
@@ -55,7 +52,7 @@ export const approvalHandlers = [
     const { me, users } = await loadPeople()
     if (me === undefined) return unauthorizedReply()
     const state = loadApprovalState()
-    const result = createApproval(state, users, me.id, body, todayText())
+    const result = createApproval(state, users, me.id, body, todayKey())
     const leave = result.ok ? result.state.docs.at(-1)?.leave : undefined
     const rejection = leave ? await rejectLeave(state.docs, { userId: me.id, ...leave }) : undefined
     if (rejection !== undefined) return rejection
@@ -67,7 +64,7 @@ export const approvalHandlers = [
     if (me === undefined) return unauthorizedReply()
     const state = loadApprovalState()
     const id = String(params['id'])
-    const result = decideApproval(state, id, me.id, body, todayText())
+    const result = decideApproval(state, id, me.id, body, todayKey())
     // 근무 인원이 부족해도 승인할 수 있지만 사유를 남긴다
     const step = result.ok ? result.state.docs.find((doc) => doc.id === id)?.steps.find((item) => item.approverId === me.id) : undefined
     const doc = state.docs.find((candidate) => candidate.id === id)

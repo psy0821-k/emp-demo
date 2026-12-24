@@ -3,7 +3,6 @@ import {
   includesText,
   isValidBusinessNumber,
   keywordOf,
-  lengthOf,
   newestFirst,
   paginate,
   readActiveQuery,
@@ -15,6 +14,7 @@ import {
 import { fail } from './md-types'
 import type { MdFailure, MdPartner, MdResult, MdState } from './md-types'
 import { text as trimmed } from './mock-values'
+import { EMAIL_PATTERN, lengthOf } from '../../utils/text-rules'
 
 const PARTNER_TEXT_LIMITS = {
   name: 50,
@@ -26,8 +26,6 @@ const PARTNER_TEXT_LIMITS = {
   address: 200,
   memo: 200,
 } as const
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 /** 목록에서 정렬할 수 있는 열(화면의 정렬 가능한 열과 같다) */
 const PARTNER_SORT_KEYS = ['partnerCode', 'name', 'businessNumber'] as const

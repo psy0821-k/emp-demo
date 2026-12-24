@@ -1,7 +1,8 @@
-import { makeBusinessNumber, todayText } from './md-logic'
+import { makeBusinessNumber } from './md-logic'
 import { toIndustrySeed } from './md-seed-industry'
 import { MD_STATE_VERSION } from './md-types'
 import type { MdCategory, MdContact, MdHistory, MdItem, MdItemType, MdPartner, MdPrice, MdState, MdUnit } from './md-types'
+import { todayKey } from '../../utils/date-key'
 
 const UNITS: MdUnit[] = ['개', '박스', 'kg', 'm', '롤', '세트', 'L', '팩'].map((name, index) => ({
   id: `u-${index + 1}`,
@@ -245,7 +246,7 @@ const SCHEDULED_DAYS = 30
 /** 오늘에서 며칠 뒤의 날짜 글자 */
 function daysAfter(today: string, days: number): string {
   const [year = 0, month = 1, day = 1] = today.split('-').map(Number)
-  return todayText(new Date(year, month - 1, day + days))
+  return todayKey(new Date(year, month - 1, day + days))
 }
 
 /** 시연용 단가: 적용 중인 단가, 지난 단가 1건(i-1 한빛 매입), 30일 뒤 시작하는 예약 단가 1건(같은 거래처) */
@@ -300,7 +301,7 @@ export function createSeedMdState(): MdState {
     categories: CATEGORIES.map((row) => ({ ...row })),
     units: UNITS.map((row) => ({ ...row })),
     items: ITEMS.map((row) => ({ ...row })),
-    prices: seedPrices(todayText()),
+    prices: seedPrices(todayKey()),
     history: HISTORY.map((row) => ({ ...row, changes: row.changes.map((change) => ({ ...change })) })),
   })
 }

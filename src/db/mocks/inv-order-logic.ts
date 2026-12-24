@@ -1,6 +1,6 @@
 import type { InvOrder, InvRefs, InvResult, InvState } from './inv-logic'
-import { todayText } from './md-logic'
 import { isRecord, text as trimmed } from './mock-values'
+import { todayKey } from '../../utils/date-key'
 
 const MAX_QUANTITY = 1_000_000
 
@@ -31,7 +31,7 @@ export function createOrder(state: InvState, refs: InvRefs, body: unknown, now: 
     itemId: item.id,
     quantity,
     receivedQuantity: 0,
-    orderedAt: todayText(now),
+    orderedAt: todayKey(now),
     status: 'open',
   }
   return { ok: true, value: null, state: { ...state, nextId: state.nextId + 1, orders: [...state.orders, order] } }

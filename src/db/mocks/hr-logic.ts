@@ -1,6 +1,7 @@
 import { CARD_AREA_IDS, HR_STATE_VERSION, POSITION_KINDS } from './hr-types'
 import type { CardAreaId, HrCardRow, HrDepartment, HrEmployee, HrHistoryEvent, HrPosition, HrState, PositionKind } from './hr-types'
 import { isSafeId } from '../../api/safe-id'
+import { isRecord } from '../../utils/is-record'
 
 export const MAX_PAGE_SIZE = 100
 const DEFAULT_PAGE_SIZE = 10
@@ -134,8 +135,6 @@ export function listHistory(state: HrState, employeeId: string): HrHistoryEvent[
     .sort((a, b) => (a.date === b.date ? HISTORY_ORDER[a.type] - HISTORY_ORDER[b.type] : a.date.localeCompare(b.date)))
 }
 
-type UnknownRecord = Record<string, unknown>
-const isRecord = (value: unknown): value is UnknownRecord => typeof value === 'object' && value !== null
 const isText = (value: unknown): value is string => typeof value === 'string'
 const isNullableText = (value: unknown): value is string | null => value === null || typeof value === 'string'
 

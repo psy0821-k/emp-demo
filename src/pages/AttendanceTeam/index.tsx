@@ -2,7 +2,8 @@ import { formatDay } from '../../utils/format-region'
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { PageHeader } from '../Header'
-import { currentMonth, formatMinutes, RecordTable } from '../../components/Attendance'
+import { formatMinutes, RecordTable } from '../../components/Attendance'
+import { currentMonthKey } from '../../utils/date-key'
 import { useAttendanceText } from '../../locales/attendance-text'
 import type { AttendanceRecord, CorrectionValues } from '../../types/attendance-types'
 import { useAttendanceAction, useAttendanceApi } from '../../hooks/useAttendance'
@@ -15,7 +16,7 @@ const COLUMNS = ['employee', 'workDays', 'lateCount', 'earlyCount', 'overtime', 
 export function TeamAttendancePage({ canEdit }: { canEdit: boolean }) {
   const text = useAttendanceText()
   const api = useAttendanceApi()
-  const [month, setMonth] = useState(currentMonth)
+  const [month, setMonth] = useState(() => currentMonthKey())
   const [userId, setUserId] = useState('')
   const [editing, setEditing] = useState<AttendanceRecord | null>(null)
   const team = useQuery({

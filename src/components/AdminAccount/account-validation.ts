@@ -1,5 +1,6 @@
 import type { AdminAccountTextKey } from '../../locales/admin-account-text-keys'
 import type { Account, AccountInput } from '../../types/admin-account-types'
+import { EMAIL_PATTERN, lengthOf } from '../../utils/text-rules'
 
 export const NAME_MAX_LENGTH = 50
 export const EMAIL_MAX_LENGTH = 254
@@ -10,10 +11,6 @@ export type AccountField = 'loginId' | 'name' | 'email' | 'roleId'
 export type AccountFormValues = Record<AccountField | 'employeeId', string>
 
 const LOGIN_ID_PATTERN = /^[a-z][a-z0-9._-]{3,29}$/
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-const lengthOf = (text: string): number => Array.from(text).length
-
 /** 입력을 정리하고 검사한다. 아이디는 등록할 때만 검사한다. 서버 검증을 대신하지 않는다 */
 export function validateAccount(raw: AccountFormValues, isNew: boolean) {
   const values: AccountInput = {

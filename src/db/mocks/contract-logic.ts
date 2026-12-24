@@ -1,4 +1,5 @@
 import { isRecord, isDate } from './mock-values'
+import { addDays } from '../../utils/date-key'
 
 /** 계약 목 서버의 규칙. 실제 서버가 지켜야 할 규칙과 같다 */
 
@@ -43,11 +44,6 @@ const field = (body: unknown, name: string, max = 200): string => {
 const readAmount = (body: unknown): number | undefined => {
   const value = isRecord(body) ? body['amount'] : undefined
   return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= MAX_AMOUNT ? value : undefined
-}
-const addDays = (date: string, days: number): string => {
-  const next = new Date(`${date}T00:00:00Z`)
-  next.setUTCDate(next.getUTCDate() + days)
-  return next.toISOString().slice(0, 10)
 }
 
 export function createContractState(): ContractState {

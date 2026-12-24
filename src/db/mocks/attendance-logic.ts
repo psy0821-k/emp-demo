@@ -1,11 +1,11 @@
 import { isRecord, isDateValue as isDate } from './mock-values'
+import { addDays } from '../../utils/date-key'
 
 /** 근태 목 서버의 규칙. 실제 서버가 지켜야 할 규칙과 같다. 시각은 서버의 지역 시각 글자(`YYYY-MM-DD HH:mm`)다 */
 
 const SHIFT_CODES = ['day', 'evening', 'night', 'off'] as const
 const WORK_SHIFTS = ['day', 'evening', 'night'] as const
 const OVERTIME_UNIT = 30
-const DAY_MS = 86_400_000
 const MAX_LEAVE_SPAN_DAYS = 366
 const MAX_HALVES_PER_DAY = 2
 
@@ -66,7 +66,6 @@ const isTime = (value: unknown): value is string => typeof value === 'string' &&
 
 /** 지역 시각 글자를 분 단위 숫자로. 차이만 쓰므로 시간대는 상관없다 */
 const toMinutes = (stamp: string) => Date.parse(`${stamp.replace(' ', 'T')}:00Z`) / 60_000
-export const addDays = (date: string, days: number) => new Date(Date.parse(`${date}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10)
 const isWeekend = (date: string) => [0, 6].includes(new Date(`${date}T00:00:00Z`).getUTCDay())
 
 export function createAttendanceState(): AttendanceState {

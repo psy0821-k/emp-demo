@@ -14,10 +14,10 @@ import { mdStore } from './md-handler-utils'
 import { API_BASE_URL } from './mock-config'
 import { errorReply, mockStore, unauthorizedReply } from './mock-handler-utils'
 import { readJson } from './mock-values'
+import { todayKey } from '../../utils/date-key'
 
 const BASE = `${API_BASE_URL}/contracts`
 const STORAGE_KEY = 'emp-mock-contract'
-const today = () => new Date().toLocaleDateString('sv-SE')
 const signedIn = async () => currentUser(await mockStore.load(), Date.now()) !== undefined
 
 export function loadContracts(): ContractState {
@@ -44,7 +44,7 @@ function reply(result: ContractResult) {
 /** 파일 내용은 내려받을 때만 보낸다 */
 const toResponse = ({ attachment, ...contract }: Contract) => ({
   ...contract,
-  status: contractStatus({ attachment, ...contract }, today()),
+  status: contractStatus({ attachment, ...contract }, todayKey()),
   fileName: attachment?.fileName ?? '',
 })
 
@@ -91,10 +91,10 @@ export const contractHandlers = [
   http.post(`${BASE}/:id/renew`, async ({ request, params }) => {
     const body = await readJson(request)
     if (!(await signedIn())) return unauthorizedReply()
-    return reply(renewContract(loadContracts(), String(params['id']), body, today()))
+    return reply(renewContract(loadContracts(), String(params['id']), body, todayKey()))
   }),
   http.post(`${BASE}/:id/terminate`, async ({ params }) => {
     if (!(await signedIn())) return unauthorizedReply()
-    return reply(terminateContract(loadContracts(), String(params['id']), today()))
+    return reply(terminateContract(loadContracts(), String(params['id']), todayKey()))
   }),
 ]

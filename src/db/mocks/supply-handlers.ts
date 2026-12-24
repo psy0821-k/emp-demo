@@ -15,13 +15,10 @@ import {
 } from './supply-logic'
 import type { SupplyData, SupplyResult, SupplyState } from './supply-logic'
 import { readJson } from './mock-values'
+import { todayKey } from '../../utils/date-key'
 
 const BASE = `${API_BASE_URL}/supplies`
 const STORAGE_KEY = 'emp-mock-supply'
-
-function today(now: Date = new Date()): string {
-  return now.toLocaleDateString('sv-SE')
-}
 
 export function loadSupply(): SupplyState {
   try {
@@ -45,7 +42,7 @@ function reply(result: SupplyResult) {
 export const supplyHandlers = [
   http.get(`${BASE}/options`, () => {
     const inv = loadInvState()
-    const now = today()
+    const now = todayKey()
     return HttpResponse.json({
       departments: hrStore
         .load()
@@ -57,7 +54,7 @@ export const supplyHandlers = [
     })
   }),
   http.get(`${BASE}/usage`, ({ request }) => {
-    const month = new URL(request.url).searchParams.get('month') ?? today().slice(0, 7)
+    const month = new URL(request.url).searchParams.get('month') ?? todayKey().slice(0, 7)
     return HttpResponse.json({ month, items: usageByDepartment(loadSupply(), month) })
   }),
   http.get(BASE, () => {
@@ -68,11 +65,11 @@ export const supplyHandlers = [
     const body = await readJson(request)
     const me = currentUser(await mockStore.load(), Date.now())
     if (me === undefined) return unauthorizedReply()
-    return reply(requestSupply(load(), readRefs(), hrStore.load(), body, me.name, today()))
+    return reply(requestSupply(load(), readRefs(), hrStore.load(), body, me.name, todayKey()))
   }),
   http.post(`${BASE}/:id/issue`, ({ params }) => reply(issueSupply(load(), readRefs(), String(params['id'])))),
   http.post(`${BASE}/:id/reject`, async ({ request, params }) => {
     const body = await readJson(request)
-    return reply(rejectSupply(load(), String(params['id']), body, today()))
+    return reply(rejectSupply(load(), String(params['id']), body, todayKey()))
   }),
 ]

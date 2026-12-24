@@ -2,7 +2,6 @@ import {
   badQuery,
   includesText,
   keywordOf,
-  lengthOf,
   newestFirst,
   paginate,
   readActiveQuery,
@@ -14,6 +13,7 @@ import {
 import { fail, ITEM_TYPES } from './md-types'
 import type { MdFailure, MdItem, MdItemType, MdResult, MdState } from './md-types'
 import { isRecord, text as trimmed } from './mock-values'
+import { lengthOf } from '../../utils/text-rules'
 
 const MAX_PRICE = 999_999_999_999
 

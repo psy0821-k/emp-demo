@@ -3,12 +3,11 @@ import type { ItemField } from '../types/item-field-types'
 import type { Item, ItemValues } from '../types/item-types'
 import { readText } from '../types/item-types'
 import type { ItemText } from '../locales/item-text-keys'
+import { lengthOf } from './text-rules'
 
 const DEFAULT_MAX_LENGTH = 100
 /** 단가의 최대 자릿수. 소수 단가가 필요하면 이 패턴과 서버 계약을 함께 바꾼다 */
 export const PRICE_PATTERN = /^\d{1,12}$/
-
-const lengthOf = (text: string): number => Array.from(text).length
 
 /** 단가 입력의 쉼표를 지운 값. 천 단위 쉼표를 붙여 넣어도 받는다 */
 export const stripPriceText = (raw: string): string => raw.trim().replace(/,/g, '')

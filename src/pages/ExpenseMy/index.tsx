@@ -5,14 +5,14 @@ import { ExpenseTable } from '../../components/Expense'
 import { useExpenseText } from '../../locales/expense-text'
 import { useExpenseApi } from '../../hooks/useExpense'
 import { formatAmount } from '../../utils/format-region'
-import { currentMonthKey as currentMonth } from '../../utils/date-key'
+import { currentMonthKey } from '../../utils/date-key'
 import { EXPENSE_KEY } from '../../configs/query-keys'
 
 /** 내 경비: 승인된 내 지출과 지급 상태, 한 달 합계. 청구는 결재의 지출 양식으로 한다 */
 export function MyExpensePage() {
   const text = useExpenseText()
   const api = useExpenseApi()
-  const [month, setMonth] = useState(() => currentMonth())
+  const [month, setMonth] = useState(() => currentMonthKey())
   const mine = useQuery({
     queryKey: [...EXPENSE_KEY, 'me', month],
     queryFn: ({ signal }) => api.mine(month, signal),
