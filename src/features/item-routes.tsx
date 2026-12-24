@@ -1,5 +1,5 @@
 import { ITEM_ROUTE_PATTERNS } from '../configs/item-config'
-import { useCanEdit } from '../hooks/useCanEdit'
+import { useCanEdit } from '../hooks/usePermission'
 import { ITEM_CATEGORIES_ROUTE, UNITS_ROUTE } from '../configs/routes'
 import { lazyPage } from './lazy-page'
 

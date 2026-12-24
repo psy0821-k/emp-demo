@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { PermissionContext } from '../contexts/PermissionContext'
-import { createPermissionStore } from './permission-store'
+import { PermissionContext, createPermissionStore } from './permission-store'
 import type { PermissionLoader } from './permission-store'
 import { useAuth } from '../hooks/useAuth'
 

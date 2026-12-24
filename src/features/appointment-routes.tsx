@@ -1,5 +1,5 @@
 import { APPOINTMENT_ROUTE } from '../configs/appointment-config'
-import { useCanEdit } from '../hooks/useCanEdit'
+import { useCanEdit } from '../hooks/usePermission'
 import { lazyPage } from './lazy-page'
 
 const AppointmentPage = lazyPage(() => import('../pages/Appointment'), 'AppointmentPage')

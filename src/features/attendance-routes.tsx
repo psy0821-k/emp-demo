@@ -1,5 +1,5 @@
 import { ATTENDANCE_ROUTES } from '../configs/attendance-config'
-import { useCanEdit } from '../hooks/useCanEdit'
+import { useCanEdit } from '../hooks/usePermission'
 import { lazyPage } from './lazy-page'
 
 const AttendanceSettingsPage = lazyPage(() => import('../pages/AttendanceSettings'), 'AttendanceSettingsPage')

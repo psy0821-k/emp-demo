@@ -1,5 +1,5 @@
 import { EMPLOYEE_ROUTE_PATTERNS } from '../configs/employee-config'
-import { useCanEdit } from '../hooks/useCanEdit'
+import { useCanEdit } from '../hooks/usePermission'
 import { lazyPage } from './lazy-page'
 
 const EmployeeDetailPage = lazyPage(() => import('../pages/EmployeeDetail'), 'EmployeeDetailPage')

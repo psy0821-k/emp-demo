@@ -1,4 +1,4 @@
-import { useCanEdit } from '../hooks/useCanEdit'
+import { useCanEdit } from '../hooks/usePermission'
 
 import { DEPARTMENTS_ROUTE } from '../configs/routes'
 import { lazyPage } from './lazy-page'

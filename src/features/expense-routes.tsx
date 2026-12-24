@@ -1,5 +1,5 @@
 import { EXPENSE_ROUTES } from '../configs/expense-config'
-import { useCanEdit } from '../hooks/useCanEdit'
+import { useCanEdit } from '../hooks/usePermission'
 import { lazyPage } from './lazy-page'
 
 const BudgetPage = lazyPage(() => import('../pages/ExpenseBudget'), 'BudgetPage')

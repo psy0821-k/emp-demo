@@ -1,5 +1,5 @@
 import { DOCUMENT_ROUTE } from '../configs/document-config'
-import { useCanEdit } from '../hooks/useCanEdit'
+import { useCanEdit } from '../hooks/usePermission'
 import { lazyPage } from './lazy-page'
 
 const DocumentPage = lazyPage(() => import('../pages/Document'), 'DocumentPage')

@@ -1,5 +1,5 @@
 import { CONTRACT_ROUTES } from '../configs/contract-config'
-import { useCanEdit } from '../hooks/useCanEdit'
+import { useCanEdit } from '../hooks/usePermission'
 import { lazyPage } from './lazy-page'
 
 const ContractPage = lazyPage(() => import('../pages/ContractList'), 'ContractPage')

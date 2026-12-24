@@ -1,5 +1,5 @@
 import { ACCOUNTING_ROUTES } from '../configs/accounting-config'
-import { useCanEdit } from '../hooks/useCanEdit'
+import { useCanEdit } from '../hooks/usePermission'
 import { lazyPage } from './lazy-page'
 
 const AccountingPage = lazyPage(() => import('../pages/Accounting'), 'AccountingPage')

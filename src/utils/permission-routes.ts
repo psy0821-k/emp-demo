@@ -1,5 +1,6 @@
 import { matchPath } from 'react-router'
 import { PERMISSION_PAGES } from '../configs/permission-pages'
+import { OPEN_PATHS } from '../configs/open-paths'
 
 const isHomeRoute = (route: string) => route === '/'
 
@@ -16,4 +17,9 @@ export const ROUTED_PAGES = PERMISSION_PAGES.filter(({ route }) => !isHomeRoute(
 /** 메뉴에 올릴 수 있는 경로. 동적 조각(:id)과 *가 있으면 이동할 주소를 정할 수 없어 제외한다 */
 export function isMenuRoute(route: string): boolean {
   return !isHomeRoute(route) && !/[:*]/.test(route)
+}
+
+/** 권한 확인 없이 열어 둔 경로인지 */
+export function isOpenPath(pathname: string): boolean {
+  return OPEN_PATHS.some((path) => matchPath({ path, end: true }, pathname) !== null)
 }

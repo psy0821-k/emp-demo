@@ -1,5 +1,5 @@
 import { MAINTENANCE_ROUTES } from '../configs/maintenance-config'
-import { useCanEdit } from '../hooks/useCanEdit'
+import { useCanEdit } from '../hooks/usePermission'
 import { lazyPage } from './lazy-page'
 
 const CheckPage = lazyPage(() => import('../pages/MaintenanceCheck'), 'CheckPage')

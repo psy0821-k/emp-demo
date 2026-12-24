@@ -59,8 +59,9 @@ bun run format               # Prettier로 서식 정리
 ### 권한
 
 - 권한 페이지는 `src/configs/permission-pages.ts`에 등록한다. 등록한 경로는 조회 권한을 검사하며, 등록하지 않은 하위 경로는 기능의 `pageAliases`가 있어야 열린다(없으면 차단). 동적 경로와 겹치면 별칭 선언 순서가 우선순위다.
+- 권한 코드는 파일 수를 줄이려고 함께 바뀌는 것끼리 모았다. 저장소·판단·Context는 `auth/permission-store.ts`, 가드는 `auth/permission-guard.tsx`, hook은 `hooks/usePermission.ts`, 앱 연결은 `features/permission/`에 둔다(`contexts/`와 hook 파일을 따로 두는 규칙의 예외).
 - 권한 페이지인데 실제 화면을 가진 기능이 없으면 자리 표시 화면이 뜬다.
-- 버튼 노출은 `hooks/useCanEdit.ts`로 정해 화면에 prop으로 넘긴다. 화면의 권한 검사는 편의일 뿐이고 서버가 최종 검증한다.
+- 버튼 노출은 `hooks/usePermission.ts`의 `useCanEdit`로 정해 화면에 prop으로 넘긴다. 화면의 권한 검사는 편의일 뿐이고 서버가 최종 검증한다.
 
 ### 인증과 HTTP 클라이언트
 

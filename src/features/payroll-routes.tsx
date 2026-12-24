@@ -1,5 +1,5 @@
 import { PAYROLL_ROUTES } from '../configs/payroll-config'
-import { useCanEdit } from '../hooks/useCanEdit'
+import { useCanEdit } from '../hooks/usePermission'
 import { lazyPage } from './lazy-page'
 
 const LedgerPage = lazyPage(() => import('../pages/Ledger'), 'LedgerPage')

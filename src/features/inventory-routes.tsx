@@ -1,5 +1,5 @@
 import { INVENTORY_ROUTES } from '../configs/inventory-config'
-import { useCanEdit } from '../hooks/useCanEdit'
+import { useCanEdit } from '../hooks/usePermission'
 import { lazyPage } from './lazy-page'
 
 const ReorderPage = lazyPage(() => import('../pages/InventoryReorder'), 'ReorderPage')

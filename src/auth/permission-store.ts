@@ -1,12 +1,45 @@
-import { TimeoutError } from '../api/api-error'
+import { createContext } from 'react'
+import { z } from 'zod'
+import { ApiError, TimeoutError } from '../api/api-error'
+import type { PageId } from '../configs/permission-pages'
 import type { AuthSession } from '../contexts/AuthContext'
-import { toPermissionErrorKind } from './permission-error'
-import type { PermissionErrorKind } from './permission-error'
-import { parsePermissions } from './permission-format'
-import type { PagePermissions } from '../types/permission-types'
+import type { CrudAction, PagePermissions, PermissionSubject } from '../types/permission-types'
 import type { AuthUser } from '../contexts/AuthContext'
-
 import { DEFAULT_PERMISSION_TIMEOUT_MS } from '../configs/limits'
+
+/**
+ * 권한을 확인하지 못한 원인. 어느 경우든 접근은 차단한다.
+ * invalid: 응답 형식 오류, failed: 네트워크나 서버 오류 등
+ */
+export type PermissionErrorKind = 'unauthorized' | 'forbidden' | 'timeout' | 'invalid' | 'failed'
+
+/** 권한 조회 함수의 실패 원인을 구분한다 */
+export function toPermissionErrorKind(error: unknown): PermissionErrorKind {
+  if (error instanceof TimeoutError) return 'timeout'
+  if (!(error instanceof ApiError)) return 'failed'
+  if (error.status === 401) return 'unauthorized'
+  return error.status === 403 ? 'forbidden' : 'failed'
+}
+
+const flagSchema = z.union([z.literal(0), z.literal(1)]).transform((flag) => flag === 1)
+
+const permissionsSchema = z.record(z.string(), z.object({ create: flagSchema, read: flagSchema, update: flagSchema, delete: flagSchema }))
+
+/**
+ * 서버의 1, 0 권한을 boolean으로 바꾼다. 변환은 이 한 곳에서만 한다.
+ * 권한이 없으면 빈 권한, 형태가 다르거나 0, 1이 아닌 값이 있으면 오류를 던진다.
+ */
+export function parsePermissions(raw: unknown): PagePermissions {
+  return permissionsSchema.parse(raw ?? {})
+}
+
+/** 권한 판단. 확인할 수 없으면 항상 false다. 화면 표기용이며 실제 차단은 서버가 한다 */
+export function can(subject: PermissionSubject | null, pageId: PageId, action: CrudAction): boolean {
+  // 'constructor' 같은 상속 속성을 권한으로 읽지 않는다
+  if (subject === null || !Object.hasOwn(subject.permissions, pageId)) return false
+  return subject.permissions[pageId]?.[action] === true
+}
+
 /** 사용자의 권한을 가져온다. 결과는 서버 응답 형태(1, 0)여야 한다. signal은 요청에 넘겨 취소에 쓴다 */
 export type PermissionLoader = (user: AuthUser, request: { signal: AbortSignal }) => unknown
 
@@ -149,3 +182,5 @@ export function selectPermissionState(state: PermissionState, user: AuthUser | n
   if (state.userId !== user.id) return { status: 'loading', userId: user.id, permissions: {} }
   return state
 }
+
+export const PermissionContext = createContext<PermissionStore | null>(null)

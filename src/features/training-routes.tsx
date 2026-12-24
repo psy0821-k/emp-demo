@@ -1,5 +1,5 @@
 import { TRAINING_ROUTES } from '../configs/training-config'
-import { useCanEdit } from '../hooks/useCanEdit'
+import { useCanEdit } from '../hooks/usePermission'
 import { lazyPage } from './lazy-page'
 
 const TrainingPage = lazyPage(() => import('../pages/Training'), 'TrainingPage')
