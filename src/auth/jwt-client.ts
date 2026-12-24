@@ -2,6 +2,7 @@ import type { HttpClient } from '../types/api-types'
 import { fetchCurrentUser, isUnauthorized } from './fetch-current-user'
 import { createRefresher } from './refresh-token'
 import { createTokenStore } from './token-store'
+import { LOGIN_TIMEOUT_MS } from '../configs/limits'
 import type { AuthStrategyFactory, AuthUser } from '../contexts/AuthContext'
 
 export interface JwtOptions {
@@ -71,7 +72,10 @@ export function jwtStrategy(overrides: Partial<JwtOptions> = {}): AuthStrategyFa
       login: async (client, request) => {
         // 이전 갱신의 응답 쿠키가 새 로그인의 쿠키를 덮어쓰지 않게 먼저 끝낸다
         await settle()
-        const { accessToken, user } = await client.post<TokenLoginResponse>(options.loginPath, request, { skipAuthRefresh: true })
+        const { accessToken, user } = await client.post<TokenLoginResponse>(options.loginPath, request, {
+          skipAuthRefresh: true,
+          timeoutMs: LOGIN_TIMEOUT_MS,
+        })
         store.replace(accessToken)
         return user
       },

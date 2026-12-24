@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+import { SLOW_LOGIN_NOTICE_MS } from '../../configs/limits'
 import type { ReactNode } from 'react'
 import { FormProvider } from 'react-hook-form'
 import { useZodForm } from '../../hooks/useZodForm'
@@ -17,6 +19,20 @@ interface LoginFormProps {
   children?: ReactNode | undefined
 }
 
+/** 진행 중인 상태가 정한 시간을 넘겼는지 알려 준다 */
+function useIsSlow(isPending: boolean): boolean {
+  const [isSlow, setIsSlow] = useState(false)
+  useEffect(() => {
+    if (!isPending) return
+    const timer = setTimeout(() => setIsSlow(true), SLOW_LOGIN_NOTICE_MS)
+    return () => {
+      clearTimeout(timer)
+      setIsSlow(false)
+    }
+  }, [isPending])
+  return isSlow
+}
+
 export function LoginForm({ idLabel, onSuccess, children }: LoginFormProps) {
   const text = useAuthText()
   const { login, isExpired } = useAuth()
@@ -29,6 +45,7 @@ export function LoginForm({ idLabel, onSuccess, children }: LoginFormProps) {
     },
   })
   const { errors } = form.formState
+  const isSlow = useIsSlow(isSubmitting)
 
   return (
     <FormProvider {...form}>
@@ -48,6 +65,7 @@ export function LoginForm({ idLabel, onSuccess, children }: LoginFormProps) {
         />
         {children}
         <SubmitButton isPending={isSubmitting}>{text('login')}</SubmitButton>
+        {isSlow && <p role="status">{text('loginSlow')}</p>}
       </form>
     </FormProvider>
   )

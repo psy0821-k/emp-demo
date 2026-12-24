@@ -5,6 +5,12 @@
 /** 서버 요청을 기다리는 기본 시간. 업로드는 제한하지 않는다 */
 export const DEFAULT_TIMEOUT_MS = 30_000
 
+/** 로그인 응답을 기다리는 시간. 쉬고 있던 무료 서버는 깨어나는 데 2분 안팎이 걸린다 */
+export const LOGIN_TIMEOUT_MS = 180_000
+
+/** 로그인이 이 시간을 넘기면 서버가 깨어나는 중일 수 있다고 안내한다 */
+export const SLOW_LOGIN_NOTICE_MS = 5_000
+
 /** 권한을 불러오기를 기다리는 기본 시간 */
 export const DEFAULT_PERMISSION_TIMEOUT_MS = 10_000
 

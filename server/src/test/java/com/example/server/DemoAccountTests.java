@@ -1,5 +1,7 @@
 package com.example.server;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -11,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.test.context.TestPropertySource;
 
@@ -72,10 +75,47 @@ class DemoAccountTests extends ApiTestBase {
     }
 
     @Test
-    void createsManagerAndStaffButNotAnotherAdmin() throws Exception {
+    void createsManagerStaffAndDemoAdmin() throws Exception {
         login("manager01", "demo-pass-1").andExpect(status().isOk()).andExpect(jsonPath("$.user.role.id").value("MANAGER"));
         login("staff01", "demo-pass-1").andExpect(status().isOk()).andExpect(jsonPath("$.user.role.id").value("STAFF"));
+        login("admin01", "demo-pass-1").andExpect(status().isOk()).andExpect(jsonPath("$.user.role.id").value("ADMIN"));
+        // 배포자가 쓰는 ADMIN 계정은 공개 비밀번호로 열리지 않는다
         login("ADMIN", "demo-pass-1").andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void keepsDemoAdminFromLockingOutOthers() throws Exception {
+        String admin = token("admin01");
+        for (String loginId : List.of("ADMIN", "staff01")) {
+            String id = accountId(admin, loginId);
+            mvc.perform(post("/admin-accounts/" + id + "/lock").header("Authorization", admin))
+                    .andExpect(status().isForbidden())
+                    .andExpect(jsonPath("$.message").value("체험 계정으로는 이 계정을 바꿀 수 없습니다."));
+            mvc.perform(post("/admin-accounts/" + id + "/reset-password").header("Authorization", admin))
+                    .andExpect(status().isForbidden());
+            mvc.perform(patch("/admin-accounts/" + id).header("Authorization", admin)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(mapper.writeValueAsString(Map.of("name", "바꿈", "email", "a@example.com", "roleId", "STAFF"))))
+                    .andExpect(status().isForbidden());
+        }
+        // 그 밖의 계정은 관리할 수 있다
+        Member member = newMember(admin, "STAFF");
+        mvc.perform(post("/admin-accounts/" + member.id() + "/lock").header("Authorization", admin))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void hidesVisitorAddressesFromDemoAdmin() throws Exception {
+        login("staff01", "demo-pass-1").andExpect(status().isOk());
+        String admin = token("admin01");
+        read("/admin-accounts/" + accountId(admin, "staff01") + "/login-history", admin)
+                .andExpect(jsonPath("$.items[0].ip").value("비공개"));
+    }
+
+    private String accountId(String token, String loginId) throws Exception {
+        return mapper.readTree(read("/admin-accounts?query=" + loginId, token).andReturn().getResponse().getContentAsString())
+                .get("items").valueStream().filter(item -> item.get("loginId").asString().equals(loginId)).findFirst()
+                .orElseThrow().get("id").asString();
     }
 
     @Test

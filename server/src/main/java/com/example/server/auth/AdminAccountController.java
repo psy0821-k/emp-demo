@@ -74,12 +74,12 @@ public class AdminAccountController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void resetPassword(@PathVariable String id) {
         access.require(PAGE_ID, Action.UPDATE);
-        accounts.resetPassword(id);
+        accounts.resetPassword(id, access.currentAccount().getId());
     }
 
     @GetMapping("/{id}/login-history")
     AdminAccountService.LoginRecords loginHistory(@PathVariable String id, @RequestParam Map<String, String> params) {
         access.require(PAGE_ID, Action.READ);
-        return accounts.loginHistory(id, params);
+        return accounts.loginHistory(id, params, access.currentAccount().getId());
     }
 }

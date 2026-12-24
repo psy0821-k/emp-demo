@@ -10,8 +10,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 /**
- * 배포본을 둘러보는 사람이 함께 쓰는 팀장·직원 계정. 비밀번호(APP_DEMO_PASSWORD)를 설정했을 때만 만든다.
- * 비밀번호가 공개되므로 관리자 계정은 만들지 않는다
+ * 배포본을 둘러보는 사람이 함께 쓰는 팀장·직원·관리자 계정. 비밀번호(APP_DEMO_PASSWORD)를 설정했을 때만 만든다.
+ * 비밀번호가 공개되므로 배포자의 ADMIN 계정과는 따로 두고, 다른 사람의 로그인을 막는 변경은 거절한다
  */
 @Component
 public class DemoAccounts {
@@ -22,7 +22,8 @@ public class DemoAccounts {
     /** 화면의 로그인 안내(src/configs/auth-config.ts)와 같은 아이디다 */
     private static final List<DemoAccount> ACCOUNTS = List.of(
             new DemoAccount("manager01", "체험 팀장", "MANAGER"),
-            new DemoAccount("staff01", "체험 직원", "STAFF"));
+            new DemoAccount("staff01", "체험 직원", "STAFF"),
+            new DemoAccount("admin01", "체험 관리자", "ADMIN"));
 
     private final AccountRepository accounts;
     private final PasswordEncoder passwords;
@@ -43,12 +44,15 @@ public class DemoAccounts {
         return !password.isBlank() && ACCOUNTS.stream().anyMatch(account -> account.loginId().equalsIgnoreCase(loginId));
     }
 
-    /** 팀장, 직원 순서. 비밀번호를 설정하지 않았으면 비어 있다 */
+    /** 업무 예시 자료를 넣는 팀장, 직원 순서. 관리자는 빼며 비밀번호를 설정하지 않았으면 비어 있다 */
     public List<Account> accounts() {
         if (password.isBlank()) {
             return List.of();
         }
-        return ACCOUNTS.stream().flatMap(demo -> accounts.findByLoginId(demo.loginId()).stream()).toList();
+        return ACCOUNTS.stream()
+                .filter(demo -> !demo.roleId().equals("ADMIN"))
+                .flatMap(demo -> accounts.findByLoginId(demo.loginId()).stream())
+                .toList();
     }
 
     /** ADMIN을 만드는 시작 작업이 끝난 뒤에 만든다. 먼저 만들면 ADMIN 계정이 생성되지 않는다 */

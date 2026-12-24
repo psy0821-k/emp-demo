@@ -1,6 +1,7 @@
 package com.example.server.auth;
 
 import com.example.server.common.ApiException;
+import org.springframework.http.HttpStatus;
 import com.example.server.common.Inputs;
 import com.example.server.common.ListQuery;
 import java.security.SecureRandom;
@@ -45,11 +46,13 @@ public class AdminAccountService {
     private final PasswordEncoder passwords;
     private final PasswordDelivery delivery;
     private final Roles roles;
+    private final DemoAccounts demoAccounts;
     private final SecureRandom random = new SecureRandom();
 
     AdminAccountService(AccountRepository accounts, RefreshTokenRepository refreshTokens, LoginHistoryRepository history,
             PasswordEncoder passwords, PasswordDelivery delivery, Roles roles,
-            JdbcClient jdbc) {
+            JdbcClient jdbc, DemoAccounts demoAccounts) {
+        this.demoAccounts = demoAccounts;
         this.accounts = accounts;
         this.refreshTokens = refreshTokens;
         this.history = history;
@@ -93,6 +96,7 @@ public class AdminAccountService {
 
     AccountView update(String id, Map<String, Object> body, Long actorId) {
         Account account = find(id);
+        requireChangeable(account, actorId);
         Profile profile = readProfile(body);
         if (!profile.roleId().equals(account.getRoleId())) {
             // 본인의 역할을 바꾸면 관리 화면에 다시 들어오지 못할 수 있다
@@ -108,6 +112,7 @@ public class AdminAccountService {
 
     AccountView setLocked(String id, boolean locked, Long actorId) {
         Account account = find(id);
+        requireChangeable(account, actorId);
         if (locked) {
             if (account.getId().equals(actorId)) {
                 throw ApiException.conflict("본인 계정은 잠글 수 없습니다.");
@@ -120,8 +125,9 @@ public class AdminAccountService {
     }
 
     /** 임시 비밀번호를 새로 만들어 전달하고 로그인 중인 세션을 끊는다 */
-    void resetPassword(String id) {
+    void resetPassword(String id, Long actorId) {
         Account account = find(id);
+        requireChangeable(account, actorId);
         String password = temporaryPassword();
         account.changePassword(passwords.encode(password));
         refreshTokens.deleteByAccountId(account.getId());
@@ -129,13 +135,15 @@ public class AdminAccountService {
     }
 
     @Transactional(readOnly = true)
-    public LoginRecords loginHistory(String id, Map<String, String> params) {
+    public LoginRecords loginHistory(String id, Map<String, String> params, Long actorId) {
         ListQuery query = ListQuery.of(params, List.of());
         Account account = find(id);
         var page = history.findByAccountId(account.getId(),
                 PageRequest.of(query.page() - 1, query.size(), Sort.by(Sort.Direction.DESC, "id")));
+        // 체험 계정은 여럿이 함께 쓰므로 다른 방문자의 IP를 보여 주지 않는다
+        boolean hidesIp = isDemo(actorId);
         return new LoginRecords(page.getContent().stream()
-                .map(record -> new LoginRecord(record.getAt().toString(), record.getIp(), record.isSuccess(), record.getReason()))
+                .map(record -> new LoginRecord(record.getAt().toString(), hidesIp ? "비공개" : record.getIp(), record.isSuccess(), record.getReason()))
                 .toList(), page.getTotalElements());
     }
 
@@ -193,6 +201,18 @@ public class AdminAccountService {
             throw ApiException.badRequest("역할을 골라 주세요.");
         }
         return new Profile(name, email, roleId);
+    }
+
+    /** 체험 관리자는 관리자 계정과 체험 계정을 바꾸지 못한다. 바꾸면 다른 사람이 로그인할 수 없게 된다 */
+    private void requireChangeable(Account target, Long actorId) {
+        boolean isProtected = target.getRoleId().equals(ADMIN_ROLE_ID) || demoAccounts.isShared(target.getLoginId());
+        if (isProtected && isDemo(actorId)) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "체험 계정으로는 이 계정을 바꿀 수 없습니다.");
+        }
+    }
+
+    private boolean isDemo(Long accountId) {
+        return accounts.findById(accountId).map(actor -> demoAccounts.isShared(actor.getLoginId())).orElse(false);
     }
 
     private void requireAnotherAdmin(Account target, String message) {

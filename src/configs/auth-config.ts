@@ -11,4 +11,5 @@ export const NEW_PASSWORD_MIN_LENGTH = 8
 export const DEMO_ACCOUNTS = [
   { loginId: 'manager01', label: 'demoManager' },
   { loginId: 'staff01', label: 'demoStaff' },
+  { loginId: 'admin01', label: 'demoAdmin' },
 ] as const

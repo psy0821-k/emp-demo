@@ -4,6 +4,7 @@ export type AuthTextKey =
   | 'showPassword'
   | 'hidePassword'
   | 'login'
+  | 'loginSlow'
   | 'expired'
   | 'rememberMe'
   | 'loginIdRequired'

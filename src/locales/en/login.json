@@ -7,5 +7,6 @@
   "demoTitle": "Demo accounts",
   "demoNotice": "These accounts are shared, so the password cannot be changed. Do not enter personal data. Password:",
   "demoManager": "Manager (approvals, attendance)",
-  "demoStaff": "Staff (leave requests, my attendance)"
+  "demoStaff": "Staff (leave requests, my attendance)",
+  "demoAdmin": "Admin (all menus, accounts, audit log)"
 }
