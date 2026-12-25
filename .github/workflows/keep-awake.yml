@@ -16,5 +16,5 @@ jobs:
     timeout-minutes: 10
     steps:
       - run: >-
-          curl --fail --silent --show-error --max-time 240 --retry 3 --retry-delay 30 --retry-all-errors
+          curl --fail --silent --show-error --max-time 240 --retry 10 --retry-delay 30 --retry-all-errors
           https://emp-demo-server-3g2d.onrender.com/api/actuator/health
